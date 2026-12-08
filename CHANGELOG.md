@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Consimțământ cookie-uri (GDPR)
+- Added: Admin › Setări › Măsurare și marketing: GA4, Google Tag Manager, Meta Pixel (opționale).
+- Added: banner de cookie-uri (Necesare / Statistici / Marketing, „Doar necesare” și „Accept toate” egale ca greutate),
+  link „Setări cookie-uri” în subsol; Google Consent Mode v2 cu totul refuzat implicit; scripturile terților se
+  încarcă doar după acord; retragerea acordului reîncarcă pagina. Fără niciun cod configurat: fără banner, fără terți.
+- Changed: CSP deschide doar domeniile instrumentelor configurate.
+- Added: `CookieConsentTest` (3) → 35 teste.
+
 ### 2026-12-08 — Utilizatori și autentificare în doi pași
 - Added: Admin › Setări › Utilizatori; profil personal (nume, e-mail, parolă, 2FA).
 - Added: 2FA cu aplicație de autentificare (Google Authenticator etc.) + coduri de rezervă; obligatoriu în producție.

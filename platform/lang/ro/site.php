@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'consent_title' => 'Cookie-uri pe acest site',
+    'consent_text' => 'Folosim cookie-uri necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookie-uri pentru statistici de vizitare și pentru reclame relevante. Poți schimba oricând alegerea din subsolul paginii.',
+    'consent_accept' => 'Accept toate',
+    'consent_reject' => 'Doar necesare',
+    'consent_customize' => 'Aleg eu',
+    'consent_save' => 'Salvează alegerea',
+    'consent_necessary' => 'Necesare',
+    'consent_necessary_desc' => 'Sesiune, securitatea formularelor, limba aleasă. Mereu active.',
+    'consent_stats' => 'Statistici',
+    'consent_stats_desc' => 'Ne arată ce pagini sunt utile (Google Analytics). Datele sunt agregate.',
+    'consent_marketing' => 'Marketing',
+    'consent_marketing_desc' => 'Măsoară campaniile și afișează reclame relevante (Google, Meta).',
+    'consent_policy' => 'Politica de cookie-uri',
+    'consent_settings' => 'Setări cookie-uri',
+    'consent_always' => 'mereu active',
     'video_play' => 'Redă video-ul',
     'video_note' => 'Video-ul este găzduit de YouTube și se încarcă doar dacă apeși butonul.',
     'video' => 'Video',

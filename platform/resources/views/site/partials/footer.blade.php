@@ -25,6 +25,7 @@
           @foreach ($sysPages as $k => $p)
             @if (str_starts_with($k, 'legal.'))<li><a href="{{ $p['url'] }}">{{ $p['title'] }}</a></li>@endif
           @endforeach
+          @if (\App\Support\Tracking::enabled())<li><button class="footer-linkbtn" type="button" data-consent-open>{{ __('site.consent_settings') }}</button></li>@endif
         </ul>
       </div>
       <div>

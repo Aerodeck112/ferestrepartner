@@ -76,3 +76,10 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 |---|---|---|
 | Teste automate: 32 teste, 200 aserțiuni (nou: 2FA obligatoriu → pagina de configurare, secret criptat în DB, cont inactiv refuzat, ultima autentificare, reguli de rol, ultimul super-admin protejat) | ✅ 32/32 | `php artisan test` |
 | Flux real 2FA în browser: configurare cu QR + cod, coduri de rezervă, deconectare, autentificare cu cod TOTP → panou | ✅ (cont temporar, șters după test) | Playwright + TOTP calculat independent |
+
+## 2026-12-08 — Consimțământ cookie-uri
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 35 teste, 221 aserțiuni (nou: fără instrumente → fără banner și fără domenii terțe în CSP; cu GA4 → banner, Consent Mode refuzat implicit, niciun script Google în HTML; Meta deschide doar domeniile Meta) | ✅ 35/35 | `php artisan test` |
+| Browser, cu un cod GA4 de test: 0 cereri externe înainte de alegere și după „Doar necesare”; alegerea se păstrează la reîncărcare; linkul din subsol redeschide bannerul; după „Accept toate” se încarcă doar `gtag/js` și se trimite `consent update`; 0 erori CSP/consolă | ✅ | Playwright (codul de test a fost șters) |

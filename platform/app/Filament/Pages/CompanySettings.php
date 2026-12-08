@@ -49,6 +49,9 @@ class CompanySettings extends Page
         foreach (['ro', 'en', 'hu', 'fr'] as $l) {
             $data['hours'][$l] = Setting::get('company', 'hours', [])[$l] ?? null;
         }
+        foreach (['ga4_id', 'gtm_id', 'meta_pixel_id'] as $k) {
+            $data['tracking'][$k] = Setting::get('tracking', $k);
+        }
         $data['retention_spam_days'] = (int) Setting::get('leads', 'retention_spam_days', 30);
         $data['retention_closed_months'] = (int) Setting::get('leads', 'retention_closed_months', 24);
         $data['notify_emails'] = array_values(array_filter(array_map('trim', explode(',', (string) Setting::get('leads', 'notify_emails')))));
@@ -68,6 +71,18 @@ class CompanySettings extends Page
                         ->numeric()->integer()->minValue(1)->maxValue(365)->required(),
                     TextInput::make('retention_closed_months')->label('Solicitări închise (câștigate/pierdute): ștergere după')->suffix('luni')
                         ->numeric()->integer()->minValue(1)->maxValue(120)->required(),
+                ]),
+            Section::make('Măsurare și marketing')
+                ->description('Opțional. Când completezi un cod, site-ul afișează bannerul de cookie-uri, iar instrumentul se încarcă doar pentru vizitatorii care acceptă. Gol = nimic nu se încarcă și nu apare niciun banner.')
+                ->columns(3)->collapsed(fn () => blank(Setting::get('tracking', 'ga4_id')) && blank(Setting::get('tracking', 'gtm_id')) && blank(Setting::get('tracking', 'meta_pixel_id')))
+                ->schema([
+                    TextInput::make('tracking.ga4_id')->label('Google Analytics 4')->placeholder('G-XXXXXXXXXX')
+                        ->rule('nullable')->rule('regex:/^G-[A-Z0-9]{4,16}$/')->validationMessages(['regex' => 'Format: G-XXXXXXXXXX']),
+                    TextInput::make('tracking.gtm_id')->label('Google Tag Manager')->placeholder('GTM-XXXXXXX')
+                        ->rule('nullable')->rule('regex:/^GTM-[A-Z0-9]{4,12}$/')->validationMessages(['regex' => 'Format: GTM-XXXXXXX'])
+                        ->helperText('Dacă folosești Tag Manager, GA4 se configurează acolo.'),
+                    TextInput::make('tracking.meta_pixel_id')->label('Meta (Facebook) Pixel')->placeholder('123456789012345')
+                        ->rule('nullable')->rule('regex:/^[0-9]{10,20}$/')->validationMessages(['regex' => 'Doar cifre (10–20).']),
                 ]),
             Section::make('Firmă')->columns(2)->schema([
                 TextInput::make('company.legal_name')->label('Denumire legală')->required(),
@@ -122,6 +137,9 @@ class CompanySettings extends Page
         $hours = array_filter($data['hours'] ?? []);
         Setting::put('company', 'hours', $hours);
         Setting::put('leads', 'notify_emails', implode(', ', $data['notify_emails'] ?? []));
+        foreach (['ga4_id', 'gtm_id', 'meta_pixel_id'] as $k) {
+            Setting::put('tracking', $k, filled($data['tracking'][$k] ?? null) ? strtoupper(trim($data['tracking'][$k])) : null);
+        }
         Setting::put('leads', 'retention_spam_days', (int) $data['retention_spam_days']);
         Setting::put('leads', 'retention_closed_months', (int) $data['retention_closed_months']);
         Cache::flush(); // nav, page fragments and the settings cache read these values

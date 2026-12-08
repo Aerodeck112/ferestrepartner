@@ -62,7 +62,7 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Contact (date firmă, formular, hartă încărcată la click) + Solicită ofertă (3 pași, produs precompletat din
       pagina de produs, atașamente) — anti-spam (honeypot, timp minim, limită pe IP), e-mail către birou și client,
       funcționează și fără JavaScript
-- [ ] Cookie consent GDPR
+- [x] Cookie consent GDPR (Consent Mode v2, banner doar dacă e configurat un instrument, CSP pe instrument)
 
 ## Faza 9 – Formulare + CRM (prima felie)
 - [x] vezi Faza 7/8 de mai sus

@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'consent_title' => 'Cookies on this site',
+    'consent_text' => 'We use cookies that the site needs to work. With your consent, we also use cookies for visit statistics and relevant ads. You can change your choice at any time from the page footer.',
+    'consent_accept' => 'Accept all',
+    'consent_reject' => 'Necessary only',
+    'consent_customize' => 'Let me choose',
+    'consent_save' => 'Save my choice',
+    'consent_necessary' => 'Necessary',
+    'consent_necessary_desc' => 'Session, form security, chosen language. Always on.',
+    'consent_stats' => 'Statistics',
+    'consent_stats_desc' => 'Shows us which pages are useful (Google Analytics). Data is aggregated.',
+    'consent_marketing' => 'Marketing',
+    'consent_marketing_desc' => 'Measures campaigns and shows relevant ads (Google, Meta).',
+    'consent_policy' => 'Cookie policy',
+    'consent_settings' => 'Cookie settings',
+    'consent_always' => 'always on',
     'video_play' => 'Play the video',
     'video_note' => 'The video is hosted by YouTube and loads only when you press the button.',
     'video' => 'Video',

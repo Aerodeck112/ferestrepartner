@@ -31,6 +31,11 @@
   @stack('preload')
   @vite(['resources/css/site.css', 'resources/js/site.js'])
   @stack('head')
+  @if ($tracking = \App\Support\Tracking::ids())
+  {{-- Google Consent Mode v2: everything denied until the visitor chooses; tools load only after consent (consent.js) --}}
+  <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <script type="application/json" id="fp-tracking" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">{!! json_encode($tracking, JSON_HEX_TAG) !!}</script>
+  @endif
   @foreach (array_filter([...$seo->jsonld, $seo->breadcrumbJsonld()]) as $ld)
   <script type="application/ld+json" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">{!! json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
   @endforeach
@@ -42,6 +47,7 @@
     @yield('content')
   </main>
   @include('site.partials.footer', ['quoteUrl' => $quoteUrl, 'phone' => $phone])
+  @if (! empty($tracking))@include('site.partials.consent')@endif
   @stack('scripts')
 </body>
 </html>

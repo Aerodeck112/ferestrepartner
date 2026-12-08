@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'consent_title' => 'Sütik ezen az oldalon',
+    'consent_text' => 'Az oldal működéséhez szükséges sütiket használunk. Hozzájárulásoddal látogatási statisztikákhoz és releváns hirdetésekhez is használunk sütiket. A választásodat bármikor módosíthatod az oldal alján.',
+    'consent_accept' => 'Összes elfogadása',
+    'consent_reject' => 'Csak a szükségesek',
+    'consent_customize' => 'Kiválasztom',
+    'consent_save' => 'Választás mentése',
+    'consent_necessary' => 'Szükséges',
+    'consent_necessary_desc' => 'Munkamenet, űrlapok biztonsága, választott nyelv. Mindig aktív.',
+    'consent_stats' => 'Statisztika',
+    'consent_stats_desc' => 'Megmutatja, mely oldalak hasznosak (Google Analytics). Az adatok összesítettek.',
+    'consent_marketing' => 'Marketing',
+    'consent_marketing_desc' => 'Kampányok mérése és releváns hirdetések (Google, Meta).',
+    'consent_policy' => 'Cookie-szabályzat',
+    'consent_settings' => 'Süti-beállítások',
+    'consent_always' => 'mindig aktív',
     'video_play' => 'Videó lejátszása',
     'video_note' => 'A videót a YouTube tárolja, és csak a gomb megnyomása után töltődik be.',
     'video' => 'Videó',
