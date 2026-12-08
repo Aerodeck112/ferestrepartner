@@ -16,3 +16,6 @@ Schedule::command('fp:crm-alerts')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('queue:work --stop-when-empty --tries=5 --max-time=50')->everyMinute()->withoutOverlapping();
 // SEO Inspector (brief §18): nightly analysis of every public page; links to other sites re-checked every 7 days
 Schedule::command('fp:seo-inspect')->dailyAt('04:40')->withoutOverlapping();
+// Partner AI (brief §14): knowledge index rebuilt from the published site each night; conversations deleted after the retention period
+Schedule::command('fp:ai-index')->dailyAt('05:10')->withoutOverlapping();
+Schedule::command('fp:ai-prune')->dailyAt('03:25')->withoutOverlapping();

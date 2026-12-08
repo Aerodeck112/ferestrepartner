@@ -2,17 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\LeadConfirmation;
-use App\Mail\LeadReceived;
 use App\Models\Lead;
-use App\Models\Setting;
 use App\Support\Configurator;
+use App\Support\LeadMail;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -114,23 +111,7 @@ class LeadController extends Controller
             return $lead;
         });
 
-        // e-mails after the response: the visitor never waits for SMTP, and a mail failure never loses the lead —
-        // each message is tried once right away and, if SMTP fails, queued for automatic retries (SendLeadMail)
-        dispatch(function () use ($lead) {
-            $lead->refresh();
-            $office = array_values(array_filter(array_map('trim', explode(',', (string) (Setting::get('leads', 'notify_emails') ?: Setting::get('company', 'email'))))));
-            $jobs = array_filter(['notification' => $office, 'confirmation' => [$lead->email]]);
-            foreach ($jobs as $kind => $to) {
-                try {
-                    Mail::to($to)->send(\App\Jobs\SendLeadMail::mailable($lead, $kind));
-                } catch (\Throwable $e) {
-                    report($e);
-                    $lead->activities()->create(['type' => 'system', 'body' => \App\Jobs\SendLeadMail::label($kind).' nu a putut fi trimis acum ('
-                        .Str::limit($e->getMessage(), 160).'); se reîncearcă automat.']);
-                    \App\Jobs\SendLeadMail::dispatch($lead->id, $kind, $to)->delay(now()->addMinute());
-                }
-            }
-        })->afterResponse();
+        LeadMail::afterResponse($lead);
 
         return $this->done($request, $type, $lead);
     }

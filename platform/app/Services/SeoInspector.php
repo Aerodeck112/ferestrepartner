@@ -148,7 +148,7 @@ class SeoInspector
     // ------------------------------------------------------------------ rendering
 
     /** Renders a URL through the application itself (no network, no hit counters, no sessions). */
-    protected function fetch(string $url): array
+    public function fetch(string $url): array
     {
         $kernel = app(HttpKernel::class);
         $previous = app()->bound('request') ? app('request') : null;

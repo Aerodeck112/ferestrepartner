@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Schema;
 class UiStrings
 {
     /** Groups shown in the editor (routes are URL segments and are managed with the pages). */
-    public const GROUPS = ['site' => 'Site (meniuri, butoane, mesaje)', 'forms' => 'Formulare și e-mailuri', 'configurator' => 'Configurator'];
+    public const GROUPS = ['site' => 'Site (meniuri, butoane, mesaje)', 'forms' => 'Formulare și e-mailuri', 'configurator' => 'Configurator', 'assistant' => 'Asistent Partner AI'];
 
     public static function overrides(string $locale): array
     {

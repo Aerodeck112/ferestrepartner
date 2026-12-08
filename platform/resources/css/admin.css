@@ -202,3 +202,20 @@
 .fp-seo__issues{display:grid;gap:.625rem;padding-left:.75rem}
 .fp-seo__detail{margin:.25rem 0 0 1rem;list-style:disc;color:var(--gray-600);font-size:.8125rem;word-break:break-word}
 .fp-seo__note{font-size:.75rem;color:var(--gray-500)}
+.fp-ai-kpis{margin-bottom:1rem}
+.fp-ai-status{font-size:1.05rem!important;line-height:1.3}
+.fp-ai-status--ok{color:rgb(21 128 61)}
+.fp-ai-status--bad{color:rgb(185 28 28)}
+.fp-ai-status--off{color:var(--gray-500)}
+.fp-ai-chat{display:flex;flex-direction:column;gap:.75rem}
+.fp-ai-chat__msg{max-width:85%;padding:.6rem .85rem;border-radius:.5rem;font-size:.875rem;line-height:1.5;white-space:pre-line;background:var(--gray-100)}
+.fp-ai-chat__msg--user{align-self:flex-end;background:rgb(224 242 254)}
+.fp-ai-chat__msg--event{align-self:center;background:none;color:var(--gray-500);font-size:.8125rem}
+.fp-ai-chat__meta{display:block;margin-top:.35rem;font-size:.75rem;color:var(--gray-500);white-space:normal}
+.fp-ai-chat__flag{display:block;margin-top:.35rem;font-size:.75rem;color:rgb(185 28 28);white-space:normal}
+.dark .fp-ai-chat__msg{background:var(--gray-800)}
+.dark .fp-ai-chat__msg--user{background:rgb(12 74 110)}
+.fp-ai-chat__md{white-space:normal}
+.fp-ai-chat__md>*+*{margin-top:.4rem}
+.fp-ai-chat__md ul,.fp-ai-chat__md ol{padding-left:1.2rem;list-style:disc}
+.fp-ai-chat__md a{text-decoration:underline}

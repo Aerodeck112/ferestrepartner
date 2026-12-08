@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadFileController;
 use App\Http\Controllers\SeoFilesController;
@@ -13,10 +14,14 @@ Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
 Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');
 
+// Partner AI (brief §14): answers + turning the conversation into a CRM request. Limits are applied in the controller.
+Route::post('/asistent/mesaj', [AssistantController::class, 'message'])->name('assistant.message');
+Route::post('/asistent/trimite', [AssistantController::class, 'submit'])->name('assistant.submit');
+
 // Lead attachments are private: streamed only to logged-in users with CRM access.
 Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware(['auth'])->name('lead.file');
 
 // Catch-all public route (pages + localized prefixes). Reserved prefixes are excluded.
 Route::get('/{path?}', [SiteController::class, 'show'])
-    ->where('path', '^(?!admin|livewire|filament|install|formular/|build/|media/|fonts/|images/|up$).*$')
+    ->where('path', '^(?!admin|livewire|filament|install|formular/|asistent/|build/|media/|fonts/|images/|up$).*$')
     ->name('site');
