@@ -49,7 +49,10 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
       SEO cu numărător, părinte/ordine; adresă schimbată → 301 automat + mutarea subpaginilor; ștergere → 301 la părinte;
       paginile de sistem (acasă, contact, ofertă, portofoliu) protejate
 - [x] Meniu „Produse și servicii”: arbore cu mutare sus/jos, schimbare părinte, afișare/ascundere, text scurt pe limbi
-- [ ] Bibliotecă media (alt text pe limbi), Utilizatori, 2FA
+- [x] Bibliotecă media: grilă, filtru „fără text alternativ potrivit” (291 de completat), alt + legendă pe limbi,
+      proveniență/drepturi, „unde este folosită”, upload multiplu, ștergere doar dacă e nefolosită (cu variante)
+- [ ] Completarea textelor alternative (291 imagini) — de către client/echipă, din admin; fără texte inventate
+- [ ] Utilizatori, 2FA
 
 ## Faza 8 – Frontend
 - [x] Acasă, pagină generică cu subnavigație, Portofoliu, pagină proiect cu galerie, 404, 410, sitemap.xml, robots.txt

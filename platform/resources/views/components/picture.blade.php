@@ -1,7 +1,7 @@
 @props(['media', 'sizes' => '100vw', 'alt' => null, 'eager' => false, 'class' => null, 'imgClass' => null, 'max' => 1600])
 @php
   /** @var \App\Models\Media $media */
-  $alt = $alt ?? $media->altText();
+  $alt = $alt ?? $media->publicAlt();
   $avif = $media->srcset('avif'); $webp = $media->srcset('webp');
 @endphp
 <picture @class([$class])>

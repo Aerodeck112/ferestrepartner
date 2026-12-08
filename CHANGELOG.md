@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Bibliotecă media
+- Added: Admin › Conținut › Bibliotecă media (alt text și legendă pe limbi, drepturi, utilizare, upload, ștergere sigură).
+- Changed: pe site nu se mai publică texte alternative generate din nume de fișiere („Untitled design…”, „IMG 001”,
+  hash-uri); se folosește textul bun din bibliotecă, altfel titlul lucrării sau `alt=""`. Legenda apare sub imagine.
+- Added: `MediaLibraryTest` (4) → 29 teste.
+
 ### 2026-12-08 — Editor de pagini și meniu
 - Added: Admin › Conținut › Pagini — editor pe blocuri pe limbi, SEO, structură; `App\Services\PageSaver` (căi pe
   limbă, unicitate, cuvinte rezervate, 301 automat la schimbarea adresei și la ștergere, fără lanțuri/bucle).

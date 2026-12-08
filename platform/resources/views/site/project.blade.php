@@ -16,7 +16,7 @@
     $cat = $project->category?->name() ?? '';
     $gallery = ['title' => $t->title, 'category' => $cat, 'url' => null, 'images' => $project->media->map(fn ($m, $i) => [
       'src' => $m->fallbackUrl(1600), 'srcset' => $m->srcset('avif') ?: $m->srcset('webp'), 'thumb' => $m->fallbackUrl(480),
-      'alt' => $m->altText() ?: $t->title.' — '.($i + 1),
+      'alt' => $m->publicAlt() ?: $t->title.' — '.($i + 1),
     ])->values()];
   @endphp
   <section class="section" data-portfolio data-i18n='@json(['photo' => __('site.photo')])'>
@@ -25,7 +25,7 @@
       @if ($t->description)<div class="prose">{!! nl2br(e($t->description)) !!}</div>@endif
       <div class="project-gallery">
         @foreach ($project->media as $i => $m)
-          <a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $i }}" aria-haspopup="dialog"><x-picture :media="$m" sizes="(min-width: 760px) 50vw, 100vw" :alt="$m->altText() ?: $t->title.' — '.($i + 1)" /></a>
+          <a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $i }}" aria-haspopup="dialog"><x-picture :media="$m" sizes="(min-width: 760px) 50vw, 100vw" :alt="$m->publicAlt() ?: $t->title.' — '.($i + 1)" /></a>
         @endforeach
       </div>
       <p><a class="link-arrow" href="{{ $seo->breadcrumbs[1]['url'] }}">{{ __('site.back_to_portfolio') }}</a></p>

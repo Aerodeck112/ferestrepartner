@@ -7,7 +7,7 @@
         'title' => $t->title, 'category' => $cat, 'url' => $p->needs_review ? null : $p->url(),
         'images' => $p->media->map(fn ($m) => [
           'src' => $m->fallbackUrl(1600), 'srcset' => $m->srcset('avif') ?: $m->srcset('webp'),
-          'thumb' => $m->fallbackUrl(480), 'alt' => $m->altText() ?: $t->title,
+          'thumb' => $m->fallbackUrl(480), 'alt' => $m->publicAlt() ?: $t->title,
         ])->values(),
       ];
     @endphp

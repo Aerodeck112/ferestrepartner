@@ -19,7 +19,8 @@
     @case('image')
       @php $m = $mediaMap[$b['media_id']] ?? null; @endphp
       @if ($m)
-        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="($b['alt'] ?? '') ?: $m->altText()" /></figure>
+        @php $cap = $m->captionText(); @endphp
+        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])" />@if ($cap)<figcaption>{{ $cap }}</figcaption>@endif</figure>
       @endif
       @break
     @case('button')

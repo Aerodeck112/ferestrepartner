@@ -46,6 +46,56 @@ class Media extends Model
         return $best ? Storage::disk($this->disk)->url($best) : $this->url();
     }
 
+    /** Alt text the importer derived from a file name ("Untitled design …", "IMG 001", hashes) or the generic brand name. */
+    public const WEAK_ALT_REGEX = '(untitled|whatsapp|blob|download|screenshot|^img|^image[0-9 ]|^picture[0-9]|^dsc|^photo|^foto|^[0-9a-f]{6,}|^[0-9 ._()-]+$|^[0-9]+[ _-]?img|^ferestre partner$|^[a-z]{1,3}[ _-]?[0-9]+$|^r[0-9]|[.][0-9a-f]{6,})';
+
+    public function scopeNeedsAlt($query)
+    {
+        return $query->where(fn ($q) => $q->whereNull('alt')
+            ->orWhereRaw("coalesce(json_unquote(json_extract(alt, '$.ro')), '') = ''")
+            ->orWhereRaw("lower(json_unquote(json_extract(alt, '$.ro'))) regexp ?", [self::WEAK_ALT_REGEX]));
+    }
+
+    public static function isWeakAlt(?string $alt): bool
+    {
+        $alt = mb_strtolower(trim((string) $alt));
+
+        return $alt === '' || preg_match('/'.self::WEAK_ALT_REGEX.'/u', $alt) === 1;
+    }
+
+    public function hasWeakAlt(): bool
+    {
+        return self::isWeakAlt($this->alt['ro'] ?? null);
+    }
+
+    /** Alt text safe to publish: the language's own text, else Romanian, never a file-name-like one ('' = let the caller decide). */
+    public function publicAlt(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        foreach ([$this->alt[$locale] ?? null, $this->alt['ro'] ?? null] as $a) {
+            if (! self::isWeakAlt($a)) {
+                return trim($a);
+            }
+        }
+
+        return '';
+    }
+
+    public function captionText(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+
+        return trim((string) ($this->caption[$locale] ?? $this->caption['ro'] ?? ''));
+    }
+
+    protected static function booted(): void
+    {
+        static::deleted(function (Media $m) { // original + every generated variant
+            $disk = \Illuminate\Support\Facades\Storage::disk($m->disk);
+            $disk->delete(array_merge([$m->path], \Illuminate\Support\Arr::flatten($m->variants ?? [])));
+        });
+    }
+
     public function isImage(): bool
     {
         return str_starts_with($this->mime, 'image/');

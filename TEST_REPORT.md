@@ -62,3 +62,10 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 | Teste automate: 25 teste, 145 aserțiuni (nou: cale din părinte, blocuri, 301 la schimbare + subpagini, fără buclă la revenire, ciorne fără 301, unicitate + cuvinte rezervate, interdicție ciclu, ștergere → 301 la părinte, pagini de sistem protejate, permisiuni; meniu: creare, ordine, mutare, etichetă scurtă, ascundere) | ✅ 25/25 | `php artisan test` |
 | Admin: listă pagini, editare pagină cu 244 de blocuri (4 limbi, ~3 s), salvare fără modificări = conținut identic (în afara câmpurilor goale eliminate) | ✅ | Playwright |
 | Admin: meniu, mutare sus/jos, editare element | ✅ (ordinea originală restaurată) | Playwright |
+
+## 2026-12-08 — Bibliotecă media
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 29 teste, 177 aserțiuni (nou: detecția textelor alternative slabe, fallback pe limbă, blocurile folosesc textul din bibliotecă, „unde e folosită”, ștergerea fișierelor + variantelor, permisiuni) | ✅ 29/29 | `php artisan test` |
+| Admin: grilă, editare imagine, previzualizare, utilizare | ✅ 0 erori consolă | Playwright |
