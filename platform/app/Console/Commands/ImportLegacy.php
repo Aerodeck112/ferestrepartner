@@ -73,6 +73,7 @@ class ImportLegacy extends Command
         });
 
         $this->table(['step', 'count'], collect($this->stats)->map(fn ($v, $k) => [$k, $v])->values());
+        $this->call('fp:system-pages'); // pages the platform adds (configurator)
 
         return self::SUCCESS;
     }

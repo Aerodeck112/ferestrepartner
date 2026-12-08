@@ -6,6 +6,7 @@ use App\Mail\LeadConfirmation;
 use App\Mail\LeadReceived;
 use App\Models\Lead;
 use App\Models\Setting;
+use App\Support\Configurator;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -43,7 +44,7 @@ class LeadController extends Controller
 
     protected function handle(Request $request, string $type)
     {
-        abort_unless(in_array($type, ['contact', 'quote'], true), 404);
+        abort_unless(in_array($type, ['contact', 'quote', 'configurator'], true), 404);
         $locale = in_array($request->input('locale'), Locales::activeCodes(), true) ? $request->input('locale') : Locales::default();
         app()->setLocale($locale);
 
@@ -62,10 +63,26 @@ class LeadController extends Controller
         RateLimiter::hit($key, 600);
 
         $data = $this->validate($request, $type);
+        $items = null;
+        if ($type === 'configurator') {
+            [$items, $itemErrors] = Configurator::normalize($request->input('items'), $locale);
+            if ($itemErrors) {
+                throw ValidationException::withMessages(['items' => $itemErrors]);
+            }
+        }
 
-        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash) {
+        // the same request sent twice (double click, back + resend): keep one lead, answer success
+        $fingerprint = hash('sha256', implode('|', [$type, Str::lower($data['email']), json_encode($items ?? $data['products'] ?? null),
+            trim((string) ($data['message'] ?? $data['details'] ?? ''))]));
+        if ($dupe = Lead::where('fingerprint', $fingerprint)->where('created_at', '>=', now()->subMinutes(30))->first()) {
+            return $this->done($request, $type, $dupe);
+        }
+
+        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash, $items, $fingerprint) {
             $lead = Lead::create([
                 'type' => $type, 'status' => 'new', 'locale' => $locale,
+                'fingerprint' => $fingerprint, 'items' => $items, 'client_type' => $data['client_type'] ?? null,
+                'country' => $data['country'] ?? null, 'timeline' => $data['timeline'] ?? null,
                 'name' => $data['name'], 'email' => Str::lower($data['email']), 'phone' => $data['phone'] ?? null,
                 'company' => $data['company'] ?? null, 'preferred_contact' => $data['preferred_contact'] ?? null,
                 'subject' => $data['subject'] ?? null,
@@ -78,12 +95,13 @@ class LeadController extends Controller
                 'utm' => array_filter($request->only(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'])) ?: null,
                 'ip_hash' => $ipHash, 'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
                 'consent_at' => now(),
-                'consent_text' => strip_tags(__('forms.privacy_'.$type, ['link' => __('forms.privacy_link')])),
+                'consent_text' => strip_tags(__('forms.privacy_'.($type === 'contact' ? 'contact' : 'quote'), ['link' => __('forms.privacy_link')])),
             ]);
             foreach ($request->file('attachments', []) as $file) {
                 $this->storeFile($lead, $file);
             }
-            $lead->activities()->create(['type' => 'system', 'body' => 'Solicitare primită prin formularul de pe site.']);
+            $lead->activities()->create(['type' => 'system', 'body' => $type === 'configurator'
+                ? 'Proiect primit prin configuratorul de pe site ('.count($items).' elemente).' : 'Solicitare primită prin formularul de pe site.']);
 
             return $lead;
         });
@@ -133,6 +151,21 @@ class LeadController extends Controller
                 'subject' => ['nullable', Rule::in(Lead::SUBJECTS)],
                 'message' => ['required', 'string', 'max:5000'],
             ];
+        } elseif ($type === 'configurator') {
+            $rules += [
+                'client_type' => ['nullable', Rule::in(config('configurator.client_types'))],
+                'project_type' => ['required', Rule::in(Lead::PROJECT_TYPES)],
+                'city' => ['required', 'string', 'max:120'],
+                'county' => ['nullable', 'string', 'max:120'],
+                'country' => ['nullable', Rule::in(config('configurator.countries'))],
+                'timeline' => ['nullable', Rule::in(config('configurator.timelines'))],
+                'services' => ['nullable', 'array'], 'services.*' => [Rule::in(Lead::SERVICES)],
+                'details' => ['nullable', 'string', 'max:5000'],
+                'company' => ['nullable', 'string', 'max:160'],
+                'preferred_contact' => ['nullable', Rule::in(Lead::CONTACT_METHODS)],
+                'attachments' => ['nullable', 'array', 'max:10'],
+                'attachments.*' => ['file', 'max:8192', 'mimes:'.implode(',', self::FILE_MIMES)],
+            ];
         } else {
             $rules += [
                 'products' => ['required', 'array', 'min:1'], 'products.*' => [Rule::in(Lead::PRODUCTS)],
@@ -150,13 +183,14 @@ class LeadController extends Controller
         }
         $names = ['name' => $f('name'), 'email' => $f('email'), 'phone' => $f('phone'), 'message' => $f('message'),
             'project_type' => $f('project_type'), 'city' => $f('city'), 'county' => $f('county'), 'openings' => $f('openings'),
-            'details' => $f('details'), 'company' => $f('company'), 'subject' => $f('subject')];
+            'details' => $f('details'), 'company' => $f('company'), 'subject' => $f('subject'),
+            'client_type' => __('configurator.client_type'), 'country' => __('configurator.country'), 'timeline' => __('configurator.timeline')];
         $messages = [
             'required' => __('forms.errors.required'), 'accepted' => __('forms.errors.privacy'),
             'email' => __('forms.errors.email'), 'phone.regex' => __('forms.errors.phone'),
             'max' => __('forms.errors.too_long'), 'in' => __('forms.errors.invalid'), 'integer' => __('forms.errors.invalid'),
             'min' => __('forms.errors.invalid'), 'products.required' => __('forms.errors.products'), 'products.min' => __('forms.errors.products'),
-            'attachments.max' => __('forms.errors.files_max'),
+            'attachments.max' => $type === 'configurator' ? __('forms.errors.files_max_n', ['n' => 10]) : __('forms.errors.files_max'),
         ];
         $v = Validator::make($request->all(), $rules, $messages);
         $v->setAttributeNames($names);
@@ -194,9 +228,9 @@ class LeadController extends Controller
     protected function done(Request $request, string $type, ?Lead $lead = null)
     {
         if ($request->expectsJson()) {
-            return response()->json(['ok' => true, 'type' => $type]);
+            return response()->json(['ok' => true, 'type' => $type, 'reference' => $lead?->refresh()->reference]);
         }
 
-        return redirect()->to(url()->previous().'#formular')->with('lead_sent', $type);
+        return redirect()->to(url()->previous().'#formular')->with('lead_sent', $type)->with('lead_ref', $lead?->refresh()->reference);
     }
 }

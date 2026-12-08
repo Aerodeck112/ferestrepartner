@@ -50,6 +50,7 @@ class SiteController extends Controller
             'portfolio' => 'site.portfolio',
             'contact' => 'site.contact',
             'quote' => 'site.quote',
+            'configurator' => 'site.configurator',
             default => 'site.page',
         };
 
@@ -58,6 +59,7 @@ class SiteController extends Controller
             match ($page->template) {
                 'home' => $this->homeData(),
                 'portfolio' => $this->portfolioData(),
+                'configurator' => $this->pageData($page) + ['options' => \App\Support\Configurator::options($locale), 'countries' => \App\Support\Configurator::countries($locale)],
                 default => $this->pageData($page),
             }
         ));

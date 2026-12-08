@@ -61,7 +61,7 @@ deliverables/          pachetele finale (Faza 17)
 | `project_categories` (+ translations) | categoriile lucrărilor (rezidențial, comercial, industrial, … adăugabile din admin) |
 | `projects` + `project_translations` | lucrări: categorie, stare, „pe prima pagină”, „de verificat”, localitate, județ, an, coordonate aproximative (opțional), copertă, ordine; texte și slug pe limbă |
 | `project_media` | fotografiile lucrării, ordonate (prima = copertă) |
-| `leads` | solicitări (contact / ofertă / manual): date client, produse/servicii (JSON), detalii proiect, pagină sursă, referrer, UTM, hash IP, consimțământ (dată + text), status, responsabil, valoare estimată; soft delete |
+| `leads` | solicitări (contact / ofertă / manual): date client, produse/servicii (JSON), detalii proiect, pagină sursă, referrer, UTM, hash IP, consimțământ (dată + text), status, responsabil, valoare estimată; `reference` unic `FP-AAAA-#####`; `fingerprint` (anti-dublură 30 min); configurator: `client_type`, `country`, `timeline`, `items` (JSON: elementele normalizate — tip, material, sistem, dimensiuni, canate, culori, geam, accesorii); soft delete |
 | `lead_files` | atașamente pe discul privat (`storage/app/private/leads/Y/m/uuid.ext`), descărcabile doar prin `/admin-files/lead/{id}` cu `crm.view` |
 | `lead_activities` | istoric: notă, status, apel, e-mail, sistem (cu autor) |
 | `roles`, `permissions` (spatie) | super-admin, admin, editor, sales, marketing; 16 permisiuni (`portfolio.manage`, `redirects.manage`, …) |
@@ -81,3 +81,13 @@ Formulare: `POST /formular/{contact|quote}` → `LeadController` (honeypot, toke
 
 Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă e protejată de o politică pe permisiune
 (`App\Policies\PermissionPolicy`); super-admin trece prin `Gate::before`.
+
+### Configurator (Faza 9)
+
+- Opțiunile stau în `platform/config/configurator.php` (chei), etichetele în `lang/*/configurator.php`. Nicio valoare
+  tehnică sau preț: configuratorul califică proiectul, oferta o face un om.
+- `App\Support\Configurator`: `systems()` (doar sistemele a căror pagină e publicată), `options()`, `normalize()` —
+  singura sursă de adevăr pentru ce se salvează (valorile necunoscute devin „nu știu”, canatele se limitează la tipul
+  elementului), `describe()` (text) și `sketch()` (SVG, aceeași geometrie ca `resources/js/configurator.js`).
+- Pagina are șablonul `configurator`; o creează `fp:system-pages` (idempotent, rulat și de `fp:import-legacy`).
+- Trimiterea: `POST /formular/configurator` (același `LeadController` ca Contact/Ofertă: honeypot, timp minim, limită pe IP).

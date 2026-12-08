@@ -22,7 +22,8 @@ class LeadConfirmation extends Mailable
         $office = Setting::get('company', 'email');
 
         return new Envelope(
-            subject: __($this->lead->type === 'quote' ? 'forms.mail.confirm_quote_subject' : 'forms.mail.confirm_subject', [], $this->lead->locale),
+            subject: __($this->lead->type === 'contact' ? 'forms.mail.confirm_subject' : 'forms.mail.confirm_quote_subject', [], $this->lead->locale)
+                .($this->lead->reference ? ' ('.$this->lead->reference.')' : ''),
             replyTo: $office ? [new Address($office, 'Ferestre Partner')] : [],
         );
     }

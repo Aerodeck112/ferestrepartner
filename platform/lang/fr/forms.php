@@ -48,7 +48,8 @@ return [
     'map_load' => 'Afficher la carte',
     'map_note' => 'La carte est fournie par Google Maps et ne se charge que si vous cliquez sur le bouton.',
     'map_open' => 'Ouvrir dans Google Maps',
-    'errors' => ['required' => 'Veuillez remplir « :field ».', 'email' => 'L’adresse e-mail ne semble pas correcte.', 'phone' => 'Le numéro de téléphone ne semble pas correct.', 'privacy' => 'Votre accord est nécessaire pour envoyer le formulaire.', 'products' => 'Choisissez au moins une catégorie.', 'files_max' => 'Vous pouvez joindre 5 fichiers au maximum.', 'file_type' => 'Le fichier « :file » n’est pas dans un format accepté.', 'file_size' => 'Le fichier « :file » dépasse 8 Mo.', 'too_long' => 'Le texte de « :field » est trop long.', 'invalid' => 'La valeur de « :field » n’est pas valide.', 'throttle' => 'Vous avez déjà envoyé plusieurs formulaires. Réessayez dans quelques minutes ou appelez-nous.'],
+    'reference' => 'Numéro de la demande',
+    'errors' => ['files_max_n' => 'Vous pouvez joindre :n fichiers au maximum.', 'required' => 'Veuillez remplir « :field ».', 'email' => 'L’adresse e-mail ne semble pas correcte.', 'phone' => 'Le numéro de téléphone ne semble pas correct.', 'privacy' => 'Votre accord est nécessaire pour envoyer le formulaire.', 'products' => 'Choisissez au moins une catégorie.', 'files_max' => 'Vous pouvez joindre 5 fichiers au maximum.', 'file_type' => 'Le fichier « :file » n’est pas dans un format accepté.', 'file_size' => 'Le fichier « :file » dépasse 8 Mo.', 'too_long' => 'Le texte de « :field » est trop long.', 'invalid' => 'La valeur de « :field » n’est pas valide.', 'throttle' => 'Vous avez déjà envoyé plusieurs formulaires. Réessayez dans quelques minutes ou appelez-nous.'],
     'options' => [
         'products' => [
             'pvc_windows' => 'Fenêtres PVC', 'alu_windows' => 'Fenêtres aluminium', 'entrance_doors' => 'Portes d’entrée',

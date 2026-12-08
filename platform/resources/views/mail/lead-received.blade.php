@@ -1,6 +1,6 @@
 @extends('mail.layout', ['lang' => 'ro'])
 @section('body')
-  <p style="margin:0 0 6px;font-size:13px;color:#5d666b;">{{ $l->type === 'quote' ? 'Cerere de ofertă' : 'Mesaj din formularul de contact' }} · {{ $l->created_at->timezone('Europe/Bucharest')->format('d.m.Y H:i') }} · limba {{ strtoupper($l->locale) }}</p>
+  <p style="margin:0 0 6px;font-size:13px;color:#5d666b;">{{ match ($l->type) { 'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect din configurator', default => 'Mesaj din formularul de contact' } }} · {{ $l->reference }} · {{ $l->created_at->timezone('Europe/Bucharest')->format('d.m.Y H:i') }} · limba {{ strtoupper($l->locale) }}</p>
   <h1 style="margin:0 0 16px;font-size:22px;line-height:1.25;color:#383e42;">{{ $l->name }}@if ($l->city), {{ $l->city }}@endif</h1>
   @include('mail.partials.summary', ['rows' => $l->summary('ro')])
   @if ($l->files->count())

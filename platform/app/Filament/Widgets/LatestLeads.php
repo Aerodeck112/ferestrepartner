@@ -29,8 +29,8 @@ class LatestLeads extends TableWidget
             ->recordUrl(fn (Lead $r) => route('filament.admin.resources.leads.view', $r))
             ->columns([
                 TextColumn::make('created_at')->label('Primită')->since(),
-                TextColumn::make('type')->label('Tip')->badge()->formatStateUsing(fn ($state) => $state === 'quote' ? 'Ofertă' : 'Contact')
-                    ->color(fn ($state) => $state === 'quote' ? 'primary' : 'gray'),
+                TextColumn::make('type')->label('Tip')->badge()->formatStateUsing(fn ($state) => Lead::TYPES[$state] ?? $state)
+                    ->color(fn ($state) => match ($state) { 'quote' => 'primary', 'configurator' => 'info', default => 'gray' }),
                 TextColumn::make('name')->label('Client')->description(fn (Lead $r) => $r->phone ?: $r->email),
                 TextColumn::make('city')->label('Localitate')->placeholder('—'),
                 TextColumn::make('status')->label('Stare')->badge()->formatStateUsing(fn ($state) => Lead::STATUSES[$state] ?? $state)

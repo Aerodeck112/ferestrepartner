@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Configurator tâmplărie (Faza 9, brief §11)
+- Added: pagina „Configurator tâmplărie” (RO/EN/HU/FR, `fp:system-pages`), în 4 pași: proiect → elemente → servicii,
+  locație, termen, fișiere → rezumat și contact. Mai multe elemente pe cerere (max. 30): tip, material, sistem (doar
+  cele cu pagină publicată pe site, cu link spre ea), dimensiuni, bucăți, canate cu schiță tehnică (simboluri DIN; click
+  pe canat schimbă deschiderea), culori interior/exterior, geam, accesorii, observații; duplicare, ștergere, editare.
+  Fără prețuri. Funcționează și fără JavaScript (un element).
+- Added: număr de cerere `FP-AAAA-#####` pentru toate solicitările, afișat vizitatorului și în e-mailuri.
+- Added: același proiect trimis de două ori în 30 de minute nu mai creează două solicitări (și pentru Contact/Ofertă).
+- Added: CRM — tip „Configurator”, coloană „Nr.”, fișa arată schița și descrierea fiecărui element, tip client, țară, termen.
+- Added: link spre configurator în subsol și pe pagina „Solicită ofertă”.
+- Added: `ConfiguratorTest` (7) → 45 teste.
+
 ### 2026-12-08 — Slider pe prima pagină
 - Added: hero-ul primei pagini devine slider cu fotografii reale din lucrări (legendă + link spre lucrare); trei
   tranziții inspirate din produse — canat, rulou, glisant; zoom lent, bare de progres, înainte/înapoi, pauză,

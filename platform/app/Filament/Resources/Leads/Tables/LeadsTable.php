@@ -36,13 +36,15 @@ class LeadsTable
                 TextColumn::make('created_at')->label('Primită')->dateTime('d.m.Y H:i', 'Europe/Bucharest')->sortable()
                     ->description(fn (Lead $r) => $r->created_at->locale('ro')->diffForHumans()),
                 TextColumn::make('type')->label('Tip')->badge()
-                    ->formatStateUsing(fn ($state) => $state === 'quote' ? 'Ofertă' : 'Contact')
-                    ->color(fn ($state) => $state === 'quote' ? 'primary' : 'gray'),
-                TextColumn::make('name')->label('Client')->weight('medium')->searchable(['name', 'email', 'phone', 'company', 'city'])
+                    ->formatStateUsing(fn ($state) => Lead::TYPES[$state] ?? $state)
+                    ->color(fn ($state) => match ($state) { 'quote' => 'primary', 'configurator' => 'info', default => 'gray' }),
+                TextColumn::make('reference')->label('Nr.')->searchable()->toggleable()->fontFamily('mono')->size('sm'),
+                TextColumn::make('name')->label('Client')->weight('medium')->searchable(['name', 'email', 'phone', 'company', 'city', 'reference'])
                     ->description(fn (Lead $r) => $r->phone ?: $r->email),
                 TextColumn::make('city')->label('Localitate')->placeholder('—')->toggleable(),
                 TextColumn::make('products')->label('Produse')->placeholder('—')->toggleable()->wrap()->limit(60)
-                    ->formatStateUsing(fn ($state) => collect((array) $state)->map(fn ($k) => trans("forms.options.products.$k", [], 'ro'))->implode(', ')),
+                    ->state(fn (Lead $r) => $r->type === 'configurator' ? trans_choice(':n element|:n elemente', count($r->items ?? []), ['n' => count($r->items ?? [])], 'ro') : $r->products)
+                    ->formatStateUsing(fn ($state) => is_string($state) && ! in_array($state, \App\Models\Lead::PRODUCTS, true) ? $state : collect((array) $state)->map(fn ($k) => trans("forms.options.products.$k", [], 'ro'))->implode(', ')),
                 TextColumn::make('files_count')->label('Fișiere')->state(fn (Lead $r) => $r->files->count() ?: null)->placeholder('—')
                     ->icon(fn ($state) => $state ? 'heroicon-o-paper-clip' : null)->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label('Stare')->badge()->sortable()
@@ -53,7 +55,7 @@ class LeadsTable
             ])
             ->filters([
                 SelectFilter::make('status')->label('Stare')->options(Lead::STATUSES)->multiple(),
-                SelectFilter::make('type')->label('Tip')->options(['quote' => 'Ofertă', 'contact' => 'Contact']),
+                SelectFilter::make('type')->label('Tip')->options(Lead::TYPES),
                 SelectFilter::make('assigned_to')->label('Responsabil')->options(fn () => User::pluck('name', 'id')),
                 Filter::make('period')->label('Perioadă')->schema([
                     DatePicker::make('from')->label('De la'), DatePicker::make('until')->label('Până la'),

@@ -25,7 +25,7 @@ class PageSaver
     public const BASE_FIELDS = ['parent_id', 'template', 'status', 'published_at', 'is_indexable', 'in_sitemap', 'sort'];
 
     /** Templates that are part of the site's structure: they cannot be deleted and their template is fixed. */
-    public const SYSTEM_TEMPLATES = ['home', 'contact', 'quote', 'portfolio'];
+    public const SYSTEM_TEMPLATES = ['home', 'contact', 'quote', 'configurator', 'portfolio'];
 
     public function __construct(protected MediaService $media) {}
 

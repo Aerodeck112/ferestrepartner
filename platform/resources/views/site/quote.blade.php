@@ -23,6 +23,13 @@
           @foreach (__('forms.quote_points') as $pt)<li>{{ $pt }}</li>@endforeach
         </ul>
         @if ($phone)<p class="contact-urgent">{{ __('forms.urgent') }}<br><a class="contact-big" href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" data-track="click_phone">{{ $phone }}</a></p>@endif
+        @isset($sysPages['configurator'])
+        <div class="cfg-cta">
+          <h2>{{ __('configurator.cta_title') }}</h2>
+          <p>{{ __('configurator.cta_text') }}</p>
+          <a class="btn" href="{{ $sysPages['configurator']['url'] }}">{{ __('configurator.cta_btn') }}</a>
+        </div>
+        @endisset
       </aside>
 
       <div class="form-panel" id="formular">

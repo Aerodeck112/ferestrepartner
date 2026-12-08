@@ -48,7 +48,8 @@ return [
     'map_load' => 'Show the map',
     'map_note' => 'The map is provided by Google Maps and loads only when you press the button.',
     'map_open' => 'Open in Google Maps',
-    'errors' => ['required' => 'Please fill in “:field”.', 'email' => 'The email address does not look right.', 'phone' => 'The phone number does not look right.', 'privacy' => 'Your consent is needed to send the form.', 'products' => 'Choose at least one category.', 'files_max' => 'You can attach up to 5 files.', 'file_type' => 'The file “:file” is not in an accepted format.', 'file_size' => 'The file “:file” is larger than 8 MB.', 'too_long' => 'The text in “:field” is too long.', 'invalid' => 'The value in “:field” is not valid.', 'throttle' => 'You have already sent several forms. Please try again in a few minutes or call us.'],
+    'reference' => 'Request number',
+    'errors' => ['files_max_n' => 'You can attach up to :n files.', 'required' => 'Please fill in “:field”.', 'email' => 'The email address does not look right.', 'phone' => 'The phone number does not look right.', 'privacy' => 'Your consent is needed to send the form.', 'products' => 'Choose at least one category.', 'files_max' => 'You can attach up to 5 files.', 'file_type' => 'The file “:file” is not in an accepted format.', 'file_size' => 'The file “:file” is larger than 8 MB.', 'too_long' => 'The text in “:field” is too long.', 'invalid' => 'The value in “:field” is not valid.', 'throttle' => 'You have already sent several forms. Please try again in a few minutes or call us.'],
     'options' => [
         'products' => [
             'pvc_windows' => 'PVC windows', 'alu_windows' => 'Aluminium windows', 'entrance_doors' => 'Entrance doors',

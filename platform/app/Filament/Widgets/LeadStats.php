@@ -21,7 +21,7 @@ class LeadStats extends StatsOverviewWidget
         $last = Lead::where('status', '!=', 'spam')->where('created_at', '>=', $now->copy()->subDays(30));
         $prev = Lead::where('status', '!=', 'spam')->whereBetween('created_at', [$now->copy()->subDays(60), $now->copy()->subDays(30)])->count();
         $n30 = (clone $last)->count();
-        $quotes30 = (clone $last)->where('type', 'quote')->count();
+        $quotes30 = (clone $last)->whereIn('type', ['quote', 'configurator'])->count();
         $new = Lead::where('status', 'new')->count();
         $daily = collect(range(13, 0))->map(fn ($d) => Lead::where('status', '!=', 'spam')->whereDate('created_at', $now->copy()->subDays($d)->toDateString())->count())->all();
         $url = route('filament.admin.resources.leads.index');

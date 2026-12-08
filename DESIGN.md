@@ -97,3 +97,12 @@ Conținutul vizibil la încărcare nu este ascuns/re-afișat (LCP neafectat); do
 | Suprafețe închise | o lumină discretă urmărește cursorul („lumina prin sticlă”) — doar desktop |
 | Galerie | fundal care se estompează, fotografia intră cu zoom scurt |
 | Navigare între pagini | cross-fade nativ (View Transitions), header-ul rămâne fix |
+
+## Configurator — schița elementului
+
+- Schiță tehnică, nu randare: ramă în gri închis, geam albastru deschis, cote în mm sub și lângă desen.
+- Simboluri DIN 1356: vârful triunghiului arată partea balamalelor (mânerul e pe latura opusă); rabatul = triunghi cu
+  vârful jos (balamale jos); oscilobatant = ambele (rabatul punctat); culisant = săgeată; fix = „F”; pliant = zigzag; pivotant = ax punctat.
+- Click pe un canat din schiță schimbă deschiderea (aceeași acțiune ca lista de sub schiță — lista rămâne pentru tastatură).
+- Elementele terminate se strâng într-un rând cu mini-schiță + descriere; un singur element deschis la un moment dat.
+- Culorile sunt mostre (nu fotografii), cu numele scris lângă titlu; „Altă culoare RAL” și „Nu știu” sunt opțiuni egale.

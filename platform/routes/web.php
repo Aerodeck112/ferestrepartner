@@ -10,7 +10,7 @@ Route::get('/robots.txt', [SeoFilesController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
-Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote'])->name('lead.store');
+Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');
 
 // Lead attachments are private: streamed only to logged-in users with CRM access.
 Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware(['auth'])->name('lead.file');

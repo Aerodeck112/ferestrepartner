@@ -17,7 +17,7 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Decizii principale (ARCHITECTURE.md)
 - [x] Model de date: limbi, setări, media, pagini, categorii (nested set), redirect-uri, portofoliu, roluri/permisiuni
 - [x] Model de date CRM: `leads`, `lead_files`, `lead_activities` (soft delete, ștergere definitivă GDPR)
-- [ ] Model de date: configurator, SEO local, marketing, AI, BI
+- [ ] Model de date: SEO local, marketing, AI, BI (configuratorul: gata)
 
 ## Faza 4 – Design system
 - [x] Tokens, tipografie (Archivo variabil + Golos pentru chirilică), grilă, componente de bază
@@ -69,7 +69,14 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 ## Faza 9 – Formulare + CRM (prima felie)
 - [x] vezi Faza 7/8 de mai sus
 - [x] Retenție date: spam + coș 30 zile, închise 24 luni (`fp:prune-leads`, zilnic; configurabil în Setări)
+- [x] Configurator tâmplărie (brief §11): mai multe elemente pe cerere (fereastră, ușă balcon, ușă intrare, culisantă,
+      pliantă, pivotantă), material, sistem (doar sistemele cu pagină publicată), dimensiuni, canate cu schiță DIN
+      (click pe canat schimbă deschiderea), culori interior/exterior, geam, accesorii, servicii, termen, fișiere (max. 10);
+      fără prețuri; număr de cerere `FP-AAAA-#####`; dublurile (același proiect în 30 min) nu creează lead nou;
+      validare completă pe server; funcționează și fără JavaScript; fișa din CRM are schița fiecărui element
 - [ ] Notificări WhatsApp/SMS (opțional), atribuire automată
+- [ ] CRM avansat (brief §12): etape pipeline/Kanban, sarcini și remindere, scor, export XLSX, alerte pentru lead-uri necontactate
+- [ ] Trimiterea e-mailurilor prin coadă cu reîncercare; conversii GA4 (după acordul cookie)
 - [ ] Testare e-mail pe serverul real (SMTP cPanel)
 
 ## Fazele 10–17

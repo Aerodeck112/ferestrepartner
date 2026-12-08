@@ -92,3 +92,14 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 | Browser: la încărcare se descarcă o singură fotografie de hero; cele 3 tranziții capturate la jumătate; derulare automată după interval; pauză (eticheta butonului se schimbă); swipe pe telefon; 0 erori | ✅ | Playwright 1440 px și 390/360 px |
 | Admin: alegerea lucrării completează fotografia ei principală, salvare, site-ul afișează ordinea aleasă (apoi readus pe automat; cont temporar șters) | ✅ | Playwright |
 | Lighthouse prima pagină (server de dezvoltare, fără compresie): performanță 93, accesibilitate 100, bune practici 100; CLS 0, TBT 30 ms. SEO 69 doar din cauza `noindex` de staging | ✅ | Lighthouse 12 |
+
+## 2026-12-08 — Configurator tâmplărie
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 45 teste (nou: pagina în 4 limbi oferă doar sistemele cu pagină publicată; trimiterea creează lead cu număr `FP-…`, elemente curățate — valori necunoscute eliminate, HTML scos din observații; sistem nepublicat / alt material → „recomandați-mi”; canate limitate la tipul elementului; dimensiuni greșite / fără elemente / tip necunoscut → 422; trimitere dublă → o singură solicitare; fără JavaScript; e-mailurile conțin numărul; `fp:system-pages` idempotent) | ✅ 45/45 | `php artisan test` |
+| Browser, cap-coadă: 2 elemente (fereastră PVC 3 canate + culisantă ALU HST 4200 mm), duplicare → 3 elemente, renumerotare corectă, trimitere → FP-2026-00003; retrimitere → același număr; 0 erori consolă | ✅ | Playwright 1440 px |
+| Mobil 390 px: fără derulare orizontală, 0 erori | ✅ | Playwright |
+| CRM: fișa solicitării cu schițele și descrierea fiecărui element | ✅ (cont temporar, șters) | Playwright |
+
+Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina configuratorului.

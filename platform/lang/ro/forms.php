@@ -48,7 +48,8 @@ return [
     'map_load' => 'Afișează harta',
     'map_note' => 'Harta este furnizată de Google Maps. Se încarcă doar dacă apeși butonul.',
     'map_open' => 'Deschide în Google Maps',
-    'errors' => ['required' => 'Completează câmpul „:field”.', 'email' => 'Adresa de e-mail nu pare corectă.', 'phone' => 'Numărul de telefon nu pare corect.', 'privacy' => 'Pentru a trimite formularul, este nevoie de acordul tău.', 'products' => 'Alege cel puțin o categorie.', 'files_max' => 'Poți atașa maximum 5 fișiere.', 'file_type' => 'Fișierul „:file” nu are un format acceptat.', 'file_size' => 'Fișierul „:file” depășește 8 MB.', 'too_long' => 'Textul din „:field” este prea lung.', 'invalid' => 'Valoarea din „:field” nu este validă.', 'throttle' => 'Ai trimis deja mai multe formulare. Încearcă din nou peste câteva minute sau sună-ne.'],
+    'reference' => 'Numărul cererii',
+    'errors' => ['files_max_n' => 'Poți atașa maximum :n fișiere.', 'required' => 'Completează câmpul „:field”.', 'email' => 'Adresa de e-mail nu pare corectă.', 'phone' => 'Numărul de telefon nu pare corect.', 'privacy' => 'Pentru a trimite formularul, este nevoie de acordul tău.', 'products' => 'Alege cel puțin o categorie.', 'files_max' => 'Poți atașa maximum 5 fișiere.', 'file_type' => 'Fișierul „:file” nu are un format acceptat.', 'file_size' => 'Fișierul „:file” depășește 8 MB.', 'too_long' => 'Textul din „:field” este prea lung.', 'invalid' => 'Valoarea din „:field” nu este validă.', 'throttle' => 'Ai trimis deja mai multe formulare. Încearcă din nou peste câteva minute sau sună-ne.'],
     'options' => [
         'products' => [
             'pvc_windows' => 'Ferestre PVC', 'alu_windows' => 'Ferestre aluminiu', 'entrance_doors' => 'Uși rezidențiale',

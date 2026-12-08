@@ -48,7 +48,8 @@ return [
     'map_load' => 'Térkép megjelenítése',
     'map_note' => 'A térképet a Google Maps biztosítja, és csak a gomb megnyomása után töltődik be.',
     'map_open' => 'Megnyitás a Google Mapsben',
-    'errors' => ['required' => 'Töltse ki a(z) „:field” mezőt.', 'email' => 'Az e-mail-cím nem tűnik helyesnek.', 'phone' => 'A telefonszám nem tűnik helyesnek.', 'privacy' => 'Az űrlap elküldéséhez szükség van a hozzájárulására.', 'products' => 'Válasszon legalább egy kategóriát.', 'files_max' => 'Legfeljebb 5 fájlt csatolhat.', 'file_type' => 'A(z) „:file” fájl formátuma nem elfogadott.', 'file_size' => 'A(z) „:file” fájl nagyobb 8 MB-nál.', 'too_long' => 'A(z) „:field” mező szövege túl hosszú.', 'invalid' => 'A(z) „:field” mező értéke érvénytelen.', 'throttle' => 'Már több űrlapot elküldött. Próbálja újra néhány perc múlva, vagy hívjon minket.'],
+    'reference' => 'A kérés száma',
+    'errors' => ['files_max_n' => 'Legfeljebb :n fájlt csatolhat.', 'required' => 'Töltse ki a(z) „:field” mezőt.', 'email' => 'Az e-mail-cím nem tűnik helyesnek.', 'phone' => 'A telefonszám nem tűnik helyesnek.', 'privacy' => 'Az űrlap elküldéséhez szükség van a hozzájárulására.', 'products' => 'Válasszon legalább egy kategóriát.', 'files_max' => 'Legfeljebb 5 fájlt csatolhat.', 'file_type' => 'A(z) „:file” fájl formátuma nem elfogadott.', 'file_size' => 'A(z) „:file” fájl nagyobb 8 MB-nál.', 'too_long' => 'A(z) „:field” mező szövege túl hosszú.', 'invalid' => 'A(z) „:field” mező értéke érvénytelen.', 'throttle' => 'Már több űrlapot elküldött. Próbálja újra néhány perc múlva, vagy hívjon minket.'],
     'options' => [
         'products' => [
             'pvc_windows' => 'PVC ablakok', 'alu_windows' => 'Alumínium ablakok', 'entrance_doors' => 'Bejárati ajtók',

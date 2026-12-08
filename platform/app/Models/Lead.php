@@ -29,17 +29,25 @@ class Lead extends Model
 
     protected $attributes = ['status' => 'new', 'locale' => 'ro'];
 
-    protected $fillable = ['type', 'status', 'locale', 'name', 'email', 'phone', 'company', 'preferred_contact', 'subject',
+    public const TYPES = ['contact' => 'Contact', 'quote' => 'Ofertă', 'configurator' => 'Configurator'];
+
+    protected $fillable = ['reference', 'client_type', 'country', 'timeline', 'items', 'fingerprint', 'type', 'status', 'locale', 'name', 'email', 'phone', 'company', 'preferred_contact', 'subject',
         'message', 'products', 'services', 'project_type', 'openings', 'city', 'county', 'source_page', 'referrer', 'utm',
         'ip_hash', 'user_agent', 'consent_at', 'consent_text', 'assigned_to', 'estimated_value', 'first_contacted_at', 'closed_at'];
 
-    protected $casts = ['products' => 'array', 'services' => 'array', 'utm' => 'array', 'consent_at' => 'datetime',
+    protected $casts = ['items' => 'array', 'products' => 'array', 'services' => 'array', 'utm' => 'array', 'consent_at' => 'datetime',
         'first_contacted_at' => 'datetime', 'closed_at' => 'datetime', 'estimated_value' => 'decimal:2'];
 
     protected static function booted(): void
     {
         // DB cascades would skip LeadFile::deleting, so remove the stored files explicitly (GDPR erasure)
         static::forceDeleting(fn (Lead $lead) => $lead->files->each->delete());
+        // unique request number given to the client: FP-2026-00042
+        static::created(function (Lead $lead) {
+            if (! $lead->reference) {
+                $lead->forceFill(['reference' => sprintf('FP-%s-%05d', $lead->created_at?->format('Y') ?? date('Y'), $lead->id)])->saveQuietly();
+            }
+        });
     }
 
     public function files(): HasMany
@@ -71,9 +79,22 @@ class Lead extends Model
         $rows = [
             [$t('name'), $this->name], [$t('email'), $this->email], [$t('phone'), $this->phone], [$t('company'), $this->company],
         ];
+        $c = fn (string $k) => trans('configurator.'.$k, [], $locale);
         if ($this->type === 'contact') {
             $rows[] = [$t('subject'), $this->subject ? $t("options.subjects.{$this->subject}") : null];
             $rows[] = [$t('message'), $this->message];
+        } elseif ($this->type === 'configurator') {
+            $rows[] = [$c('client_type'), $this->client_type ? $c("options.client_types.{$this->client_type}") : null];
+            $rows[] = [$t('project_type'), $this->project_type ? $t("options.project_types.{$this->project_type}") : null];
+            foreach (array_values($this->items ?? []) as $i => $item) {
+                $rows[] = [trans('configurator.item_n', ['n' => $i + 1], $locale), \App\Support\Configurator::describe($item, $locale)];
+            }
+            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($this->country, $locale) : ''), ', ')];
+            $rows[] = [$c('services'), $opt('services', $this->services)];
+            $rows[] = [$c('timeline'), $this->timeline ? $c("options.timelines.{$this->timeline}") : null];
+            $rows[] = [$t('details'), $this->message];
+            $rows[] = [$t('preferred_contact'), $this->preferred_contact ? $t("options.contact_methods.{$this->preferred_contact}") : null];
+            $rows[] = [$t('files'), $this->files()->count() ?: null];
         } else {
             $rows[] = [$t('steps.0'), $opt('products', $this->products)];
             $rows[] = [$t('project_type'), $this->project_type ? $t("options.project_types.{$this->project_type}") : null];

@@ -17,8 +17,8 @@ class LeadInfolist
         $opts = fn (string $g) => fn ($state) => collect((array) $state)->map(fn ($k) => trans("forms.options.$g.$k", [], 'ro'))->implode(', ');
 
         return $schema->columns(3)->components([
-            Section::make(fn (Lead $r) => $r->type === 'quote' ? 'Cerere de ofertă' : 'Mesaj din formularul de contact')
-                ->description(fn (Lead $r) => 'Primită '.$r->created_at->timezone('Europe/Bucharest')->format('d.m.Y, H:i').' · pagina în '.strtoupper($r->locale))
+            Section::make(fn (Lead $r) => match ($r->type) { 'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect din configurator', default => 'Mesaj din formularul de contact' })
+                ->description(fn (Lead $r) => ($r->reference ? $r->reference.' · ' : '').'Primită '.$r->created_at->timezone('Europe/Bucharest')->format('d.m.Y, H:i').' · pagina în '.strtoupper($r->locale))
                 ->columnSpan(2)->columns(2)->schema([
                     TextEntry::make('name')->label('Nume')->weight('bold')->size('lg'),
                     TextEntry::make('company')->label('Companie')->placeholder('—'),
@@ -31,14 +31,21 @@ class LeadInfolist
                         ->formatStateUsing(fn ($state) => trans("forms.options.subjects.$state", [], 'ro')),
                     TextEntry::make('products')->label('Produse')->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'quote')
                         ->formatStateUsing($opts('products'))->badge()->separator(','),
-                    TextEntry::make('project_type')->label('Tip proiect')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
+                    TextEntry::make('client_type')->label('Cine solicită')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'configurator')
+                        ->formatStateUsing(fn ($state) => trans("configurator.options.client_types.$state", [], 'ro')),
+                    TextEntry::make('project_type')->label('Tip proiect')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("forms.options.project_types.$state", [], 'ro')),
                     TextEntry::make('openings')->label('Nr. aproximativ de elemente')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote'),
                     TextEntry::make('location')->label('Localitate')->placeholder('—')
-                        ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : ''), ', ') ?: null),
-                    TextEntry::make('services')->label('Servicii')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
+                        ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : '').($r->country && $r->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($r->country, 'ro') : ''), ', ') ?: null),
+                    TextEntry::make('services')->label('Servicii')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing($opts('services')),
-                    TextEntry::make('message')->label(fn (Lead $r) => $r->type === 'quote' ? 'Descrierea proiectului' : 'Mesaj')
+                    TextEntry::make('timeline')->label('Termen dorit')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'configurator')
+                        ->formatStateUsing(fn ($state) => trans("configurator.options.timelines.$state", [], 'ro')),
+                    TextEntry::make('items')->label(fn (Lead $r) => 'Elemente ('.count($r->items ?? []).', '.collect($r->items)->sum('qty').' bucăți)')
+                        ->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'configurator' && $r->items)
+                        ->state(fn (Lead $r) => self::itemsHtml($r)),
+                    TextEntry::make('message')->label(fn (Lead $r) => $r->type === 'contact' ? 'Mesaj' : 'Descrierea proiectului')
                         ->placeholder('—')->columnSpanFull()->prose()
                         ->formatStateUsing(fn ($state) => new HtmlString(nl2br(e($state)))),
                     RepeatableEntry::make('files')->label('Fișiere atașate')->columnSpanFull()->visible(fn (Lead $r) => $r->files->isNotEmpty())
@@ -75,6 +82,16 @@ class LeadInfolist
                 ]),
             ]),
         ]);
+    }
+
+    /** Configurator elements: indicative drawing + full description, as the client sent them. */
+    public static function itemsHtml(Lead $r): HtmlString
+    {
+        $rows = collect($r->items ?? [])->values()->map(fn ($it, $i) => '<li style="display:flex;gap:1rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid rgba(127,127,127,.2)">'
+            .'<div style="flex:none;width:150px;background:#eef2f1;padding:6px">'.\App\Support\Configurator::sketch($it, 138).'</div>'
+            .'<div><strong>Element '.($i + 1).'</strong><br>'.e(\App\Support\Configurator::describe($it, 'ro')).'</div></li>')->implode('');
+
+        return new HtmlString('<ol style="list-style:none;margin:0;padding:0">'.$rows.'</ol>');
     }
 
     public static function statusColor(?string $s): string

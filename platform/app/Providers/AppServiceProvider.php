@@ -24,13 +24,13 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Shared data for the public page views (inherited by the layout and partials): nav tree, company facts, languages.
-        View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
+        View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.configurator', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
             $locale = app()->getLocale();
             $view->with('nav', Cache::remember("fp.nav.$locale", 600, fn () => $this->navTree($locale)));
             $view->with('company', fn (string $k, $d = null) => Setting::get('company', $k, $d));
             $view->with('languages', Locales::active());
             $view->with('sysPages', Cache::remember("fp.syspages.$locale", 600, fn () => PageTranslation::where('locale', $locale)
-                ->whereHas('page', fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'legal'])->orWhere('legacy_path', '/about-us'))
+                ->whereHas('page', fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'configurator', 'legal'])->orWhere('legacy_path', '/about-us'))
                 ->with('page:id,template,legacy_path')->get()
                 ->mapWithKeys(fn ($t) => [($t->page->legacy_path === '/about-us' ? 'about' : $t->page->template.($t->page->template === 'legal' ? '.'.$t->path : '')) => ['title' => $t->title, 'url' => Locales::url($t->path, $locale)]])
                 ->all()));

@@ -22,6 +22,7 @@
           @isset($sysPages['portfolio'])<li><a href="{{ $sysPages['portfolio']['url'] }}">{{ __('site.portfolio') }}</a></li>@endisset
           @isset($sysPages['about'])<li><a href="{{ $sysPages['about']['url'] }}">{{ __('site.about') }}</a></li>@endisset
           <li><a href="{{ $quoteUrl }}">{{ __('site.request_quote_short') }}</a></li>
+          @isset($sysPages['configurator'])<li><a href="{{ $sysPages['configurator']['url'] }}">{{ $sysPages['configurator']['title'] }}</a></li>@endisset
           @foreach ($sysPages as $k => $p)
             @if (str_starts_with($k, 'legal.'))<li><a href="{{ $p['url'] }}">{{ $p['title'] }}</a></li>@endif
           @endforeach

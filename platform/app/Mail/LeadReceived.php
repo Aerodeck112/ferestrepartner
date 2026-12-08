@@ -15,10 +15,10 @@ class LeadReceived extends Mailable
 
     public function envelope(): Envelope
     {
-        $kind = $this->lead->type === 'quote' ? 'Cerere de ofertă' : 'Mesaj contact';
+        $kind = match ($this->lead->type) { 'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect configurator', default => 'Mesaj contact' };
 
         return new Envelope(
-            subject: "[Site] {$kind} — {$this->lead->name}".($this->lead->city ? ", {$this->lead->city}" : ''),
+            subject: "[Site] {$kind} {$this->lead->reference} — {$this->lead->name}".($this->lead->city ? ", {$this->lead->city}" : ''),
             replyTo: [new Address($this->lead->email, $this->lead->name)],
         );
     }

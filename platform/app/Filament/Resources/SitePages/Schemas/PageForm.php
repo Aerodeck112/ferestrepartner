@@ -31,7 +31,7 @@ class PageForm
 {
     public const TEMPLATES = [
         'default' => 'Pagină de conținut', 'legal' => 'Pagină legală', 'home' => 'Pagina principală',
-        'contact' => 'Contact', 'quote' => 'Solicită ofertă', 'portfolio' => 'Portofoliu',
+        'contact' => 'Contact', 'quote' => 'Solicită ofertă', 'configurator' => 'Configurator', 'portfolio' => 'Portofoliu',
     ];
 
     public static function configure(Schema $schema): Schema

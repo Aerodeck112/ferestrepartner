@@ -14,8 +14,8 @@ Ultima actualizare: **2026-12-08**
 | 6 – Import | 🟡 `fp:import-legacy`: 65 pagini × 4 limbi, 452 media, 54 categorii, 21 lucrări, 452 redirect-uri |
 | 7 – Admin | 🟡 Filament: Solicitări (CRM), Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări, Setări firmă; roluri + permisiuni |
 | 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, Contact, Solicită ofertă, 404/410, sitemap, robots |
-| 9 – Formulare + CRM | 🟡 Formulare reale cu anti-spam, e-mailuri, fișiere private, CRM în admin; retenția datelor de stabilit |
-| 10 – 17 | ⏳ Neîncepute (configurator, multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
+| 9 – Formulare + CRM + configurator | 🟡 Contact, Solicită ofertă și Configurator tâmplărie (mai multe elemente, schiță DIN, număr de cerere, fără prețuri); CRM în admin cu schițe; retenție GDPR activă. Rămân: pipeline/Kanban, sarcini, scor, export, alerte |
+| 10 – 17 | ⏳ Neîncepute (multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
 
@@ -48,9 +48,12 @@ Ultima actualizare: **2026-12-08**
 1. Citește `PROJECT_STATE.md`, `TASKS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `MIGRATION_REPORT.md`.
 2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
 3. Teste: `cd platform && php artisan test` (baza `fp_test`).
-4. Următorul pas: editorul de pagini + meniu în admin, biblioteca media (alt text pe limbi), utilizatori + 2FA,
-   cookie consent; testarea e-mailului pe serverul real.
-5. Date locale de test în `fp_dev`: 2 solicitări (Ion Testescu, Maria Test) — nu ajung în producție.
+4. Gata local: editor pagini + meniu, bibliotecă media, utilizatori + 2FA, cookie consent, slider, configurator.
+   Următorul pas: CRM avansat (brief §12 — etape, sarcini, scor, export, alerte), apoi Faza 10 (multilingv).
+   Testarea e-mailului rămâne pentru serverul real.
+5. După import rulează și `php artisan fp:system-pages` (creează pagina Configurator dacă lipsește; idempotent —
+   `fp:import-legacy` o apelează singur).
+6. Date locale de test în `fp_dev`: câteva solicitări de test (Ion Testescu, Maria Test, Test Configurator FP-2026-00003) — nu ajung în producție.
 
 ## Blocaje / informații necesare de la client
 
@@ -58,5 +61,7 @@ Ultima actualizare: **2026-12-08**
 2. Denumirile reale (și ideal localitate/an/sisteme) pentru cele 17 lucrări cu titlu provizoriu — se pot completa direct în admin.
 3. Conținut pentru paginile Cortizo (acum ciorne goale, ascunse) — fișe tehnice oficiale.
 4. Documentație tehnică oficială Salamander / Aluprof / Reynaers / Cortizo pentru catalog/comparator.
+5. Configurator: lista de opțiuni (sisteme, culori, geam, accesorii) e luată din paginile actuale ale site-ului — de confirmat
+   de client dacă vrea alte culori/accesorii sau alte limite de dimensiuni (`platform/config/configurator.php`).
 5. Acces Google Search Console / Analytics pentru comparația de indexare și pentru Faza 11.
 6. Datele SMTP de pe cPanel pentru trimiterea e-mailurilor (destinatarul e confirmat: office@ferestrepartner.ro).

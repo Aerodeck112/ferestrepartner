@@ -79,7 +79,7 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
     const n = files.files.length;
     status.textContent = n ? (n === 1 ? files.files[0].name : status.dataset.count.replace('{n}', n)) : status.dataset.none;
     let msg = '';
-    if (n > 5) msg = form.dataset.msgFilesMax;
+    if (n > Number(files.dataset.maxFiles || 5)) msg = files.dataset.msgFilesMax || form.dataset.msgFilesMax;
     [...files.files].forEach((f) => { if (!msg && f.size > 8 * 1024 * 1024) msg = (form.dataset.msgFileSize || '').replace(':file', f.name); });
     setError(form, 'attachments', msg);
   });
@@ -98,6 +98,8 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
     try {
       const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
       if (res.ok) {
+        const ok = await res.json().catch(() => ({}));
+        if (ok.reference) { success.querySelector('[data-reference]').textContent = ok.reference; success.querySelector('[data-reference-box]').hidden = false; }
         form.hidden = true; success.hidden = false; success.focus();
         window.dataLayer?.push({ event: 'generate_lead', form_type: form.dataset.leadForm });
         return;

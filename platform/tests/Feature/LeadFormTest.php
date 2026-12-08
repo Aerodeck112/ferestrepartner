@@ -119,9 +119,9 @@ class LeadFormTest extends TestCase
         $this->assertSame(0, Lead::count());
         // rate limit: 5 per 10 minutes per visitor
         for ($i = 0; $i < 5; $i++) {
-            $this->postJson('/formular/contact', $this->contact())->assertOk();
+            $this->postJson('/formular/contact', $this->contact(['message' => "Mesajul $i"]))->assertOk();
         }
-        $this->postJson('/formular/contact', $this->contact())->assertStatus(422)->assertJsonValidationErrors(['form']);
+        $this->postJson('/formular/contact', $this->contact(['message' => 'Mesajul 6']))->assertStatus(422)->assertJsonValidationErrors(['form']);
         $this->assertSame(5, Lead::count());
     }
 
