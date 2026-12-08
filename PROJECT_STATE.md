@@ -6,30 +6,50 @@ Ultima actualizare: **2026-12-08**
 
 | Fază | Stare |
 |---|---|
-| 1 – Audit și salvare integrală WordPress | ✅ **Complet pentru tot ce e public.** Așteaptă acces cPanel/SQL pentru lead-uri și fișiere nelistate |
-| 2 – Inventar conținut și URL mapping | ✅ Complet (content/media inventory, url-map, redirect-map, seo-baseline, broken-links) |
-| 3 – Arhitectură software și bază de date | 🟡 Început — `ARCHITECTURE.md` v0.1 (decizii: Laravel 12 + Filament 4 + Blade SSR) |
-| 4 – 17 | ⏳ Neîncepute |
+| 1 – Audit și salvare integrală WordPress | ✅ Complet pentru tot ce e public (lead-urile vechi NU se recuperează — decizie client) |
+| 2 – Inventar conținut și URL mapping | ✅ Complet |
+| 3 – Arhitectură | 🟡 Decizii + model de date pentru conținut/portofoliu/redirect-uri implementate; CRM/configurator/AI/marketing de modelat |
+| 4 – Design system | 🟡 v0.1 implementat (`DESIGN.md`, `platform/resources/css/site.css`) + strat de animații |
+| 5 – Nucleu Laravel | 🟡 Funcțional local: multilingv, SEO de bază, media, redirect-uri, securitate (CSP cu nonce) |
+| 6 – Import | 🟡 `fp:import-legacy`: 65 pagini × 4 limbi, 452 media, 54 categorii, 21 lucrări, 452 redirect-uri |
+| 7 – Admin | 🟡 Filament: Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări; roluri + permisiuni |
+| 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, 404/410, sitemap, robots |
+| 9 – 17 | ⏳ Neîncepute (CRM, configurator, formulare, multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
+
+## Decizii client (2026-12-08)
+
+1. Mesajele/lead-urile din formularele vechi **nu se recuperează**.
+2. Hostingul are **toate versiunile PHP** → țintă PHP 8.3+.
+3. Se folosește **logo-ul actual** (PNG 320 px) până trimite clientul altul (`platform/public/images/logo-ferestre-partner.png`).
+4. Portofoliu = tab separat „Lucrări efectuate”, încărcat de client din admin; fiecare lucrare e o **fereastră cu două
+   canaturi** (stânga: denumirea, dreapta: categoria); click → galerie interactivă cu toate pozele. Lucrările de pe site-ul
+   vechi au fost preluate.
+5. **Cortizo se vinde**; firma are **drept de folosire** pentru imaginile terților preluate.
+6. Clientul vrea **multe animații** → strat de mișcare implementat (vezi `DESIGN.md` › Mișcare), cu respectarea
+   `prefers-reduced-motion` și a țintelor Lighthouse.
 
 ## Fapte stabilite (nu se mai re-verifică)
 
-- Site vechi: WordPress 7.1.5 + Elementor + tema Gable (ThemeREX) + plugin multilingv propriu VITIM; limbi RO/EN/FR/HU; DE inexistent.
-- 65 de pagini reale per limbă; restul este demo al temei (lorem ipsum), duplicate sau URL-uri vechi.
-- Portofoliu real: 1 proiect (Adial) + ~425 de fotografii reale în galerii. 0 recenzii reale. 0 PDF-uri. 0 video reale.
-- Sisteme Cortizo (70 Industrial, COR60, 4200) există ca pagini goale, în afara meniului.
-- Date firmă: vezi `migration/inventory/site-facts.json`.
+- Site vechi: WordPress 7.1.5 + Elementor + tema Gable + plugin multilingv VITIM; limbi RO/EN/FR/HU; DE inexistent.
+- 65 de pagini reale per limbă; restul e demo al temei, duplicate sau URL-uri vechi.
+- Portofoliu real: 4 lucrări cu nume (Adial, Service Centru Adial, Hotel Agora, Smiley Detailing) + 17 galerii fără nume,
+  importate cu **titlu provizoriu** („Lucrare rezidențială 1…14”, „Lucrare industrială 1…3”) marcate „de verificat”
+  (paginile lor sunt `noindex` până la confirmare). 144 de fotografii, 0 lipsă.
+- 0 recenzii reale, 0 PDF-uri, 0 video reale pe site-ul vechi.
+- URL-urile păstrează slash-ul final (ca în WordPress) → nicio redirecționare pentru paginile existente.
 
 ## Cum se continuă (sesiune nouă)
 
-1. Citește `PROJECT_STATE.md`, `TASKS.md`, `ARCHITECTURE.md`, `MIGRATION_REPORT.md`.
-2. Scripturile de migrare sunt reproductibile: `python3 migration/tools/0{1..6}_*.py` (necesită `requests bs4 lxml pillow`).
-3. Următorul pas: finalizarea Fazei 3 (model de date + module) → Faza 4 (design system) → Faza 5 (nucleu Laravel în `platform/`).
+1. Citește `PROJECT_STATE.md`, `TASKS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `MIGRATION_REPORT.md`.
+2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
+3. Teste: `cd platform && php artisan test` (baza `fp_test`).
+4. Următorul pas: paginile Contact/Ofertă cu formulare + CRM (Faza 9), apoi editorul de pagini în admin, setări firmă,
+   biblioteca media în admin, cookie consent.
 
 ## Blocaje / informații necesare de la client
 
-1. Acces cPanel (sau backup integral + export SQL) — pentru lead-uri existente și fișiere din uploads nelistate.
-2. Versiunea PHP + extensii ale hostingului țintă; posibilitatea schimbării document root-ului.
-3. Logo vectorial (SVG/AI/PDF) + eventual manual de brand.
-4. Fotografii reale de proiect cu detalii (localitate, an, sisteme folosite) pentru portofoliu.
-5. Documentație tehnică oficială (fișe Salamander, Aluprof, Reynaers, Cortizo) pentru catalog/comparator.
-6. Confirmare: se comercializează încă sistemele Cortizo? Drepturi pentru 8 imagini preluate de pe fereastra-adf.ro / west-concept.ro?
+1. Logo vectorial (SVG/AI/PDF) — opțional, se înlocuiește ulterior.
+2. Denumirile reale (și ideal localitate/an/sisteme) pentru cele 17 lucrări cu titlu provizoriu — se pot completa direct în admin.
+3. Conținut pentru paginile Cortizo (acum ciorne goale, ascunse) — fișe tehnice oficiale.
+4. Documentație tehnică oficială Salamander / Aluprof / Reynaers / Cortizo pentru catalog/comparator.
+5. Acces Google Search Console / Analytics pentru comparația de indexare și pentru Faza 11.

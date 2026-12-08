@@ -1,0 +1,44 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Trailing slashes are canonical on this site (kept from WordPress): add a missing one to page URLs,
+    # but never to files (robots.txt, sitemap.xml, assets) or query-string requests.
+    RewriteCond %{REQUEST_METHOD} GET
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+    RewriteCond %{REQUEST_URI} !^/(admin|livewire|filament|install|up)(/|$)
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteRule ^ %{REQUEST_URI}/ [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---- Performance: compression + long cache for fingerprinted assets (Vite build, fonts, media variants)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml font/woff2
+</IfModule>
+<IfModule mod_headers.c>
+    # build/ is content-hashed, fonts never change, media files get unique names: cache for a year
+    <If "%{REQUEST_URI} =~ m#^/(build|fonts|media)/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    # other static files (logo, favicon) can be replaced in place: one week
+    <ElseIf "%{REQUEST_URI} =~ m#\.(css|js|webp|avif|jpe?g|png|svg|ico)$#">
+        Header set Cache-Control "public, max-age=604800"
+    </ElseIf>
+</IfModule>

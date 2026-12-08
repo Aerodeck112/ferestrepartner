@@ -1,6 +1,6 @@
 # ARCHITECTURE — Ferestre Partner 2.0
 
-Status: **Draft v0.1 (Faza 3 pornită)** — deciziile de mai jos sunt argumentate și se confirmă după verificarea
+Status: **v0.2** (nucleul de conținut și portofoliul sunt implementate în `platform/`) — deciziile de mai jos sunt argumentate și se confirmă după verificarea
 hostingului cPanel țintă (versiune PHP, extensii, limite).
 
 ## 1. Decizii principale
@@ -27,7 +27,7 @@ hostingului cPanel țintă (versiune PHP, extensii, limite).
 ```
 /                      documente de stare (PROJECT_STATE, TASKS, CHANGELOG, MIGRATION_REPORT, TEST_REPORT)
 migration/             arhiva de migrare (NU se deployează): raw/, assets/, content/, inventory/, tools/
-platform/              aplicația Laravel (se va crea în Faza 5)
+platform/              aplicația Laravel 12 + Filament 4
   app/ ... public/ ... resources/ ... database/migrations ... install/
 deliverables/          pachetele finale (Faza 17)
 ```
@@ -48,4 +48,24 @@ deliverables/          pachetele finale (Faza 17)
 2. Poate fi schimbat document root-ul domeniului în cPanel?
 3. Limitele hostingului: `memory_limit`, `max_execution_time`, `upload_max_filesize`, numărul de procese/cron.
 
-*(Modelul de date detaliat și harta modulelor se adaugă la finalul Fazei 3.)*
+## 5. Model de date implementat (v0.2)
+
+| Tabel | Rol |
+|---|---|
+| `languages` | cod, hreflang, prefix URL (null pentru RO), activ/implicit. Active: ro, en, hu, fr; pregătite: es, it, bg, de |
+| `settings` | grup + cheie, valori JSON, opțional criptate (chei API) |
+| `media` | fișier pe discul `media` (`public/media`), sha256 (dedup), dimensiuni, alt/caption pe limbi (JSON), variante WebP/AVIF, sursă legacy, drepturi |
+| `pages` + `page_translations` | arbore de pagini, șablon (home, portfolio, contact, quote, legal, default), stare, indexabil; traducerea are titlu, slug, **cale completă unică pe limbă**, blocuri JSON, SEO |
+| `categories` + `category_translations` | arbore nelimitat (nested set) pentru meniu/catalog, legat de o pagină |
+| `redirects` | sursă normalizată + `source_hash` unic, țintă, 301/302/410, contor accesări |
+| `project_categories` (+ translations) | categoriile lucrărilor (rezidențial, comercial, industrial, … adăugabile din admin) |
+| `projects` + `project_translations` | lucrări: categorie, stare, „pe prima pagină”, „de verificat”, localitate, județ, an, coordonate aproximative (opțional), copertă, ordine; texte și slug pe limbă |
+| `project_media` | fotografiile lucrării, ordonate (prima = copertă) |
+| `roles`, `permissions` (spatie) | super-admin, admin, editor, sales, marketing; 16 permisiuni (`portfolio.manage`, `redirects.manage`, …) |
+
+Rutare publică: `LegacyRedirects` (înainte de rutare) → `SiteController` rezolvă prefixul de limbă, apoi
+`/<portofoliu>/<slug>/` (segment tradus: portofoliu / portfolio / referenciak / realisations) sau pagina după cale.
+URL-urile canonice au slash final; lipsa lui → 301 (în PHP și în `.htaccess`).
+
+Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă e protejată de o politică pe permisiune
+(`App\Policies\PermissionPolicy`); super-admin trece prin `Gate::before`.

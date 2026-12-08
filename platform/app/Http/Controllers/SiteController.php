@@ -1,0 +1,228 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Media;
+use App\Models\Page;
+use App\Models\PageTranslation;
+use App\Models\Project;
+use App\Models\ProjectCategory;
+use App\Models\Setting;
+use App\Support\Locales;
+use App\Support\Seo;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+
+/**
+ * Single public entry point: resolves the language prefix, then a project (/portofoliu/{slug}/) or a CMS page
+ * by its stored path. Legacy URLs are handled earlier by the LegacyRedirects middleware.
+ */
+class SiteController extends Controller
+{
+    public function show(Request $request, string $path = '')
+    {
+        // canonical URLs end with "/" (same as WordPress); also enforced in public/.htaccess
+        $pi = $request->getPathInfo();
+        if ($pi !== '/' && ! str_ends_with($pi, '/')) {
+            $qs = $request->getQueryString();
+
+            return redirect()->away($request->getSchemeAndHttpHost().$pi.'/'.($qs ? '?'.$qs : ''), 301);
+        }
+        [$locale, $path] = $this->resolveLocale(trim($path, '/'));
+        app()->setLocale($locale);
+
+        $segments = $path === '' ? [] : explode('/', $path);
+        if (count($segments) === 2 && $segments[0] === __('routes.portfolio')) {
+            return $this->project($segments[1], $locale);
+        }
+
+        $tr = PageTranslation::where('locale', $locale)->where('path', $path)->first();
+        $page = $tr?->page;
+        if (! $page || ($page->status !== 'published' && ! $request->user()?->can('content.manage'))) {
+            abort(404);
+        }
+        $page->load(['translations', 'parent.translations', 'children.translations']);
+
+        $seo = $this->pageSeo($page, $tr, $locale);
+        $view = match ($page->template) {
+            'home' => 'site.home',
+            'portfolio' => 'site.portfolio',
+            default => 'site.page',
+        };
+
+        return response()->view($view, array_merge(
+            ['page' => $page, 't' => $tr, 'seo' => $seo, 'mediaMap' => $this->mediaForBlocks($tr->blocks ?? [])],
+            match ($page->template) {
+                'home' => $this->homeData(),
+                'portfolio' => $this->portfolioData(),
+                default => $this->pageData($page),
+            }
+        ));
+    }
+
+    protected function resolveLocale(string $path): array
+    {
+        $first = explode('/', $path)[0];
+        foreach (Locales::active() as $lang) {
+            if ($lang->url_prefix && $first === $lang->url_prefix) {
+                return [$lang->code, trim(substr($path, strlen($first)), '/')];
+            }
+        }
+        if (Locales::all()->contains(fn ($l) => $l->url_prefix === $first && ! $l->is_active)) {
+            abort(404);
+        }
+
+        return [Locales::default(), $path];
+    }
+
+    // ------------------------------------------------------------------ SEO
+    protected function pageSeo(Page $page, PageTranslation $tr, string $locale): Seo
+    {
+        $alternates = [];
+        foreach ($page->translations as $x) {
+            if (in_array($x->locale, Locales::activeCodes(), true)) {
+                $alternates[$x->locale] = Locales::url($x->path, $x->locale);
+            }
+        }
+        $seo = new Seo(
+            title: $tr->meta_title ?: ($page->template === 'home' ? __('site.home_title') : $tr->title.' | Ferestre Partner'),
+            description: $tr->meta_description ?: $this->autoDescription($tr),
+            canonical: Locales::url($tr->path, $locale),
+            alternates: $alternates,
+            indexable: $page->is_indexable && $page->status === 'published',
+        );
+        $seo->breadcrumbs = $this->breadcrumbs($page, $locale);
+        if ($page->template === 'home') {
+            $seo->jsonld[] = Seo::organization();
+            $seo->jsonld[] = Seo::website();
+        }
+
+        return $seo;
+    }
+
+    protected function autoDescription(PageTranslation $tr): ?string
+    {
+        foreach ($tr->blocks ?? [] as $b) {
+            if (($b['type'] ?? '') === 'paragraph' && mb_strlen($b['text']) > 60) {
+                return \Illuminate\Support\Str::limit($b['text'], 155);
+            }
+        }
+
+        return null;
+    }
+
+    protected function breadcrumbs(Page $page, string $locale): array
+    {
+        $crumbs = [];
+        for ($p = $page; $p; $p = $p->parent) {
+            $t = $p->translation($locale);
+            if ($t && $t->path !== '') {
+                array_unshift($crumbs, ['name' => $t->title, 'url' => Locales::url($t->path, $locale)]);
+            }
+        }
+        array_unshift($crumbs, ['name' => __('site.home'), 'url' => Locales::url('', $locale)]);
+
+        return $crumbs;
+    }
+
+    // ------------------------------------------------------------------ data per template
+    protected function mediaForBlocks(array $blocks): Collection
+    {
+        $ids = collect($blocks)->where('type', 'image')->pluck('media_id')->filter()->unique();
+
+        return $ids->isEmpty() ? collect() : Media::whereIn('id', $ids)->get()->keyBy('id');
+    }
+
+    protected function pageData(Page $page): array
+    {
+        $children = $page->children()->published()->with('translations')->orderBy('sort')->orderBy('id')->get();
+        $category = Category::where('page_id', $page->id)->first();
+        if ($category) {
+            $kids = $category->children()->where('show_in_menu', true)->with(['page.translations', 'translations'])->defaultOrder()->get();
+            $children = $kids->map(fn ($c) => $c->page)->filter();
+        }
+
+        return ['subpages' => $children, 'category' => $category];
+    }
+
+    protected function homeData(): array
+    {
+        $root = Category::whereIsRoot()->with('translations')->first();
+        $top = $root ? $root->children()->where('show_in_menu', true)->with(['translations', 'page.translations', 'descendants'])->defaultOrder()->get() : collect();
+        $featured = Project::published()->with(['translations', 'category.translations', 'media', 'cover'])
+            ->orderByDesc('is_featured')->orderBy('needs_review')->orderBy('sort')->limit(6)->get();
+        $heroId = Setting::get('home', 'hero_media_id');
+        $hero = ($heroId ? Media::find($heroId) : null) ?? Media::where('legacy_url', 'like', '%/002-img-1.jpg')->first();
+
+        // first content image of each category page -> card image
+        $cardImages = [];
+        foreach ($top as $c) {
+            $blocks = $c->page?->translation('ro')?->blocks ?? [];
+            $first = collect($blocks)->firstWhere('type', 'image');
+            if ($first) {
+                $cardImages[$c->id] = $first['media_id'];
+            }
+        }
+        $systems = [];
+        foreach (['salamander' => 'Salamander', 'aluprof' => 'Aluprof', 'reynaers' => 'Reynaers'] as $key => $brand) {
+            $systems[$key] = PageTranslation::where('locale', app()->getLocale())
+                ->where('title', 'like', $brand.'%')->whereHas('page', fn ($q) => $q->where('status', 'published'))
+                ->orderBy('title')->get(['title', 'path']);
+        }
+
+        return [
+            'hero' => $hero,
+            'categories' => $top,
+            'cardMedia' => Media::whereIn('id', $cardImages)->get()->keyBy('id'),
+            'cardImages' => $cardImages,
+            'projects' => $featured,
+            'systems' => $systems,
+            'company' => fn ($k, $d = null) => Setting::get('company', $k, $d),
+        ];
+    }
+
+    protected function portfolioData(): array
+    {
+        $projects = Project::published()->with(['translations', 'category.translations', 'media', 'cover'])
+            ->orderBy('needs_review')->orderBy('sort')->get();
+        $categories = ProjectCategory::with('translations')->orderBy('sort')->get()
+            ->filter(fn ($c) => $projects->contains('project_category_id', $c->id));
+
+        return ['projects' => $projects, 'categories' => $categories];
+    }
+
+    // ------------------------------------------------------------------ project page
+    protected function project(string $slug, string $locale)
+    {
+        $project = Project::published()->whereHas('translations', fn ($q) => $q->where('slug', $slug))
+            ->with(['translations', 'category.translations', 'media'])->first();
+        abort_unless($project, 404);
+        $t = $project->translation($locale);
+        $alternates = [];
+        foreach ($project->translations as $x) {
+            if (in_array($x->locale, Locales::activeCodes(), true)) {
+                $alternates[$x->locale] = $project->url($x->locale);
+            }
+        }
+        $portfolio = PageTranslation::where('locale', $locale)->whereHas('page', fn ($q) => $q->where('template', 'portfolio'))->first()
+            ?? PageTranslation::where('locale', Locales::default())->whereHas('page', fn ($q) => $q->where('template', 'portfolio'))->first();
+        $seo = new Seo(
+            title: ($t->meta_title ?: $t->title.' — '.__('site.portfolio')).' | Ferestre Partner',
+            description: $t->meta_description ?: ($t->summary ?: __('site.project_auto_description', ['title' => $t->title, 'category' => $project->category?->name($locale)])),
+            canonical: $project->url($locale),
+            alternates: $alternates,
+            indexable: ! $project->needs_review,
+        );
+        $seo->breadcrumbs = [
+            ['name' => __('site.home'), 'url' => Locales::url('', $locale)],
+            ['name' => $portfolio?->title ?? __('site.portfolio'), 'url' => Locales::url($portfolio?->path ?? 'portfolio-grid', $locale)],
+            ['name' => $t->title, 'url' => $project->url($locale)],
+        ];
+        if ($cover = $project->coverImage()) {
+            $seo->image = url($cover->fallbackUrl());
+        }
+
+        return view('site.project', compact('project', 't', 'seo', 'portfolio'));
+    }
+}

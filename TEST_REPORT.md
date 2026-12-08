@@ -13,4 +13,22 @@ Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit 
 | Acoperire text extras vs. REST `content.rendered` (RO) | ✅ ≥85% pe toate paginile; restul: etichete de formular | comparație automată pe 72 de pagini |
 | Fișiere media lipsă | ⚠ 15 (toate demo ale temei, 404 și pe serverul vechi) | `media-inventory.csv` status `http-404` |
 
-Netestat încă: platforma nouă (nu există încă cod de aplicație).
+## 2026-12-08 — Platforma (felia 1: conținut + portofoliu + admin)
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve` (server de dezvoltare: fără compresie, fără cache HTTP).
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate (7 teste, 38 aserțiuni): acasă + headere securitate + noindex staging, portofoliu + pagină proiect, slash final canonic, 301 individual + 410 + contor, ciorne/limbi inactive = 404, robots + sitemap, admin cere login | ✅ 7/7 | `php artisan test` |
+| Rute publice RO/EN, contact, ofertă, robots, sitemap, 404 | ✅ 200 / 404 corect | curl |
+| Erori în consolă (acasă, portofoliu, galerie, proiect, pagină, mobil) | ✅ 0 | Playwright |
+| Galerie: deschidere, navigare, miniaturi | ✅ | Playwright + captură |
+| Admin: login, listă lucrări, creare lucrare cu upload foto + categorie, editare, categorii, redirecționări | ✅ (lucrarea de test a fost ștearsă) | Playwright |
+| Lighthouse mobil — Acasă | Perf 95 · A11y 96 · BP 100 · SEO 69* | Lighthouse 12 |
+| Lighthouse mobil — Portofoliu (după corecturi) | Perf 82** · A11y 100 · BP 100 · SEO 69* | Lighthouse 12 |
+
+\* SEO 69 = efectul intenționat `noindex` de pe staging (`APP_NOINDEX=1`); restul auditurilor SEO trec.
+\** Pierderile rămase: lipsa compresiei și a cache-ului pe serverul de dezvoltare (regulile Apache sunt în
+`public/.htaccess`). De re-măsurat pe staging-ul cPanel.
+
+Netestat încă: instalare pe cPanel/Apache real, AVIF (GD-ul local nu are AVIF), cititoare de ecran reale, Safari/iOS real.
