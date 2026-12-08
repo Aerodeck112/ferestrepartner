@@ -10,6 +10,7 @@ composer install && npm install
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed
 php artisan fp:import-legacy --path=../migration   # pages, menu, portfolio, redirects, media
+php artisan fp:crm-link                           # once after upgrading: links existing requests to contacts/companies
 npm run build                                      # assets are built locally; the server needs no Node
 php artisan serve
 ```

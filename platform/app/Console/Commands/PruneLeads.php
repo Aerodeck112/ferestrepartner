@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
  * GDPR retention (agreed with the client on 2026-12-08): spam and leads moved to the trash are erased after
  * `leads.retention_spam_days` (30); closed leads (completed/lost) after `leads.retention_closed_months` (24).
  * Erasure is permanent: the row, its activity log and its private files.
+ * Contacts: a person left without requests, opportunities or projects is erased after the same 24 months of
+ * inactivity (no edit, no communication); contacts moved to the trash after 30 days. Companies (firm data) are kept.
  */
 class PruneLeads extends Command
 {
@@ -45,6 +47,23 @@ class PruneLeads extends Command
             $this->line(sprintf('%-7s %d', $name, $n));
             $total += $n;
         }
+        $contacts = \App\Models\Contact::withTrashed()
+            ->where(fn ($q) => $q->where('deleted_at', '<', now()->subDays($spamDays))
+                ->orWhere(fn ($q) => $q->where('updated_at', '<', now()->subMonths($closedMonths))
+                    ->whereDoesntHave('leads', fn ($l) => $l->withTrashed())
+                    ->whereDoesntHave('opportunities')->whereDoesntHave('projects')
+                    ->whereDoesntHave('communications', fn ($c) => $c->where('occurred_at', '>=', now()->subMonths($closedMonths)))));
+        $n = 0;
+        $contacts->chunkById(100, function ($rows) use (&$n) {
+            foreach ($rows as $c) {
+                if (! $this->option('dry-run')) {
+                    $c->forceDelete();
+                }
+                $n++;
+            }
+        });
+        $this->line(sprintf('%-7s %d', 'contacts', $n));
+        $total += $n;
         if ($total && ! $this->option('dry-run')) {
             Log::info('fp:prune-leads erased leads', ['count' => $total, 'spam_days' => $spamDays, 'closed_months' => $closedMonths]);
         }

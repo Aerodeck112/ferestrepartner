@@ -79,7 +79,7 @@ class LeadsTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                ActionGroup::make([LeadActions::status(), LeadActions::note(), LeadActions::task(), LeadActions::triage(), LeadActions::call(), LeadActions::whatsapp(), LeadActions::email()]),
+                ActionGroup::make([LeadActions::status(), \App\Filament\Crm\Crm::logAction(), LeadActions::note(), LeadActions::task(), LeadActions::triage(), LeadActions::call(), LeadActions::whatsapp(), LeadActions::email()]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

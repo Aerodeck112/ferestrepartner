@@ -55,7 +55,7 @@ class Lead extends Model
 
     public const TYPES = ['contact' => 'Contact', 'quote' => 'Ofertă', 'configurator' => 'Configurator'];
 
-    protected $fillable = ['reference', 'client_type', 'country', 'timeline', 'items', 'fingerprint', 'type', 'status', 'locale', 'name', 'email', 'phone', 'company', 'preferred_contact', 'subject',
+    protected $fillable = ['contact_id', 'company_id', 'reference', 'client_type', 'country', 'timeline', 'items', 'fingerprint', 'type', 'status', 'locale', 'name', 'email', 'phone', 'company', 'preferred_contact', 'subject',
         'message', 'products', 'services', 'project_type', 'openings', 'city', 'county', 'source_page', 'referrer', 'utm',
         'ip_hash', 'user_agent', 'consent_at', 'consent_text', 'assigned_to', 'estimated_value', 'first_contacted_at', 'closed_at',
         'priority', 'tags', 'score', 'score_reasons', 'lost_reason', 'stage_changed_at', 'alerted_at', 'board_order',
@@ -81,6 +81,8 @@ class Lead extends Model
             if (! $lead->reference) {
                 $lead->forceFill(['reference' => sprintf('FP-%s-%05d', $lead->created_at?->format('Y') ?? date('Y'), $lead->id)])->saveQuietly();
             }
+            // same e-mail / phone → same contact; company by name (brief §13 Contacte / Companii)
+            \App\Support\CrmLink::lead($lead);
         });
     }
 
@@ -102,6 +104,26 @@ class Lead extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    public function companyRecord(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
+    public function crmProjects(): HasMany
+    {
+        return $this->hasMany(CrmProject::class);
+    }
+
+    public function communications(): HasMany
+    {
+        return $this->hasMany(Communication::class)->latest('occurred_at')->orderByDesc('id');
     }
 
     /** Romanian label of a stored option key, for the admin. */
@@ -173,6 +195,9 @@ class Lead extends Model
         $this->save();
         $this->activities()->create(['user_id' => $by?->id, 'type' => 'status', 'body' => $note,
             'meta' => array_filter(['from' => $old, 'to' => $status, 'reason' => $this->lost_reason])]);
+        if ($status === 'spam') {
+            \App\Support\CrmLink::detachSpam($this);
+        }
     }
 
     /** Tags already used, as suggestions in the admin. */

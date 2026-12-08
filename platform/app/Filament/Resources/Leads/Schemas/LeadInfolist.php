@@ -20,8 +20,11 @@ class LeadInfolist
             Section::make(fn (Lead $r) => match ($r->type) { 'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect din configurator', default => 'Mesaj din formularul de contact' })
                 ->description(fn (Lead $r) => ($r->reference ? $r->reference.' · ' : '').'Primită '.$r->created_at->timezone('Europe/Bucharest')->format('d.m.Y, H:i').' · pagina în '.strtoupper($r->locale))
                 ->columnSpan(2)->columns(2)->schema([
-                    TextEntry::make('name')->label('Nume')->weight('bold')->size('lg'),
-                    TextEntry::make('company')->label('Companie')->placeholder('—'),
+                    TextEntry::make('name')->label('Nume')->weight('bold')->size('lg')
+                        ->url(fn (Lead $r) => $r->contact ? \App\Filament\Resources\Contacts\ContactResource::getUrl('view', ['record' => $r->contact]) : null)
+                        ->helperText(fn (Lead $r) => $r->contact && ($n = $r->contact->leads()->count()) > 1 ? "Fișa contactului: $n solicitări în total" : ($r->contact ? 'Deschide fișa contactului' : null)),
+                    TextEntry::make('company')->label('Companie')->placeholder('—')
+                        ->url(fn (Lead $r) => $r->companyRecord ? \App\Filament\Resources\Companies\CompanyResource::getUrl('view', ['record' => $r->companyRecord]) : null),
                     TextEntry::make('phone')->label('Telefon')->placeholder('—')->copyable()
                         ->url(fn (Lead $r) => $r->phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $r->phone) : null),
                     TextEntry::make('email')->label('E-mail')->copyable()->url(fn (Lead $r) => 'mailto:'.$r->email),

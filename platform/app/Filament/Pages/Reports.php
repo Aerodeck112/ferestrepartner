@@ -18,7 +18,7 @@ class Reports extends Page
 
     protected static string|\UnitEnum|null $navigationGroup = 'CRM';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 9;
 
     protected static ?string $navigationLabel = 'Rapoarte';
 
@@ -92,6 +92,13 @@ class Reports extends Page
             $sheet('Tip client', array_replace($head, [0 => 'Cine solicită']), $std($r->byClientType()));
             $sheet('Responsabili', ['Responsabil', 'Solicitări', '% din total', 'Contracte', 'Conversie %', 'Valoare contracte (lei)', 'Timp de răspuns (ore, mediana)'],
                 array_map(fn ($x) => [$x['label'], $x['count'], $x['share'], $x['won'], $x['rate'], $x['value'], $x['response']], $r->byOwner()));
+            $b = $r->b2b();
+            $sheet('Oportunități B2B', ['Etapă (deschise acum)', 'Nr.', 'Valoare (lei)', 'Ponderată (lei)'],
+                [...array_map(fn ($x) => [$x['label'], $x['count'], $x['value'], $x['weighted']], array_values($b['stages'])),
+                    ['Total', $b['open_count'], $b['open_value'], $b['open_weighted']],
+                    ['Câștigate în perioadă', $b['won'], $b['won_value'], null], ['Pierdute în perioadă', $b['lost'], null, null],
+                    ['Proiecte în lucru', $b['projects_active'], $b['projects_active_value'], null],
+                    ['Proiecte finalizate în perioadă', $b['projects_done'], $b['projects_done_value'], null]]);
             $sheet('Motive pierdere', ['Motiv', 'Solicitări', '%'], array_map(fn ($x) => [$x['label'], $x['count'], $x['share']], $r->byLostReason()));
             $w->close();
         }, $name, ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);

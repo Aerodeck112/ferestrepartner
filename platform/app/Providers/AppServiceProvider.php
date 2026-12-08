@@ -17,6 +17,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \Illuminate\Support\Facades\Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
+        foreach ([\App\Models\Contact::class, \App\Models\Company::class, \App\Models\Opportunity::class, \App\Models\CrmProject::class, \App\Models\Communication::class] as $m) {
+            \Illuminate\Support\Facades\Gate::policy($m, \App\Policies\CrmRecordPolicy::class);
+        }
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, function ($e) {
             if ($e->user instanceof \App\Models\User) {
                 $e->user->forceFill(['last_login_at' => now()])->saveQuietly();

@@ -24,8 +24,8 @@ class ViewLead extends ViewRecord
     {
         return [
             LeadActions::call(), LeadActions::whatsapp(), LeadActions::email(),
-            LeadActions::status()->color('primary'), LeadActions::note(), LeadActions::task(),
-            ActionGroup::make([LeadActions::triage(), EditAction::make(), DeleteAction::make(), RestoreAction::make(), ForceDeleteAction::make()->label('Șterge definitiv (GDPR)')]),
+            LeadActions::status()->color('primary'), LeadActions::project(), \App\Filament\Crm\Crm::logAction(), LeadActions::task(),
+            ActionGroup::make([LeadActions::note(), LeadActions::triage(), EditAction::make(), DeleteAction::make(), RestoreAction::make(), ForceDeleteAction::make()->label('Șterge definitiv (GDPR)')]),
         ];
     }
 }

@@ -36,19 +36,45 @@ class LeadActions
             });
     }
 
+    /** Execution project for a signed contract (brief §13 "Proiecte"). */
+    public static function project(): Action
+    {
+        return Action::make('project')->label('Creează proiect')->icon('heroicon-o-wrench-screwdriver')->color('success')
+            ->authorize('update')->modalSubmitActionLabel('Creează proiectul')
+            ->visible(fn (Lead $record) => in_array($record->status, ['negotiation', ...Lead::WON], true) && ! $record->crmProjects()->exists())
+            ->modalDescription('Proiectul urmărește execuția: măsurători, producție, livrare, montaj.')
+            ->fillForm(fn (Lead $record) => ['name' => trim(($record->company ?: $record->name).($record->city ? ' – '.$record->city : '')),
+                'value' => $record->estimated_value, 'installation_on' => null, 'mark_contract' => $record->status === 'negotiation'])
+            ->schema([
+                TextInput::make('name')->label('Denumire')->required()->maxLength(190),
+                TextInput::make('value')->label('Valoare contract (lei)')->numeric()->minValue(0),
+                \Filament\Forms\Components\DatePicker::make('installation_on')->label('Montaj estimat')->native(false)->displayFormat('d.m.Y')->locale('ro')->firstDayOfWeek(1),
+                \Filament\Forms\Components\Toggle::make('mark_contract')->label('Mută solicitarea la „Contract semnat”')
+                    ->visible(fn (Lead $record) => ! in_array($record->status, Lead::WON, true)),
+            ])
+            ->action(function (Lead $record, array $data, $livewire) {
+                if (($data['mark_contract'] ?? false) && ! in_array($record->status, Lead::WON, true)) {
+                    $record->setStatus('contract', auth()->user());
+                }
+                $p = \App\Models\CrmProject::fromLead($record, array_filter(['name' => $data['name'], 'value' => $data['value'] ?? null,
+                    'installation_on' => $data['installation_on'] ?? null], fn ($v) => $v !== null && $v !== ''));
+                $record->activities()->create(['user_id' => auth()->id(), 'type' => 'system', 'body' => 'Proiect creat: '.$p->reference.' · '.$p->name]);
+                Notification::make()->title('Proiect creat: '.$p->reference)->success()
+                    ->actions([Action::make('open')->label('Deschide')->url(\App\Filament\Resources\CrmProjects\CrmProjectResource::getUrl('view', ['record' => $p]))])->send();
+                $record->load('activities');
+            });
+    }
+
     public static function note(): Action
     {
-        return Action::make('note')->label('Adaugă notă')->icon('heroicon-o-chat-bubble-left-ellipsis')->color('gray')
+        return Action::make('note')->label('Notă internă')->icon('heroicon-o-pencil-square')->color('gray')
             ->authorize('update')->modalSubmitActionLabel('Salvează nota')
+            ->modalDescription('Vizibilă doar echipei. Apelurile, e-mailurile și întâlnirile cu clientul se notează la „Comunicare”.')
             ->schema([
-                Select::make('type')->label('Tip')->options(['note' => 'Notă', 'call' => 'Apel telefonic', 'email' => 'E-mail trimis'])->default('note')->required()->native(false),
                 Textarea::make('body')->label('Text')->required()->rows(4),
             ])
             ->action(function (Lead $record, array $data) {
-                $record->activities()->create(['user_id' => auth()->id(), 'type' => $data['type'], 'body' => $data['body']]);
-                if (in_array($data['type'], ['call', 'email'], true) && $record->status === 'new') {
-                    $record->setStatus('contacted', auth()->user());
-                }
+                $record->activities()->create(['user_id' => auth()->id(), 'type' => 'note', 'body' => $data['body']]);
                 $record->load('activities');
                 Notification::make()->title('Notă salvată')->success()->send();
             });

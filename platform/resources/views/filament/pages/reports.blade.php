@@ -76,6 +76,25 @@
       @endif
     </section>
 
+    @php $b = $r->b2b(); @endphp
+    <section class="fp-panel">
+      <h2 class="fp-panel__title">Oportunități B2B și proiecte</h2>
+      <table class="fp-table">
+        <thead><tr><th scope="col">Deschise acum</th><th scope="col">Nr.</th><th scope="col">Valoare</th><th scope="col">Ponderată</th></tr></thead>
+        <tbody>
+          @foreach ($b['stages'] as $x)
+            <tr><td>{{ $x['label'] }}</td><td>{{ $x['count'] }}</td><td>{{ $x['value'] ? $num($x['value']).' lei' : '—' }}</td><td>{{ $x['weighted'] ? $num($x['weighted']).' lei' : '—' }}</td></tr>
+          @endforeach
+          <tr class="fp-table__total"><td>Total</td><td>{{ $b['open_count'] }}</td><td>{{ $num($b['open_value']) }} lei</td><td>{{ $num($b['open_weighted']) }} lei</td></tr>
+        </tbody>
+      </table>
+      <ul class="fp-plain">
+        <li>În perioadă: {{ $b['won'] }} câștigate ({{ $num($b['won_value']) }} lei), {{ $b['lost'] }} pierdute</li>
+        <li>Proiecte în lucru: {{ $b['projects_active'] }} ({{ $num($b['projects_active_value']) }} lei){{ $b['projects_by_status'] ? ' — '.collect($b['projects_by_status'])->map(fn ($x) => mb_strtolower($x['label']).' '.$x['count'])->implode(', ') : '' }}</li>
+        <li>Proiecte finalizate în perioadă: {{ $b['projects_done'] }} ({{ $num($b['projects_done_value']) }} lei)</li>
+      </ul>
+    </section>
+
     @foreach ($tables as $title => $rows)
       <section class="fp-panel">
         <h2 class="fp-panel__title">{{ $title }}</h2>

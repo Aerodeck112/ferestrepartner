@@ -92,6 +92,23 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
 - Pagina are șablonul `configurator`; o creează `fp:system-pages` (idempotent, rulat și de `fp:import-legacy`).
 - Trimiterea: `POST /formular/configurator` (același `LeadController` ca Contact/Ofertă: honeypot, timp minim, limită pe IP).
 
+### CRM (felia 3)
+
+- `contacts` (o persoană; `email` normalizat, `phone_key` = cifre în formă națională) și `companies` (`name_key` = nume fără
+  formă juridică/diacritice/punctuație, `cui` unic). `leads.contact_id` / `leads.company_id`; legarea se face în
+  `Lead::created` → `App\Support\CrmLink::lead()` (completează doar câmpurile goale ale contactului) și, pentru datele
+  vechi, cu `fp:crm-link`. Spam → contactul rămas fără nimic se șterge (`CrmLink::detachSpam`).
+- `opportunities` (B2B: etapă, valoare, `probability` implicită pe etapă, `closed_at`), `crm_projects` (execuție,
+  `reference` PR-AAAA-####; modelul `CrmProject`, diferit de `Project` = lucrările din portofoliu).
+- `communications`: un rând pe comunicare cu legături opționale (contact, companie, solicitare, oportunitate, proiect);
+  persoana și firma se completează din înregistrarea pe care a fost notată, ca să apară peste tot.
+- `lead_tasks` are acum și `contact_id`, `company_id`, `opportunity_id`, `crm_project_id`; `LeadTask::about()` dă eticheta
+  și linkul pentru liste și calendar.
+- Admin: `app/Filament/Crm` (câmpuri/acțiuni comune + relation managers comuni), resursele Contacts, Companies,
+  Opportunities, CrmProjects, Communications, pagina `Calendar`. Drepturi: `CrmRecordPolicy` (crm.view / crm.manage;
+  ștergere definitivă doar admin).
+- `lang/ro/validation.php`: mesaje de validare pentru admin (formularele publice au mesajele lor în `forms.php`).
+
 ### CRM (felia 2)
 
 - Etape: `Lead::STATUSES` (12 + spam), grupate în `OPEN` (vânzare în curs), `WON` (contract semnat și livrare), `CLOSED`.

@@ -17,7 +17,7 @@ class LeadTask extends Model
     /** Types shown in the calendar sense ("programări"). */
     public const APPOINTMENTS = ['measurement', 'meeting', 'installation'];
 
-    protected $fillable = ['lead_id', 'assigned_to', 'created_by', 'type', 'title', 'notes', 'location', 'due_at', 'done_at', 'reminded_at'];
+    protected $fillable = ['lead_id', 'contact_id', 'company_id', 'opportunity_id', 'crm_project_id', 'assigned_to', 'created_by', 'type', 'title', 'notes', 'location', 'due_at', 'done_at', 'reminded_at'];
 
     protected $casts = ['due_at' => 'datetime', 'done_at' => 'datetime', 'reminded_at' => 'datetime'];
 
@@ -28,12 +28,55 @@ class LeadTask extends Model
             if ($t->isDirty('due_at') && $t->exists) {
                 $t->reminded_at = null;
             }
+            // the person and the firm follow the record the task was made for
+            foreach ([$t->lead, $t->opportunity, $t->project] as $parent) {
+                if ($parent) {
+                    $t->contact_id ??= $parent->contact_id;
+                    $t->company_id ??= $parent->company_id;
+                }
+            }
         });
     }
 
     public function lead(): BelongsTo
     {
         return $this->belongsTo(Lead::class);
+    }
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function opportunity(): BelongsTo
+    {
+        return $this->belongsTo(Opportunity::class);
+    }
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(CrmProject::class, 'crm_project_id');
+    }
+
+    /** What the task is about, for lists and the calendar: [label, admin url]. */
+    public function about(): ?array
+    {
+        $u = fn (string $resource, $m) => $resource::getUrl('view', ['record' => $m]);
+        $res = 'App\\Filament\\Resources\\';
+
+        return match (true) {
+            (bool) $this->lead => [$this->lead->reference.' · '.$this->lead->name, $u($res.'Leads\\LeadResource', $this->lead)],
+            (bool) $this->project => [$this->project->reference.' · '.$this->project->name, $u($res.'CrmProjects\\CrmProjectResource', $this->project)],
+            (bool) $this->opportunity => [$this->opportunity->title, $u($res.'Opportunities\\OpportunityResource', $this->opportunity)],
+            (bool) $this->contact => [$this->contact->name, $u($res.'Contacts\\ContactResource', $this->contact)],
+            (bool) $this->company => [$this->company->name, $u($res.'Companies\\CompanyResource', $this->company)],
+            default => null,
+        };
     }
 
     public function assignee(): BelongsTo

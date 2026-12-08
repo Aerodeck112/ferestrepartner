@@ -110,3 +110,62 @@
 .dark .fp-kpi__value,.dark .fp-panel__title,.dark .fp-table td:first-child{color:#fff}
 .dark .fp-table td{color:var(--gray-300);border-color:var(--gray-800)}
 .dark .fp-funnel li,.dark .fp-plain{color:var(--gray-300)}
+
+/* Calendar programări */
+.fp-cal-tools{align-items:center}
+.fp-cal-nav{display:flex;align-items:center;gap:.375rem;margin-right:auto}
+.fp-cal-month{font-size:1.125rem;font-weight:600;min-width:10.5rem;text-align:center;color:var(--gray-950)}
+.fp-btn{border:1px solid var(--gray-300);background:#fff;border-radius:.5rem;padding:.35rem .7rem;font-size:.875rem;font-weight:500;color:var(--gray-800);line-height:1.2}
+.fp-btn:hover{background:var(--gray-50)}
+.fp-btn:focus-visible{outline:2px solid var(--primary-600);outline-offset:1px}
+.fp-check{display:flex;align-items:center;gap:.4rem;font-size:.8125rem;color:var(--gray-700)}
+.fp-check input{accent-color:var(--primary-600);width:1rem;height:1rem}
+.fp-cal{background:var(--gray-200);border-radius:.75rem;overflow:hidden;display:grid;gap:1px;box-shadow:0 0 0 1px var(--gray-200);transition:opacity .15s}
+.fp-cal.is-busy{opacity:.6}
+.fp-cal__head,.fp-cal__week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.fp-cal__head span{background:var(--gray-50);font-size:.75rem;font-weight:600;color:var(--gray-600);padding:.4rem .5rem}
+.fp-day{background:#fff;min-height:7.5rem;padding:.35rem .4rem .5rem;display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.fp-day.is-weekend{background:#fcfcfc}
+.fp-day.is-out{background:var(--gray-50)}
+.fp-day.is-out .fp-day__n{color:var(--gray-400)}
+.fp-day__n{font-size:.8125rem;font-weight:600;color:var(--gray-700);font-variant-numeric:tabular-nums}
+.fp-day__dow,.fp-day__mon{display:none}
+.fp-day.is-today .fp-day__n{color:#fff;background:var(--primary-600);border-radius:999px;width:1.6rem;height:1.6rem;display:grid;place-items:center}
+.fp-day__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.fp-ev{display:flex;align-items:flex-start;gap:.3rem;font-size:.75rem;line-height:1.3;border-radius:.3rem;padding:.15rem .3rem;background:var(--gray-100);color:var(--gray-800);border-left:3px solid var(--gray-400)}
+.fp-ev--appt{background:#e0f2fe;border-left-color:#0369a1;color:#0c4a6e}
+.fp-ev--install{background:#dcfce7;border-left-color:#15803d;color:#14532d}
+.fp-ev.is-late{border-left-color:var(--primary-600);background:#fef2f2;color:#7f1d1d}
+.fp-ev.is-done{opacity:.55}
+.fp-ev.is-done .fp-ev__link{text-decoration:line-through}
+.fp-ev__check{margin-top:.1rem;width:.8rem;height:.8rem;accent-color:#15803d;flex:none}
+.fp-ev__link{color:inherit;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.fp-ev__link:hover,.fp-ev__link:focus-visible{text-decoration:underline}
+.fp-ev__time{font-weight:600;font-variant-numeric:tabular-nums}
+.fp-ev__who{display:block;font-size:.6875rem;opacity:.75}
+.fp-cal-legend{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.75rem}
+.fp-cal-legend .fp-ev{display:inline-flex}
+/* phones: agenda of the days that have something */
+@media (max-width:767px){
+  .fp-cal{background:none;box-shadow:none;gap:.5rem}
+  .fp-cal__head{display:none}
+  .fp-cal__week{display:flex;flex-direction:column;gap:.5rem}
+  .fp-day{min-height:0;border-radius:.6rem;box-shadow:0 0 0 1px var(--gray-200);padding:.6rem .75rem}
+  .fp-day.is-empty,.fp-day.is-out{display:none}
+  .fp-day.is-today{display:flex}
+  .fp-day__dow,.fp-day__mon{display:inline}
+  .fp-day.is-today .fp-day__n{width:auto;height:auto;padding:.1rem .6rem;display:inline-block;align-self:flex-start}
+  .fp-ev{font-size:.875rem;padding:.35rem .5rem}
+  .fp-ev__check{width:1.1rem;height:1.1rem}
+  .fp-cal-nav{width:100%;margin-right:0}
+  .fp-cal-month{flex:1}
+}
+.dark .fp-cal{background:var(--gray-800);box-shadow:0 0 0 1px var(--gray-800)}
+.dark .fp-cal__head span,.dark .fp-day.is-out{background:var(--gray-900)}
+.dark .fp-day,.dark .fp-day.is-weekend,.dark .fp-btn{background:var(--gray-950);color:var(--gray-200);border-color:var(--gray-700)}
+.dark .fp-day__n,.dark .fp-cal-month,.dark .fp-check{color:var(--gray-200)}
+.dark .fp-ev{background:var(--gray-800);color:var(--gray-100)}
+.dark .fp-ev--appt{background:#0c4a6e;color:#e0f2fe}
+.dark .fp-ev--install{background:#14532d;color:#dcfce7}
+.dark .fp-ev.is-late{background:#7f1d1d;color:#fee2e2}
+.fp-table__total td{font-weight:600;border-top:1px solid var(--gray-300)}

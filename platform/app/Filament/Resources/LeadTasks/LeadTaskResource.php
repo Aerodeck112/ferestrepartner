@@ -67,7 +67,7 @@ class LeadTaskResource extends Resource
         $tz = 'Europe/Bucharest';
 
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->with(['lead', 'assignee']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['lead', 'assignee', 'contact', 'company', 'opportunity', 'project']))
             ->defaultSort('due_at')
             ->columns([
                 TextColumn::make('due_at')->label('Când')->dateTime('D d.m.Y, H:i', $tz)->sortable()
@@ -77,9 +77,9 @@ class LeadTaskResource extends Resource
                     ->color(fn ($state) => in_array($state, LeadTask::APPOINTMENTS, true) ? 'info' : 'gray'),
                 TextColumn::make('title')->label('Ce')->weight('medium')->searchable()->wrap()
                     ->description(fn (LeadTask $t) => collect([$t->location, \Illuminate\Support\Str::limit((string) $t->notes, 80)])->filter()->implode(' · ') ?: null),
-                TextColumn::make('lead.name')->label('Solicitare')->placeholder('—')
-                    ->description(fn (LeadTask $t) => $t->lead?->reference)
-                    ->url(fn (LeadTask $t) => $t->lead ? route('filament.admin.resources.leads.view', $t->lead) : null),
+                TextColumn::make('about')->label('Despre')->placeholder('—')->wrap()
+                    ->state(fn (LeadTask $t) => $t->about()[0] ?? null)
+                    ->url(fn (LeadTask $t) => $t->about()[1] ?? null),
                 TextColumn::make('assignee.name')->label('Cine')->placeholder('—'),
             ])
             ->recordClasses(fn (LeadTask $t) => $t->done_at ? 'opacity-60' : null)

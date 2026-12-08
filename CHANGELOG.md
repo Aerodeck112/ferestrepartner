@@ -2,6 +2,29 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — CRM felia 3: contacte, companii, proiecte, oportunități B2B, comunicări, calendar (brief §13)
+- Added: CRM › Contacte — o fișă pe persoană; solicitările cu același e-mail sau telefon ajung pe același contact
+  (telefonul e comparat fără spații / prefix +40). Pe fișă: solicitări, comunicări, sarcini, oportunități, proiecte,
+  acordul de marketing (cel mai recent). Clientul care revine e alocat automat aceluiași responsabil.
+- Added: CRM › Companii — create automat din câmpul „Companie” (S.R.L., SRL, S.A. etc. sunt ignorate la comparare),
+  tip (constructor, arhitect, dezvoltator, distribuitor…), CUI, persoane de contact, oportunități, proiecte.
+- Added: CRM › Oportunități B2B — etapă (Identificată → Negociere → Câștigată / Pierdută), valoare estimată, șansă
+  (implicită pe etapă, ajustabilă), valoare ponderată, decizie estimată, pasul următor; „Câștigată” poate crea proiectul.
+- Added: CRM › Proiecte (execuție) — număr PR-AAAA-####, creat din solicitarea cu contract („Creează proiect”) sau din
+  oportunitate; stări Planificare → Măsurători → Producție → Livrare → Montaj → Finalizat; schimbarea stării mută și
+  solicitarea (Producție / Montaj / Finalizat).
+- Added: CRM › Istoric comunicări — apel, e-mail, WhatsApp, întâlnire, vizită pe șantier, SMS; înregistrate de pe orice
+  fișă, apar automat și pe contact și companie; prima comunicare inițiată de noi mută solicitarea în „Contactat”.
+- Added: CRM › Calendar programări — lună (agendă pe telefon), ale mele / ale echipei / ale unei persoane, doar
+  programări, bifare direct din calendar, montajele din proiecte; „Programare nouă”.
+- Added: Rapoarte — oportunități B2B deschise pe etape (valoare și ponderată), câștigate/pierdute în perioadă, proiecte
+  în lucru și finalizate (și în exportul Excel).
+- Added: mesajele de validare în română pentru tot panoul de administrare (înainte apăreau chei ca „validation.required”).
+- Changed: pe fișa solicitării, „Adaugă notă” → „Notă internă” (meniul ⋮); apelurile și e-mailurile se notează la „Comunicare”.
+- Changed: retenție GDPR — contactele fără solicitări, oportunități sau proiecte și fără activitate 24 de luni se șterg;
+  cele mutate la coș, după 30 de zile. Ștergerea definitivă a unui contact (doar admin) îi șterge și solicitările cu fișiere.
+- Added: `php artisan fp:crm-link` (o dată după actualizare: leagă solicitările existente de contacte/companii).
+
 ### 2026-12-08 — Formularul de ofertă după brief §12
 - Changed: „Solicită ofertă” are acum 4 pași — Produs (categorii + cine solicită: persoană fizică, firmă, arhitect,
   constructor…) → Proiect (tip, localitate, județ, țară, stadiul proiectului, termen, buget orientativ opțional) →

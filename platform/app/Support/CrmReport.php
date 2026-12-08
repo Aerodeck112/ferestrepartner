@@ -69,6 +69,42 @@ class CrmReport
         ];
     }
 
+    /**
+     * B2B opportunities and execution projects: what is open now (snapshot) and what closed in the period.
+     * Values are the team's estimates; "weighted" = value × chance.
+     */
+    public function b2b(): array
+    {
+        $range = [$this->from->utc(), $this->to->utc()];
+        $open = \App\Models\Opportunity::whereIn('stage', \App\Models\Opportunity::OPEN)->get(['stage', 'value', 'probability']);
+        $stages = collect(\App\Models\Opportunity::OPEN)->mapWithKeys(fn ($k) => [$k => [
+            'label' => \App\Models\Opportunity::STAGES[$k],
+            'count' => $open->where('stage', $k)->count(),
+            'value' => (float) $open->where('stage', $k)->sum('value'),
+            'weighted' => round($open->where('stage', $k)->sum(fn ($o) => (float) $o->value * ($o->probability ?? 0) / 100), 2),
+        ]])->all();
+        $closed = \App\Models\Opportunity::whereBetween('closed_at', $range)->get(['stage', 'value']);
+        $projects = \App\Models\CrmProject::query()->get(['status', 'value', 'completed_on']);
+        $done = $projects->where('status', 'completed')->filter(fn ($p) => $p->completed_on
+            && $p->completed_on->betweenIncluded($this->from->startOfDay(), $this->to->endOfDay()));
+
+        return [
+            'stages' => $stages,
+            'open_count' => $open->count(),
+            'open_value' => (float) $open->sum('value'),
+            'open_weighted' => round(collect($stages)->sum('weighted'), 2),
+            'won' => $closed->where('stage', 'won')->count(),
+            'won_value' => (float) $closed->where('stage', 'won')->sum('value'),
+            'lost' => $closed->where('stage', 'lost')->count(),
+            'projects_active' => $projects->whereIn('status', \App\Models\CrmProject::ACTIVE)->count(),
+            'projects_active_value' => (float) $projects->whereIn('status', \App\Models\CrmProject::ACTIVE)->sum('value'),
+            'projects_by_status' => collect(\App\Models\CrmProject::STATUSES)->map(fn ($l, $k) => ['label' => $l, 'count' => $projects->where('status', $k)->count()])
+                ->filter(fn ($x) => $x['count'] > 0)->all(),
+            'projects_done' => $done->count(),
+            'projects_done_value' => (float) $done->sum('value'),
+        ];
+    }
+
     public function byStage(): array
     {
         $by = $this->leads->countBy('status');
