@@ -17,6 +17,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \Illuminate\Support\Facades\Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, function ($e) {
+            if ($e->user instanceof \App\Models\User) {
+                $e->user->forceFill(['last_login_at' => now()])->saveQuietly();
+            }
+        });
 
         // Shared data for the public page views (inherited by the layout and partials): nav tree, company facts, languages.
         View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {

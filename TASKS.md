@@ -52,7 +52,10 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Bibliotecă media: grilă, filtru „fără text alternativ potrivit” (291 de completat), alt + legendă pe limbi,
       proveniență/drepturi, „unde este folosită”, upload multiplu, ștergere doar dacă e nefolosită (cu variante)
 - [ ] Completarea textelor alternative (291 imagini) — de către client/echipă, din admin; fără texte inventate
-- [ ] Utilizatori, 2FA
+- [x] Utilizatori: roluri (super-admin/admin/editor/vânzări/marketing), activ/inactiv, ultima autentificare, resetare 2FA;
+      un admin nu poate modifica un super-admin; ultimul super-admin nu poate fi retrogradat/șters
+- [x] 2FA (aplicație TOTP + 8 coduri de rezervă, criptate cu APP_KEY), obligatoriu când `FP_REQUIRE_2FA=true` (implicit)
+- [x] `fp:create-admin` pentru primul cont (parola cerută interactiv)
 
 ## Faza 8 – Frontend
 - [x] Acasă, pagină generică cu subnavigație, Portofoliu, pagină proiect cu galerie, 404, 410, sitemap.xml, robots.txt

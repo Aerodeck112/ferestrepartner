@@ -14,4 +14,8 @@ npm run build                                      # assets are built locally; t
 php artisan serve
 ```
 
+Admin panel: `/admin`. First account: `php artisan fp:create-admin you@example.com` (password asked interactively).
+Two-factor authentication (authenticator app + recovery codes) is required for every account when `FP_REQUIRE_2FA=true`
+(default; keep it on in production). Lost phone: another admin uses „Resetează 2FA” in Setări › Utilizatori.
+
 Admin panel: `/admin`. Public media (`public/media`) is generated and not versioned.

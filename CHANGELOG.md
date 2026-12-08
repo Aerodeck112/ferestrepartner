@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Utilizatori și autentificare în doi pași
+- Added: Admin › Setări › Utilizatori; profil personal (nume, e-mail, parolă, 2FA).
+- Added: 2FA cu aplicație de autentificare (Google Authenticator etc.) + coduri de rezervă; obligatoriu în producție.
+- Added: `fp:create-admin`; conturile inactive nu mai pot intra; se înregistrează ultima autentificare.
+- Added: `bacon/bacon-qr-code` (cod QR pentru configurarea 2FA).
+- Added: `UserManagementTest` (3) → 32 teste.
+
 ### 2026-12-08 — Bibliotecă media
 - Added: Admin › Conținut › Bibliotecă media (alt text și legendă pe limbi, drepturi, utilizare, upload, ștergere sigură).
 - Changed: pe site nu se mai publică texte alternative generate din nume de fișiere („Untitled design…”, „IMG 001”,

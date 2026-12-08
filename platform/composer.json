@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "bacon/bacon-qr-code": "^3.1",
         "filament/filament": "^4.0",
         "intervention/image": "^3.0",
         "kalnoy/nestedset": "^6.0",

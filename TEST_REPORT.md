@@ -69,3 +69,10 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 |---|---|---|
 | Teste automate: 29 teste, 177 aserțiuni (nou: detecția textelor alternative slabe, fallback pe limbă, blocurile folosesc textul din bibliotecă, „unde e folosită”, ștergerea fișierelor + variantelor, permisiuni) | ✅ 29/29 | `php artisan test` |
 | Admin: grilă, editare imagine, previzualizare, utilizare | ✅ 0 erori consolă | Playwright |
+
+## 2026-12-08 — Utilizatori și 2FA
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 32 teste, 200 aserțiuni (nou: 2FA obligatoriu → pagina de configurare, secret criptat în DB, cont inactiv refuzat, ultima autentificare, reguli de rol, ultimul super-admin protejat) | ✅ 32/32 | `php artisan test` |
+| Flux real 2FA în browser: configurare cu QR + cod, coduri de rezervă, deconectare, autentificare cu cod TOTP → panou | ✅ (cont temporar, șters după test) | Playwright + TOTP calculat independent |
