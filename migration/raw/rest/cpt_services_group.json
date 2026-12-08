@@ -1,0 +1,272 @@
+[
+ {
+  "id": 117,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/construction/",
+  "name": "Construction",
+  "slug": "construction",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/117",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=117"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 207,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/features/",
+  "name": "Features",
+  "slug": "features",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/207",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=207"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 250,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/our-projects/",
+  "name": "Our projects",
+  "slug": "our-projects",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/250",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=250"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 252,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/repairs/",
+  "name": "Repairs",
+  "slug": "repairs",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/252",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=252"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 251,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/solutions/",
+  "name": "Solutions",
+  "slug": "solutions",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/251",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=251"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 26,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/services_group/what-we-do/",
+  "name": "What we do",
+  "slug": "what-we-do",
+  "taxonomy": "cpt_services_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group/26",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_services_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services?cpt_services_group=26"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

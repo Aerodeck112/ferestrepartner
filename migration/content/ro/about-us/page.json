@@ -1,0 +1,106 @@
+{
+ "url": "https://ferestrepartner.ro/about-us/",
+ "lang": "ro",
+ "ro_equivalent": "https://ferestrepartner.ro/about-us/",
+ "wp_type": "pages",
+ "wp_id": 29507,
+ "wp_parent": 0,
+ "title": "Despre Noi – Ferestre Partner",
+ "meta_description": "Ferestre Partner - peste 23 de ani de experiență și profesionalismSocietatea PARTNER ALU PLAST a fost infiintata in anul 2003 ca societate cu capital in…",
+ "canonical": "https://ferestrepartner.ro/about-us/",
+ "og": {
+  "og:locale": "ro_RO",
+  "og:type": "article",
+  "og:title": "Despre Noi",
+  "og:description": "Ferestre Partner - peste 23 de ani de experiență și profesionalismSocietatea PARTNER ALU PLAST a fost infiintata in anul 2003 ca societate cu capital integral privat romanesc, oferind si completand treptat, o gama de produse si servicii, sub brandul FERESTRE PARTNER, in domeniul constructiilor industriale si civile. Mai precis, activitatea de baza a companiei este producerea, comercializarea si",
+  "og:url": "https://ferestrepartner.ro/about-us/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Despre Noi",
+ "word_count": 174,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Ferestre Partner - peste 23 de ani de experiență și profesionalism"
+  },
+  {
+   "type": "paragraph",
+   "text": "Societatea PARTNER ALU PLAST a fost infiintata in anul 2003 ca societate cu capital integral privat romanesc , oferind si completand treptat, o gama de produse si servicii, sub brandul FERESTRE PARTNER , in domeniul constructiilor industriale si civile. Mai precis, activitatea de baza a companiei este producerea, comercializarea si montarea tamplariei din PVC, tâmplăriei din Aluminiu și a sistemelor de umbrire."
+  },
+  {
+   "type": "paragraph",
+   "text": "Ceea ce ne diferentiaza de concurenta, este faptul ca, la noi, calitatea este in standard, nu este optionala!"
+  },
+  {
+   "type": "paragraph",
+   "text": "Deoarece avem credinta ca a venit timpul calitatii si a seriozitatii in constructii, politica firmei este orientata catre promovarea celor mai bune produse si servicii, care ne permit satisfacerea cerintelor tale."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/189.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "681",
+   "height": "1024"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/254.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "681",
+   "height": "1024"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "SHOWROOM"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/003-1-scaled.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "2560",
+   "height": "1703"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Ce ne definește?"
+  },
+  {
+   "type": "paragraph",
+   "text": "Calitatea, implicarea, transparenta si seriozitatea sunt emblematice pentru noi, aducand un nou concept pe piata de profil, si anume, solutii tehnice de ultima generatie si de o inalta calitate care, imbinate cu calitatea inalta a consilierii si asistentei tehnice, ar putea aduce un plus de valoare proiectelor tale."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/026-1.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "1024",
+   "height": "681"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/019-1.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "1024",
+   "height": "681"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/014-1.jpg",
+   "alt": "FERESTRE PARTNER SHOWROOM",
+   "width": "1024",
+   "height": "681"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/003-1-scaled.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/014-1.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/019-1.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/026-1.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/189.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/10/254.jpg"
+ ],
+ "videos": []
+}

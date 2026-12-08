@@ -1,0 +1,49 @@
+{
+ "url": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/produse-si-servicii/accesorii/grile-ventilatie/",
+ "wp_type": "pages",
+ "wp_id": 35093,
+ "wp_parent": 35085,
+ "title": "Grilles de ventilation – Ferestre Partner",
+ "meta_description": "Grile ventilatie pentru introducere/evacuarea aerului confectionate din profil de aluminiu special extrudat, culoare natur, RAL9016 sau alte culori RAL…",
+ "canonical": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "article",
+  "og:title": "Grilles de ventilation",
+  "og:description": "Grile ventilatie pentru introducere/evacuarea aerului confectionate din profil de aluminiu special extrudat, culoare natur, RAL9016 sau alte culori RAL (la cerere).1. Grile de interior pentru aspiratia sau evacuarea aerului in incaperi.2. Grile de exterior: se utilizeaza pe peretii exteriori ai cladirilor pentru introducerea sau evacuarea aerului.3. Grile transfer pentru usa, utilizate pentru transferul aerului",
+  "og:url": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Grilles de ventilation",
+ "word_count": 62,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Grile ventilatie pentru introducere/evacuarea aerului confectionate din profil de aluminiu special extrudat, culoare natur, RAL9016 sau alte culori RAL (la cerere)."
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    "1. Grile de interior pentru aspiratia sau evacuarea aerului in incaperi.",
+    "2. Grile de exterior: se utilizeaza pe peretii exteriori ai cladirilor pentru introducerea sau evacuarea aerului.",
+    "3. Grile transfer pentru usa, utilizate pentru transferul aerului si egalizarea presiunii intre incaperi."
+   ],
+   "note": "line-broken text"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4-1.jpg",
+   "alt": "w4",
+   "width": "1024",
+   "height": "423"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4-1.jpg"
+ ],
+ "videos": []
+}

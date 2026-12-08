@@ -1,0 +1,99 @@
+{
+ "url": "https://ferestrepartner.ro/produse-si-servicii/accesorii/",
+ "lang": "ro",
+ "ro_equivalent": "https://ferestrepartner.ro/produse-si-servicii/accesorii/",
+ "wp_type": "pages",
+ "wp_id": 35085,
+ "wp_parent": 34875,
+ "title": "Accesorii – Ferestre Partner",
+ "meta_description": "Glafuri interioare Citește mai mult Pervaze exterior Citește mai mult Plase impotriva insectelor Citește mai mult Grile Ventilatie Citește mai mult",
+ "canonical": "https://ferestrepartner.ro/produse-si-servicii/accesorii/",
+ "og": {
+  "og:locale": "ro_RO",
+  "og:type": "article",
+  "og:title": "Accesorii",
+  "og:description": "\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\tGlafuri interioare\t\t\t\t\n\t\t\t\t\tCitește mai mult\t\t\t\t\n\t\t\t\t\tPervaze exterior\t\t\t\t\n\t\t\t\t\tCitește mai mult\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\tPlase impotriva insectelor\t\t\t\t\n\t\t\t\t\tCitește mai mult\t\t\t\t\n\t\t\t\t\tGrile Ventilatie\t\t\t\t\n\t\t\t\t\tCitește mai",
+  "og:url": "https://ferestrepartner.ro/produse-si-servicii/accesorii/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Accesorii",
+ "word_count": 21,
+ "blocks": [
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/030e9aedbdf836f270af84414b89c80d-e1726068660475.jpg",
+   "alt": "030e9aedbdf836f270af84414b89c80d",
+   "width": "736",
+   "height": "253"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Glafuri interioare"
+  },
+  {
+   "type": "button",
+   "text": "Citește mai mult",
+   "href": "https://ferestrepartner.ro/produse-si-servicii/accesorii/glafuri-interioare/"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Pervaze exterior"
+  },
+  {
+   "type": "button",
+   "text": "Citește mai mult",
+   "href": "https://ferestrepartner.ro/produse-si-servicii/accesorii/pervaze-exterior/"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Untitled-design-2024-09-23T130437.040.png",
+   "alt": "Untitled design 2024 09 23T130437.040",
+   "width": "780",
+   "height": "780"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w3.jpg",
+   "alt": "w3",
+   "width": "1100",
+   "height": "455"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Plase impotriva insectelor"
+  },
+  {
+   "type": "button",
+   "text": "Citește mai mult",
+   "href": "https://ferestrepartner.ro/produse-si-servicii/accesorii/plase-impotriva-insectelor/"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Grile Ventilatie"
+  },
+  {
+   "type": "button",
+   "text": "Citește mai mult",
+   "href": "https://ferestrepartner.ro/produse-si-servicii/accesorii/grile-ventilatie/"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4.jpg",
+   "alt": "w4",
+   "width": "1100",
+   "height": "454"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/030e9aedbdf836f270af84414b89c80d-e1726068660475.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/Untitled-design-2024-09-23T130437.040.png",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/w3.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4.jpg"
+ ],
+ "videos": []
+}

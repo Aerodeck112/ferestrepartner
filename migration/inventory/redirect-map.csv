@@ -1,0 +1,453 @@
+source,target,code,reason
+/404/,,410,was 404 on old site (demo/system)
+/adp-popup/home-newsletter/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/adp-popup/our-newsletter-2/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/adp-popup/our-newsletter/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/author/admin/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/category/uncategorized/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/404/,,410,was 404 on old site (demo/system)
+/en/author/admin/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/category/uncategorized/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/ferestre/,/en/tamplarie-din-pvc/ferestre/,301,duplicate of menu page
+/en/ferestre/culori/,/en/tamplarie-din-pvc/ferestre/culori/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/ferestre/feronerie-ferestre-si-usi/,/en/tamplarie-din-pvc/ferestre/feronerie-ferestre/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/ferestre/forme-neregulate/,/en/tamplarie-din-pvc/ferestre/forme-neregulate/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/ferestre/salamander-bluevolution-82/,/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/ferestre/salamander-bluevolution-92/,/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/layouts/header-default-single/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/layouts/header-default/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/layouts/header-main-sticky/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/layouts/header-main/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/layouts_group/aaa/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/politica-de-confidentialitate-ferestre-partner/,/en/politica-de-confidentialitate/,301,duplicate of menu page
+/en/portfolio/2-story-house/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/apartments-in-monterotondo/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/background-video/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/building-engineering/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/family-house/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/faucets-installation/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/gallery/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/garden-view-apartment-complex/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/home-renovation/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/hood-installation/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/house-construction/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/indoor-painting/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/italian-villa/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/kitchen-remodeling/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/kitchen-repair/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/left-sidebar/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/lighting-repair/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/modern-country-house/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/multi-layered-house/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/olympia-residential-complex/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/perfect-planning/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/plumbing-services/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/residential-plumbing/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/right-sidebar/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/room-additions/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/rooms-repainting/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/solar-eco-house/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/studio-apartment/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/suburban-complex/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/suburban-cottage/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/townhouse-apartment/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/trinity-residential-complex/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/washer-repair/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio/wood-river-center/,/en/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/en/portfolio_group/apartments/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/buildings/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/custom/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/handyman/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/remodeling/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/portfolio_group/what-we-offer/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/request-a-quote/,/en/solicita-oferta/,301,duplicate of menu page
+/en/services/accesorii/glafuri-interioare/,/en/produse-si-servicii/accesorii/glafuri-interioare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/accesorii/grile-ventilatie/,/en/produse-si-servicii/accesorii/grile-ventilatie/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/accesorii/pervaze-exterior/,/en/produse-si-servicii/accesorii/pervaze-exterior/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/accesorii/plase-impotriva-insectelor/,/en/produse-si-servicii/accesorii/plase-impotriva-insectelor/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/all-repairs/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/automatizari-si-solutii-antifoc/trape-electrice/,/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/bathrooms-plumbing/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/beach-houses/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/bedrooms/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/big-family-houses/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/concrete-works/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/construction-machinery/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/countryside-houses/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/fixing/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/general-contractor/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/home-renovation/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/improve/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/kitchens-dining-rooms/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/living-rooms/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/maintain/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/outdoor-painting/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/plumbing/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/redevelopment/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/renovate/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/repair/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/roof-repair/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services/sticla/,/en/tamplarie-din-pvc/ferestre/sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/services/townhouses-condos/,/en/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/en/services_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/services_group/features/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/services_group/our-projects/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/services_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/services_group/solutions/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/services_group/what-we-do/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,/en/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/shop/,/en/produse-si-servicii/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/en/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/en/team/ken-adams/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/team/nathan-ross/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/team/roger-burns/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/team_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/testimonials_group/clients/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/testimonials_group/experts/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/testimonials_group/feedback/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/en/usi-culisante-de-aluminiu/,/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/en/usi-culisante/,/en/tamplarie-din-pvc/usi-culisante/,301,duplicate of menu page
+/en/usi-rezidentiale/,/en/tamplarie-din-pvc/usi-rezidentiale/,301,duplicate of menu page
+/ferestre/,/tamplarie-din-pvc/ferestre/,301,duplicate of menu page
+/ferestre/culori/,/tamplarie-din-pvc/ferestre/culori/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/ferestre/feronerie-ferestre-si-usi/,/tamplarie-din-pvc/ferestre/feronerie-ferestre/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/ferestre/forme-neregulate/,/tamplarie-din-pvc/ferestre/forme-neregulate/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/ferestre/salamander-bluevolution-82/,/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/ferestre/salamander-bluevolution-92/,/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/fr/404/,,410,was 404 on old site (demo/system)
+/fr/author/admin/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/category/uncategorized/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/ferestre/,/fr/tamplarie-din-pvc/ferestre/,301,duplicate of menu page
+/fr/ferestre/culori/,/fr/tamplarie-din-pvc/ferestre/culori/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/ferestre/feronerie-ferestre-si-usi/,/fr/tamplarie-din-pvc/ferestre/feronerie-ferestre/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/ferestre/forme-neregulate/,/fr/tamplarie-din-pvc/ferestre/forme-neregulate/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/ferestre/salamander-bluevolution-82/,/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/ferestre/salamander-bluevolution-92/,/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/layouts/header-default-single/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/layouts/header-default/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/layouts/header-main-sticky/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/layouts/header-main/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/layouts_group/aaa/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/politica-de-confidentialitate-ferestre-partner/,/fr/politica-de-confidentialitate/,301,duplicate of menu page
+/fr/portfolio/2-story-house/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/apartments-in-monterotondo/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/background-video/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/building-engineering/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/family-house/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/faucets-installation/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/gallery/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/garden-view-apartment-complex/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/home-renovation/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/hood-installation/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/house-construction/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/indoor-painting/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/italian-villa/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/kitchen-remodeling/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/kitchen-repair/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/left-sidebar/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/lighting-repair/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/modern-country-house/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/multi-layered-house/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/olympia-residential-complex/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/perfect-planning/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/plumbing-services/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/residential-plumbing/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/right-sidebar/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/room-additions/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/rooms-repainting/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/solar-eco-house/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/studio-apartment/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/suburban-complex/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/suburban-cottage/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/townhouse-apartment/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/trinity-residential-complex/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/washer-repair/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio/wood-river-center/,/fr/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/portfolio_group/apartments/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/buildings/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/custom/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/handyman/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/remodeling/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/portfolio_group/what-we-offer/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/request-a-quote/,/fr/solicita-oferta/,301,duplicate of menu page
+/fr/services/accesorii/glafuri-interioare/,/fr/produse-si-servicii/accesorii/glafuri-interioare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/accesorii/grile-ventilatie/,/fr/produse-si-servicii/accesorii/grile-ventilatie/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/accesorii/pervaze-exterior/,/fr/produse-si-servicii/accesorii/pervaze-exterior/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/accesorii/plase-impotriva-insectelor/,/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/all-repairs/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,/fr/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/automatizari-si-solutii-antifoc/trape-electrice/,/fr/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,/fr/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/bathrooms-plumbing/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/beach-houses/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/bedrooms/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/big-family-houses/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/concrete-works/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/construction-machinery/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/countryside-houses/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/fixing/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/general-contractor/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/home-renovation/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/improve/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/kitchens-dining-rooms/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/living-rooms/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/maintain/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/outdoor-painting/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/plumbing/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/redevelopment/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/renovate/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/repair/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/roof-repair/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services/sticla/,/fr/tamplarie-din-pvc/ferestre/sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/services/townhouses-condos/,/fr/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/fr/services_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/services_group/features/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/services_group/our-projects/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/services_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/services_group/solutions/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/services_group/what-we-do/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,/fr/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/shop/,/fr/produse-si-servicii/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/fr/team/ken-adams/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/team/nathan-ross/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/team/roger-burns/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/team_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/testimonials_group/clients/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/testimonials_group/experts/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/testimonials_group/feedback/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/fr/usi-culisante-de-aluminiu/,/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/fr/usi-culisante/,/fr/tamplarie-din-pvc/usi-culisante/,301,duplicate of menu page
+/fr/usi-rezidentiale/,/fr/tamplarie-din-pvc/usi-rezidentiale/,301,duplicate of menu page
+/hu/404/,,410,was 404 on old site (demo/system)
+/hu/author/admin/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/category/uncategorized/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/ferestre/,/hu/tamplarie-din-pvc/ferestre/,301,duplicate of menu page
+/hu/ferestre/culori/,/hu/tamplarie-din-pvc/ferestre/culori/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/ferestre/feronerie-ferestre-si-usi/,/hu/tamplarie-din-pvc/ferestre/feronerie-ferestre/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/ferestre/forme-neregulate/,/hu/tamplarie-din-pvc/ferestre/forme-neregulate/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/ferestre/salamander-bluevolution-82/,/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/ferestre/salamander-bluevolution-92/,/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/layouts/header-default-single/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/layouts/header-default/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/layouts/header-main-sticky/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/layouts/header-main/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/layouts_group/aaa/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/politica-de-confidentialitate-ferestre-partner/,/hu/politica-de-confidentialitate/,301,duplicate of menu page
+/hu/portfolio/2-story-house/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/apartments-in-monterotondo/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/background-video/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/building-engineering/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/family-house/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/faucets-installation/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/gallery/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/garden-view-apartment-complex/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/home-renovation/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/hood-installation/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/house-construction/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/indoor-painting/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/italian-villa/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/kitchen-remodeling/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/kitchen-repair/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/left-sidebar/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/lighting-repair/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/modern-country-house/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/multi-layered-house/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/olympia-residential-complex/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/perfect-planning/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/plumbing-services/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/residential-plumbing/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/right-sidebar/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/room-additions/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/rooms-repainting/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/solar-eco-house/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/studio-apartment/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/suburban-complex/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/suburban-cottage/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/townhouse-apartment/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/trinity-residential-complex/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/washer-repair/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio/wood-river-center/,/hu/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/portfolio_group/apartments/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/buildings/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/custom/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/handyman/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/remodeling/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/portfolio_group/what-we-offer/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/request-a-quote/,/hu/solicita-oferta/,301,duplicate of menu page
+/hu/services/accesorii/glafuri-interioare/,/hu/produse-si-servicii/accesorii/glafuri-interioare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/accesorii/grile-ventilatie/,/hu/produse-si-servicii/accesorii/grile-ventilatie/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/accesorii/pervaze-exterior/,/hu/produse-si-servicii/accesorii/pervaze-exterior/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/accesorii/plase-impotriva-insectelor/,/hu/produse-si-servicii/accesorii/plase-impotriva-insectelor/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/all-repairs/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,/hu/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/automatizari-si-solutii-antifoc/trape-electrice/,/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,/hu/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/bathrooms-plumbing/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/beach-houses/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/bedrooms/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/big-family-houses/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/concrete-works/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/construction-machinery/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/countryside-houses/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/fixing/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/general-contractor/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/home-renovation/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/improve/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/kitchens-dining-rooms/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/living-rooms/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/maintain/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/outdoor-painting/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/plumbing/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/redevelopment/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/renovate/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/repair/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/roof-repair/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services/sticla/,/hu/tamplarie-din-pvc/ferestre/sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/services/townhouses-condos/,/hu/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/hu/services_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/services_group/features/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/services_group/our-projects/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/services_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/services_group/solutions/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/services_group/what-we-do/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,/hu/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/shop/,/hu/produse-si-servicii/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/hu/team/ken-adams/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/team/nathan-ross/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/team/roger-burns/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/team_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/testimonials_group/clients/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/testimonials_group/experts/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/testimonials_group/feedback/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/hu/usi-culisante-de-aluminiu/,/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/hu/usi-culisante/,/hu/tamplarie-din-pvc/usi-culisante/,301,duplicate of menu page
+/hu/usi-rezidentiale/,/hu/tamplarie-din-pvc/usi-rezidentiale/,301,duplicate of menu page
+/layouts/footer-single/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/header-default-single/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/header-default/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/header-main-sticky/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/header-main/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/panel-bar-2/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts/panel-bar/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/layouts_group/aaa/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/politica-de-confidentialitate-ferestre-partner/,/politica-de-confidentialitate/,301,duplicate of menu page
+/portfolio/2-story-house/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/apartments-in-monterotondo/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/background-video/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/building-engineering/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/family-house/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/faucets-installation/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/gallery/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/garden-view-apartment-complex/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/home-renovation/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/hood-installation/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/house-construction/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/indoor-painting/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/italian-villa/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/kitchen-remodeling/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/kitchen-repair/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/left-sidebar/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/lighting-repair/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/modern-country-house/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/multi-layered-house/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/olympia-residential-complex/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/perfect-planning/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/plumbing-services/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/residential-plumbing/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/right-sidebar/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/room-additions/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/rooms-repainting/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/solar-eco-house/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/studio-apartment/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/suburban-complex/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/suburban-cottage/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/townhouse-apartment/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/trinity-residential-complex/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/washer-repair/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio/wood-river-center/,/portfolio-grid/,301,theme demo item (lorem ipsum) -> closest real section
+/portfolio_group/apartments/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/buildings/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/custom/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/handyman/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/remodeling/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/portfolio_group/what-we-offer/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/request-a-quote/,/solicita-oferta/,301,duplicate of menu page
+/services/accesorii/glafuri-interioare/,/produse-si-servicii/accesorii/glafuri-interioare/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/accesorii/grile-ventilatie/,/produse-si-servicii/accesorii/grile-ventilatie/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/accesorii/pervaze-exterior/,/produse-si-servicii/accesorii/pervaze-exterior/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/accesorii/plase-impotriva-insectelor/,/produse-si-servicii/accesorii/plase-impotriva-insectelor/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/all-repairs/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/automatizari-si-solutii-antifoc/trape-electrice/,/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/bathrooms-plumbing/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/beach-houses/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/bedrooms/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/big-family-houses/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,301,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+/services/concrete-works/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/construction-machinery/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/countryside-houses/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/fixing/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/general-contractor/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/home-renovation/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/improve/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/kitchens-dining-rooms/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/living-rooms/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/maintain/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/outdoor-painting/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/plumbing/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/redevelopment/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/renovate/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/repair/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/roof-repair/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services/sticla/,/tamplarie-din-pvc/ferestre/sticla/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/services/townhouses-condos/,/produse-si-servicii/,301,theme demo item (lorem ipsum) -> closest real section
+/services_group/construction/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/services_group/features/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/services_group/our-projects/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/services_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/services_group/solutions/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/services_group/what-we-do/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/shop/,/produse-si-servicii/,301,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/team/ken-adams/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/team/nathan-ross/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/team/roger-burns/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/team_group/repairs/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/alex-morris/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/andrew-morris/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/anna-frey/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/brian-woods/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/carl-walker/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/john-stevens/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/michael-jameson/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/milana-walker/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/natalie-jones/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials/suzy-smith/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials_group/clients/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials_group/experts/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/testimonials_group/feedback/,,410,"theme demo item (lorem ipsum), no real equivalent"
+/usi-culisante-de-aluminiu/,/tamplarie-aluminiu/usi-culisante-din-aluminiu/,301,duplicate of menu page
+/usi-culisante/,/tamplarie-din-pvc/usi-culisante/,301,duplicate of menu page
+/usi-rezidentiale/,/tamplarie-din-pvc/usi-rezidentiale/,301,duplicate of menu page

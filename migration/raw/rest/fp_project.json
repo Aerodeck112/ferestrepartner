@@ -1,0 +1,72 @@
+[
+ {
+  "id": 37178,
+  "date": "2026-10-14T08:32:07",
+  "date_gmt": "2026-10-14T08:32:07",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=fp_project&#038;p=37178"
+  },
+  "modified": "2026-10-14T08:46:56",
+  "modified_gmt": "2026-10-14T08:46:56",
+  "slug": "adial",
+  "status": "publish",
+  "type": "fp_project",
+  "link": "https://ferestrepartner.ro/?post_type=fp_project&p=37178",
+  "title": {
+   "rendered": "Adial"
+  },
+  "featured_media": 37181,
+  "menu_order": 0,
+  "template": "",
+  "fp_project_type": [
+   271
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/fp_project/37178",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/fp_project"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/fp_project"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/37181"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=37178"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "fp_project_type",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/fp_project_type?post=37178"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

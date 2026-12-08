@@ -1,0 +1,39 @@
+[
+ {
+  "id": 1,
+  "name": "admin",
+  "url": "https://ferestrepartner.ro",
+  "description": "",
+  "link": "https://ferestrepartner.ro/author/admin/",
+  "slug": "admin",
+  "avatar_urls": {
+   "24": "https://secure.gravatar.com/avatar/b69f598f1f38858eb26dd041ef41e3e4ca697f2169ce435212b6d180fcce9c4b?s=24&d=mm&r=g",
+   "48": "https://secure.gravatar.com/avatar/b69f598f1f38858eb26dd041ef41e3e4ca697f2169ce435212b6d180fcce9c4b?s=48&d=mm&r=g",
+   "96": "https://secure.gravatar.com/avatar/b69f598f1f38858eb26dd041ef41e3e4ca697f2169ce435212b6d180fcce9c4b?s=96&d=mm&r=g"
+  },
+  "meta": [],
+  "elementor_introduction": {
+   "ai-get-started-announcement": true,
+   "globals_introduction": true,
+   "e-apps": true,
+   "e-editor-one-notice-pointer": true
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users"
+    }
+   ]
+  }
+ }
+]

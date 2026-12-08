@@ -1,0 +1,78 @@
+{
+ "url": "https://ferestrepartner.ro/fr/services_group/what-we-do/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/services_group/what-we-do/",
+ "wp_type": null,
+ "wp_id": null,
+ "wp_parent": null,
+ "title": "What we do – Ferestre Partner",
+ "meta_description": "",
+ "canonical": "https://ferestrepartner.ro/fr/services_group/what-we-do/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "website",
+  "og:title": "What we do – Ferestre Partner",
+  "og:url": "https://ferestrepartner.ro/fr/services_group/what-we-do/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png",
+  "og:description": "Fenêtres à double vitrage | PVC | Aluminium | Volets"
+ },
+ "h1": "What we do",
+ "word_count": 30,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "01"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Bathrooms & plumbing"
+  },
+  {
+   "type": "paragraph",
+   "text": "Lorem ipsum dolor sit"
+  },
+  {
+   "type": "paragraph",
+   "text": "02"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Kitchens & dining rooms"
+  },
+  {
+   "type": "paragraph",
+   "text": "Lorem ipsum dolor sit"
+  },
+  {
+   "type": "paragraph",
+   "text": "03"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Bedrooms"
+  },
+  {
+   "type": "paragraph",
+   "text": "Lorem ipsum dolor sit"
+  },
+  {
+   "type": "paragraph",
+   "text": "04"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Living rooms"
+  },
+  {
+   "type": "paragraph",
+   "text": "Lorem ipsum dolor sit"
+  }
+ ],
+ "images": [],
+ "videos": []
+}

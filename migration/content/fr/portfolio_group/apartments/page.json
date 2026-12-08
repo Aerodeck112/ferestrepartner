@@ -1,0 +1,41 @@
+{
+ "url": "https://ferestrepartner.ro/fr/portfolio_group/apartments/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/portfolio_group/apartments/",
+ "wp_type": null,
+ "wp_id": null,
+ "wp_parent": null,
+ "title": "Apartments – Ferestre Partner",
+ "meta_description": "",
+ "canonical": "https://ferestrepartner.ro/fr/portfolio_group/apartments/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "website",
+  "og:title": "Apartments – Ferestre Partner",
+  "og:url": "https://ferestrepartner.ro/fr/portfolio_group/apartments/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png",
+  "og:description": "Fenêtres à double vitrage | PVC | Aluminium | Volets"
+ },
+ "h1": "Apartments",
+ "word_count": 6,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Townhouse apartment"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "2-story house"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Studio apartment"
+  }
+ ],
+ "images": [],
+ "videos": []
+}

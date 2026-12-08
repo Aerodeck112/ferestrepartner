@@ -1,0 +1,66 @@
+{
+ "url": "https://ferestrepartner.ro/fr/portfolio_group/what-we-offer/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/portfolio_group/what-we-offer/",
+ "wp_type": null,
+ "wp_id": null,
+ "wp_parent": null,
+ "title": "What we offer – Ferestre Partner",
+ "meta_description": "",
+ "canonical": "https://ferestrepartner.ro/fr/portfolio_group/what-we-offer/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "website",
+  "og:title": "What we offer – Ferestre Partner",
+  "og:url": "https://ferestrepartner.ro/fr/portfolio_group/what-we-offer/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png",
+  "og:description": "Fenêtres à double vitrage | PVC | Aluminium | Volets"
+ },
+ "h1": "What we offer",
+ "word_count": 16,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Residential plumbing"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Lighting repair"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Home renovation"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Indoor painting"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "House construction"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Kitchen repair"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Building engineering"
+  },
+  {
+   "type": "heading",
+   "level": 5,
+   "text": "Perfect planning"
+  }
+ ],
+ "images": [],
+ "videos": []
+}

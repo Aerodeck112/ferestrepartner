@@ -1,0 +1,315 @@
+[
+ {
+  "label": "Főoldal",
+  "href": "https://ferestrepartner.ro/hu/",
+  "children": []
+ },
+ {
+  "label": "Termékek és szolgáltatások",
+  "href": "https://ferestrepartner.ro/hu/produse-si-servicii/",
+  "children": [
+   {
+    "label": "PVC nyílászárók",
+    "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/",
+    "children": [
+     {
+      "label": "Ablakok",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/",
+      "children": [
+       {
+        "label": "Salamander greenEvolution76",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82 ALU",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 92",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+        "children": []
+       },
+       {
+        "label": "Salamander Greta",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greta/",
+        "children": []
+       },
+       {
+        "label": "Színek",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/culori/",
+        "children": []
+       },
+       {
+        "label": "Ablakvasalatok",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/feronerie-ferestre/",
+        "children": []
+       },
+       {
+        "label": "Üveg",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/sticla/",
+        "children": []
+       },
+       {
+        "label": "Egyedi formák",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/forme-neregulate/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Bejárati ajtók",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-rezidentiale/",
+      "children": []
+     },
+     {
+      "label": "Tolóajtók",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/",
+      "children": [
+       {
+        "label": "Bukó-tolóajtók",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/",
+        "children": []
+       },
+       {
+        "label": "Párhuzamos tolóajtók",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/",
+        "children": []
+       },
+       {
+        "label": "Emelő-toló ajtók (HST)",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Alumínium nyílászárók",
+    "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/",
+    "children": [
+     {
+      "label": "Alumínium pivotajtók",
+      "href": "https://ferestrepartner.ro/hu/usi-pivotante-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Alumínium ablakok",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/",
+      "children": [
+       {
+        "label": "Függőlegesen tolóablakok",
+        "href": "https://ferestrepartner.ro/hu/ferestre-tip-ghilotina/",
+        "children": []
+       },
+       {
+        "label": "Aluprof rendszerek",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+        "children": [
+         {
+          "label": "Aluprof MB79 si",
+          "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/",
+          "children": []
+         },
+         {
+          "label": "Aluprof MB86N si",
+          "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/",
+          "children": []
+         }
+        ]
+       },
+       {
+        "label": "Reynaers rendszerek",
+        "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/",
+        "children": [
+         {
+          "label": "Reynaers CS77",
+          "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/",
+          "children": []
+         },
+         {
+          "label": "Reynaers SlimLine 38",
+          "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/",
+          "children": []
+         },
+         {
+          "label": "Reynaers MasterLine 8",
+          "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Síkba záródó alumínium ajtók",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-coplanare-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Alumínium tolóajtók",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/",
+      "children": [
+       {
+        "label": "Aluprof MB77HS",
+        "href": "https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/aluprof-mb77hs/",
+        "children": []
+       },
+       {
+        "label": "Reynaers MasterPatio",
+        "href": "https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/reynaers-masterpatio/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Harmonikaajtók",
+      "href": "https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-armonice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Árnyékolórendszerek",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/",
+    "children": [
+     {
+      "label": "Bioklimatikus pergolák",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+      "children": []
+     },
+     {
+      "label": "Redőnyök",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/rulouri/",
+      "children": []
+     },
+     {
+      "label": "Alumínium zsalugáterek",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Külső zsaluziák",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/raffstore/",
+      "children": []
+     },
+     {
+      "label": "Beltéri árnyékolók",
+      "href": "https://ferestrepartner.ro/hu/jaluzele-interioare/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Tartozékok",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/",
+    "children": [
+     {
+      "label": "Belső ablakpárkányok",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/glafuri-interioare/",
+      "children": []
+     },
+     {
+      "label": "Szellőzőrácsok",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/grile-ventilatie/",
+      "children": []
+     },
+     {
+      "label": "Külső ablakpárkányok",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/pervaze-exterior/",
+      "children": []
+     },
+     {
+      "label": "Szúnyoghálók",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Automatizálás és tűzvédelem",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/",
+    "children": [
+     {
+      "label": "Tűzgátló fémajtók",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/",
+      "children": []
+     },
+     {
+      "label": "Szellőztetés és füstelvezetés automatizálása",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+      "children": []
+     },
+     {
+      "label": "Elektromos nyílászárók",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Edzettüveg térelválasztók",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+    "children": [
+     {
+      "label": "Üvegkorlátok",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/",
+      "children": []
+     },
+     {
+      "label": "Zuhanykabinok",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+      "children": []
+     },
+     {
+      "label": "Üveg válaszfalak",
+      "href": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Tanácsadás és tervezés",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/consultanta-si-proiectare/",
+    "children": []
+   },
+   {
+    "label": "Beépítés",
+    "href": "https://ferestrepartner.ro/hu/produse-si-servicii/montaj/",
+    "children": []
+   }
+  ]
+ },
+ {
+  "label": "Referenciák",
+  "href": "https://ferestrepartner.ro/hu/portfolio-grid/",
+  "children": []
+ },
+ {
+  "label": "Rólunk",
+  "href": "https://ferestrepartner.ro/hu/about-us/",
+  "children": []
+ },
+ {
+  "label": "Kapcsolat",
+  "href": "https://ferestrepartner.ro/hu/contact/",
+  "children": []
+ },
+ {
+  "label": "Hívjon most!",
+  "href": "tel:+40744201848",
+  "children": []
+ },
+ {
+  "label": "🇭🇺",
+  "href": "#vitim-languages",
+  "children": []
+ }
+]

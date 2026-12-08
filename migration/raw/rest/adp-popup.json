@@ -1,0 +1,194 @@
+[
+ {
+  "id": 9110,
+  "date": "2020-07-21T06:45:08",
+  "date_gmt": "2020-07-21T06:45:08",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=adp-popup&#038;p=9110"
+  },
+  "modified": "2020-08-03T11:28:21",
+  "modified_gmt": "2020-08-03T11:28:21",
+  "slug": "home-newsletter",
+  "status": "publish",
+  "type": "adp-popup",
+  "link": "https://ferestrepartner.ro/adp-popup/home-newsletter/",
+  "title": {
+   "rendered": "Home Newsletter"
+  },
+  "content": {
+   "rendered": "<div \t\tclass=\"sc_layouts sc_layouts_default sc_layouts_7074\"\n\t\tdata-delay=\"0\"\n\t\t></div>",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "template": "",
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup/9110",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/adp-popup"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=9110"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 9054,
+  "date": "2020-07-20T11:50:19",
+  "date_gmt": "2020-07-20T11:50:19",
+  "guid": {
+   "rendered": "http://core/?post_type=adp-popup&#038;p=9054"
+  },
+  "modified": "2023-03-10T21:28:55",
+  "modified_gmt": "2023-03-10T21:28:55",
+  "slug": "our-newsletter-2",
+  "status": "publish",
+  "type": "adp-popup",
+  "link": "https://ferestrepartner.ro/adp-popup/our-newsletter-2/",
+  "title": {
+   "rendered": "Our Newsletter 2"
+  },
+  "content": {
+   "rendered": "<div \t\tclass=\"sc_layouts sc_layouts_default sc_layouts_7074\"\n\t\tdata-delay=\"0\"\n\t\t></div>",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "template": "",
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup/9054",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/adp-popup"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=9054"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 9021,
+  "date": "2020-07-20T09:30:06",
+  "date_gmt": "2020-07-20T09:30:06",
+  "guid": {
+   "rendered": "http://core/?post_type=adp-popup&#038;p=9021"
+  },
+  "modified": "2023-03-10T21:29:36",
+  "modified_gmt": "2023-03-10T21:29:36",
+  "slug": "our-newsletter",
+  "status": "publish",
+  "type": "adp-popup",
+  "link": "https://ferestrepartner.ro/adp-popup/our-newsletter/",
+  "title": {
+   "rendered": "Our Newsletter 1"
+  },
+  "content": {
+   "rendered": "<div \t\tclass=\"sc_layouts sc_layouts_default sc_layouts_29467\"\n\t\tdata-delay=\"0\"\n\t\t></div>",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "template": "",
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup/9021",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/adp-popup"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/adp-popup"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=9021"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,117 @@
+{
+ "url": "https://ferestrepartner.ro/en/portfolio/home-renovation/",
+ "lang": "en",
+ "ro_equivalent": "https://ferestrepartner.ro/portfolio/home-renovation/",
+ "wp_type": "cpt_portfolio",
+ "wp_id": 3218,
+ "wp_parent": null,
+ "title": "Home renovation – Ferestre Partner",
+ "meta_description": "cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adi…",
+ "canonical": "https://ferestrepartner.ro/en/portfolio/home-renovation/",
+ "og": {
+  "og:locale": "en_US",
+  "og:type": "article",
+  "og:title": "Home renovation",
+  "og:description": "\ncupidatat non proident\n\n\n\nDicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem.",
+  "og:url": "https://ferestrepartner.ro/en/portfolio/home-renovation/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Home renovation",
+ "word_count": 68,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "cupidatat non proident"
+  },
+  {
+   "type": "paragraph",
+   "text": "Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright.jpg",
+   "alt": "",
+   "width": null,
+   "height": null
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright.jpg",
+   "alt": "",
+   "width": null,
+   "height": null
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright.jpg",
+   "alt": "",
+   "width": null,
+   "height": null
+  },
+  {
+   "type": "paragraph",
+   "text": "Client"
+  },
+  {
+   "type": "paragraph",
+   "text": "Home Magazine"
+  },
+  {
+   "type": "paragraph",
+   "text": "Date"
+  },
+  {
+   "type": "paragraph",
+   "text": "February, 2023"
+  },
+  {
+   "type": "paragraph",
+   "text": "Author"
+  },
+  {
+   "type": "paragraph",
+   "text": "John Miles"
+  },
+  {
+   "type": "paragraph",
+   "text": "Share"
+  },
+  {
+   "type": "paragraph",
+   "text": "Twitter-x"
+  },
+  {
+   "type": "paragraph",
+   "text": "Facebook"
+  },
+  {
+   "type": "paragraph",
+   "text": "Share-email"
+  },
+  {
+   "type": "paragraph",
+   "text": "Copy URL to clipboard"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Navigare în articole"
+  },
+  {
+   "type": "paragraph",
+   "text": "Prev Project"
+  },
+  {
+   "type": "paragraph",
+   "text": "Next Project"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright.jpg"
+ ],
+ "videos": []
+}

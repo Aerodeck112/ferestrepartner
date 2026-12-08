@@ -1,0 +1,31 @@
+{
+ "legal_name": "PARTNER ALU PLAST SRL",
+ "brand": "Ferestre Partner",
+ "vat_id": "RO15150197",
+ "trade_register": "J2003000045266",
+ "founded": "2003",
+ "address": "Str. Livezeni nr. 4/A2, Târgu Mureș, jud. Mureș, România",
+ "phone": "+40 744 201 848",
+ "email": "office@ferestrepartner.ro",
+ "opening_hours": "Luni–Vineri 08:00–16:00",
+ "socials": {
+  "facebook": "https://www.facebook.com/FerestrePartner",
+  "instagram": "https://www.instagram.com/ferestrepartner/",
+  "google_review": "https://g.page/r/CelrSF0UbisZEBE/review"
+ },
+ "legal_links": {
+  "anpc_sal": "https://reclamatiisal.anpc.ro/"
+ },
+ "logo_file": "migration/assets/wp-content/uploads/2023/03/logo-320px-1.png (320x160 PNG only — vector logo NOT available)",
+ "logo_tagline": "Eleganță și durabilitate",
+ "footer_claim": "Ferestre Partner – deschidem spațiul către lumină, confort și design inteligent",
+ "experience_claim_on_site": "22+ ani de experiență (contact page)",
+ "languages_live": [
+  "ro",
+  "en",
+  "fr",
+  "hu"
+ ],
+ "language_de": "404 – no German content exists",
+ "source": "extracted from footer layout 31017, panel bar 4509 and /contact/ (crawl 2026-12-08)"
+}

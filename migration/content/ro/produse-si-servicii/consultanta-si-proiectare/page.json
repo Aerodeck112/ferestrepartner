@@ -1,0 +1,47 @@
+{
+ "url": "https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/",
+ "lang": "ro",
+ "ro_equivalent": "https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/",
+ "wp_type": "pages",
+ "wp_id": 35124,
+ "wp_parent": 34875,
+ "title": "Consultanță și proiectare – Ferestre Partner",
+ "meta_description": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp…",
+ "canonical": "https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/",
+ "og": {
+  "og:locale": "ro_RO",
+  "og:type": "article",
+  "og:title": "Consultanță și proiectare",
+  "og:description": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp cat si resurse pentru ca intregul proces de masurare, consultanta in alegerea celor mai bune solutii tehnice si montare sa se desfasoare in cele mai bune conditii.Masuratori /",
+  "og:url": "https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Consultanță și proiectare",
+ "word_count": 95,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp cat si resurse pentru ca intregul proces de masurare, consultanta in alegerea celor mai bune solutii tehnice si montare sa se desfasoare in cele mai bune conditii."
+  },
+  {
+   "type": "paragraph",
+   "text": "Masuratori / Transport / Demontaj / Montaj"
+  },
+  {
+   "type": "paragraph",
+   "text": "• masurarea golurilor de catre specialisti, insoțite de sfaturi cu privire la solutii tehnice ideale pentru tamplarie di intocmirea proiectului de tamplarie de catre specialisti; • transportul tamplariei la beneficiar; • montajul tamplariei la beneficiar."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/image010.jpg",
+   "alt": "Ferestre Partner",
+   "width": "720",
+   "height": "480"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/image010.jpg"
+ ],
+ "videos": []
+}

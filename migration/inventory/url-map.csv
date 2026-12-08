@@ -1,0 +1,714 @@
+old_url,lang,class,action,new_url,reason
+https://ferestrepartner.ro/,ro,real,keep-200,https://ferestrepartner.ro/,URL preserved 1:1
+https://ferestrepartner.ro/404/,ro,missing,410,,was 404 on old site (demo/system)
+https://ferestrepartner.ro/about-us/,ro,real,keep-200,https://ferestrepartner.ro/about-us/,URL preserved 1:1
+https://ferestrepartner.ro/adp-popup/home-newsletter/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/adp-popup/our-newsletter-2/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/adp-popup/our-newsletter/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/author/admin/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/category/uncategorized/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/contact/,ro,system,keep-200,https://ferestrepartner.ro/contact/,URL preserved 1:1
+https://ferestrepartner.ro/de/,de,missing,404,,was 404 on old site; translation never existed
+https://ferestrepartner.ro/en/,en,real,keep-200,https://ferestrepartner.ro/en/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/404/,en,missing,410,,was 404 on old site (demo/system)
+https://ferestrepartner.ro/en/about-us/,en,real,keep-200,https://ferestrepartner.ro/en/about-us/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/author/admin/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/category/uncategorized/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/contact/,en,system,keep-200,https://ferestrepartner.ro/en/contact/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/ferestre-tip-ghilotina/,en,real,keep-200,https://ferestrepartner.ro/en/ferestre-tip-ghilotina/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/ferestre/,en,duplicate,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/,duplicate of menu page
+https://ferestrepartner.ro/en/ferestre/culori/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/culori/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/ferestre/feronerie-ferestre-si-usi/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/feronerie-ferestre/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/ferestre/forme-neregulate/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/forme-neregulate/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/ferestre/salamander-bluevolution-82/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/ferestre/salamander-bluevolution-92/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/jaluzele-interioare/,en,real,keep-200,https://ferestrepartner.ro/en/jaluzele-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/layouts/header-default-single/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/layouts/header-default/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/layouts/header-main-sticky/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/layouts/header-main/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/layouts_group/aaa/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/politica-de-confidentialitate-ferestre-partner/,en,duplicate,301,https://ferestrepartner.ro/en/politica-de-confidentialitate/,duplicate of menu page
+https://ferestrepartner.ro/en/politica-de-confidentialitate/,en,legal,keep-200,https://ferestrepartner.ro/en/politica-de-confidentialitate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/politica-de-cookie/,en,legal,keep-200,https://ferestrepartner.ro/en/politica-de-cookie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/portfolio-grid/,en,system,keep-200,https://ferestrepartner.ro/en/portfolio-grid/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/portfolio/2-story-house/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/apartments-in-monterotondo/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/background-video/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/building-engineering/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/family-house/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/faucets-installation/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/gallery/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/garden-view-apartment-complex/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/home-renovation/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/hood-installation/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/house-construction/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/indoor-painting/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/italian-villa/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/kitchen-remodeling/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/kitchen-repair/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/left-sidebar/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/lighting-repair/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/modern-country-house/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/multi-layered-house/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/olympia-residential-complex/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/perfect-planning/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/plumbing-services/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/residential-plumbing/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/right-sidebar/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/room-additions/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/rooms-repainting/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/solar-eco-house/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/studio-apartment/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/suburban-complex/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/suburban-cottage/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/townhouse-apartment/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/trinity-residential-complex/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/washer-repair/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio/wood-river-center/,en,demo,301,https://ferestrepartner.ro/en/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/portfolio_group/apartments/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/buildings/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/construction/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/custom/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/handyman/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/remodeling/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/portfolio_group/what-we-offer/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/produse-si-servicii/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/accesorii/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/accesorii/glafuri-interioare/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/glafuri-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/accesorii/grile-ventilatie/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/grile-ventilatie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/accesorii/pervaze-exterior/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/pervaze-exterior/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/accesorii/plase-impotriva-insectelor/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/plase-impotriva-insectelor/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/consultanta-si-proiectare/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/consultanta-si-proiectare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/montaj/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/montaj/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/raffstore/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/raffstore/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/rulouri/,en,real,keep-200,https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/rulouri/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/request-a-quote/,en,duplicate,301,https://ferestrepartner.ro/en/solicita-oferta/,duplicate of menu page
+https://ferestrepartner.ro/en/services/accesorii/glafuri-interioare/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/glafuri-interioare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/accesorii/grile-ventilatie/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/grile-ventilatie/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/accesorii/pervaze-exterior/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/pervaze-exterior/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/accesorii/plase-impotriva-insectelor/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/accesorii/plase-impotriva-insectelor/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/all-repairs/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/trape-electrice/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/bathrooms-plumbing/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/beach-houses/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/bedrooms/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/big-family-houses/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/concrete-works/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/construction-machinery/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/countryside-houses/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/fixing/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/general-contractor/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/home-renovation/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/improve/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/kitchens-dining-rooms/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/living-rooms/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/maintain/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/outdoor-painting/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/plumbing/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/redevelopment/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/renovate/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/repair/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/roof-repair/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services/sticla/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/services/townhouses-condos/,en,demo,301,https://ferestrepartner.ro/en/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/en/services_group/construction/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/services_group/features/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/services_group/our-projects/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/services_group/repairs/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/services_group/solutions/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/services_group/what-we-do/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,en,legacy-url,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/shop/,en,legacy-url,301,https://ferestrepartner.ro/en/produse-si-servicii/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/en/solicita-oferta/,en,system,keep-200,https://ferestrepartner.ro/en/solicita-oferta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-armonice/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-armonice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,en,duplicate,301,https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/culori/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/culori/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/feronerie-ferestre/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/feronerie-ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/forme-neregulate/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/forme-neregulate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greta/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/sticla/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-rezidentiale/,en,real,keep-200,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-rezidentiale/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/team/ken-adams/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/team/nathan-ross/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/team/roger-burns/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/team_group/repairs/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/testimonials_group/clients/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/testimonials_group/experts/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/testimonials_group/feedback/,en,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/,en,duplicate,301,https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/aluprof-mb77hs/,en,real,keep-200,https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/aluprof-mb77hs/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,en,real,keep-200,https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/reynaers-masterpatio/,en,real,keep-200,https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/reynaers-masterpatio/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/usi-culisante/,en,duplicate,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/,duplicate of menu page
+https://ferestrepartner.ro/en/usi-pivotante-din-aluminiu/,en,real,keep-200,https://ferestrepartner.ro/en/usi-pivotante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/en/usi-rezidentiale/,en,duplicate,301,https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-rezidentiale/,duplicate of menu page
+https://ferestrepartner.ro/ferestre-tip-ghilotina/,ro,real,keep-200,https://ferestrepartner.ro/ferestre-tip-ghilotina/,URL preserved 1:1
+https://ferestrepartner.ro/ferestre/,ro,duplicate,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/,duplicate of menu page
+https://ferestrepartner.ro/ferestre/culori/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/culori/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/ferestre/feronerie-ferestre-si-usi/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/feronerie-ferestre/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/ferestre/forme-neregulate/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/forme-neregulate/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/ferestre/salamander-bluevolution-82/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/ferestre/salamander-bluevolution-92/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/,fr,real,keep-200,https://ferestrepartner.ro/fr/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/404/,fr,missing,410,,was 404 on old site (demo/system)
+https://ferestrepartner.ro/fr/about-us/,fr,real,keep-200,https://ferestrepartner.ro/fr/about-us/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/author/admin/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/category/uncategorized/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/contact/,fr,system,keep-200,https://ferestrepartner.ro/fr/contact/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/ferestre-tip-ghilotina/,fr,real,keep-200,https://ferestrepartner.ro/fr/ferestre-tip-ghilotina/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/ferestre/,fr,duplicate,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/,duplicate of menu page
+https://ferestrepartner.ro/fr/ferestre/culori/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/culori/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/ferestre/feronerie-ferestre-si-usi/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/feronerie-ferestre/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/ferestre/forme-neregulate/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/forme-neregulate/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/ferestre/salamander-bluevolution-82/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/ferestre/salamander-bluevolution-92/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/jaluzele-interioare/,fr,real,keep-200,https://ferestrepartner.ro/fr/jaluzele-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/layouts/header-default-single/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/layouts/header-default/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/layouts/header-main-sticky/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/layouts/header-main/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/layouts_group/aaa/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/politica-de-confidentialitate-ferestre-partner/,fr,duplicate,301,https://ferestrepartner.ro/fr/politica-de-confidentialitate/,duplicate of menu page
+https://ferestrepartner.ro/fr/politica-de-confidentialitate/,fr,legal,keep-200,https://ferestrepartner.ro/fr/politica-de-confidentialitate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/politica-de-cookie/,fr,legal,keep-200,https://ferestrepartner.ro/fr/politica-de-cookie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/portfolio-grid/,fr,system,keep-200,https://ferestrepartner.ro/fr/portfolio-grid/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/portfolio/2-story-house/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/apartments-in-monterotondo/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/background-video/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/building-engineering/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/family-house/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/faucets-installation/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/gallery/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/garden-view-apartment-complex/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/home-renovation/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/hood-installation/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/house-construction/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/indoor-painting/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/italian-villa/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/kitchen-remodeling/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/kitchen-repair/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/left-sidebar/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/lighting-repair/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/modern-country-house/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/multi-layered-house/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/olympia-residential-complex/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/perfect-planning/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/plumbing-services/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/residential-plumbing/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/right-sidebar/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/room-additions/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/rooms-repainting/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/solar-eco-house/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/studio-apartment/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/suburban-complex/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/suburban-cottage/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/townhouse-apartment/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/trinity-residential-complex/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/washer-repair/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio/wood-river-center/,fr,demo,301,https://ferestrepartner.ro/fr/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/portfolio_group/apartments/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/buildings/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/construction/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/custom/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/handyman/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/remodeling/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/portfolio_group/what-we-offer/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/produse-si-servicii/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/glafuri-interioare/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/glafuri-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/pervaze-exterior/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/pervaze-exterior/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/montaj/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/montaj/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/raffstore/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/raffstore/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/rulouri/,fr,real,keep-200,https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/rulouri/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/request-a-quote/,fr,duplicate,301,https://ferestrepartner.ro/fr/solicita-oferta/,duplicate of menu page
+https://ferestrepartner.ro/fr/services/accesorii/glafuri-interioare/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/glafuri-interioare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/accesorii/grile-ventilatie/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/accesorii/pervaze-exterior/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/pervaze-exterior/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/accesorii/plase-impotriva-insectelor/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/all-repairs/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/automatizari-si-solutii-antifoc/trape-electrice/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/bathrooms-plumbing/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/beach-houses/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/bedrooms/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/big-family-houses/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/concrete-works/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/construction-machinery/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/countryside-houses/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/fixing/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/general-contractor/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/home-renovation/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/improve/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/kitchens-dining-rooms/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/living-rooms/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/maintain/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/outdoor-painting/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/plumbing/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/redevelopment/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/renovate/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/repair/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/roof-repair/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services/sticla/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/services/townhouses-condos/,fr,demo,301,https://ferestrepartner.ro/fr/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/fr/services_group/construction/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/services_group/features/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/services_group/our-projects/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/services_group/repairs/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/services_group/solutions/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/services_group/what-we-do/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,fr,legacy-url,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/shop/,fr,legacy-url,301,https://ferestrepartner.ro/fr/produse-si-servicii/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/fr/solicita-oferta/,fr,system,keep-200,https://ferestrepartner.ro/fr/solicita-oferta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-armonice/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-armonice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,fr,duplicate,301,https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/culori/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/culori/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/feronerie-ferestre/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/feronerie-ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/forme-neregulate/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/forme-neregulate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greta/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/sticla/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-rezidentiale/,fr,real,keep-200,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-rezidentiale/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/team/ken-adams/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/team/nathan-ross/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/team/roger-burns/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/team_group/repairs/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/testimonials_group/clients/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/testimonials_group/experts/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/testimonials_group/feedback/,fr,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/,fr,duplicate,301,https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/aluprof-mb77hs/,fr,real,keep-200,https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/aluprof-mb77hs/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,fr,real,keep-200,https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/reynaers-masterpatio/,fr,real,keep-200,https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/reynaers-masterpatio/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/usi-culisante/,fr,duplicate,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/,duplicate of menu page
+https://ferestrepartner.ro/fr/usi-pivotante-din-aluminiu/,fr,real,keep-200,https://ferestrepartner.ro/fr/usi-pivotante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/fr/usi-rezidentiale/,fr,duplicate,301,https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-rezidentiale/,duplicate of menu page
+https://ferestrepartner.ro/hu/,hu,real,keep-200,https://ferestrepartner.ro/hu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/404/,hu,missing,410,,was 404 on old site (demo/system)
+https://ferestrepartner.ro/hu/about-us/,hu,real,keep-200,https://ferestrepartner.ro/hu/about-us/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/author/admin/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/category/uncategorized/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/contact/,hu,system,keep-200,https://ferestrepartner.ro/hu/contact/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/ferestre-tip-ghilotina/,hu,real,keep-200,https://ferestrepartner.ro/hu/ferestre-tip-ghilotina/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/ferestre/,hu,duplicate,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/,duplicate of menu page
+https://ferestrepartner.ro/hu/ferestre/culori/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/culori/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/ferestre/feronerie-ferestre-si-usi/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/feronerie-ferestre/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/ferestre/forme-neregulate/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/forme-neregulate/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/ferestre/salamander-bluevolution-82/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/ferestre/salamander-bluevolution-92/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/jaluzele-interioare/,hu,real,keep-200,https://ferestrepartner.ro/hu/jaluzele-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/layouts/header-default-single/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/layouts/header-default/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/layouts/header-main-sticky/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/layouts/header-main/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/layouts_group/aaa/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/politica-de-confidentialitate-ferestre-partner/,hu,duplicate,301,https://ferestrepartner.ro/hu/politica-de-confidentialitate/,duplicate of menu page
+https://ferestrepartner.ro/hu/politica-de-confidentialitate/,hu,legal,keep-200,https://ferestrepartner.ro/hu/politica-de-confidentialitate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/politica-de-cookie/,hu,legal,keep-200,https://ferestrepartner.ro/hu/politica-de-cookie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/portfolio-grid/,hu,system,keep-200,https://ferestrepartner.ro/hu/portfolio-grid/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/portfolio/2-story-house/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/apartments-in-monterotondo/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/background-video/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/building-engineering/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/family-house/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/faucets-installation/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/gallery/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/garden-view-apartment-complex/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/home-renovation/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/hood-installation/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/house-construction/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/indoor-painting/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/italian-villa/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/kitchen-remodeling/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/kitchen-repair/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/left-sidebar/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/lighting-repair/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/modern-country-house/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/multi-layered-house/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/olympia-residential-complex/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/perfect-planning/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/plumbing-services/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/residential-plumbing/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/right-sidebar/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/room-additions/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/rooms-repainting/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/solar-eco-house/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/studio-apartment/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/suburban-complex/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/suburban-cottage/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/townhouse-apartment/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/trinity-residential-complex/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/washer-repair/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio/wood-river-center/,hu,demo,301,https://ferestrepartner.ro/hu/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/portfolio_group/apartments/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/buildings/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/construction/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/custom/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/handyman/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/remodeling/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/portfolio_group/what-we-offer/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/produse-si-servicii/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/glafuri-interioare/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/glafuri-interioare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/grile-ventilatie/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/grile-ventilatie/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/pervaze-exterior/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/pervaze-exterior/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/plase-impotriva-insectelor/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/plase-impotriva-insectelor/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/consultanta-si-proiectare/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/consultanta-si-proiectare/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/montaj/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/montaj/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/raffstore/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/raffstore/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/rulouri/,hu,real,keep-200,https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/rulouri/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/request-a-quote/,hu,duplicate,301,https://ferestrepartner.ro/hu/solicita-oferta/,duplicate of menu page
+https://ferestrepartner.ro/hu/services/accesorii/glafuri-interioare/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/glafuri-interioare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/accesorii/grile-ventilatie/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/grile-ventilatie/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/accesorii/pervaze-exterior/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/pervaze-exterior/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/accesorii/plase-impotriva-insectelor/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/plase-impotriva-insectelor/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/all-repairs/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/automatizari-si-solutii-antifoc/trape-electrice/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/bathrooms-plumbing/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/beach-houses/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/bedrooms/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/big-family-houses/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/concrete-works/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/construction-machinery/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/countryside-houses/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/fixing/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/general-contractor/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/home-renovation/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/improve/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/kitchens-dining-rooms/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/living-rooms/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/maintain/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/outdoor-painting/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/plumbing/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/redevelopment/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/renovate/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/repair/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/roof-repair/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services/sticla/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/services/townhouses-condos/,hu,demo,301,https://ferestrepartner.ro/hu/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/hu/services_group/construction/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/services_group/features/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/services_group/our-projects/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/services_group/repairs/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/services_group/solutions/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/services_group/what-we-do/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,hu,legacy-url,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/shop/,hu,legacy-url,301,https://ferestrepartner.ro/hu/produse-si-servicii/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/hu/solicita-oferta/,hu,system,keep-200,https://ferestrepartner.ro/hu/solicita-oferta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-armonice/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-armonice/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,hu,duplicate,301,https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/culori/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/culori/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/feronerie-ferestre/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/feronerie-ferestre/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/forme-neregulate/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/forme-neregulate/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greta/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greta/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/sticla/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/sticla/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-rezidentiale/,hu,real,keep-200,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-rezidentiale/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/team/ken-adams/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/team/nathan-ross/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/team/roger-burns/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/team_group/repairs/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/testimonials_group/clients/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/testimonials_group/experts/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/testimonials_group/feedback/,hu,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/,hu,duplicate,301,https://ferestrepartner.ro/hu/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/aluprof-mb77hs/,hu,real,keep-200,https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/aluprof-mb77hs/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,hu,real,keep-200,https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/reynaers-masterpatio/,hu,real,keep-200,https://ferestrepartner.ro/hu/usi-culisante-de-aluminiu/reynaers-masterpatio/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/usi-culisante/,hu,duplicate,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/,duplicate of menu page
+https://ferestrepartner.ro/hu/usi-pivotante-din-aluminiu/,hu,real,keep-200,https://ferestrepartner.ro/hu/usi-pivotante-din-aluminiu/,URL preserved; localized slug planned in Phase 10 (then 301 from this URL)
+https://ferestrepartner.ro/hu/usi-rezidentiale/,hu,duplicate,301,https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-rezidentiale/,duplicate of menu page
+https://ferestrepartner.ro/jaluzele-interioare/,ro,real,keep-200,https://ferestrepartner.ro/jaluzele-interioare/,URL preserved 1:1
+https://ferestrepartner.ro/layouts/footer-single/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/header-default-single/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/header-default/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/header-main-sticky/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/header-main/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/panel-bar-2/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts/panel-bar/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/layouts_group/aaa/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/politica-de-confidentialitate-ferestre-partner/,ro,duplicate,301,https://ferestrepartner.ro/politica-de-confidentialitate/,duplicate of menu page
+https://ferestrepartner.ro/politica-de-confidentialitate/,ro,legal,keep-200,https://ferestrepartner.ro/politica-de-confidentialitate/,URL preserved 1:1
+https://ferestrepartner.ro/politica-de-cookie/,ro,legal,keep-200,https://ferestrepartner.ro/politica-de-cookie/,URL preserved 1:1
+https://ferestrepartner.ro/portfolio-grid/,ro,system,keep-200,https://ferestrepartner.ro/portfolio-grid/,URL preserved 1:1
+https://ferestrepartner.ro/portfolio/2-story-house/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/apartments-in-monterotondo/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/background-video/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/building-engineering/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/family-house/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/faucets-installation/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/gallery/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/garden-view-apartment-complex/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/home-renovation/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/hood-installation/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/house-construction/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/indoor-painting/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/italian-villa/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/kitchen-remodeling/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/kitchen-repair/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/left-sidebar/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/lighting-repair/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/modern-country-house/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/multi-layered-house/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/olympia-residential-complex/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/perfect-planning/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/plumbing-services/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/residential-plumbing/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/right-sidebar/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/room-additions/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/rooms-repainting/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/solar-eco-house/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/studio-apartment/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/suburban-complex/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/suburban-cottage/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/townhouse-apartment/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/trinity-residential-complex/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/washer-repair/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio/wood-river-center/,ro,demo,301,https://ferestrepartner.ro/portfolio-grid/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/portfolio_group/apartments/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/buildings/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/construction/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/custom/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/handyman/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/remodeling/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/portfolio_group/what-we-offer/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/produse-si-servicii/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/accesorii/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/accesorii/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/accesorii/glafuri-interioare/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/accesorii/glafuri-interioare/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/accesorii/grile-ventilatie/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/accesorii/grile-ventilatie/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/accesorii/pervaze-exterior/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/accesorii/pervaze-exterior/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/accesorii/plase-impotriva-insectelor/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/accesorii/plase-impotriva-insectelor/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/montaj/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/montaj/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/raffstore/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/raffstore/,URL preserved 1:1
+https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/rulouri/,ro,real,keep-200,https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/rulouri/,URL preserved 1:1
+https://ferestrepartner.ro/request-a-quote/,ro,duplicate,301,https://ferestrepartner.ro/solicita-oferta/,duplicate of menu page
+https://ferestrepartner.ro/services/accesorii/glafuri-interioare/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/accesorii/glafuri-interioare/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/accesorii/grile-ventilatie/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/accesorii/grile-ventilatie/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/accesorii/pervaze-exterior/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/accesorii/pervaze-exterior/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/accesorii/plase-impotriva-insectelor/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/accesorii/plase-impotriva-insectelor/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/all-repairs/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/automatizari-si-solutii-antifoc/trape-electrice/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/bathrooms-plumbing/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/beach-houses/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/bedrooms/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/big-family-houses/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/,"legacy/old-slug URL (status 200 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/concrete-works/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/construction-machinery/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/countryside-houses/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/fixing/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/general-contractor/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/home-renovation/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/improve/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/kitchens-dining-rooms/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/living-rooms/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/maintain/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/outdoor-painting/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/plumbing/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/redevelopment/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/renovate/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/repair/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/roof-repair/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services/sticla/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/sticla/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/services/townhouses-condos/,ro,demo,301,https://ferestrepartner.ro/produse-si-servicii/,theme demo item (lorem ipsum) -> closest real section
+https://ferestrepartner.ro/services_group/construction/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/services_group/features/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/services_group/our-projects/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/services_group/repairs/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/services_group/solutions/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/services_group/what-we-do/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/servicii-si-produse-ferestrepartner/usi-exterioare/evolutiondrive-sf-76/,ro,legacy-url,301,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/shop/,ro,legacy-url,301,https://ferestrepartner.ro/produse-si-servicii/,"legacy/old-slug URL (status 404 on old site, still linked) -> real page"
+https://ferestrepartner.ro/solicita-oferta/,ro,system,keep-200,https://ferestrepartner.ro/solicita-oferta/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-70-industrial/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-cortizo/cortizo-cor60/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/usi-armonice/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/usi-armonice/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/usi-coplanare-din-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-aluminiu/usi-culisante-din-aluminiu-2/,ro,duplicate,301,https://ferestrepartner.ro/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/tamplarie-aluminiu/usi-culisante-din-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-aluminiu/usi-culisante-din-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/culori/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/culori/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/feronerie-ferestre/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/feronerie-ferestre/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/forme-neregulate/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/forme-neregulate/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-greenevolution76/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-greta/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-greta/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/sticla/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/sticla/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/,URL preserved 1:1
+https://ferestrepartner.ro/tamplarie-din-pvc/usi-rezidentiale/,ro,real,keep-200,https://ferestrepartner.ro/tamplarie-din-pvc/usi-rezidentiale/,URL preserved 1:1
+https://ferestrepartner.ro/team/ken-adams/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/team/nathan-ross/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/team/roger-burns/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/team_group/repairs/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/alex-morris/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/andrew-morris/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/anna-frey/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/brian-woods/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/carl-walker/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/john-stevens/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/michael-jameson/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/milana-walker/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/natalie-jones/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials/suzy-smith/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials_group/clients/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials_group/experts/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/testimonials_group/feedback/,ro,demo,410,,"theme demo item (lorem ipsum), no real equivalent"
+https://ferestrepartner.ro/usi-culisante-de-aluminiu/,ro,duplicate,301,https://ferestrepartner.ro/tamplarie-aluminiu/usi-culisante-din-aluminiu/,duplicate of menu page
+https://ferestrepartner.ro/usi-culisante-de-aluminiu/aluprof-mb77hs/,ro,real,keep-200,https://ferestrepartner.ro/usi-culisante-de-aluminiu/aluprof-mb77hs/,URL preserved 1:1
+https://ferestrepartner.ro/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,ro,real,keep-200,https://ferestrepartner.ro/usi-culisante-de-aluminiu/cortizo-4200-cu-bariera-termica/,URL preserved 1:1
+https://ferestrepartner.ro/usi-culisante-de-aluminiu/reynaers-masterpatio/,ro,real,keep-200,https://ferestrepartner.ro/usi-culisante-de-aluminiu/reynaers-masterpatio/,URL preserved 1:1
+https://ferestrepartner.ro/usi-culisante/,ro,duplicate,301,https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/,duplicate of menu page
+https://ferestrepartner.ro/usi-pivotante-din-aluminiu/,ro,real,keep-200,https://ferestrepartner.ro/usi-pivotante-din-aluminiu/,URL preserved 1:1
+https://ferestrepartner.ro/usi-rezidentiale/,ro,duplicate,301,https://ferestrepartner.ro/tamplarie-din-pvc/usi-rezidentiale/,duplicate of menu page

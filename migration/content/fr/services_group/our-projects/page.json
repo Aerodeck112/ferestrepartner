@@ -1,0 +1,95 @@
+{
+ "url": "https://ferestrepartner.ro/fr/services_group/our-projects/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/services_group/our-projects/",
+ "wp_type": null,
+ "wp_id": null,
+ "wp_parent": null,
+ "title": "Our projects – Ferestre Partner",
+ "meta_description": "",
+ "canonical": "https://ferestrepartner.ro/fr/services_group/our-projects/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "website",
+  "og:title": "Our projects – Ferestre Partner",
+  "og:url": "https://ferestrepartner.ro/fr/services_group/our-projects/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png",
+  "og:description": "Fenêtres à double vitrage | PVC | Aluminium | Volets"
+ },
+ "h1": "Our projects",
+ "word_count": 90,
+ "blocks": [
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image3-copyright.jpg",
+   "alt": "post image3 copyright",
+   "width": "890",
+   "height": "664"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Big family houses"
+  },
+  {
+   "type": "paragraph",
+   "text": "Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image1-copyright.jpg",
+   "alt": "post image1 copyright",
+   "width": "890",
+   "height": "664"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Townhouses & condos"
+  },
+  {
+   "type": "paragraph",
+   "text": "Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image4-copyright.jpg",
+   "alt": "post image4 copyright",
+   "width": "890",
+   "height": "664"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Beach houses"
+  },
+  {
+   "type": "paragraph",
+   "text": "Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image4-copyright.jpg",
+   "alt": "portfolio image4 copyright",
+   "width": "890",
+   "height": "664"
+  },
+  {
+   "type": "heading",
+   "level": 4,
+   "text": "Countryside houses"
+  },
+  {
+   "type": "paragraph",
+   "text": "Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image4-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image1-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image3-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/post-image4-copyright.jpg"
+ ],
+ "videos": []
+}

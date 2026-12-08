@@ -1,0 +1,157 @@
+{
+ "url": "https://ferestrepartner.ro/contact/",
+ "lang": "ro",
+ "ro_equivalent": "https://ferestrepartner.ro/contact/",
+ "wp_type": "pages",
+ "wp_id": 1453,
+ "wp_parent": 0,
+ "title": "Contact – Ferestre Partner",
+ "meta_description": "Contactează-neferestre partnerOre de funcționare Luni — Vineri 08:00 – 16:00 Adresăstr. Livezeni, nr.4/A2, Targu-Mures, Romania Date de contact office@f…",
+ "canonical": "https://ferestrepartner.ro/contact/",
+ "og": {
+  "og:locale": "ro_RO",
+  "og:type": "article",
+  "og:title": "Contact",
+  "og:description": "Contactează-neferestre partnerOre de funcționare\nLuni — Vineri 08:00 – 16:00\n\t\t\t\t\tAdresăstr. Livezeni, nr.4/A2, Targu-Mures, Romania\n                                    Date de contact   ",
+  "og:url": "https://ferestrepartner.ro/contact/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Contact",
+ "word_count": 105,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Contactează-ne"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "ferestre partner"
+  },
+  {
+   "type": "paragraph",
+   "text": "Ore de funcționare Luni — Vineri 08:00 – 16:00"
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    "Adresă",
+    "str. Livezeni, nr.4/A2, Targu-Mures, Romania",
+    "Date de contact",
+    "office@ferestrepartner.ro",
+    "0744 201 848"
+   ],
+   "note": "line-broken text"
+  },
+  {
+   "type": "paragraph",
+   "text": "FERESTRE PARTNER"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Hai să discutăm despre proiectul tău."
+  },
+  {
+   "type": "paragraph",
+   "text": "Pentru întrebări, consultanță sau programarea unei vizite în showroom, trimite-ne un mesaj."
+  },
+  {
+   "type": "paragraph",
+   "text": "+40 744 201 848"
+  },
+  {
+   "type": "paragraph",
+   "text": "office@ferestrepartner.ro"
+  },
+  {
+   "type": "paragraph",
+   "text": "Str. Livezeni nr. 4/A2, Târgu Mureș"
+  },
+  {
+   "type": "paragraph",
+   "text": "Luni – Vineri · 08:00 – 16:00"
+  },
+  {
+   "type": "paragraph",
+   "text": "22+"
+  },
+  {
+   "type": "paragraph",
+   "text": "ani de experiență în soluții pentru confort, siguranță și design."
+  },
+  {
+   "type": "paragraph",
+   "text": "Contact direct"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Trimite-ne un mesaj"
+  },
+  {
+   "type": "paragraph",
+   "text": "Completează formularul, iar noi revenim către tine cât mai curând."
+  },
+  {
+   "type": "form",
+   "note": "original form (replaced by new quote system)",
+   "fields": [
+    "action",
+    "form_type",
+    "source_page",
+    "website",
+    "name",
+    "phone",
+    "email",
+    "subject",
+    "message",
+    "privacy"
+   ],
+   "labels": [
+    "Nume și prenume",
+    "*",
+    "Telefon",
+    "E-mail",
+    "*",
+    "Subiect",
+    "Informații produse",
+    "Programare showroom",
+    "Măsurători / montaj",
+    "Service / suport",
+    "Colaborare",
+    "Alt subiect",
+    "Mesaj",
+    "*",
+    "Sunt de acord cu prelucrarea datelor pentru a primi răspuns la mesaj, conform",
+    "Politicii de confidențialitate",
+    ".",
+    "Trimite mesajul",
+    "→"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "✓"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Mesaj trimis cu succes."
+  },
+  {
+   "type": "paragraph",
+   "text": "Mulțumim! Echipa Ferestre Partner va reveni către tine cât mai curând."
+  },
+  {
+   "type": "embed",
+   "src": "https://maps.google.com/maps?q=Targu%20Mures%20Strada%20Livezeni%204A%20Ferestre%20Partner&t=m&z=16&output=embed&iwloc=near"
+  }
+ ],
+ "images": [],
+ "videos": [
+  "https://maps.google.com/maps?q=Targu%20Mures%20Strada%20Livezeni%204A%20Ferestre%20Partner&t=m&z=16&output=embed&iwloc=near"
+ ]
+}

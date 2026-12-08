@@ -1,0 +1,52 @@
+{
+ "url": "https://ferestrepartner.ro/request-a-quote/",
+ "lang": "ro",
+ "ro_equivalent": "https://ferestrepartner.ro/request-a-quote/",
+ "wp_type": "pages",
+ "wp_id": 29527,
+ "wp_parent": 0,
+ "title": "Solicită o ofertă – Ferestre Partner",
+ "meta_description": "Contactați-neHai să discutăm despre planurile taleSolicită o ofertă în formularul alăturat sau găsești datele noastre de contact mai jos AdresăStrada Li…",
+ "canonical": "https://ferestrepartner.ro/request-a-quote/",
+ "og": {
+  "og:locale": "ro_RO",
+  "og:type": "article",
+  "og:title": "Solicită o ofertă",
+  "og:description": "Contactați-neHai să discutăm despre planurile taleSolicită o ofertă în formularul alăturat sau găsești datele noastre de contact mai jos\n\t\t\t\t\tAdresăStrada Livezeni 4A, Târgu Mureș\n                               ",
+  "og:url": "https://ferestrepartner.ro/request-a-quote/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Solicită o ofertă",
+ "word_count": 34,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Contactați-ne"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Hai să discutăm despre planurile tale"
+  },
+  {
+   "type": "paragraph",
+   "text": "Solicită o ofertă în formularul alăturat sau găsești datele noastre de contact mai jos"
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    "Adresă",
+    "Strada Livezeni 4A, Târgu Mureș",
+    "Telefon",
+    "+40 744 201 848",
+    "E-mail",
+    "office@ferestrepartner.ro"
+   ],
+   "note": "line-broken text"
+  }
+ ],
+ "images": [],
+ "videos": []
+}

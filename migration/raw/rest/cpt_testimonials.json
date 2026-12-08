@@ -1,0 +1,837 @@
+[
+ {
+  "id": 32666,
+  "date": "2023-04-05T11:56:10",
+  "date_gmt": "2023-04-05T11:56:10",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_testimonials&#038;p=32666"
+  },
+  "modified": "2023-09-12T11:20:10",
+  "modified_gmt": "2023-09-12T11:20:10",
+  "slug": "carl-walker",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/carl-walker/",
+  "title": {
+   "rendered": "Christine Walker"
+  },
+  "content": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt.</p>\n<p>Labore et dolore magna aliqua ut enim ad minim. Adipiscing elit, sed do euismod tempor incidunt ut labore.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt. Labore et&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33996,
+  "template": "",
+  "cpt_testimonials_group": [
+   253
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/32666",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33996"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32666"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=32666"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32665,
+  "date": "2023-04-05T11:55:37",
+  "date_gmt": "2023-04-05T11:55:37",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_testimonials&#038;p=32665"
+  },
+  "modified": "2023-09-14T12:31:38",
+  "modified_gmt": "2023-09-14T12:31:38",
+  "slug": "john-stevens",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/john-stevens/",
+  "title": {
+   "rendered": "Jane Stevens"
+  },
+  "content": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt.</p>\n<p>Labore et dolore magna aliqua ut enim ad minim. Adipiscing elit, sed do euismod tempor incidunt ut labore.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt. Labore et&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33997,
+  "template": "",
+  "cpt_testimonials_group": [
+   253
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/32665",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33997"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32665"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=32665"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32658,
+  "date": "2023-04-05T11:55:02",
+  "date_gmt": "2023-04-05T11:55:02",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_testimonials&#038;p=32658"
+  },
+  "modified": "2023-09-12T11:22:58",
+  "modified_gmt": "2023-09-12T11:22:58",
+  "slug": "michael-jameson",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/michael-jameson/",
+  "title": {
+   "rendered": "Michael Jameson"
+  },
+  "content": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt.</p>\n<p>Labore et dolore magna aliqua ut enim ad minim. Adipiscing elit, sed do euismod tempor incidunt ut labore.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor incididunt. Labore et&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33999,
+  "template": "",
+  "cpt_testimonials_group": [
+   253
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/32658",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33999"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32658"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=32658"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 29456,
+  "date": "2023-02-08T16:56:10",
+  "date_gmt": "2023-02-08T16:56:10",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=29456"
+  },
+  "modified": "2023-09-11T12:47:06",
+  "modified_gmt": "2023-09-11T12:47:06",
+  "slug": "anna-frey",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/anna-frey/",
+  "title": {
+   "rendered": "Andrew Liberstein"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor beatae vitae incididunt.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor beatae vitae incididunt.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33968,
+  "template": "",
+  "cpt_testimonials_group": [
+   180
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/29456",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33968"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=29456"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=29456"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 29454,
+  "date": "2023-02-08T16:51:06",
+  "date_gmt": "2023-02-08T16:51:06",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=29454"
+  },
+  "modified": "2023-09-11T12:50:45",
+  "modified_gmt": "2023-09-11T12:50:45",
+  "slug": "suzy-smith",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/suzy-smith/",
+  "title": {
+   "rendered": "Sam Smith"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor beatae vitae incididunt.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed. Beatae vitae dicta. Adipiscing elit, sed do eiusmod tempor beatae vitae incididunt.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33970,
+  "template": "",
+  "cpt_testimonials_group": [
+   180
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/29454",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33970"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=29454"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=29454"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 517,
+  "date": "2022-11-22T13:39:41",
+  "date_gmt": "2022-11-22T13:39:41",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=517"
+  },
+  "modified": "2023-09-11T12:53:05",
+  "modified_gmt": "2023-09-11T12:53:05",
+  "slug": "natalie-jones",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/natalie-jones/",
+  "title": {
+   "rendered": "Natalie Jones"
+  },
+  "content": {
+   "rendered": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt et dolore magna aliqua. Ut enim ad minima veniam, quis nostrum exerci ullam corporis labori amor volum commodi.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt et dolore magna aliqua. Ut enim ad minima veniam, quis nostrum exerci ullam corporis labori amor volum&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33971,
+  "template": "",
+  "cpt_testimonials_group": [
+   179,
+   180
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/517",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33971"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=517"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=517"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 26557,
+  "date": "2022-11-16T12:02:31",
+  "date_gmt": "2022-11-16T12:02:31",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=26557"
+  },
+  "modified": "2023-09-14T12:30:35",
+  "modified_gmt": "2023-09-14T12:30:35",
+  "slug": "alex-morris",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/alex-morris/",
+  "title": {
+   "rendered": "Ray Brown"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Temporibus autem quibusdam et aut officiis debitis aut rerum saepe eveniet ut et voluptates lorem sint. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ea.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Temporibus autem quibusdam et aut officiis debitis aut rerum saepe eveniet ut et voluptates lorem sint. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ea.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33970,
+  "template": "",
+  "cpt_testimonials_group": [
+   179
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/26557",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33970"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=26557"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=26557"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 26565,
+  "date": "2022-11-15T12:09:32",
+  "date_gmt": "2022-11-15T12:09:32",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=26565"
+  },
+  "modified": "2023-09-14T12:30:14",
+  "modified_gmt": "2023-09-14T12:30:14",
+  "slug": "milana-walker",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/milana-walker/",
+  "title": {
+   "rendered": "Milana Walker"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. At vero eos et accusamus et iusto odio dis ducimus qui blanditiis praesen voluptatum lorem ipsum.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. At vero eos et accusamus et iusto odio dis ducimus qui blanditiis praesen voluptatum&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33996,
+  "template": "",
+  "cpt_testimonials_group": [
+   179
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/26565",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33996"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=26565"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=26565"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 520,
+  "date": "2020-04-23T13:44:57",
+  "date_gmt": "2020-04-23T13:44:57",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=520"
+  },
+  "modified": "2023-09-12T14:15:59",
+  "modified_gmt": "2023-09-12T14:15:59",
+  "slug": "andrew-morris",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/andrew-morris/",
+  "title": {
+   "rendered": "Andrew Morris"
+  },
+  "content": {
+   "rendered": "<p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint. Nostrum exercitationem ullam corporis labori.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint. Nostrum exercitationem ullam corporis labori.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33968,
+  "template": "",
+  "cpt_testimonials_group": [
+   179
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/520",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33968"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=520"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=520"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 515,
+  "date": "2020-04-23T13:33:31",
+  "date_gmt": "2020-04-23T13:33:31",
+  "guid": {
+   "rendered": "https://hygia.axiomthemes.com/?post_type=cpt_testimonials&#038;p=515"
+  },
+  "modified": "2023-09-12T14:14:51",
+  "modified_gmt": "2023-09-12T14:14:51",
+  "slug": "brian-woods",
+  "status": "publish",
+  "type": "cpt_testimonials",
+  "link": "https://ferestrepartner.ro/testimonials/brian-woods/",
+  "title": {
+   "rendered": "Anna Woods"
+  },
+  "content": {
+   "rendered": "<p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores similique sunt in culpa qui officia deserunt. Cillum dolore eu fugiat nulla pariatur.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores similique sunt in culpa qui officia deserunt. Cillum dolore eu fugiat&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "template": "",
+  "cpt_testimonials_group": [
+   179
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials/515",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_testimonials"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=515"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_testimonials_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group?post=515"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "url": "https://ferestrepartner.ro/fr/produse-si-servicii/montaj/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/produse-si-servicii/montaj/",
+ "wp_type": "pages",
+ "wp_id": 35126,
+ "wp_parent": 34875,
+ "title": "Pose – Ferestre Partner",
+ "meta_description": "Montajul tâmplăriei O fereastra de calitate poate fi pusa in valoare doar printr-un montaj corect al acesteia, altfel vor aparea disfunctionalitati majo…",
+ "canonical": "https://ferestrepartner.ro/fr/produse-si-servicii/montaj/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "article",
+  "og:title": "Pose",
+  "og:description": "Montajul tâmplăriei\t\t\t\t\n\t\t O fereastra de calitate poate fi pusa in valoare doar printr-un montaj corect al acesteia, altfel vor aparea disfunctionalitati majore ale ferestrei si ii vor diminua drastic durata de viata.Montajul se realizeaza cu echipe specializate si se executa in conformitate cu cataloagele tehnice. Materialele de montaj sunt de cea mai buna calitate, iar",
+  "og:url": "https://ferestrepartner.ro/fr/produse-si-servicii/montaj/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Pose",
+ "word_count": 67,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Montajul tâmplăriei"
+  },
+  {
+   "type": "paragraph",
+   "text": "O fereastra de calitate poate fi pusa in valoare doar printr-un montaj corect al acesteia, altfel vor aparea disfunctionalitati majore ale ferestrei si ii vor diminua drastic durata de viata."
+  },
+  {
+   "type": "paragraph",
+   "text": "Montajul se realizeaza cu echipe specializate si se executa in conformitate cu cataloagele tehnice. Materialele de montaj sunt de cea mai buna calitate, iar solutiile constructive sunt cele mai adecvate, conferind lucrarii etansare si functionalitate."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/WhatsApp-Image-2024-09-23-at-13.14.19-1.jpeg",
+   "alt": "WhatsApp Image 2024 09 23 at 13.14.19",
+   "width": "700",
+   "height": "294"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/WhatsApp-Image-2024-09-23-at-13.14.19-1.jpeg"
+ ],
+ "videos": []
+}

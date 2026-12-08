@@ -1,0 +1,51 @@
+{
+ "url": "https://ferestrepartner.ro/fr/author/admin/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/author/admin/",
+ "wp_type": null,
+ "wp_id": null,
+ "wp_parent": null,
+ "title": "admin – Ferestre Partner",
+ "meta_description": "Fenêtres à double vitrage | PVC | Aluminium | Volets",
+ "canonical": "https://ferestrepartner.ro/fr/author/admin/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "website",
+  "og:title": "admin – Ferestre Partner",
+  "og:description": "Fenêtres à double vitrage | PVC | Aluminium | Volets",
+  "og:url": "https://ferestrepartner.ro/fr/author/admin/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Author page: admin",
+ "word_count": 29,
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "No results"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "We're sorry, but your query did not match"
+  },
+  {
+   "type": "paragraph",
+   "text": "Can't find what you need? Take a moment and do a search below or start from our homepage ."
+  },
+  {
+   "type": "form",
+   "note": "original form (replaced by new quote system)",
+   "fields": [
+    "post_types",
+    "s"
+   ],
+   "labels": [
+    "Search"
+   ]
+  }
+ ],
+ "images": [],
+ "videos": []
+}

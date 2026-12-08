@@ -1,0 +1,47 @@
+[
+ {
+  "id": 259,
+  "count": 0,
+  "description": "",
+  "link": "https://ferestrepartner.ro/layouts_group/aaa/",
+  "name": "aaa",
+  "slug": "aaa",
+  "taxonomy": "cpt_layouts_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_layouts_group/259",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_layouts_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_layouts_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_layouts?cpt_layouts_group=259"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": 178,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/team_group/repairs/",
+  "name": "Repairs",
+  "slug": "repairs",
+  "taxonomy": "cpt_team_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_team_group/178",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_team_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_team_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_team?cpt_team_group=178"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

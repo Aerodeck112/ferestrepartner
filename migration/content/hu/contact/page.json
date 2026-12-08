@@ -1,0 +1,157 @@
+{
+ "url": "https://ferestrepartner.ro/hu/contact/",
+ "lang": "hu",
+ "ro_equivalent": "https://ferestrepartner.ro/contact/",
+ "wp_type": "pages",
+ "wp_id": 1453,
+ "wp_parent": 0,
+ "title": "Kapcsolat – Ferestre Partner",
+ "meta_description": "Contactează-neferestre partnerOre de funcționare Luni — Vineri 08:00 – 16:00 Adresăstr. Livezeni, nr.4/A2, Targu-Mures, Romania Date de contact office@f…",
+ "canonical": "https://ferestrepartner.ro/hu/contact/",
+ "og": {
+  "og:locale": "hu_HU",
+  "og:type": "article",
+  "og:title": "Kapcsolat",
+  "og:description": "Contactează-neferestre partnerOre de funcționare\nLuni — Vineri 08:00 – 16:00\n\t\t\t\t\tAdresăstr. Livezeni, nr.4/A2, Targu-Mures, Romania\n                                    Date de contact   ",
+  "og:url": "https://ferestrepartner.ro/hu/contact/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Kapcsolat",
+ "word_count": 81,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Lépjen kapcsolatba velünk"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "ferestre partner"
+  },
+  {
+   "type": "paragraph",
+   "text": "Nyitvatartás Hétfő–péntek: 08:00–16:00"
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    "Cím",
+    "str. Livezeni, nr.4/A2, Targu-Mures, Romania",
+    "Elérhetőségek",
+    "office@ferestrepartner.ro",
+    "0744 201 848"
+   ],
+   "note": "line-broken text"
+  },
+  {
+   "type": "paragraph",
+   "text": "FERESTRE PARTNER"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Beszéljünk a projektjéről."
+  },
+  {
+   "type": "paragraph",
+   "text": "Kérdések, tanácsadás vagy bemutatótermi látogatás egyeztetése esetén küldjön nekünk üzenetet."
+  },
+  {
+   "type": "paragraph",
+   "text": "+40 744 201 848"
+  },
+  {
+   "type": "paragraph",
+   "text": "office@ferestrepartner.ro"
+  },
+  {
+   "type": "paragraph",
+   "text": "Livezeni utca 4/A2, Marosvásárhely"
+  },
+  {
+   "type": "paragraph",
+   "text": "Hétfő–péntek · 08:00–16:00"
+  },
+  {
+   "type": "paragraph",
+   "text": "22+"
+  },
+  {
+   "type": "paragraph",
+   "text": "év tapasztalat a kényelem, biztonság és formatervezés terén."
+  },
+  {
+   "type": "paragraph",
+   "text": "Közvetlen kapcsolat"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Küldjön üzenetet"
+  },
+  {
+   "type": "paragraph",
+   "text": "Töltse ki az űrlapot, és mielőbb felvesszük Önnel a kapcsolatot."
+  },
+  {
+   "type": "form",
+   "note": "original form (replaced by new quote system)",
+   "fields": [
+    "action",
+    "form_type",
+    "source_page",
+    "website",
+    "name",
+    "phone",
+    "email",
+    "subject",
+    "message",
+    "privacy"
+   ],
+   "labels": [
+    "Teljes név",
+    "*",
+    "Telefon",
+    "E-mail",
+    "*",
+    "Tárgy",
+    "Informații produse",
+    "Programare showroom",
+    "Măsurători / montaj",
+    "Service / suport",
+    "Colaborare",
+    "Alt subiect",
+    "Üzenet",
+    "*",
+    "Sunt de acord cu prelucrarea datelor pentru a primi răspuns la mesaj, conform",
+    "Politicii de confidențialitate",
+    ".",
+    "Üzenet küldése",
+    "→"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "✓"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Az üzenet sikeresen elküldve."
+  },
+  {
+   "type": "paragraph",
+   "text": "Köszönjük! A Ferestre Partner csapata hamarosan válaszol."
+  },
+  {
+   "type": "embed",
+   "src": "https://maps.google.com/maps?q=Targu%20Mures%20Strada%20Livezeni%204A%20Ferestre%20Partner&t=m&z=16&output=embed&iwloc=near"
+  }
+ ],
+ "images": [],
+ "videos": [
+  "https://maps.google.com/maps?q=Targu%20Mures%20Strada%20Livezeni%204A%20Ferestre%20Partner&t=m&z=16&output=embed&iwloc=near"
+ ]
+}

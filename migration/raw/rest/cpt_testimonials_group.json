@@ -1,0 +1,137 @@
+[
+ {
+  "id": 179,
+  "count": 5,
+  "description": "",
+  "link": "https://ferestrepartner.ro/testimonials_group/clients/",
+  "name": "Clients",
+  "slug": "clients",
+  "taxonomy": "cpt_testimonials_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group/179",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_testimonials_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials?cpt_testimonials_group=179"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 180,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/testimonials_group/experts/",
+  "name": "Experts",
+  "slug": "experts",
+  "taxonomy": "cpt_testimonials_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group/180",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_testimonials_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials?cpt_testimonials_group=180"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 253,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/testimonials_group/feedback/",
+  "name": "Feedback",
+  "slug": "feedback",
+  "taxonomy": "cpt_testimonials_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group/253",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_testimonials_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_testimonials?cpt_testimonials_group=253"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

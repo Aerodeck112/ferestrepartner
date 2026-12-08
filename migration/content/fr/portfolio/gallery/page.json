@@ -1,0 +1,112 @@
+{
+ "url": "https://ferestrepartner.ro/fr/portfolio/gallery/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/portfolio/gallery/",
+ "wp_type": "cpt_portfolio",
+ "wp_id": 2695,
+ "wp_parent": null,
+ "title": "Gallery – Ferestre Partner",
+ "meta_description": "Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirm…",
+ "canonical": "https://ferestrepartner.ro/fr/portfolio/gallery/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "article",
+  "og:title": "Gallery",
+  "og:description": "Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,  quia. Dicta sunt explicabo",
+  "og:url": "https://ferestrepartner.ro/fr/portfolio/gallery/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Gallery",
+ "word_count": 88,
+ "blocks": [
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright.jpg",
+   "alt": "",
+   "role": "background"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright.jpg",
+   "alt": "",
+   "role": "background"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image19-copyright.jpg",
+   "alt": "",
+   "role": "background"
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image18-copyright.jpg",
+   "alt": "",
+   "role": "background"
+  },
+  {
+   "type": "paragraph",
+   "text": "Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam dolore magna aliquyam erat."
+  },
+  {
+   "type": "paragraph",
+   "text": "Client"
+  },
+  {
+   "type": "paragraph",
+   "text": "Magazine"
+  },
+  {
+   "type": "paragraph",
+   "text": "Date"
+  },
+  {
+   "type": "paragraph",
+   "text": "February, 2023"
+  },
+  {
+   "type": "paragraph",
+   "text": "Author"
+  },
+  {
+   "type": "paragraph",
+   "text": "Jason Lee"
+  },
+  {
+   "type": "paragraph",
+   "text": "Share"
+  },
+  {
+   "type": "paragraph",
+   "text": "Twitter-x"
+  },
+  {
+   "type": "paragraph",
+   "text": "Facebook"
+  },
+  {
+   "type": "paragraph",
+   "text": "Share-email"
+  },
+  {
+   "type": "paragraph",
+   "text": "Copy URL to clipboard"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Navigare în articole"
+  },
+  {
+   "type": "paragraph",
+   "text": "Next Project"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image18-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image19-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright.jpg",
+  "https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright.jpg"
+ ],
+ "videos": []
+}

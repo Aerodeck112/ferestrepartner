@@ -1,0 +1,315 @@
+[
+ {
+  "label": "Home",
+  "href": "https://ferestrepartner.ro/en/",
+  "children": []
+ },
+ {
+  "label": "Products & Services",
+  "href": "https://ferestrepartner.ro/en/produse-si-servicii/",
+  "children": [
+   {
+    "label": "PVC windows & doors",
+    "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/",
+    "children": [
+     {
+      "label": "Windows",
+      "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/",
+      "children": [
+       {
+        "label": "Salamander greenEvolution76",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82 ALU",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 92",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+        "children": []
+       },
+       {
+        "label": "Salamander Greta",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greta/",
+        "children": []
+       },
+       {
+        "label": "Colours",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/culori/",
+        "children": []
+       },
+       {
+        "label": "Window hardware",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/feronerie-ferestre/",
+        "children": []
+       },
+       {
+        "label": "Glass",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/sticla/",
+        "children": []
+       },
+       {
+        "label": "Custom shapes",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/forme-neregulate/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Entrance doors",
+      "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-rezidentiale/",
+      "children": []
+     },
+     {
+      "label": "Sliding doors",
+      "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/",
+      "children": [
+       {
+        "label": "Tilt-and-slide doors",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/",
+        "children": []
+       },
+       {
+        "label": "Parallel sliding doors",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/",
+        "children": []
+       },
+       {
+        "label": "Lift-and-slide doors (HST)",
+        "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Aluminium windows & doors",
+    "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/",
+    "children": [
+     {
+      "label": "Aluminium pivot doors",
+      "href": "https://ferestrepartner.ro/en/usi-pivotante-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Aluminium windows",
+      "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/",
+      "children": [
+       {
+        "label": "Vertical sliding windows",
+        "href": "https://ferestrepartner.ro/en/ferestre-tip-ghilotina/",
+        "children": []
+       },
+       {
+        "label": "Aluprof systems",
+        "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+        "children": [
+         {
+          "label": "Aluprof MB79 si",
+          "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/",
+          "children": []
+         },
+         {
+          "label": "Aluprof MB86N si",
+          "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/",
+          "children": []
+         }
+        ]
+       },
+       {
+        "label": "Reynaers systems",
+        "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/",
+        "children": [
+         {
+          "label": "Reynaers CS77",
+          "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/",
+          "children": []
+         },
+         {
+          "label": "Reynaers SlimLine 38",
+          "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/",
+          "children": []
+         },
+         {
+          "label": "Reynaers MasterLine 8",
+          "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Flush aluminium doors",
+      "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-coplanare-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Aluminium sliding doors",
+      "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-culisante-din-aluminiu/",
+      "children": [
+       {
+        "label": "Aluprof MB77HS",
+        "href": "https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/aluprof-mb77hs/",
+        "children": []
+       },
+       {
+        "label": "Reynaers MasterPatio",
+        "href": "https://ferestrepartner.ro/en/usi-culisante-de-aluminiu/reynaers-masterpatio/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Folding doors",
+      "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/usi-armonice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Shading systems",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/",
+    "children": [
+     {
+      "label": "Bioclimatic pergolas",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+      "children": []
+     },
+     {
+      "label": "Roller shutters",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/rulouri/",
+      "children": []
+     },
+     {
+      "label": "Aluminium shutters",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "External venetian blinds",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/raffstore/",
+      "children": []
+     },
+     {
+      "label": "Interior blinds",
+      "href": "https://ferestrepartner.ro/en/jaluzele-interioare/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Accessories",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/",
+    "children": [
+     {
+      "label": "Interior window sills",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/glafuri-interioare/",
+      "children": []
+     },
+     {
+      "label": "Ventilation grilles",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/grile-ventilatie/",
+      "children": []
+     },
+     {
+      "label": "Exterior window sills",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/pervaze-exterior/",
+      "children": []
+     },
+     {
+      "label": "Insect screens",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Automation & fire protection",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/",
+    "children": [
+     {
+      "label": "Fire-rated metal doors",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/",
+      "children": []
+     },
+     {
+      "label": "Ventilation and smoke extraction automation",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+      "children": []
+     },
+     {
+      "label": "Electric hatches",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Toughened glass partitions",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+    "children": [
+     {
+      "label": "Glass balustrades",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/",
+      "children": []
+     },
+     {
+      "label": "Shower enclosures",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+      "children": []
+     },
+     {
+      "label": "Glass partition walls",
+      "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Consulting and design",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/consultanta-si-proiectare/",
+    "children": []
+   },
+   {
+    "label": "Installation",
+    "href": "https://ferestrepartner.ro/en/produse-si-servicii/montaj/",
+    "children": []
+   }
+  ]
+ },
+ {
+  "label": "Portfolio",
+  "href": "https://ferestrepartner.ro/en/portfolio-grid/",
+  "children": []
+ },
+ {
+  "label": "About us",
+  "href": "https://ferestrepartner.ro/en/about-us/",
+  "children": []
+ },
+ {
+  "label": "Contact",
+  "href": "https://ferestrepartner.ro/en/contact/",
+  "children": []
+ },
+ {
+  "label": "Call now!",
+  "href": "tel:+40744201848",
+  "children": []
+ },
+ {
+  "label": "🇬🇧",
+  "href": "#vitim-languages",
+  "children": []
+ }
+]

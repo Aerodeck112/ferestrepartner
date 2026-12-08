@@ -1,0 +1,3303 @@
+[
+ {
+  "id": 2761,
+  "date": "2023-03-18T10:31:31",
+  "date_gmt": "2023-03-18T10:31:31",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2761"
+  },
+  "modified": "2023-09-19T17:09:06",
+  "modified_gmt": "2023-09-19T17:09:06",
+  "slug": "townhouse-apartment",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/townhouse-apartment/",
+  "title": {
+   "rendered": "Townhouse apartment"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   229
+  ],
+  "class_list": [
+   "post-2761",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-apartments"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2761",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2761"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2761"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2761"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2759,
+  "date": "2023-03-18T10:29:53",
+  "date_gmt": "2023-03-18T10:29:53",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2759"
+  },
+  "modified": "2023-09-14T09:27:48",
+  "modified_gmt": "2023-09-14T09:27:48",
+  "slug": "2-story-house",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/2-story-house/",
+  "title": {
+   "rendered": "2-story house"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34050\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34050\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   229
+  ],
+  "class_list": [
+   "post-2759",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-apartments"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2759",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2759"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2759"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2759"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2757,
+  "date": "2023-03-18T10:16:57",
+  "date_gmt": "2023-03-18T10:16:57",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2757"
+  },
+  "modified": "2023-09-19T17:09:11",
+  "modified_gmt": "2023-09-19T17:09:11",
+  "slug": "studio-apartment",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/studio-apartment/",
+  "title": {
+   "rendered": "Studio apartment"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   229
+  ],
+  "class_list": [
+   "post-2757",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-apartments"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2757",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2757"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2757"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2757"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2756,
+  "date": "2023-03-18T10:10:04",
+  "date_gmt": "2023-03-18T10:10:04",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2756"
+  },
+  "modified": "2023-09-14T09:29:35",
+  "modified_gmt": "2023-09-14T09:29:35",
+  "slug": "garden-view-apartment-complex",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/garden-view-apartment-complex/",
+  "title": {
+   "rendered": "Garden-view apartment complex"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-4 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33980,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   230
+  ],
+  "class_list": [
+   "post-2756",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2756",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2756"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33980"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2756"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2756"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2739,
+  "date": "2023-03-18T08:43:17",
+  "date_gmt": "2023-03-18T08:43:17",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2739"
+  },
+  "modified": "2023-09-15T09:36:45",
+  "modified_gmt": "2023-09-15T09:36:45",
+  "slug": "italian-villa",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/italian-villa/",
+  "title": {
+   "rendered": "Italian villa"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Excepteur sint occaecat</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-5 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">ipsam voluptatem</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33981,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   230
+  ],
+  "class_list": [
+   "post-2739",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2739",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2739"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33981"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2739"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2739"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2737,
+  "date": "2023-03-18T08:42:10",
+  "date_gmt": "2023-03-18T08:42:10",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2737"
+  },
+  "modified": "2024-05-13T08:48:17",
+  "modified_gmt": "2024-05-13T08:48:17",
+  "slug": "suburban-complex",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/suburban-complex/",
+  "title": {
+   "rendered": "Suburban complex"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Excepteur sint occaecat</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-6 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33984,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   230
+  ],
+  "class_list": [
+   "post-2737",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2737",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2737"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33984"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2737"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2737"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2735,
+  "date": "2023-03-18T08:39:14",
+  "date_gmt": "2023-03-18T08:39:14",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2735"
+  },
+  "modified": "2023-09-15T09:38:09",
+  "modified_gmt": "2023-09-15T09:38:09",
+  "slug": "family-house",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/family-house/",
+  "title": {
+   "rendered": "Family house"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proiden</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-7 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">cupidatat non proiden</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proiden Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33983,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   230
+  ],
+  "class_list": [
+   "post-2735",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2735",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2735"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33983"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2735"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2735"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2724,
+  "date": "2023-03-15T14:15:07",
+  "date_gmt": "2023-03-15T14:15:07",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2724"
+  },
+  "modified": "2023-09-15T09:41:04",
+  "modified_gmt": "2023-09-15T09:41:04",
+  "slug": "modern-country-house",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/modern-country-house/",
+  "title": {
+   "rendered": "Modern country house"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Excepteur sint occaecat</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-8 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Excepteur sint occaecat Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33985,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   230
+  ],
+  "class_list": [
+   "post-2724",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2724",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2724"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33985"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2724"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2724"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2669,
+  "date": "2023-03-15T09:10:37",
+  "date_gmt": "2023-03-15T09:10:37",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2669"
+  },
+  "modified": "2023-09-18T10:14:03",
+  "modified_gmt": "2023-09-18T10:14:03",
+  "slug": "rooms-repainting",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/rooms-repainting/",
+  "title": {
+   "rendered": "Rooms repainting"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Excepteur sint occaecat</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-9 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">cupidatat non proiden</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Excepteur sint occaecat Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   231
+  ],
+  "class_list": [
+   "post-2669",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-remodeling"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2669",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2669"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2669"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2669"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2622,
+  "date": "2023-03-15T09:08:08",
+  "date_gmt": "2023-03-15T09:08:08",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2622"
+  },
+  "modified": "2023-09-18T10:15:01",
+  "modified_gmt": "2023-09-18T10:15:01",
+  "slug": "kitchen-remodeling",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/kitchen-remodeling/",
+  "title": {
+   "rendered": "Kitchen remodeling"
+  },
+  "content": {
+   "rendered": "\n<h4 class=\"wp-block-heading\">Excepteur sint occaecat</h4>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped small_gap wp-block-gallery-10 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo ipsam voluptatem quia voluptas aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   231
+  ],
+  "class_list": [
+   "post-2622",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-remodeling"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2622",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2622"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2622"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2622"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2658,
+  "date": "2023-03-15T09:07:35",
+  "date_gmt": "2023-03-15T09:07:35",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2658"
+  },
+  "modified": "2023-09-18T10:16:17",
+  "modified_gmt": "2023-09-18T10:16:17",
+  "slug": "room-additions",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/room-additions/",
+  "title": {
+   "rendered": "Room additions"
+  },
+  "content": {
+   "rendered": "\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n\n\n\n<div style=\"height:5px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34050\"/></figure>\n\n\n\n<div style=\"height:5px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image19-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34049\"/></figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo ipsam voluptatem quia voluptas aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   231
+  ],
+  "class_list": [
+   "post-2658",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-remodeling"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2658",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2658"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2658"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2658"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2610,
+  "date": "2023-03-14T14:13:22",
+  "date_gmt": "2023-03-14T14:13:22",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_portfolio&#038;p=2610"
+  },
+  "modified": "2023-09-18T10:39:58",
+  "modified_gmt": "2023-09-18T10:39:58",
+  "slug": "faucets-installation",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/faucets-installation/",
+  "title": {
+   "rendered": "Faucets installation"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam dolore magna aliquyam erat. </p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt labore dolore magna erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et rebum. Stet clita bergren, no sea takimata sanctus.</p>\n\n\n\n<figure class=\"wp-block-gallery aligncenter has-nested-images columns-default is-cropped wp-block-gallery-11 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34050\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34050\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34049\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image19-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34049\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam dolore magna aliquyam erat. </p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt labore dolore magna erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et rebum. Stet clita bergren, no sea takimata sanctus.<br>est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam</p>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1284079174\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/314165193?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<h3 class=\"wp-block-heading\">Excepteur sint occaecat</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. Quia voluptas ullamco. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   231
+  ],
+  "class_list": [
+   "post-2610",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-remodeling"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2610",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2610"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2610"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2610"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3220,
+  "date": "2023-03-13T11:47:51",
+  "date_gmt": "2023-03-13T11:47:51",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3220"
+  },
+  "modified": "2023-10-17T10:52:45",
+  "modified_gmt": "2023-10-17T10:52:45",
+  "slug": "residential-plumbing",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/residential-plumbing/",
+  "title": {
+   "rendered": "Residential plumbing"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-12 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3220",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3220",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3220"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3220"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3220"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3219,
+  "date": "2023-03-13T11:46:33",
+  "date_gmt": "2023-03-13T11:46:33",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3219"
+  },
+  "modified": "2023-09-18T18:21:10",
+  "modified_gmt": "2023-09-18T18:21:10",
+  "slug": "lighting-repair",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/lighting-repair/",
+  "title": {
+   "rendered": "Lighting repair"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-13 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3219",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3219",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3219"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3219"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3219"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3218,
+  "date": "2023-03-13T11:44:45",
+  "date_gmt": "2023-03-13T11:44:45",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3218"
+  },
+  "modified": "2023-10-17T10:52:53",
+  "modified_gmt": "2023-10-17T10:52:53",
+  "slug": "home-renovation",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/home-renovation/",
+  "title": {
+   "rendered": "Home renovation"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-14 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3218",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3218",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3218"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3218"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3218"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3217,
+  "date": "2023-03-13T11:43:17",
+  "date_gmt": "2023-03-13T11:43:17",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3217"
+  },
+  "modified": "2023-09-18T18:21:36",
+  "modified_gmt": "2023-09-18T18:21:36",
+  "slug": "indoor-painting",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/indoor-painting/",
+  "title": {
+   "rendered": "Indoor painting"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-15 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3217",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3217",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3217"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3217"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3217"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3215,
+  "date": "2023-03-13T11:08:22",
+  "date_gmt": "2023-03-13T11:08:22",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3215"
+  },
+  "modified": "2023-09-18T18:22:26",
+  "modified_gmt": "2023-09-18T18:22:26",
+  "slug": "house-construction",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/house-construction/",
+  "title": {
+   "rendered": "House construction"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-16 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3215",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3215",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3215"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3215"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3215"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3214,
+  "date": "2023-03-13T10:55:50",
+  "date_gmt": "2023-03-13T10:55:50",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3214"
+  },
+  "modified": "2023-10-17T10:53:26",
+  "modified_gmt": "2023-10-17T10:53:26",
+  "slug": "kitchen-repair",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/kitchen-repair/",
+  "title": {
+   "rendered": "Kitchen repair"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-17 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3214",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3214",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3214"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3214"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3214"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3213,
+  "date": "2023-03-13T10:54:37",
+  "date_gmt": "2023-03-13T10:54:37",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3213"
+  },
+  "modified": "2023-09-18T18:22:51",
+  "modified_gmt": "2023-09-18T18:22:51",
+  "slug": "building-engineering",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/building-engineering/",
+  "title": {
+   "rendered": "Building engineering"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-18 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3213",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3213",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3213"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3213"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3213"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3212,
+  "date": "2023-03-13T10:46:11",
+  "date_gmt": "2023-03-13T10:46:11",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3212"
+  },
+  "modified": "2023-09-18T18:23:03",
+  "modified_gmt": "2023-09-18T18:23:03",
+  "slug": "perfect-planning",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/perfect-planning/",
+  "title": {
+   "rendered": "Perfect planning"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-19 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   247
+  ],
+  "class_list": [
+   "post-3212",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-what-we-offer"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3212",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3212"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3212"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3212"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3207,
+  "date": "2020-05-21T10:34:57",
+  "date_gmt": "2020-05-21T10:34:57",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3207"
+  },
+  "modified": "2023-09-18T18:03:10",
+  "modified_gmt": "2023-09-18T18:03:10",
+  "slug": "hood-installation",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/hood-installation/",
+  "title": {
+   "rendered": "Hood installation"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-20 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 34014,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   248
+  ],
+  "class_list": [
+   "post-3207",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-handyman"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3207",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3207"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/34014"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3207"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3207"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3206,
+  "date": "2020-05-21T10:33:03",
+  "date_gmt": "2020-05-21T10:33:03",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3206"
+  },
+  "modified": "2023-09-18T18:03:27",
+  "modified_gmt": "2023-09-18T18:03:27",
+  "slug": "plumbing-services",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/plumbing-services/",
+  "title": {
+   "rendered": "Plumbing services"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-21 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   248
+  ],
+  "class_list": [
+   "post-3206",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-handyman"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3206",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3206"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3206"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3206"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3202,
+  "date": "2020-05-21T10:20:02",
+  "date_gmt": "2020-05-21T10:20:02",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3202"
+  },
+  "modified": "2023-09-18T18:04:18",
+  "modified_gmt": "2023-09-18T18:04:18",
+  "slug": "washer-repair",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/washer-repair/",
+  "title": {
+   "rendered": "Washer repair"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-22 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   248
+  ],
+  "class_list": [
+   "post-3202",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-handyman"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3202",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3202"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3202"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3202"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3200,
+  "date": "2020-05-21T10:17:50",
+  "date_gmt": "2020-05-21T10:17:50",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3200"
+  },
+  "modified": "2023-09-15T12:55:25",
+  "modified_gmt": "2023-09-15T12:55:25",
+  "slug": "wood-river-center",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/wood-river-center/",
+  "title": {
+   "rendered": "Wood river center"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-23 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33989,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3200",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3200",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3200"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33989"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3200"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3200"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3199,
+  "date": "2020-05-21T10:15:05",
+  "date_gmt": "2020-05-21T10:15:05",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3199"
+  },
+  "modified": "2023-09-15T12:57:04",
+  "modified_gmt": "2023-09-15T12:57:04",
+  "slug": "olympia-residential-complex",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/olympia-residential-complex/",
+  "title": {
+   "rendered": "Olympia residential complex"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-24 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33990,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3199",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3199",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3199"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33990"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3199"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3199"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3198,
+  "date": "2020-05-21T10:13:25",
+  "date_gmt": "2020-05-21T10:13:25",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3198"
+  },
+  "modified": "2023-09-15T12:58:41",
+  "modified_gmt": "2023-09-15T12:58:41",
+  "slug": "trinity-residential-complex",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/trinity-residential-complex/",
+  "title": {
+   "rendered": "Trinity residential complex"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-25 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33991,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3198",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3198",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3198"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33991"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3198"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3198"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3195,
+  "date": "2020-05-21T10:09:22",
+  "date_gmt": "2020-05-21T10:09:22",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3195"
+  },
+  "modified": "2023-09-15T12:59:54",
+  "modified_gmt": "2023-09-15T12:59:54",
+  "slug": "apartments-in-monterotondo",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/apartments-in-monterotondo/",
+  "title": {
+   "rendered": "Apartments in Monterotondo"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-26 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33992,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3195",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3195",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3195"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33992"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3195"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3195"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3191,
+  "date": "2020-05-21T10:06:42",
+  "date_gmt": "2020-05-21T10:06:42",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3191"
+  },
+  "modified": "2023-09-15T13:03:07",
+  "modified_gmt": "2023-09-15T13:03:07",
+  "slug": "solar-eco-house",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/solar-eco-house/",
+  "title": {
+   "rendered": "Solar eco house"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-27 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33993,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3191",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3191",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3191"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33993"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3191"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3191"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3155,
+  "date": "2020-05-21T08:53:55",
+  "date_gmt": "2020-05-21T08:53:55",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3155"
+  },
+  "modified": "2023-09-15T13:57:58",
+  "modified_gmt": "2023-09-15T13:57:58",
+  "slug": "multi-layered-house",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/multi-layered-house/",
+  "title": {
+   "rendered": "Multi-layered house"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">cupidatat non proident</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-28 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>cupidatat non proident Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33994,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3155",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3155",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3155"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33994"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3155"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3155"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 3152,
+  "date": "2020-05-21T08:45:15",
+  "date_gmt": "2020-05-21T08:45:15",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=3152"
+  },
+  "modified": "2023-09-15T13:58:22",
+  "modified_gmt": "2023-09-15T13:58:22",
+  "slug": "suburban-cottage",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/suburban-cottage/",
+  "title": {
+   "rendered": "Suburban cottage"
+  },
+  "content": {
+   "rendered": "\n<h3 class=\"wp-block-heading\">Smart Innovations</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.<br>Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-29 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad veniam quis nostrud exercitation enim ullamco. Nemo magna ipsam <span class=\"has-inline-color has-text-hover-color\">Voluptatem Quia Voluptas.</span></p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-775cae15 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Excepteur sint occaecat</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed dolore sed do magna quia.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Engineering</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<figure class=\"wp-block-image size-large is-style-alignfar\"><img fetchpriority=\"high\" decoding=\"async\" width=\"853\" height=\"1024\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg\" alt=\"\" class=\"wp-image-33984\" srcset=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-853x1024.jpg 853w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-250x300.jpg 250w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-768x922.jpg 768w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-1280x1536.jpg 1280w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-370x444.jpg 370w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-840x1008.jpg 840w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-410x492.jpg 410w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright-600x720.jpg 600w, https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image5-copyright.jpg 1600w\" sizes=\"(max-width: 853px) 100vw, 853px\" /></figure>\n</div>\n</div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Smart Innovations Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.Dicta sunt explicabo. Adipiscing elit sed do eiusmod tempor incididunt ut labore&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33995,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   249
+  ],
+  "class_list": [
+   "post-3152",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-buildings"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/3152",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=3152"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33995"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=3152"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=3152"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32316,
+  "date": "2020-05-15T09:08:08",
+  "date_gmt": "2020-05-15T09:08:08",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=2622"
+  },
+  "modified": "2023-09-14T10:06:16",
+  "modified_gmt": "2023-09-14T10:06:16",
+  "slug": "right-sidebar",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/right-sidebar/",
+  "title": {
+   "rendered": "Right sidebar"
+  },
+  "content": {
+   "rendered": "\n<h4 class=\"wp-block-heading\">Lorem ipsum dolor</h4>\n\n\n\n<p class=\"wp-block-paragraph\">Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, quia. Dicta sunt explicabo. Adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim minim veniam quis nostrud exercitation ipsam voluptatem. </p>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-30 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34051\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n</figure>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo ipsam voluptatem quia voluptas aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33988,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   234
+  ],
+  "class_list": [
+   "post-32316",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-custom"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/32316",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32316"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33988"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32316"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=32316"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32317,
+  "date": "2020-05-15T09:07:35",
+  "date_gmt": "2020-05-15T09:07:35",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=2658"
+  },
+  "modified": "2023-09-14T10:07:07",
+  "modified_gmt": "2023-09-14T10:07:07",
+  "slug": "left-sidebar",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/left-sidebar/",
+  "title": {
+   "rendered": "Left sidebar"
+  },
+  "content": {
+   "rendered": "\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image21-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34051\"/></figure>\n\n\n\n<div style=\"height:5px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image20-copyright-1024x683.jpg\" alt=\"\" class=\"wp-image-34050\"/></figure>\n\n\n\n<div style=\"height:5px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo ipsam voluptatem quia voluptas aspernatur aut odit aut fugit, sed quia. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33976,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   234
+  ],
+  "class_list": [
+   "post-32317",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_portfolio_group-custom"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/32317",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32317"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33976"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32317"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=32317"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2712,
+  "date": "2020-05-03T13:42:36",
+  "date_gmt": "2020-05-03T13:42:36",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=2712"
+  },
+  "modified": "2023-09-14T10:08:07",
+  "modified_gmt": "2023-09-14T10:08:07",
+  "slug": "background-video",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/background-video/",
+  "title": {
+   "rendered": "Background video"
+  },
+  "content": {
+   "rendered": "\n<figure class=\"wp-block-gallery aligncenter has-nested-images columns-default is-cropped medium_gap wp-block-gallery-31 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34032\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/02/post-image13-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34032\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34028\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image17-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34028\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34027\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image16-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34027\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,  quia. Dicta sunt explicabo Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam dolore magna aliquyam erat.</p>\n<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt labore dolore magna erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et  rebum. Stet clita bergren, no sea takimata sanctus.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   234
+  ],
+  "class_list": [
+   "post-2712",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-custom"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2712",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2712"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2712"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2712"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2695,
+  "date": "2020-05-01T11:29:37",
+  "date_gmt": "2020-05-01T11:29:37",
+  "guid": {
+   "rendered": "https://qwery.ancorathemes.com/?post_type=cpt_portfolio&#038;p=2695"
+  },
+  "modified": "2023-09-14T10:09:09",
+  "modified_gmt": "2023-09-14T10:09:09",
+  "slug": "gallery",
+  "status": "publish",
+  "type": "cpt_portfolio",
+  "link": "https://ferestrepartner.ro/portfolio/gallery/",
+  "title": {
+   "rendered": "Gallery"
+  },
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Stet clita bergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,  quia. Dicta sunt explicabo Lorem ipsum dolor sit amet, consetetur sadipscing elitr sed diam dolore magna aliquyam erat.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_portfolio_group": [
+   234
+  ],
+  "class_list": [
+   "post-2695",
+   "cpt_portfolio",
+   "type-cpt_portfolio",
+   "status-publish",
+   "hentry",
+   "cpt_portfolio_group-custom"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio/2695",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_portfolio"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=2695"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=2695"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_portfolio_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group?post=2695"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

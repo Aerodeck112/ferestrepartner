@@ -1,0 +1,317 @@
+[
+ {
+  "id": 229,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/apartments/",
+  "name": "Apartments",
+  "slug": "apartments",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/229",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=229"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 249,
+  "count": 7,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/buildings/",
+  "name": "Buildings",
+  "slug": "buildings",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/249",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=249"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 230,
+  "count": 5,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/construction/",
+  "name": "Construction",
+  "slug": "construction",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/230",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=230"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 234,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/custom/",
+  "name": "Custom",
+  "slug": "custom",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/234",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=234"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 248,
+  "count": 3,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/handyman/",
+  "name": "Handyman",
+  "slug": "handyman",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/248",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=248"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 231,
+  "count": 4,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/remodeling/",
+  "name": "Remodeling",
+  "slug": "remodeling",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/231",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=231"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 247,
+  "count": 8,
+  "description": "",
+  "link": "https://ferestrepartner.ro/portfolio_group/what-we-offer/",
+  "name": "What we offer",
+  "slug": "what-we-offer",
+  "taxonomy": "cpt_portfolio_group",
+  "parent": 0,
+  "meta": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group/247",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio_group"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/taxonomies/cpt_portfolio_group"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_portfolio?cpt_portfolio_group=247"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,24 @@
+.vfm-floating{position:fixed;z-index:999990;bottom:20px}.vfm-bottom-left{left:20px}.vfm-bottom-right{right:20px}.vfm-switcher{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:3px;background:#fff;border:1px solid rgba(36,54,39,.14);border-radius:999px;padding:5px;box-shadow:0 7px 27px rgba(10,20,11,.2);font-family:inherit;direction:ltr}.vfm-switcher .vfm-lang{color:#334335!important;font-size:12px!important;line-height:1!important;font-weight:700!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:5px;padding:8px 9px;border-radius:999px;transition:background .15s,color .15s;white-space:nowrap}.vfm-switcher .vfm-lang:hover{background:#e7eee9!important;color:#1d5631!important}.vfm-switcher .vfm-lang.vfm-active{background:#286b39!important;color:#fff!important}.vfm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:480px){.vfm-floating{bottom:12px}.vfm-bottom-left{left:10px}.vfm-bottom-right{right:10px}.vfm-switcher .vfm-lang{padding:7px 6px;font-size:11px!important;gap:3px}.vfm-switcher{gap:1px;padding:4px}}
+
+/* --- 2.2: compact navigation-menu dropdown, separate from floating switcher --- */
+.vfm-menu-item,.vfm-shortcode-menu{position:relative!important}
+.vfm-menu-item>.vfm-menu-trigger,.vfm-shortcode-menu>.vfm-menu-trigger{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;text-decoration:none;vertical-align:middle}
+.vfm-menu-trigger .vfm-menu-flag{font-size:19px;line-height:1;display:inline-flex;align-items:center}
+.vfm-menu-trigger .vfm-menu-code{font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.vfm-menu-trigger .vfm-menu-chevron{height:6px;width:6px;display:inline-block;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px;transition:transform .15s}
+.vfm-menu-item.vfm-open>.vfm-menu-trigger .vfm-menu-chevron{transform:translateY(2px) rotate(225deg)}
+.vfm-menu-item>.vfm-menu-options,.vfm-shortcode-menu>.vfm-menu-options{display:none;position:absolute;right:0;top:100%;padding:7px;margin:0;min-width:186px;max-width:min(96vw,250px);z-index:999999;background:#fff;border:1px solid #e1e8e0;border-radius:9px;box-shadow:0 12px 32px rgba(17,36,23,.22);box-sizing:border-box;text-align:left;white-space:normal}
+.vfm-menu-item.vfm-open>.vfm-menu-options,.vfm-menu-item:hover>.vfm-menu-options,.vfm-menu-item:focus-within>.vfm-menu-options,.vfm-shortcode-menu.vfm-open>.vfm-menu-options,.vfm-shortcode-menu:hover>.vfm-menu-options,.vfm-shortcode-menu:focus-within>.vfm-menu-options{display:block}
+.vfm-menu-item>.vfm-menu-options .vfm-menu-option{box-sizing:border-box;display:flex!important;align-items:center;gap:10px;width:100%;min-height:37px;padding:9px 11px!important;margin:0!important;border:0!important;border-radius:6px!important;box-shadow:none!important;text-align:left!important;text-decoration:none!important;background:transparent!important;color:#1f3326!important;line-height:1.25!important;font-size:13px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important}
+.vfm-menu-options .vfm-menu-option:hover,.vfm-menu-options .vfm-menu-option:focus-visible,.vfm-menu-options .vfm-menu-option.vfm-menu-active{background:#ecf4ed!important;color:#195d33!important}
+.vfm-menu-options .vfm-option-flag{font-size:19px;line-height:1;flex:0 0 auto}
+.vfm-menu-options .vfm-option-name{flex:1;white-space:nowrap}
+.vfm-menu-options .vfm-option-code{font-size:10px;opacity:.65;letter-spacing:.05em}
+.vfm-menu-item>.vfm-menu-trigger:focus-visible{outline:2px solid #4ab26e;outline-offset:3px}
+.vfm-shortcode-menu>.vfm-menu-trigger{color:inherit;padding:9px 10px}
+@media (max-width:1024px){
+  .vfm-menu-item>.vfm-menu-options{position:static;right:auto;top:auto;min-width:160px;max-width:100%;margin:0 0 8px 4px;box-shadow:0 5px 15px rgba(17,36,23,.12)}
+  .vfm-menu-item>.vfm-menu-trigger{min-height:32px}
+}
+
+.vfm-shortcode-menu{display:inline-block}

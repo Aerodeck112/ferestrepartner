@@ -1,0 +1,47 @@
+{
+ "url": "https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/",
+ "lang": "fr",
+ "ro_equivalent": "https://ferestrepartner.ro/produse-si-servicii/consultanta-si-proiectare/",
+ "wp_type": "pages",
+ "wp_id": 35124,
+ "wp_parent": 34875,
+ "title": "Conseil et conception – Ferestre Partner",
+ "meta_description": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp…",
+ "canonical": "https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/",
+ "og": {
+  "og:locale": "fr_FR",
+  "og:type": "article",
+  "og:title": "Conseil et conception",
+  "og:description": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp cat si resurse pentru ca intregul proces de masurare, consultanta in alegerea celor mai bune solutii tehnice si montare sa se desfasoare in cele mai bune conditii.Masuratori /",
+  "og:url": "https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/",
+  "og:site_name": "Ferestre Partner",
+  "og:image": "https://ferestrepartner.ro/wp-content/uploads/2023/03/logo-320px-1.png"
+ },
+ "h1": "Conseil et conception",
+ "word_count": 101,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ferestre Partner inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp cat si resurse pentru ca intregul proces de masurare, consultanta in alegerea celor mai bune solutii tehnice si montare sa se desfasoare in cele mai bune conditii."
+  },
+  {
+   "type": "paragraph",
+   "text": "Prise de mesures / Transport / Dépose / Pose"
+  },
+  {
+   "type": "paragraph",
+   "text": "• masurarea golurilor de catre specialisti, insoțite de sfaturi cu privire la solutii tehnice ideale pentru tamplarie di intocmirea proiectului de tamplarie de catre specialisti; • transport des menuiseries jusqu’au client ; • pose des menuiseries chez le client."
+  },
+  {
+   "type": "image",
+   "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/image010.jpg",
+   "alt": "Ferestre Partner",
+   "width": "720",
+   "height": "480"
+  }
+ ],
+ "images": [
+  "https://ferestrepartner.ro/wp-content/uploads/2025/06/image010.jpg"
+ ],
+ "videos": []
+}

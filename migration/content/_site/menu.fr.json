@@ -1,0 +1,315 @@
+[
+ {
+  "label": "Accueil",
+  "href": "https://ferestrepartner.ro/fr/",
+  "children": []
+ },
+ {
+  "label": "Produits et services",
+  "href": "https://ferestrepartner.ro/fr/produse-si-servicii/",
+  "children": [
+   {
+    "label": "Menuiseries PVC",
+    "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/",
+    "children": [
+     {
+      "label": "Fenêtres",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/",
+      "children": [
+       {
+        "label": "Salamander greenEvolution76",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 82 ALU",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-82-alu/",
+        "children": []
+       },
+       {
+        "label": "Salamander bluEvolution 92",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+        "children": []
+       },
+       {
+        "label": "Salamander Greta",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greta/",
+        "children": []
+       },
+       {
+        "label": "Coloris",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/culori/",
+        "children": []
+       },
+       {
+        "label": "Quincaillerie de fenêtres",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/feronerie-ferestre/",
+        "children": []
+       },
+       {
+        "label": "Vitrage",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/sticla/",
+        "children": []
+       },
+       {
+        "label": "Formes spéciales",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/forme-neregulate/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Portes d’entrée",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-rezidentiale/",
+      "children": []
+     },
+     {
+      "label": "Portes coulissantes",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/",
+      "children": [
+       {
+        "label": "Portes oscillo-coulissantes",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-osciloculisante/",
+        "children": []
+       },
+       {
+        "label": "Portes coulissantes parallèles",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/",
+        "children": []
+       },
+       {
+        "label": "Portes levantes-coulissantes (HST)",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/usi-culisante/culisante-cu-ridicare-hst/",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Menuiseries aluminium",
+    "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/",
+    "children": [
+     {
+      "label": "Portes pivotantes en aluminium",
+      "href": "https://ferestrepartner.ro/fr/usi-pivotante-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Fenêtres en aluminium",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/",
+      "children": [
+       {
+        "label": "Fenêtres à guillotine",
+        "href": "https://ferestrepartner.ro/fr/ferestre-tip-ghilotina/",
+        "children": []
+       },
+       {
+        "label": "Systèmes Aluprof",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+        "children": [
+         {
+          "label": "Aluprof MB79 si",
+          "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/",
+          "children": []
+         },
+         {
+          "label": "Aluprof MB86N si",
+          "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/",
+          "children": []
+         }
+        ]
+       },
+       {
+        "label": "Systèmes Reynaers",
+        "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/",
+        "children": [
+         {
+          "label": "Reynaers CS77",
+          "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-cs77/",
+          "children": []
+         },
+         {
+          "label": "Reynaers SlimLine 38",
+          "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-slimline-38/",
+          "children": []
+         },
+         {
+          "label": "Reynaers MasterLine 8",
+          "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/reynaers-masterline-8/",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Portes coplanaires en aluminium",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-coplanare-din-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Portes coulissantes en aluminium",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-culisante-din-aluminiu/",
+      "children": [
+       {
+        "label": "Aluprof MB77HS",
+        "href": "https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/aluprof-mb77hs/",
+        "children": []
+       },
+       {
+        "label": "Reynaers MasterPatio",
+        "href": "https://ferestrepartner.ro/fr/usi-culisante-de-aluminiu/reynaers-masterpatio/",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Portes pliantes",
+      "href": "https://ferestrepartner.ro/fr/tamplarie-aluminiu/usi-armonice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Protections solaires",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/",
+    "children": [
+     {
+      "label": "Pergolas bioclimatiques",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+      "children": []
+     },
+     {
+      "label": "Volets roulants",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/rulouri/",
+      "children": []
+     },
+     {
+      "label": "Volets battants en aluminium",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/",
+      "children": []
+     },
+     {
+      "label": "Brise-soleil orientables",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/raffstore/",
+      "children": []
+     },
+     {
+      "label": "Stores intérieurs",
+      "href": "https://ferestrepartner.ro/fr/jaluzele-interioare/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Accessoires",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/",
+    "children": [
+     {
+      "label": "Appuis de fenêtre intérieurs",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/glafuri-interioare/",
+      "children": []
+     },
+     {
+      "label": "Grilles de ventilation",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/",
+      "children": []
+     },
+     {
+      "label": "Appuis de fenêtre extérieurs",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/pervaze-exterior/",
+      "children": []
+     },
+     {
+      "label": "Moustiquaires",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Automatisation et protection incendie",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/",
+    "children": [
+     {
+      "label": "Portes métalliques coupe-feu",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/",
+      "children": []
+     },
+     {
+      "label": "Automatisation d’aération et de désenfumage",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+      "children": []
+     },
+     {
+      "label": "Trappes électriques",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Cloisons en verre trempé",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+    "children": [
+     {
+      "label": "Garde-corps en verre",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/",
+      "children": []
+     },
+     {
+      "label": "Cabines de douche",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+      "children": []
+     },
+     {
+      "label": "Cloisons de séparation en verre",
+      "href": "https://ferestrepartner.ro/fr/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Conseil et conception",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/consultanta-si-proiectare/",
+    "children": []
+   },
+   {
+    "label": "Pose",
+    "href": "https://ferestrepartner.ro/fr/produse-si-servicii/montaj/",
+    "children": []
+   }
+  ]
+ },
+ {
+  "label": "Réalisations",
+  "href": "https://ferestrepartner.ro/fr/portfolio-grid/",
+  "children": []
+ },
+ {
+  "label": "À propos",
+  "href": "https://ferestrepartner.ro/fr/about-us/",
+  "children": []
+ },
+ {
+  "label": "Contact",
+  "href": "https://ferestrepartner.ro/fr/contact/",
+  "children": []
+ },
+ {
+  "label": "Appelez-nous !",
+  "href": "tel:+40744201848",
+  "children": []
+ },
+ {
+  "label": "🇫🇷",
+  "href": "#vitim-languages",
+  "children": []
+ }
+]

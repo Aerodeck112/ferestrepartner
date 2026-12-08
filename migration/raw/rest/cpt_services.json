@@ -1,0 +1,2168 @@
+[
+ {
+  "id": 32477,
+  "date": "2023-04-04T13:19:22",
+  "date_gmt": "2023-04-04T13:19:22",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32477"
+  },
+  "modified": "2023-09-18T18:18:02",
+  "modified_gmt": "2023-09-18T18:18:02",
+  "slug": "home-renovation",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/home-renovation/",
+  "title": {
+   "rendered": "Home renovation"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1263691992\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernaturaut odit aut fugit, sed quia.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33972,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   252
+  ],
+  "class_list": [
+   "post-32477",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-repairs"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32477",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32477"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33972"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32477"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32477"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32476,
+  "date": "2023-04-04T13:18:49",
+  "date_gmt": "2023-04-04T13:18:49",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32476"
+  },
+  "modified": "2023-09-18T18:18:19",
+  "modified_gmt": "2023-09-18T18:18:19",
+  "slug": "outdoor-painting",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/outdoor-painting/",
+  "title": {
+   "rendered": "Outdoor painting"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1229828571\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernaturaut odit aut fugit, sed quia.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33976,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   252
+  ],
+  "class_list": [
+   "post-32476",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-repairs"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32476",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32476"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33976"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32476"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32476"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32472,
+  "date": "2023-04-04T13:18:19",
+  "date_gmt": "2023-04-04T13:18:19",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32472"
+  },
+  "modified": "2023-09-18T18:18:59",
+  "modified_gmt": "2023-09-18T18:18:59",
+  "slug": "roof-repair",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/roof-repair/",
+  "title": {
+   "rendered": "Roof repair"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_633497223\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernaturaut odit aut fugit, sed quia.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33978,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   252
+  ],
+  "class_list": [
+   "post-32472",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-repairs"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32472",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32472"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33978"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32472"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32472"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32441,
+  "date": "2023-04-04T11:24:39",
+  "date_gmt": "2023-04-04T11:24:39",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32441"
+  },
+  "modified": "2023-09-15T14:43:49",
+  "modified_gmt": "2023-09-15T14:43:49",
+  "slug": "repair",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/repair/",
+  "title": {
+   "rendered": "Repair"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-4 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1159409342\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 34009,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   251
+  ],
+  "class_list": [
+   "post-32441",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-solutions"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32441",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32441"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/34009"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32441"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32441"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32440,
+  "date": "2023-04-04T11:24:00",
+  "date_gmt": "2023-04-04T11:24:00",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32440"
+  },
+  "modified": "2023-09-15T14:43:56",
+  "modified_gmt": "2023-09-15T14:43:56",
+  "slug": "improve",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/improve/",
+  "title": {
+   "rendered": "Improve"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-5 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_625307349\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 34010,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   251
+  ],
+  "class_list": [
+   "post-32440",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-solutions"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32440",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32440"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/34010"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32440"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32440"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32439,
+  "date": "2023-04-04T11:23:19",
+  "date_gmt": "2023-04-04T11:23:19",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32439"
+  },
+  "modified": "2023-09-15T14:44:09",
+  "modified_gmt": "2023-09-15T14:44:09",
+  "slug": "maintain",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/maintain/",
+  "title": {
+   "rendered": "Maintain"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-6 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1426528963\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 34011,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   251
+  ],
+  "class_list": [
+   "post-32439",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-solutions"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32439",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32439"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/34011"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32439"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32439"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32434,
+  "date": "2023-04-04T11:21:46",
+  "date_gmt": "2023-04-04T11:21:46",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32434"
+  },
+  "modified": "2023-09-15T14:44:37",
+  "modified_gmt": "2023-09-15T14:44:37",
+  "slug": "renovate",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/renovate/",
+  "title": {
+   "rendered": "Renovate"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-7 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_768017995\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 34012,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   251
+  ],
+  "class_list": [
+   "post-32434",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-solutions"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32434",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32434"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/34012"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32434"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32434"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32412,
+  "date": "2023-04-04T10:54:27",
+  "date_gmt": "2023-04-04T10:54:27",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32412"
+  },
+  "modified": "2023-09-14T10:28:02",
+  "modified_gmt": "2023-09-14T10:28:02",
+  "slug": "big-family-houses",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/big-family-houses/",
+  "title": {
+   "rendered": "Big family houses"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-8 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_2113546853\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33976,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   250
+  ],
+  "class_list": [
+   "post-32412",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-our-projects"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32412",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32412"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33976"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32412"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32412"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32411,
+  "date": "2023-04-04T10:53:20",
+  "date_gmt": "2023-04-04T10:53:20",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32411"
+  },
+  "modified": "2023-09-14T10:45:02",
+  "modified_gmt": "2023-09-14T10:45:02",
+  "slug": "townhouses-condos",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/townhouses-condos/",
+  "title": {
+   "rendered": "Townhouses &#038; condos"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-9 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1850463810\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33972,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   250
+  ],
+  "class_list": [
+   "post-32411",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-our-projects"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32411",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32411"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33972"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32411"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32411"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32410,
+  "date": "2023-04-04T10:52:26",
+  "date_gmt": "2023-04-04T10:52:26",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32410"
+  },
+  "modified": "2023-09-14T10:46:55",
+  "modified_gmt": "2023-09-14T10:46:55",
+  "slug": "beach-houses",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/beach-houses/",
+  "title": {
+   "rendered": "Beach houses"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-10 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1191795523\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33978,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   250
+  ],
+  "class_list": [
+   "post-32410",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-our-projects"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32410",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32410"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33978"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32410"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32410"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32405,
+  "date": "2023-04-04T10:51:01",
+  "date_gmt": "2023-04-04T10:51:01",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32405"
+  },
+  "modified": "2023-09-14T10:47:34",
+  "modified_gmt": "2023-09-14T10:47:34",
+  "slug": "countryside-houses",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/countryside-houses/",
+  "title": {
+   "rendered": "Countryside houses"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-11 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_219159161\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Adipiscing elit, sed do eiusmod tempor incididunt labore dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33983,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   250
+  ],
+  "class_list": [
+   "post-32405",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-our-projects"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32405",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32405"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33983"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32405"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32405"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32110,
+  "date": "2023-03-30T16:12:12",
+  "date_gmt": "2023-03-30T16:12:12",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32110"
+  },
+  "modified": "2023-09-18T18:15:42",
+  "modified_gmt": "2023-09-18T18:15:42",
+  "slug": "all-repairs",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/all-repairs/",
+  "title": {
+   "rendered": "All repairs"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-12 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_582346418\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   207
+  ],
+  "class_list": [
+   "post-32110",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-features"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32110",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32110"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32110"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32110"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32109,
+  "date": "2023-03-30T16:11:34",
+  "date_gmt": "2023-03-30T16:11:34",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32109"
+  },
+  "modified": "2023-09-18T18:15:51",
+  "modified_gmt": "2023-09-18T18:15:51",
+  "slug": "fixing",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/fixing/",
+  "title": {
+   "rendered": "Fixing"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-13 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_175636540\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   207
+  ],
+  "class_list": [
+   "post-32109",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-features"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32109",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32109"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32109"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32109"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32108,
+  "date": "2023-03-30T16:10:22",
+  "date_gmt": "2023-03-30T16:10:22",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32108"
+  },
+  "modified": "2023-09-18T18:15:58",
+  "modified_gmt": "2023-09-18T18:15:58",
+  "slug": "redevelopment",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/redevelopment/",
+  "title": {
+   "rendered": "Redevelopment"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-14 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_299246258\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   207
+  ],
+  "class_list": [
+   "post-32108",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-features"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32108",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32108"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32108"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32108"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 32095,
+  "date": "2023-03-30T16:09:37",
+  "date_gmt": "2023-03-30T16:09:37",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=32095"
+  },
+  "modified": "2023-09-18T18:16:07",
+  "modified_gmt": "2023-09-18T18:16:07",
+  "slug": "plumbing",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/plumbing/",
+  "title": {
+   "rendered": "Plumbing"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-15 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1967582802\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   207
+  ],
+  "class_list": [
+   "post-32095",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-features"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/32095",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=32095"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=32095"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=32095"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 951,
+  "date": "2020-04-27T10:03:29",
+  "date_gmt": "2020-04-27T10:03:29",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=951"
+  },
+  "modified": "2023-09-15T11:52:11",
+  "modified_gmt": "2023-09-15T11:52:11",
+  "slug": "construction-machinery",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/construction-machinery/",
+  "title": {
+   "rendered": "Construction machinery"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-16 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1770254540\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33986,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   117
+  ],
+  "class_list": [
+   "post-951",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/951",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=951"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33986"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=951"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=951"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 950,
+  "date": "2020-04-27T10:01:54",
+  "date_gmt": "2020-04-27T10:01:54",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=950"
+  },
+  "modified": "2023-09-15T11:52:29",
+  "modified_gmt": "2023-09-15T11:52:29",
+  "slug": "concrete-works",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/concrete-works/",
+  "title": {
+   "rendered": "Concrete works"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-17 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1904899403\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33987,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   117
+  ],
+  "class_list": [
+   "post-950",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/950",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=950"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33987"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=950"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=950"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 949,
+  "date": "2020-04-27T10:00:41",
+  "date_gmt": "2020-04-27T10:00:41",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=949"
+  },
+  "modified": "2023-09-15T11:53:24",
+  "modified_gmt": "2023-09-15T11:53:24",
+  "slug": "general-contractor",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/general-contractor/",
+  "title": {
+   "rendered": "General contractor"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-18 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_1479877238\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing&hellip;</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 33988,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   117
+  ],
+  "class_list": [
+   "post-949",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry",
+   "cpt_services_group-construction"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/949",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=949"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media/33988"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=949"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=949"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 748,
+  "date": "2020-04-25T10:42:23",
+  "date_gmt": "2020-04-25T10:42:23",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=748"
+  },
+  "modified": "2023-09-14T11:10:46",
+  "modified_gmt": "2023-09-14T11:10:46",
+  "slug": "bathrooms-plumbing",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/bathrooms-plumbing/",
+  "title": {
+   "rendered": "Bathrooms &#038; plumbing"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-19 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_419368749\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Lorem ipsum dolor sit</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   26
+  ],
+  "class_list": [
+   "post-748",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-what-we-do"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/748",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=748"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=748"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=748"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 747,
+  "date": "2020-04-25T10:39:59",
+  "date_gmt": "2020-04-25T10:39:59",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=747"
+  },
+  "modified": "2023-09-14T11:11:31",
+  "modified_gmt": "2023-09-14T11:11:31",
+  "slug": "kitchens-dining-rooms",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/kitchens-dining-rooms/",
+  "title": {
+   "rendered": "Kitchens &#038; dining rooms"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-20 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_41379753\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Lorem ipsum dolor sit</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   26
+  ],
+  "class_list": [
+   "post-747",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-what-we-do"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/747",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=747"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=747"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=747"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 746,
+  "date": "2020-04-25T10:38:20",
+  "date_gmt": "2020-04-25T10:38:20",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=746"
+  },
+  "modified": "2023-09-14T11:12:09",
+  "modified_gmt": "2023-09-14T11:12:09",
+  "slug": "bedrooms",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/bedrooms/",
+  "title": {
+   "rendered": "Bedrooms"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-21 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_2015263734\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Lorem ipsum dolor sit</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   26
+  ],
+  "class_list": [
+   "post-746",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-what-we-do"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/746",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=746"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=746"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=746"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1000,
+  "date": "2020-04-24T10:52:47",
+  "date_gmt": "2020-04-24T10:52:47",
+  "guid": {
+   "rendered": "https://ferestrepartner.ro/?post_type=cpt_services&#038;p=1000"
+  },
+  "modified": "2023-09-14T11:13:55",
+  "modified_gmt": "2023-09-14T11:13:55",
+  "slug": "living-rooms",
+  "status": "publish",
+  "type": "cpt_services",
+  "link": "https://ferestrepartner.ro/services/living-rooms/",
+  "title": {
+   "rendered": "Living rooms"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Mauris eu nisi eget nisi imperdiet vestibulum. Nunc sodales vehicula risus. Suspendisse id mauris sodales, blandit tortor eu, sodales justo. Morbi tincidunt, ante vel suscipit volutpat, turpis enim volutpSectetur adipiscing elit, sed do eiusm onsectetur adipiscing elit, sed do eiusm od tempor incididunt ut labore. Ut vel placerat eros, eu tincidunt velit. Consectetur adipiscing elit, adipiscing elit, sed do.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Sed ut perspiciatis unde omnis iste natus et</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aliquam laoreet sed neque ac vehicula. Cras congue eros nec quam laoreet, in viverra erat bibendum. Cras turpis urna, vulputate at est vitae, posuere lobortis erat.</p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer extra_tiny_spacer\"></div>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-22 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34025\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image14-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34025\"/></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" data-id=\"34026\" src=\"https://ferestrepartner.ro/wp-content/uploads/2023/03/portfolio-image15-copyright-1024x1024.jpg\" alt=\"\" class=\"wp-image-34026\"/></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Aliquam quis lobortis quam</h5>\n\n\n\n<p class=\"wp-block-paragraph\">Curabitur pellentesque odio magna, id malesuada arcu sodales ut. Sed sed quam ut ex bibendum commodo id id magna. Aliquam sed ligula sed ante blandit volutpat. Ut bibendum, nisi et mattis vulputate, odio arcu aliquet metus, nec dapibus risus risus quis lectus.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. </p>\n\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer tiny_spacer\"></div>\n\n\n<div class=\"widget_area sc_widget_video\"><aside class=\"widget widget_video\"><div id=\"sc_video_2086989419\" class=\"trx_addons_video_player without_cover\"><div class=\"video_embed video_frame\"><iframe src=\"https://player.vimeo.com/video/154709932?h=\" width=\"840\" height=\"473\"></iframe></div></div></aside></div>\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer small_spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Lorem ipsum dolor sit</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "cpt_services_group": [
+   26
+  ],
+  "class_list": [
+   "post-1000",
+   "cpt_services",
+   "type-cpt_services",
+   "status-publish",
+   "hentry",
+   "cpt_services_group-what-we-do"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services/1000",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/types/cpt_services"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/comments?post=1000"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/media?parent=1000"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "cpt_services_group",
+     "embeddable": true,
+     "href": "https://ferestrepartner.ro/wp-json/wp/v2/cpt_services_group?post=1000"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]
