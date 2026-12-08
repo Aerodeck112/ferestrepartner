@@ -46,6 +46,16 @@ class LeadScore
             'm3_6' => $add(5, 'Termen 3–6 luni'),
             default => null,
         };
+        match ($l->project_stage) {
+            'ready', 'construction' => $add(10, 'Proiect gata de execuție / în construcție'),
+            'permit' => $add(5, 'Proiect în autorizare'),
+            default => null,
+        };
+        match ($l->budget) {
+            '50_150k', 'over_150k' => $add(10, 'Buget declarat peste 50.000 €'),
+            '15_50k' => $add(5, 'Buget declarat 15.000–50.000 €'),
+            default => null,
+        };
         if ($l->project_type === 'replacement') {
             $add(5, 'Înlocuire (decizie apropiată)');
         }

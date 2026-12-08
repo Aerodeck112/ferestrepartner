@@ -50,14 +50,14 @@ if (cfgEl && box) {
       window.fbq('init', ids.meta); window.fbq('track', 'PageView');
     }
     window.dataLayer?.push({ event: 'consent_update', consent_stats: c.stats, consent_marketing: c.mkt });
-    current = c;
+    granted = c;
   };
-  let current = { stats: false, mkt: false };
+  let granted = { stats: false, mkt: false };
   // conversion of a sent form, to the tools the visitor agreed to (GTM reads the generate_lead event from dataLayer)
   window.fpConversion = (formType) => {
     if (loaded.ga4) window.gtag('event', 'generate_lead', { form_type: formType });
-    if (loaded.ads && current.mkt) window.gtag('event', 'conversion', { send_to: ids.ads });
-    if (loaded.meta && current.mkt) window.fbq('track', 'Lead', { content_category: formType });
+    if (loaded.ads && granted.mkt) window.gtag('event', 'conversion', { send_to: ids.ads });
+    if (loaded.meta && granted.mkt) window.fbq('track', 'Lead', { content_category: formType });
   };
 
   const prefs = box.querySelector('[data-consent-prefs]');
@@ -83,6 +83,6 @@ if (cfgEl && box) {
   save.addEventListener('click', () => choose({ stats: prefs.stats.checked, mkt: prefs.mkt.checked }));
   document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { show(read()); box.querySelector('button').focus(); }));
 
-  const current = read();
-  if (current) apply(current); else show(null);
+  const saved = read();
+  if (saved) apply(saved); else show(null);
 }

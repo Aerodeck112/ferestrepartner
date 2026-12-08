@@ -52,7 +52,7 @@ class ConfiguratorTest extends TestCase
     {
         return array_merge([
             'client_type' => 'private', 'project_type' => 'new_build', 'city' => 'Târgu Mureș', 'county' => 'Mureș', 'country' => 'RO',
-            'timeline' => 'm1_3', 'services' => ['measurements', 'installation'],
+            'timeline' => 'm1_3', 'project_stage' => 'permit', 'services' => ['measurements', 'installation'],
             'name' => 'Ana Pop', 'email' => 'Ana@Example.com', 'phone' => '0744 000 111', 'preferred_contact' => 'phone',
             'privacy' => '1', 'locale' => 'ro', 'ts' => Crypt::encryptString((string) (time() - 30)),
             'items' => $items ?? [[
@@ -90,6 +90,8 @@ class ConfiguratorTest extends TestCase
         $res->assertJson(['reference' => $lead->reference]);
         $this->assertSame(['configurator', 'ana@example.com', 'private', 'RO', 'm1_3'],
             [$lead->type, $lead->email, $lead->client_type, $lead->country, $lead->timeline]);
+        $this->assertSame('permit', $lead->project_stage);
+        $this->assertNull($lead->marketing_consent_at); // optional box left unticked
         $it = $lead->items[0];
         $this->assertSame('salamander_be82', $it['system']);
         $this->assertSame([2, 1200, 1400], [$it['qty'], $it['width'], $it['height']]);

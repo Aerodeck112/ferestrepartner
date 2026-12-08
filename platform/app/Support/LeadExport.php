@@ -17,9 +17,9 @@ class LeadExport
     public static function headings(): array
     {
         return ['Nr.', 'Data', 'Tip', 'Etapă', 'Prioritate', 'Scor', 'Etichete', 'Nume', 'Companie', 'Telefon', 'E-mail',
-            'Cine solicită', 'Țară', 'Județ', 'Localitate', 'Produse / elemente', 'Bucăți', 'Servicii', 'Tip proiect', 'Termen',
-            'Mesaj / descriere', 'Responsabil', 'Valoare estimată (lei)', 'Primul răspuns', 'Timp de răspuns (ore)',
-            'Motivul pierderii', 'Sursă', 'Campanie', 'Limba'];
+            'Cine solicită', 'Țară', 'Județ', 'Localitate', 'Produse / elemente', 'Bucăți', 'Servicii', 'Tip proiect', 'Stadiu proiect', 'Termen',
+            'Buget orientativ', 'Dimensiuni', 'Mesaj / descriere', 'Responsabil', 'Valoare estimată (lei)', 'Primul răspuns', 'Timp de răspuns (ore)',
+            'Motivul pierderii', 'Sursă', 'Campanie', 'Limba', 'Acord marketing'];
     }
 
     public static function row(Lead $l): array
@@ -39,12 +39,15 @@ class LeadExport
             $l->country ? Configurator::countryName($l->country, 'ro') : 'România', $l->county, $l->city,
             $items, $pieces ?: null, $o('services', $l->services),
             $l->project_type ? trans("forms.options.project_types.{$l->project_type}", [], 'ro') : null,
+            $l->project_stage ? trans("forms.options.project_stages.{$l->project_stage}", [], 'ro') : null,
             $l->timeline ? trans("configurator.options.timelines.{$l->timeline}", [], 'ro') : null,
-            $l->message, $l->assignee?->name, $l->estimated_value !== null ? (float) $l->estimated_value : null,
+            $l->budget ? trans("forms.options.budgets.{$l->budget}", [], 'ro') : null,
+            $l->dimensions, $l->message, $l->assignee?->name, $l->estimated_value !== null ? (float) $l->estimated_value : null,
             $l->first_contacted_at?->timezone($tz)->format('Y-m-d H:i'),
             $l->first_contacted_at ? round($l->created_at->diffInMinutes($l->first_contacted_at) / 60, 1) : null,
             $l->lost_reason ? Lead::LOST_REASONS[$l->lost_reason] : null,
             $l->sourceLabel(), $l->utm['utm_campaign'] ?? null, strtoupper($l->locale),
+            $l->marketing_consent_at ? 'Da, '.$l->marketing_consent_at->timezone($tz)->format('Y-m-d H:i') : 'Nu',
         ];
     }
 

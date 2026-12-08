@@ -90,12 +90,17 @@ class LeadController extends Controller
                 'products' => $data['products'] ?? null, 'services' => $data['services'] ?? null,
                 'project_type' => $data['project_type'] ?? null, 'openings' => $data['openings'] ?? null,
                 'city' => $data['city'] ?? null, 'county' => $data['county'] ?? null,
+                'project_stage' => $data['project_stage'] ?? null, 'budget' => $data['budget'] ?? null,
+                'dimensions' => isset($data['dimensions']) ? trim(strip_tags($data['dimensions'])) ?: null : null,
                 'source_page' => Str::limit((string) $request->input('source_page', $request->headers->get('referer')), 490, ''),
                 'referrer' => Str::limit((string) $request->input('ref'), 490, '') ?: null,
                 'utm' => array_filter($request->only(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'])) ?: null,
                 'ip_hash' => $ipHash, 'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
                 'consent_at' => now(),
                 'consent_text' => strip_tags(__('forms.privacy_'.($type === 'contact' ? 'contact' : 'quote'), ['link' => __('forms.privacy_link')])),
+                // optional, separate marketing consent: stored only when given, with the exact wording shown
+                'marketing_consent_at' => ! empty($data['marketing']) ? now() : null,
+                'marketing_consent_text' => ! empty($data['marketing']) ? strip_tags(__('forms.marketing')) : null,
             ]);
             foreach ($request->file('attachments', []) as $file) {
                 $this->storeFile($lead, $file);
@@ -151,6 +156,14 @@ class LeadController extends Controller
             'email' => ['required', 'email:rfc', 'max:190'],
             'phone' => [$type === 'quote' ? 'required' : 'nullable', 'string', 'max:40', 'regex:/^[0-9+().\/\s-]{6,}$/'],
             'privacy' => ['accepted'],
+            'marketing' => ['nullable', 'boolean'],
+        ];
+        $project = [ // brief §12: project stage, timeline, indicative budget (quote + configurator)
+            'client_type' => ['nullable', Rule::in(config('configurator.client_types'))],
+            'country' => ['nullable', Rule::in(config('configurator.countries'))],
+            'timeline' => ['nullable', Rule::in(config('configurator.timelines'))],
+            'project_stage' => ['nullable', Rule::in(Lead::PROJECT_STAGES)],
+            'budget' => ['nullable', Rule::in(Lead::BUDGETS)],
         ];
         if ($type === 'contact') {
             $rules += [
@@ -158,13 +171,10 @@ class LeadController extends Controller
                 'message' => ['required', 'string', 'max:5000'],
             ];
         } elseif ($type === 'configurator') {
-            $rules += [
-                'client_type' => ['nullable', Rule::in(config('configurator.client_types'))],
+            $rules += $project + [
                 'project_type' => ['required', Rule::in(Lead::PROJECT_TYPES)],
                 'city' => ['required', 'string', 'max:120'],
                 'county' => ['nullable', 'string', 'max:120'],
-                'country' => ['nullable', Rule::in(config('configurator.countries'))],
-                'timeline' => ['nullable', Rule::in(config('configurator.timelines'))],
                 'services' => ['nullable', 'array'], 'services.*' => [Rule::in(Lead::SERVICES)],
                 'details' => ['nullable', 'string', 'max:5000'],
                 'company' => ['nullable', 'string', 'max:160'],
@@ -173,10 +183,11 @@ class LeadController extends Controller
                 'attachments.*' => ['file', 'max:8192', 'mimes:'.implode(',', self::FILE_MIMES)],
             ];
         } else {
-            $rules += [
+            $rules += $project + [
                 'products' => ['required', 'array', 'min:1'], 'products.*' => [Rule::in(Lead::PRODUCTS)],
                 'project_type' => ['required', Rule::in(Lead::PROJECT_TYPES)],
                 'openings' => ['nullable', 'integer', 'min:1', 'max:5000'],
+                'dimensions' => ['nullable', 'string', 'max:2000'],
                 'city' => ['required', 'string', 'max:120'],
                 'county' => ['nullable', 'string', 'max:120'],
                 'services' => ['nullable', 'array'], 'services.*' => [Rule::in(Lead::SERVICES)],
@@ -190,12 +201,13 @@ class LeadController extends Controller
         $names = ['name' => $f('name'), 'email' => $f('email'), 'phone' => $f('phone'), 'message' => $f('message'),
             'project_type' => $f('project_type'), 'city' => $f('city'), 'county' => $f('county'), 'openings' => $f('openings'),
             'details' => $f('details'), 'company' => $f('company'), 'subject' => $f('subject'),
-            'client_type' => __('configurator.client_type'), 'country' => __('configurator.country'), 'timeline' => __('configurator.timeline')];
+            'client_type' => __('configurator.client_type'), 'country' => __('configurator.country'), 'timeline' => __('configurator.timeline'),
+            'project_stage' => $f('project_stage'), 'budget' => $f('budget'), 'dimensions' => $f('dimensions')];
         $messages = [
             'required' => __('forms.errors.required'), 'accepted' => __('forms.errors.privacy'),
             'email' => __('forms.errors.email'), 'phone.regex' => __('forms.errors.phone'),
             'max' => __('forms.errors.too_long'), 'in' => __('forms.errors.invalid'), 'integer' => __('forms.errors.invalid'),
-            'min' => __('forms.errors.invalid'), 'products.required' => __('forms.errors.products'), 'products.min' => __('forms.errors.products'),
+            'min' => __('forms.errors.invalid'), 'boolean' => __('forms.errors.invalid'), 'products.required' => __('forms.errors.products'), 'products.min' => __('forms.errors.products'),
             'attachments.max' => $type === 'configurator' ? __('forms.errors.files_max_n', ['n' => 10]) : __('forms.errors.files_max'),
         ];
         $v = Validator::make($request->all(), $rules, $messages);

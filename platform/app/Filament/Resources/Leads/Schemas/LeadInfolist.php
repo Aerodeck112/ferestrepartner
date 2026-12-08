@@ -31,17 +31,23 @@ class LeadInfolist
                         ->formatStateUsing(fn ($state) => trans("forms.options.subjects.$state", [], 'ro')),
                     TextEntry::make('products')->label('Produse')->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'quote')
                         ->formatStateUsing($opts('products'))->badge()->separator(','),
-                    TextEntry::make('client_type')->label('Cine solicită')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'configurator')
+                    TextEntry::make('client_type')->label('Cine solicită')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("configurator.options.client_types.$state", [], 'ro')),
                     TextEntry::make('project_type')->label('Tip proiect')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("forms.options.project_types.$state", [], 'ro')),
+                    TextEntry::make('project_stage')->label('Stadiul proiectului')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
+                        ->formatStateUsing(fn ($state) => trans("forms.options.project_stages.$state", [], 'ro')),
                     TextEntry::make('openings')->label('Nr. aproximativ de elemente')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote'),
+                    TextEntry::make('dimensions')->label('Dimensiuni aproximative')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
+                        ->formatStateUsing(fn ($state) => new HtmlString(nl2br(e($state)))),
                     TextEntry::make('location')->label('Localitate')->placeholder('—')
                         ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : '').($r->country && $r->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($r->country, 'ro') : ''), ', ') ?: null),
                     TextEntry::make('services')->label('Servicii')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing($opts('services')),
-                    TextEntry::make('timeline')->label('Termen dorit')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'configurator')
+                    TextEntry::make('timeline')->label('Termen dorit')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("configurator.options.timelines.$state", [], 'ro')),
+                    TextEntry::make('budget')->label('Buget orientativ (declarat de client)')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
+                        ->formatStateUsing(fn ($state) => trans("forms.options.budgets.$state", [], 'ro')),
                     TextEntry::make('items')->label(fn (Lead $r) => 'Elemente: '.\App\Support\Configurator::count($r->items ?? [], 'ro'))
                         ->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'configurator' && $r->items)
                         ->state(fn (Lead $r) => self::itemsHtml($r)),
@@ -83,6 +89,9 @@ class LeadInfolist
                     ->url(fn (Lead $r) => $r->source_page, shouldOpenInNewTab: true),
                 TextEntry::make('consent_at')->label('Acord GDPR')->dateTime('d.m.Y H:i', 'Europe/Bucharest')
                     ->helperText(fn (Lead $r) => $r->consent_text),
+                TextEntry::make('marketing_consent_at')->label('Acord marketing (opțional)')->placeholder('Nu')
+                    ->dateTime('d.m.Y H:i', 'Europe/Bucharest')->prefix('Da, ')
+                    ->helperText(fn (Lead $r) => $r->marketing_consent_text),
             ]),
             Section::make('Sarcini și programări')->columnSpanFull()->visible(fn (Lead $r) => $r->tasks()->exists())->schema([
                 RepeatableEntry::make('tasks')->hiddenLabel()->contained(false)->schema([

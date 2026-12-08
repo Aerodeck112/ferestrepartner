@@ -42,6 +42,11 @@ class Lead extends Model
 
     public const PROJECT_TYPES = ['new_build', 'renovation', 'replacement', 'commercial', 'other'];
 
+    public const PROJECT_STAGES = ['idea', 'design', 'permit', 'construction', 'ready', 'existing'];
+
+    /** Indicative budget ranges chosen by the visitor (optional, EUR). */
+    public const BUDGETS = ['under_5k', '5_15k', '15_50k', '50_150k', 'over_150k', 'na'];
+
     public const SUBJECTS = ['products', 'showroom', 'measure_install', 'service', 'partnership', 'other'];
 
     public const CONTACT_METHODS = ['phone', 'whatsapp', 'email'];
@@ -53,11 +58,12 @@ class Lead extends Model
     protected $fillable = ['reference', 'client_type', 'country', 'timeline', 'items', 'fingerprint', 'type', 'status', 'locale', 'name', 'email', 'phone', 'company', 'preferred_contact', 'subject',
         'message', 'products', 'services', 'project_type', 'openings', 'city', 'county', 'source_page', 'referrer', 'utm',
         'ip_hash', 'user_agent', 'consent_at', 'consent_text', 'assigned_to', 'estimated_value', 'first_contacted_at', 'closed_at',
-        'priority', 'tags', 'score', 'score_reasons', 'lost_reason', 'stage_changed_at', 'alerted_at', 'board_order'];
+        'priority', 'tags', 'score', 'score_reasons', 'lost_reason', 'stage_changed_at', 'alerted_at', 'board_order',
+        'project_stage', 'dimensions', 'budget', 'marketing_consent_at', 'marketing_consent_text'];
 
     protected $casts = ['items' => 'array', 'products' => 'array', 'services' => 'array', 'utm' => 'array', 'consent_at' => 'datetime',
         'first_contacted_at' => 'datetime', 'closed_at' => 'datetime', 'estimated_value' => 'decimal:2',
-        'tags' => 'array', 'score_reasons' => 'array', 'stage_changed_at' => 'datetime', 'alerted_at' => 'datetime'];
+        'tags' => 'array', 'score_reasons' => 'array', 'stage_changed_at' => 'datetime', 'alerted_at' => 'datetime', 'marketing_consent_at' => 'datetime'];
 
     protected static function booted(): void
     {
@@ -124,16 +130,23 @@ class Lead extends Model
             }
             $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($this->country, $locale) : ''), ', ')];
             $rows[] = [$c('services'), $opt('services', $this->services)];
+            $rows[] = [$t('project_stage'), $this->project_stage ? $t("options.project_stages.{$this->project_stage}") : null];
             $rows[] = [$c('timeline'), $this->timeline ? $c("options.timelines.{$this->timeline}") : null];
+            $rows[] = [$t('budget'), $this->budget && $this->budget !== 'na' ? $t("options.budgets.{$this->budget}") : null];
             $rows[] = [$t('details'), $this->message];
             $rows[] = [$t('preferred_contact'), $this->preferred_contact ? $t("options.contact_methods.{$this->preferred_contact}") : null];
             $rows[] = [$t('files'), $this->files()->count() ?: null];
         } else {
+            $rows[] = [$c('client_type'), $this->client_type ? $c("options.client_types.{$this->client_type}") : null];
             $rows[] = [$t('steps.0'), $opt('products', $this->products)];
             $rows[] = [$t('project_type'), $this->project_type ? $t("options.project_types.{$this->project_type}") : null];
+            $rows[] = [$t('project_stage'), $this->project_stage ? $t("options.project_stages.{$this->project_stage}") : null];
             $rows[] = [$t('openings'), $this->openings];
-            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : ''), ', ')];
+            $rows[] = [$t('dimensions'), $this->dimensions];
+            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($this->country, $locale) : ''), ', ')];
             $rows[] = [$t('services'), $opt('services', $this->services)];
+            $rows[] = [$c('timeline'), $this->timeline ? $c("options.timelines.{$this->timeline}") : null];
+            $rows[] = [$t('budget'), $this->budget && $this->budget !== 'na' ? $t("options.budgets.{$this->budget}") : null];
             $rows[] = [$t('details'), $this->message];
             $rows[] = [$t('preferred_contact'), $this->preferred_contact ? $t("options.contact_methods.{$this->preferred_contact}") : null];
             $rows[] = [$t('files'), $this->files()->count() ?: null];

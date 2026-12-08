@@ -91,6 +91,32 @@ class LeadFormTest extends TestCase
         $this->assertStringNotContainsString('plan', $lead->files[0]->path); // random stored name
     }
 
+    public function test_quote_form_keeps_project_details_and_optional_marketing_consent(): void
+    {
+        $base = ['name' => 'Dan', 'email' => 'dan@example.com', 'phone' => '0744 222 333', 'privacy' => '1', 'locale' => 'ro',
+            'ts' => $this->token(), 'products' => ['alu_windows'], 'project_type' => 'new_build', 'city' => 'Cluj-Napoca',
+            'client_type' => 'architect', 'country' => 'RO', 'project_stage' => 'construction', 'timeline' => 'm1_3',
+            'budget' => '50_150k', 'dimensions' => "<b>parter</b> 3 × 2400×2600 mm\netaj 6 × 1200×1400 mm"];
+        $this->postJson('/formular/quote', $base + ['marketing' => '1'])->assertOk();
+        $lead = Lead::sole();
+        $this->assertSame(['architect', 'construction', 'm1_3', '50_150k'], [$lead->client_type, $lead->project_stage, $lead->timeline, $lead->budget]);
+        $this->assertStringStartsWith('parter 3 × 2400', $lead->dimensions); // markup stripped
+        $this->assertNotNull($lead->marketing_consent_at);
+        $this->assertStringContainsString('noutăți', $lead->marketing_consent_text);
+        $this->assertContains('Proiect gata de execuție / în construcție', array_column($lead->score_reasons, 1));
+        $summary = json_encode($lead->summary('ro'), JSON_UNESCAPED_UNICODE);
+        $this->assertStringContainsString('50.000 – 150.000 €', $summary);
+        $this->assertStringContainsString('În construcție', $summary);
+
+        // without the box ticked nothing is recorded; the privacy consent stays mandatory and separate
+        $this->postJson('/formular/contact', $this->contact())->assertOk();
+        $this->assertNull(Lead::where('type', 'contact')->sole()->marketing_consent_at);
+
+        // unknown values are rejected, not silently stored
+        $this->postJson('/formular/quote', array_merge($base, ['email' => 'x@example.com', 'budget' => '1m', 'project_stage' => 'moon']))
+            ->assertStatus(422)->assertJsonValidationErrors(['budget', 'project_stage']);
+    }
+
     public function test_validation_messages_are_localized(): void
     {
         $this->postJson('/formular/contact', $this->contact(['email' => 'not-an-email', 'privacy' => null, 'message' => '']))

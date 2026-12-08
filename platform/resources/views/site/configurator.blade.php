@@ -96,14 +96,7 @@
                 </select>
               </div>
             </div>
-            <fieldset class="field group">
-              <legend>{{ $c('timeline') }}</legend>
-              <div class="chips">
-                @foreach (config('configurator.timelines') as $k)
-                  <label class="chip"><input type="radio" name="timeline" value="{{ $k }}" @checked(old('timeline') === $k)><span>{{ $c("options.timelines.$k") }}</span></label>
-                @endforeach
-              </div>
-            </fieldset>
+            @include('site.forms.project-extra')
             @include('site.forms.field', ['name' => 'details', 'label' => __('forms.details'), 'type' => 'textarea', 'ph' => __('forms.details_ph'), 'rows' => 3])
             <div class="field upload">
               <span class="upload__label" id="f-files-label">{{ $c('files') }}</span>
@@ -142,6 +135,7 @@
               </div>
             </fieldset>
             @include('site.forms.privacy', ['kind' => 'quote'])
+            @include('site.forms.marketing')
             <div class="step__nav">
               <button class="btn" type="button" data-prev>{{ __('forms.back') }}</button>
               <button class="btn btn--primary" type="submit" data-label-sending="{{ __('forms.sending') }}">{{ $c('send') }}</button>

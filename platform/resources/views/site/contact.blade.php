@@ -49,6 +49,7 @@
             @include('site.forms.field', ['name' => 'message', 'label' => __('forms.message'), 'type' => 'textarea', 'required' => true, 'ph' => __('forms.message_ph'), 'class' => 'span-2'])
           </div>
           @include('site.forms.privacy', ['kind' => 'contact'])
+          @include('site.forms.marketing')
           <div class="form-actions">
             <p class="form-note">{{ __('forms.required_note') }}</p>
             <button class="btn btn--primary" type="submit" data-label-sending="{{ __('forms.sending') }}">{{ __('forms.send_message') }}</button>

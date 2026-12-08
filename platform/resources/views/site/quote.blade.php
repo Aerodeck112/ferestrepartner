@@ -35,7 +35,7 @@
       <div class="form-panel" id="formular">
         @include('site.forms.success', ['kind' => 'quote'])
         <form class="lead-form" method="post" action="{{ route('lead.store', 'quote') }}" enctype="multipart/form-data" novalidate
-              data-lead-form="quote" data-steps="3" @include('site.forms.msgs') @if (session('lead_sent') === 'quote') hidden @endif>
+              data-lead-form="quote" data-steps="4" @include('site.forms.msgs') @if (session('lead_sent') === 'quote') hidden @endif>
           @include('site.forms.hidden')
           <ol class="stepper" data-stepper hidden>
             @foreach ($steps as $i => $s)<li data-step-dot="{{ $i + 1 }}" @if ($i === 0) aria-current="step" @endif><span class="stepper__n">{{ $i + 1 }}</span> {{ $s }}</li>@endforeach
@@ -44,7 +44,7 @@
 
           {{-- step 1: products --}}
           <fieldset class="step" data-step="1">
-            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 1, 'total' => 3]) }}</span>{{ __('forms.q1_title') }}</legend>
+            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 1, 'total' => 4]) }}</span>{{ __('forms.q1_title') }}</legend>
             <p class="step__text">{{ __('forms.q1_text') }}</p>
             <div class="tiles" data-group-required="products">
               @foreach (\App\Models\Lead::PRODUCTS as $k)
@@ -53,12 +53,20 @@
               @endforeach
             </div>
             <p class="field__error" data-error-for="products">{{ $errors->first('products') }}</p>
+            <fieldset class="field group">
+              <legend>{{ __('forms.client_type') }}</legend>
+              <div class="chips">
+                @foreach (config('configurator.client_types') as $k)
+                  <label class="chip"><input type="radio" name="client_type" value="{{ $k }}" @checked(old('client_type', 'private') === $k)><span>{{ __("configurator.options.client_types.$k") }}</span></label>
+                @endforeach
+              </div>
+            </fieldset>
             <div class="step__nav"><button class="btn btn--primary" type="button" data-next>{{ __('forms.next') }}</button></div>
           </fieldset>
 
           {{-- step 2: project --}}
           <fieldset class="step" data-step="2">
-            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 2, 'total' => 3]) }}</span>{{ __('forms.q2_title') }}</legend>
+            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 2, 'total' => 4]) }}</span>{{ __('forms.q2_title') }}</legend>
             <p class="step__text">{{ __('forms.q2_text') }}</p>
             <div class="form-grid">
               @php $err = $errors->first('project_type'); @endphp
@@ -72,7 +80,24 @@
               </div>
               @include('site.forms.field', ['name' => 'city', 'label' => __('forms.city'), 'required' => true, 'ph' => __('forms.city_ph'), 'auto' => 'address-level2'])
               @include('site.forms.field', ['name' => 'county', 'label' => __('forms.county'), 'ph' => __('forms.county_ph'), 'auto' => 'address-level1'])
+              <div class="field span-2">
+                <label for="f-country">{{ __('forms.country') }}</label>
+                <select id="f-country" name="country" autocomplete="country">
+                  @foreach ($countries as $code => $label)<option value="{{ $code }}" @selected(old('country', 'RO') === $code)>{{ $label }}</option>@endforeach
+                </select>
+              </div>
+            </div>
+            @include('site.forms.project-extra')
+            <div class="step__nav"><button class="btn" type="button" data-prev>{{ __('forms.back') }}</button><button class="btn btn--primary" type="button" data-next>{{ __('forms.next') }}</button></div>
+          </fieldset>
+
+          {{-- step 3: what to make --}}
+          <fieldset class="step" data-step="3">
+            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 3, 'total' => 4]) }}</span>{{ __('forms.q2b_title') }}</legend>
+            <p class="step__text">{{ __('forms.q2b_text') }}</p>
+            <div class="form-grid">
               @include('site.forms.field', ['name' => 'openings', 'label' => __('forms.openings'), 'type' => 'number', 'ph' => __('forms.openings_ph'), 'attrs' => 'min="1" max="5000" inputmode="numeric"'])
+              @include('site.forms.field', ['name' => 'dimensions', 'label' => __('forms.dimensions'), 'ph' => __('forms.dimensions_ph'), 'attrs' => 'maxlength="2000"'])
             </div>
             <fieldset class="field group">
               <legend>{{ __('forms.services') }}</legend>
@@ -97,9 +122,9 @@
             <div class="step__nav"><button class="btn" type="button" data-prev>{{ __('forms.back') }}</button><button class="btn btn--primary" type="button" data-next>{{ __('forms.next') }}</button></div>
           </fieldset>
 
-          {{-- step 3: contact --}}
-          <fieldset class="step" data-step="3">
-            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 3, 'total' => 3]) }}</span>{{ __('forms.q3_title') }}</legend>
+          {{-- step 4: contact --}}
+          <fieldset class="step" data-step="4">
+            <legend class="step__title"><span class="step__of" data-step-of>{{ __('forms.step_of', ['n' => 4, 'total' => 4]) }}</span>{{ __('forms.q3_title') }}</legend>
             <p class="step__text">{{ __('forms.q3_text') }}</p>
             <div class="form-grid">
               @include('site.forms.field', ['name' => 'name', 'label' => __('forms.name'), 'required' => true, 'ph' => __('forms.name_ph'), 'auto' => 'name', 'class' => 'span-2'])
@@ -116,6 +141,7 @@
               </div>
             </fieldset>
             @include('site.forms.privacy', ['kind' => 'quote'])
+            @include('site.forms.marketing')
             <div class="step__nav">
               <button class="btn" type="button" data-prev>{{ __('forms.back') }}</button>
               <button class="btn btn--primary" type="submit" data-label-sending="{{ __('forms.sending') }}">{{ __('forms.send_request') }}</button>

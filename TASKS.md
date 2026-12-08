@@ -83,7 +83,8 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] E-mailurile solicitărilor: încercare imediată, apoi reîncercare automată din coadă (6 încercări, ~7 ore), rezultat în istoric
 - [x] Conversii: `generate_lead` în dataLayer (GTM), eveniment GA4, conversie Google Ads (cod opțional în Setări), Meta „Lead” — doar cu acord
 - [ ] CRM felia 3 (brief §13): Contacte și Companii ca entități separate, Proiecte, Oportunități B2B, programări în calendar
-- [ ] Formularul de ofertă (brief §12): tip client, țară, stadiul proiectului, termen, buget orientativ opțional, acord separat de marketing
+- [x] Formularul de ofertă (brief §12): tip client, țară, stadiul proiectului, termen, buget orientativ opțional, acord separat de marketing
+- [ ] De confirmat cu clientul: intervalele de buget (acum în EUR: sub 5.000, 5–15.000, 15–50.000, 50–150.000, peste 150.000) și textul acordului de marketing
 - [ ] Testare e-mail pe serverul real (SMTP cPanel)
 
 ## Fazele 10–17

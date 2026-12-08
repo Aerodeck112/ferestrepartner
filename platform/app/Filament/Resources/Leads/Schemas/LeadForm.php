@@ -38,6 +38,14 @@ class LeadForm
                     ->visible(fn (Get $get) => $get('type') === 'quote'),
                 TextInput::make('openings')->label('Nr. aproximativ de elemente')->numeric()->minValue(1)
                     ->visible(fn (Get $get) => $get('type') === 'quote'),
+                Select::make('project_stage')->label('Stadiul proiectului')->options($opt('project_stages', Lead::PROJECT_STAGES))->native(false)
+                    ->visible(fn (Get $get) => $get('type') === 'quote'),
+                Select::make('timeline')->label('Termen dorit')->native(false)->visible(fn (Get $get) => $get('type') === 'quote')
+                    ->options(collect(config('configurator.timelines'))->mapWithKeys(fn ($k) => [$k => trans("configurator.options.timelines.$k", [], 'ro')])->all()),
+                Select::make('budget')->label('Buget orientativ (declarat de client)')->options($opt('budgets', Lead::BUDGETS))->native(false)
+                    ->visible(fn (Get $get) => $get('type') === 'quote'),
+                Textarea::make('dimensions')->label('Dimensiuni aproximative')->rows(2)->maxLength(2000)->columnSpanFull()
+                    ->visible(fn (Get $get) => $get('type') === 'quote'),
                 TextInput::make('city')->label('Localitate')->maxLength(120),
                 TextInput::make('county')->label('Județ')->maxLength(120),
                 CheckboxList::make('services')->label('Servicii')->options($opt('services', Lead::SERVICES))->columns(3)->columnSpanFull()

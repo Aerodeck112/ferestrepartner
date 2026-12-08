@@ -101,6 +101,7 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 | Browser, cap-coadă: 2 elemente (fereastră PVC 3 canate + culisantă ALU HST 4200 mm), duplicare → 3 elemente, renumerotare corectă, trimitere → FP-2026-00003; retrimitere → același număr; 0 erori consolă | ✅ | Playwright 1440 px |
 | Mobil 390 px: fără derulare orizontală, 0 erori | ✅ | Playwright |
 | CRM: fișa solicitării cu schițele și descrierea fiecărui element | ✅ (cont temporar, șters) | Playwright |
+| Browser: „Solicită ofertă” în 4 pași, completat și trimis (desktop 1280 px și telefon 390 px), fișa din admin cu stadiul, dimensiunile, termenul, bugetul și acordul de marketing; 0 erori consolă; date de test șterse | ✅ | Playwright |
 
 Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina configuratorului.
 
@@ -108,7 +109,7 @@ Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina c
 
 | Verificare | Rezultat | Cum |
 |---|---|---|
-| Teste automate: 52 teste, 359 aserțiuni (nou: etapele înregistrează primul răspuns, închiderea și motivul pierderii; scorul e suma motivelor și se recalculează; alerte — reminder sarcină, necontactată după 4 ore, ofertă fără răspuns după 7 zile, fără repetare în aceeași zi, nimic noaptea; SMTP căzut → solicitarea rămâne, se programează reîncercarea, eșecul final apare în istoric; Kanban mută cardul, „Pierdut” cere motivul, utilizatorul doar-citire primește 403; rapoarte — conversie, județe/țări, produse din configurator, surse, motive; export XLSX/CSV) | ✅ 52/52 | `php artisan test` |
+| Teste automate: 53 teste, 375 aserțiuni (nou: formularul de ofertă păstrează tipul clientului, stadiul, termenul, bugetul și dimensiunile, acordul de marketing se salvează doar bifat, valorile necunoscute dau 422; etapele înregistrează primul răspuns, închiderea și motivul pierderii; scorul e suma motivelor și se recalculează; alerte — reminder sarcină, necontactată după 4 ore, ofertă fără răspuns după 7 zile, fără repetare în aceeași zi, nimic noaptea; SMTP căzut → solicitarea rămâne, se programează reîncercarea, eșecul final apare în istoric; Kanban mută cardul, „Pierdut” cere motivul, utilizatorul doar-citire primește 403; rapoarte — conversie, județe/țări, produse din configurator, surse, motive; export XLSX/CSV) | ✅ 53/53 | `php artisan test` |
 | Browser (date demonstrative, șterse după test): panoul de control cu „Necesită atenție” și „Sarcinile mele”; Kanban — tragere Lead nou → Contactat, alegere „Pierdut” din listă deschide fereastra cu motivul; Sarcini — file, sarcină nouă cu căutare de solicitare; fișa solicitării — sarcină și etichetă adăugate; Rapoarte + export Excel; listă + export Excel; Kanban pe telefon (390 px); 0 erori consolă | ✅ | Playwright 1440 px / 390 px |
 
 Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.

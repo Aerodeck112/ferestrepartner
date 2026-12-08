@@ -59,6 +59,7 @@ class SiteController extends Controller
             match ($page->template) {
                 'home' => $this->homeData(),
                 'portfolio' => $this->portfolioData(),
+                'quote' => $this->pageData($page) + ['countries' => \App\Support\Configurator::countries($locale)],
                 'configurator' => $this->pageData($page) + ['options' => \App\Support\Configurator::options($locale), 'countries' => \App\Support\Configurator::countries($locale)],
                 default => $this->pageData($page),
             }

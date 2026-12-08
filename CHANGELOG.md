@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Formularul de ofertă după brief §12
+- Changed: „Solicită ofertă” are acum 4 pași — Produs (categorii + cine solicită: persoană fizică, firmă, arhitect,
+  constructor…) → Proiect (tip, localitate, județ, țară, stadiul proiectului, termen, buget orientativ opțional) →
+  Detalii (nr. elemente, dimensiuni aproximative, servicii, descriere, fișiere) → Contact.
+- Added: stadiul proiectului și bugetul orientativ (opțional, cu „Prefer să nu spun”) și în configurator; aceeași
+  componentă în ambele formulare.
+- Added: acord separat, opțional, nebifat implicit, pentru noutăți/oferte pe e-mail (oferta, configuratorul, contactul);
+  se salvează data și textul exact afișat doar dacă e bifat. Apare în fișa solicitării și în export.
+- Added: câmpurile noi în fișa solicitării, formularul din admin, e-mailuri, export (4 coloane noi) și în scor
+  (stadiu în construcție/gata +10, autorizație +5; buget peste 50.000 € +10, 15–50.000 € +5).
+- Fixed: `consent.js` declara de două ori aceeași variabilă — `npm run build` eșua după commitul CRM.
+
 ### 2026-12-08 — CRM: pipeline, Kanban, sarcini, alerte, rapoarte (brief §12–13)
 - Added: pipeline în 12 etape (Lead nou → Contactat → În calificare → Măsurători programate → Ofertă în pregătire →
   Ofertă transmisă → Negociere → Contract semnat → Producție → Montaj → Finalizat / Pierdut); la „Pierdut” se cere motivul.
