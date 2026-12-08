@@ -13,11 +13,21 @@ class EditLead extends EditRecord
     {
         // status changes go through the model so the history and timestamps stay right
         if (($data['status'] ?? null) !== $this->record->status) {
-            $this->record->setStatus($data['status'], auth()->user());
+            $this->record->setStatus($data['status'], auth()->user(), null, $data['lost_reason'] ?? null);
         }
-        unset($data['status']);
+        $this->assigneeChanged = filled($data['assigned_to'] ?? null) && $data['assigned_to'] != $this->record->assigned_to;
+        unset($data['status'], $data['lost_reason']);
 
         return $data;
+    }
+
+    protected bool $assigneeChanged = false;
+
+    protected function afterSave(): void
+    {
+        if ($this->assigneeChanged) {
+            \App\Filament\Resources\Leads\Actions\LeadActions::notifyAssignee($this->record->refresh());
+        }
     }
 
     protected function getRedirectUrl(): string

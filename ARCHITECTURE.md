@@ -91,3 +91,17 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
   elementului), `describe()` (text) și `sketch()` (SVG, aceeași geometrie ca `resources/js/configurator.js`).
 - Pagina are șablonul `configurator`; o creează `fp:system-pages` (idempotent, rulat și de `fp:import-legacy`).
 - Trimiterea: `POST /formular/configurator` (același `LeadController` ca Contact/Ofertă: honeypot, timp minim, limită pe IP).
+
+### CRM (felia 2)
+
+- Etape: `Lead::STATUSES` (12 + spam), grupate în `OPEN` (vânzare în curs), `WON` (contract semnat și livrare), `CLOSED`.
+  `setStatus()` e singura cale de schimbare: scrie `stage_changed_at`, `first_contacted_at` (prima ieșire din „Lead nou”),
+  `closed_at`, `lost_reason` și o activitate cu `from/to/reason`.
+- `leads`: `priority`, `tags` (JSON), `score` + `score_reasons` (`App\Support\LeadScore`, recalculat la fiecare salvare),
+  `alerted_at`, `board_order`. `lead_tasks`: sarcini/programări (`due_at`, `done_at`, `reminded_at`, `location`).
+- Notificări în panou: tabelul `notifications` (Filament database notifications, interogat la 60 s).
+- Programări (`routes/console.php`, un singur cron `schedule:run`): `fp:crm-alerts` la 10 min, `queue:work --stop-when-empty`
+  la fiecare minut, `fp:prune-leads` zilnic.
+- E-mailuri solicitări: trimitere imediată după răspuns; la eroare SMTP → `App\Jobs\SendLeadMail` în coadă (6 încercări).
+- Rapoarte: `App\Support\CrmReport` (calcul în PHP pe solicitările perioadei, fără spam). Export: `App\Support\LeadExport`
+  (OpenSpout, XLSX/CSV, flux direct fără fișiere temporare publice).

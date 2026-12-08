@@ -75,8 +75,15 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
       fără prețuri; număr de cerere `FP-AAAA-#####`; dublurile (același proiect în 30 min) nu creează lead nou;
       validare completă pe server; funcționează și fără JavaScript; fișa din CRM are schița fiecărui element
 - [ ] Notificări WhatsApp/SMS (opțional), atribuire automată
-- [ ] CRM avansat (brief §12): etape pipeline/Kanban, sarcini și remindere, scor, export XLSX, alerte pentru lead-uri necontactate
-- [ ] Trimiterea e-mailurilor prin coadă cu reîncercare; conversii GA4 (după acordul cookie)
+- [x] CRM avansat (brief §13), felia 2: pipeline în 12 etape (cu motiv la „Pierdut”), Kanban (tragere sau listă de etape),
+      prioritate, etichete, scor orientativ explicat, alocare (cu notificare), sarcini și programări cu remindere,
+      alerte pentru solicitări necontactate și oferte fără răspuns (panou + e-mail, praguri în Setări),
+      rapoarte pe perioadă / județ-țară / produs / sursă / tip client / responsabil, timp de răspuns, conversie,
+      valoarea oportunităților; export XLSX + CSV (lista filtrată și raportul)
+- [x] E-mailurile solicitărilor: încercare imediată, apoi reîncercare automată din coadă (6 încercări, ~7 ore), rezultat în istoric
+- [x] Conversii: `generate_lead` în dataLayer (GTM), eveniment GA4, conversie Google Ads (cod opțional în Setări), Meta „Lead” — doar cu acord
+- [ ] CRM felia 3 (brief §13): Contacte și Companii ca entități separate, Proiecte, Oportunități B2B, programări în calendar
+- [ ] Formularul de ofertă (brief §12): tip client, țară, stadiul proiectului, termen, buget orientativ opțional, acord separat de marketing
 - [ ] Testare e-mail pe serverul real (SMTP cPanel)
 
 ## Fazele 10–17

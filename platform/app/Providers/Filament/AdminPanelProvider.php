@@ -49,6 +49,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups(['CRM', 'Portofoliu', 'Conținut', 'SEO', 'Setări'])
             ->sidebarCollapsibleOnDesktop()
+            ->renderHook(\Filament\View\PanelsRenderHook::HEAD_END, fn () => \Illuminate\Support\Facades\Blade::render("@vite('resources/css/admin.css')"))
+            ->databaseNotifications()->databaseNotificationsPolling('60s')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

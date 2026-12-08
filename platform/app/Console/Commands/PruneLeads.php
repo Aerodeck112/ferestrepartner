@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * GDPR retention (agreed with the client on 2026-12-08): spam and leads moved to the trash are erased after
- * `leads.retention_spam_days` (30); closed leads (won/lost) after `leads.retention_closed_months` (24).
+ * `leads.retention_spam_days` (30); closed leads (completed/lost) after `leads.retention_closed_months` (24).
  * Erasure is permanent: the row, its activity log and its private files.
  */
 class PruneLeads extends Command
@@ -26,7 +26,7 @@ class PruneLeads extends Command
         $groups = [
             'spam' => Lead::withTrashed()->where('status', 'spam')->where('created_at', '<', now()->subDays($spamDays)),
             'trash' => Lead::onlyTrashed()->where('deleted_at', '<', now()->subDays($spamDays)),
-            'closed' => Lead::withTrashed()->whereIn('status', ['won', 'lost'])
+            'closed' => Lead::withTrashed()->whereIn('status', ['completed', 'lost'])
                 ->where(fn ($q) => $q->where('closed_at', '<', now()->subMonths($closedMonths))
                     ->orWhere(fn ($q) => $q->whereNull('closed_at')->where('updated_at', '<', now()->subMonths($closedMonths)))),
         ];

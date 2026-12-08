@@ -14,7 +14,7 @@ Ultima actualizare: **2026-12-08**
 | 6 – Import | 🟡 `fp:import-legacy`: 65 pagini × 4 limbi, 452 media, 54 categorii, 21 lucrări, 452 redirect-uri |
 | 7 – Admin | 🟡 Filament: Solicitări (CRM), Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări, Setări firmă; roluri + permisiuni |
 | 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, Contact, Solicită ofertă, 404/410, sitemap, robots |
-| 9 – Formulare + CRM + configurator | 🟡 Contact, Solicită ofertă și Configurator tâmplărie (mai multe elemente, schiță DIN, număr de cerere, fără prețuri); CRM în admin cu schițe; retenție GDPR activă. Rămân: pipeline/Kanban, sarcini, scor, export, alerte |
+| 9 – Formulare + CRM + configurator | 🟡 Contact, Solicită ofertă și Configurator tâmplărie (mai multe elemente, schiță DIN, număr de cerere, fără prețuri); CRM în admin cu schițe; retenție GDPR activă. CRM felia 2: pipeline 12 etape, Kanban, sarcini/remindere, alerte, scor, rapoarte, export Excel, reîncercare e-mail. Rămân: Contacte/Companii/Proiecte ca entități, câmpurile noi din formularul de ofertă |
 | 10 – 17 | ⏳ Neîncepute (multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
@@ -49,7 +49,10 @@ Ultima actualizare: **2026-12-08**
 2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
 3. Teste: `cd platform && php artisan test` (baza `fp_test`).
 4. Gata local: editor pagini + meniu, bibliotecă media, utilizatori + 2FA, cookie consent, slider, configurator.
-   Următorul pas: CRM avansat (brief §12 — etape, sarcini, scor, export, alerte), apoi Faza 10 (multilingv).
+   CRM felia 2 gata (pipeline, Kanban, sarcini, alerte, rapoarte, export).
+   Următorul pas: formularul de ofertă după brief §12 (tip client, țară, stadiu, buget, acord marketing) și CRM felia 3
+   (Contacte / Companii / Proiecte), apoi Faza 10 (multilingv).
+   Pe server: cronul `schedule:run` la fiecare minut e OBLIGATORIU (alerte, remindere, reîncercarea e-mailurilor, retenție).
    Testarea e-mailului rămâne pentru serverul real.
 5. După import rulează și `php artisan fp:system-pages` (creează pagina Configurator dacă lipsește; idempotent —
    `fp:import-legacy` o apelează singur).

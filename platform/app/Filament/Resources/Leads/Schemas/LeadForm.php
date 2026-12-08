@@ -23,6 +23,8 @@ class LeadForm
             Section::make('Client')->columnSpan(2)->columns(2)->schema([
                 Select::make('type')->label('Tip')->required()->default('quote')->native(false)->live()
                     ->options(['quote' => 'Cerere de ofertă', 'contact' => 'Mesaj / întrebare']),
+                Select::make('client_type')->label('Cine solicită')->native(false)
+                    ->options(collect(config('configurator.client_types'))->mapWithKeys(fn ($k) => [$k => trans("configurator.options.client_types.$k", [], 'ro')])->all()),
                 TextInput::make('name')->label('Nume')->required()->maxLength(120),
                 TextInput::make('phone')->label('Telefon')->tel()->maxLength(40),
                 TextInput::make('email')->label('E-mail')->email()->required()->maxLength(190),
@@ -43,9 +45,13 @@ class LeadForm
                 Textarea::make('message')->label('Mesaj / descrierea proiectului')->rows(5)->columnSpanFull(),
             ]),
             Section::make('Echipă')->columnSpan(1)->schema([
-                Select::make('status')->label('Stare')->required()->default('new')->options(Lead::STATUSES)->native(false),
+                Select::make('status')->label('Etapă')->required()->default('new')->options(Lead::STATUSES)->native(false)->live(),
+                Select::make('lost_reason')->label('Motivul pierderii')->options(Lead::LOST_REASONS)->native(false)
+                    ->visible(fn (Get $get) => $get('status') === 'lost')->required(fn (Get $get) => $get('status') === 'lost'),
+                Select::make('priority')->label('Prioritate')->options(Lead::PRIORITIES)->default('normal')->required()->native(false),
                 Select::make('assigned_to')->label('Responsabil')->native(false)->searchable()
-                    ->options(fn () => User::permission('crm.manage')->orWhereHas('roles', fn ($q) => $q->where('name', 'super-admin'))->pluck('name', 'id')),
+                    ->options(fn () => \App\Filament\Resources\Leads\Actions\LeadActions::team()),
+                \Filament\Forms\Components\TagsInput::make('tags')->label('Etichete')->suggestions(fn () => Lead::allTags()),
                 TextInput::make('estimated_value')->label('Valoare estimată (lei)')->numeric()->minValue(0)
                     ->helperText('Completată de echipă, pentru raportare. Nu este vizibilă clientului.'),
             ]),

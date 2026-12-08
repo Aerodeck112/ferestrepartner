@@ -101,7 +101,8 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
         const ok = await res.json().catch(() => ({}));
         if (ok.reference) { success.querySelector('[data-reference]').textContent = ok.reference; success.querySelector('[data-reference-box]').hidden = false; }
         form.hidden = true; success.hidden = false; success.focus();
-        window.dataLayer?.push({ event: 'generate_lead', form_type: form.dataset.leadForm });
+        window.dataLayer?.push({ event: 'generate_lead', form_type: form.dataset.leadForm, lead_reference: ok.reference });
+        window.fpConversion?.(form.dataset.leadForm);
         return;
       }
       if (res.status === 419) { form.submit(); return; } // expired CSRF token: fall back to a normal post

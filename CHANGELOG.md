@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — CRM: pipeline, Kanban, sarcini, alerte, rapoarte (brief §12–13)
+- Added: pipeline în 12 etape (Lead nou → Contactat → În calificare → Măsurători programate → Ofertă în pregătire →
+  Ofertă transmisă → Negociere → Contract semnat → Producție → Montaj → Finalizat / Pierdut); la „Pierdut” se cere motivul.
+  Solicitările existente au fost mutate automat (Calificată → În calificare, Câștigată → Contract semnat).
+- Added: CRM › Pipeline (Kanban) — o coloană pe etapă, mutare prin tragere sau din lista de pe card (merge și pe telefon),
+  filtre (responsabil, tip, prioritate, căutare), valoarea pe coloană.
+- Added: prioritate, etichete, scor orientativ 0–100 cu motivele afișate (doar din datele trimise de client și ale echipei),
+  alocare cu notificare pentru responsabil, alocare în masă.
+- Added: CRM › Sarcini și programări (apel, revenire, măsurători, întâlnire, ofertă, montaj) cu reminder cu 15 minute înainte,
+  în panou (clopoțel) și pe e-mail; pe panoul de control: „Necesită atenție” și „Sarcinile mele pentru azi”.
+- Added: alerte (la 10 minute, între 8 și 20): solicitare necontactată după N ore (implicit 4), ofertă transmisă fără
+  răspuns după N zile (implicit 7) — cel mult o dată pe zi pentru aceeași solicitare; pragurile în Setări.
+- Added: CRM › Rapoarte — solicitări, conversie, timp de răspuns, valoarea oportunităților, evoluție, etape, județe/țări,
+  produse, surse de marketing, tip client, responsabili, motive de pierdere; export Excel cu câte o foaie pe raport.
+- Added: export Excel (.xlsx) și CSV al listei filtrate de solicitări (29 de coloane).
+- Changed: e-mailurile solicitărilor se trimit imediat; dacă SMTP nu răspunde, se reîncearcă automat (6 încercări în ~7 ore)
+  și rezultatul apare în istoricul solicitării.
+- Added: conversii după acord — `generate_lead` (GTM/GA4), conversie Google Ads (cod opțional în Setări), Meta „Lead”.
+- Added: `openspout/openspout` (export Excel), tabelul `notifications`, `lead_tasks`; `CrmTest` (6) → 52 teste.
+
 ### 2026-12-08 — Configurator tâmplărie (Faza 9, brief §11)
 - Added: pagina „Configurator tâmplărie” (RO/EN/HU/FR, `fp:system-pages`), în 4 pași: proiect → elemente → servicii,
   locație, termen, fișiere → rezumat și contact. Mai multe elemente pe cerere (max. 30): tip, material, sistem (doar

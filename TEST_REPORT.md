@@ -103,3 +103,12 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 | CRM: fișa solicitării cu schițele și descrierea fiecărui element | ✅ (cont temporar, șters) | Playwright |
 
 Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina configuratorului.
+
+## 2026-12-08 — CRM: pipeline, Kanban, sarcini, alerte, rapoarte
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 52 teste, 359 aserțiuni (nou: etapele înregistrează primul răspuns, închiderea și motivul pierderii; scorul e suma motivelor și se recalculează; alerte — reminder sarcină, necontactată după 4 ore, ofertă fără răspuns după 7 zile, fără repetare în aceeași zi, nimic noaptea; SMTP căzut → solicitarea rămâne, se programează reîncercarea, eșecul final apare în istoric; Kanban mută cardul, „Pierdut” cere motivul, utilizatorul doar-citire primește 403; rapoarte — conversie, județe/țări, produse din configurator, surse, motive; export XLSX/CSV) | ✅ 52/52 | `php artisan test` |
+| Browser (date demonstrative, șterse după test): panoul de control cu „Necesită atenție” și „Sarcinile mele”; Kanban — tragere Lead nou → Contactat, alegere „Pierdut” din listă deschide fereastra cu motivul; Sarcini — file, sarcină nouă cu căutare de solicitare; fișa solicitării — sarcină și etichetă adăugate; Rapoarte + export Excel; listă + export Excel; Kanban pe telefon (390 px); 0 erori consolă | ✅ | Playwright 1440 px / 390 px |
+
+Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.

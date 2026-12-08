@@ -10,7 +10,7 @@ use Filament\Widgets\TableWidget;
 
 class LatestLeads extends TableWidget
 {
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';
 
@@ -33,7 +33,7 @@ class LatestLeads extends TableWidget
                     ->color(fn ($state) => match ($state) { 'quote' => 'primary', 'configurator' => 'info', default => 'gray' }),
                 TextColumn::make('name')->label('Client')->description(fn (Lead $r) => $r->phone ?: $r->email),
                 TextColumn::make('city')->label('Localitate')->placeholder('—'),
-                TextColumn::make('status')->label('Stare')->badge()->formatStateUsing(fn ($state) => Lead::STATUSES[$state] ?? $state)
+                TextColumn::make('status')->label('Etapă')->badge()->formatStateUsing(fn ($state) => Lead::STATUSES[$state] ?? $state)
                     ->color(fn ($state) => LeadInfolist::statusColor($state)),
             ])
             ->emptyStateHeading('Nicio solicitare încă');

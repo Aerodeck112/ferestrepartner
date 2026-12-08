@@ -23,6 +23,8 @@ class LeadStats extends StatsOverviewWidget
         $n30 = (clone $last)->count();
         $quotes30 = (clone $last)->whereIn('type', ['quote', 'configurator'])->count();
         $new = Lead::where('status', 'new')->count();
+        $open = Lead::whereIn('status', Lead::OPEN);
+        $pipeline = (float) (clone $open)->sum('estimated_value');
         $daily = collect(range(13, 0))->map(fn ($d) => Lead::where('status', '!=', 'spam')->whereDate('created_at', $now->copy()->subDays($d)->toDateString())->count())->all();
         $url = route('filament.admin.resources.leads.index');
 
@@ -33,6 +35,9 @@ class LeadStats extends StatsOverviewWidget
                 ->description($prev ? (($n30 >= $prev ? '+' : '').($n30 - $prev).' față de cele 30 de zile anterioare') : 'solicitări (fără spam)')
                 ->chart($daily)->color('primary'),
             Stat::make('Cereri de ofertă (30 de zile)', $quotes30)->description(($n30 - $quotes30).(($n30 - $quotes30) === 1 ? ' mesaj' : ' mesaje').' de contact'),
+            Stat::make('În lucru', (clone $open)->count())
+                ->description($pipeline ? 'valoare estimată '.number_format($pipeline, 0, ',', '.').' lei' : 'valoarea se completează pe fiecare solicitare')
+                ->url(route('filament.admin.pages.kanban'))->color('info'),
         ];
     }
 }

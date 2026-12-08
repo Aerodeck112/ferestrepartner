@@ -171,9 +171,9 @@ class LeadFormTest extends TestCase
         $oldSpam = $make(['status' => 'spam']); $oldSpam->forceFill(['created_at' => now()->subDays(31)])->save();
         $newSpam = $make(['status' => 'spam']);
         $trashed = $make([]); $trashed->delete(); $trashed->forceFill(['deleted_at' => now()->subDays(31)])->save();
-        $oldWon = $make(['status' => 'won']); $oldWon->forceFill(['closed_at' => now()->subMonths(25)])->save();
+        $oldWon = $make(['status' => 'completed']); $oldWon->forceFill(['closed_at' => now()->subMonths(25)])->save();
         $recentLost = $make(['status' => 'lost']); $recentLost->forceFill(['closed_at' => now()->subMonths(3)])->save();
-        $oldOpen = $make(['status' => 'qualified']); $oldOpen->forceFill(['created_at' => now()->subYears(3)])->save();
+        $oldOpen = $make(['status' => 'qualifying']); $oldOpen->forceFill(['created_at' => now()->subYears(3)])->save();
 
         $this->artisan('fp:prune-leads')->assertSuccessful();
 

@@ -100,24 +100,30 @@ class LeadController extends Controller
             foreach ($request->file('attachments', []) as $file) {
                 $this->storeFile($lead, $file);
             }
+            if ($request->file('attachments')) {
+                $lead->save(); // the score counts attached plans
+            }
             $lead->activities()->create(['type' => 'system', 'body' => $type === 'configurator'
                 ? 'Proiect primit prin configuratorul de pe site ('.count($items).' elemente).' : 'Solicitare primită prin formularul de pe site.']);
 
             return $lead;
         });
 
-        // e-mails after the response: the visitor never waits for SMTP, and a mail failure never loses the lead
+        // e-mails after the response: the visitor never waits for SMTP, and a mail failure never loses the lead —
+        // each message is tried once right away and, if SMTP fails, queued for automatic retries (SendLeadMail)
         dispatch(function () use ($lead) {
             $lead->refresh();
-            $to = array_filter(array_map('trim', explode(',', (string) (Setting::get('leads', 'notify_emails') ?: Setting::get('company', 'email')))));
-            try {
-                if ($to) {
-                    Mail::to($to)->send(new LeadReceived($lead));
+            $office = array_values(array_filter(array_map('trim', explode(',', (string) (Setting::get('leads', 'notify_emails') ?: Setting::get('company', 'email'))))));
+            $jobs = array_filter(['notification' => $office, 'confirmation' => [$lead->email]]);
+            foreach ($jobs as $kind => $to) {
+                try {
+                    Mail::to($to)->send(\App\Jobs\SendLeadMail::mailable($lead, $kind));
+                } catch (\Throwable $e) {
+                    report($e);
+                    $lead->activities()->create(['type' => 'system', 'body' => \App\Jobs\SendLeadMail::label($kind).' nu a putut fi trimis acum ('
+                        .Str::limit($e->getMessage(), 160).'); se reîncearcă automat.']);
+                    \App\Jobs\SendLeadMail::dispatch($lead->id, $kind, $to)->delay(now()->addMinute());
                 }
-                Mail::to($lead->email, $lead->name)->send(new LeadConfirmation($lead));
-            } catch (\Throwable $e) {
-                report($e);
-                $lead->activities()->create(['type' => 'system', 'body' => 'E-mailul de notificare nu a putut fi trimis: '.Str::limit($e->getMessage(), 200)]);
             }
         })->afterResponse();
 

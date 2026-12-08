@@ -56,9 +56,19 @@ class LeadInfolist
                         ])->contained(false),
                 ]),
             Section::make('Urmărire')->columnSpan(1)->schema([
-                TextEntry::make('status')->label('Stare')->badge()
+                TextEntry::make('status')->label('Etapă')->badge()
                     ->formatStateUsing(fn ($state) => Lead::STATUSES[$state] ?? $state)
-                    ->color(fn ($state) => self::statusColor($state)),
+                    ->color(fn ($state) => self::statusColor($state))
+                    ->helperText(fn (Lead $r) => collect([
+                        $r->stage_changed_at ? 'din '.$r->stage_changed_at->timezone('Europe/Bucharest')->format('d.m.Y') : null,
+                        $r->lost_reason ? 'motiv: '.Lead::LOST_REASONS[$r->lost_reason] : null,
+                    ])->filter()->implode(' · ') ?: null),
+                TextEntry::make('priority')->label('Prioritate')->badge()
+                    ->formatStateUsing(fn ($state) => Lead::PRIORITIES[$state] ?? $state)->color(fn ($state) => self::priorityColor($state)),
+                TextEntry::make('score')->label('Scor orientativ')->badge()->color(fn ($state) => \App\Support\LeadScore::color($state))
+                    ->suffix(' / 100')
+                    ->helperText(fn (Lead $r) => collect($r->score_reasons ?? [])->map(fn ($x) => '+'.$x[0].' '.$x[1])->implode(' · ') ?: null),
+                TextEntry::make('tags')->label('Etichete')->badge()->placeholder('—'),
                 TextEntry::make('assignee.name')->label('Responsabil')->placeholder('Nealocat'),
                 TextEntry::make('estimated_value')->label('Valoare estimată')->placeholder('—')->money('RON', locale: 'ro'),
                 TextEntry::make('first_contacted_at')->label('Primul contact')->placeholder('—')->dateTime('d.m.Y H:i', 'Europe/Bucharest'),
@@ -73,6 +83,19 @@ class LeadInfolist
                     ->url(fn (Lead $r) => $r->source_page, shouldOpenInNewTab: true),
                 TextEntry::make('consent_at')->label('Acord GDPR')->dateTime('d.m.Y H:i', 'Europe/Bucharest')
                     ->helperText(fn (Lead $r) => $r->consent_text),
+            ]),
+            Section::make('Sarcini și programări')->columnSpanFull()->visible(fn (Lead $r) => $r->tasks()->exists())->schema([
+                RepeatableEntry::make('tasks')->hiddenLabel()->contained(false)->schema([
+                    TextEntry::make('title')->hiddenLabel()
+                        ->icon(fn (\App\Models\LeadTask $t) => $t->done_at ? 'heroicon-o-check-circle' : ($t->isOverdue() ? 'heroicon-o-exclamation-triangle' : 'heroicon-o-clock'))
+                        ->iconColor(fn (\App\Models\LeadTask $t) => $t->done_at ? 'success' : ($t->isOverdue() ? 'danger' : 'gray'))
+                        ->helperText(fn (\App\Models\LeadTask $t) => collect([
+                            \App\Models\LeadTask::TYPES[$t->type] ?? $t->type,
+                            $t->due_at->timezone('Europe/Bucharest')->format('d.m.Y H:i'),
+                            $t->location, $t->assignee?->name,
+                            $t->done_at ? 'făcută '.$t->done_at->timezone('Europe/Bucharest')->format('d.m.Y') : ($t->isOverdue() ? 'întârziată' : null),
+                        ])->filter()->implode(' · ')),
+                ]),
             ]),
             Section::make('Istoric')->columnSpanFull()->schema([
                 RepeatableEntry::make('activities')->hiddenLabel()->contained(false)->schema([
@@ -97,8 +120,17 @@ class LeadInfolist
     public static function statusColor(?string $s): string
     {
         return match ($s) {
-            'new' => 'danger', 'contacted', 'qualified' => 'warning', 'offer_sent' => 'info', 'won' => 'success', default => 'gray',
+            'new' => 'danger',
+            'contacted', 'qualifying', 'measurement' => 'warning',
+            'offer_prep', 'offer_sent', 'negotiation' => 'info',
+            'contract', 'production', 'installation', 'completed' => 'success',
+            default => 'gray',
         };
+    }
+
+    public static function priorityColor(?string $p): string
+    {
+        return match ($p) { 'urgent' => 'danger', 'high' => 'warning', 'low' => 'gray', default => 'info' };
     }
 
     protected static function activityText(LeadActivity $a): string
@@ -107,7 +139,9 @@ class LeadInfolist
             $from = Lead::STATUSES[$a->meta['from'] ?? ''] ?? '—';
             $to = Lead::STATUSES[$a->meta['to'] ?? ''] ?? '—';
 
-            return "Stare schimbată: {$from} → {$to}".($a->body ? " — {$a->body}" : '');
+            $why = isset($a->meta['reason']) ? ' (motiv: '.(Lead::LOST_REASONS[$a->meta['reason']] ?? $a->meta['reason']).')' : '';
+
+            return "Etapă: {$from} → {$to}{$why}".($a->body ? " — {$a->body}" : '');
         }
         $prefix = ['note' => 'Notă', 'call' => 'Apel', 'email' => 'E-mail'][$a->type] ?? null;
 

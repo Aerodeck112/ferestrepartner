@@ -49,11 +49,13 @@ class CompanySettings extends Page
         foreach (['ro', 'en', 'hu', 'fr'] as $l) {
             $data['hours'][$l] = Setting::get('company', 'hours', [])[$l] ?? null;
         }
-        foreach (['ga4_id', 'gtm_id', 'meta_pixel_id'] as $k) {
+        foreach (['ga4_id', 'gtm_id', 'meta_pixel_id', 'ads_conversion'] as $k) {
             $data['tracking'][$k] = Setting::get('tracking', $k);
         }
         $data['retention_spam_days'] = (int) Setting::get('leads', 'retention_spam_days', 30);
         $data['retention_closed_months'] = (int) Setting::get('leads', 'retention_closed_months', 24);
+        $data['alert_new_hours'] = (int) Setting::get('leads', 'alert_new_hours', 4);
+        $data['alert_offer_days'] = (int) Setting::get('leads', 'alert_offer_days', 7);
         $data['notify_emails'] = array_values(array_filter(array_map('trim', explode(',', (string) Setting::get('leads', 'notify_emails')))));
         $this->form->fill($data);
     }
@@ -69,12 +71,17 @@ class CompanySettings extends Page
                         ->nestedRecursiveRules(['email'])->columnSpanFull(),
                     TextInput::make('retention_spam_days')->label('Spam și coș: ștergere definitivă după')->suffix('zile')
                         ->numeric()->integer()->minValue(1)->maxValue(365)->required(),
-                    TextInput::make('retention_closed_months')->label('Solicitări închise (câștigate/pierdute): ștergere după')->suffix('luni')
+                    TextInput::make('retention_closed_months')->label('Solicitări închise (finalizate/pierdute): ștergere după')->suffix('luni')
                         ->numeric()->integer()->minValue(1)->maxValue(120)->required(),
+                    TextInput::make('alert_new_hours')->label('Alertă: solicitare necontactată după')->suffix('ore')
+                        ->numeric()->integer()->minValue(1)->maxValue(168)->required()
+                        ->helperText('Alertele pentru solicitări se trimit între 8:00 și 20:00, cel mult o dată pe zi pentru aceeași solicitare.'),
+                    TextInput::make('alert_offer_days')->label('Alertă: ofertă transmisă fără răspuns după')->suffix('zile')
+                        ->numeric()->integer()->minValue(1)->maxValue(90)->required(),
                 ]),
             Section::make('Măsurare și marketing')
                 ->description('Opțional. Când completezi un cod, site-ul afișează bannerul de cookie-uri, iar instrumentul se încarcă doar pentru vizitatorii care acceptă. Gol = nimic nu se încarcă și nu apare niciun banner.')
-                ->columns(3)->collapsed(fn () => blank(Setting::get('tracking', 'ga4_id')) && blank(Setting::get('tracking', 'gtm_id')) && blank(Setting::get('tracking', 'meta_pixel_id')))
+                ->columns(2)->collapsed(fn () => blank(Setting::get('tracking', 'ga4_id')) && blank(Setting::get('tracking', 'gtm_id')) && blank(Setting::get('tracking', 'meta_pixel_id')) && blank(Setting::get('tracking', 'ads_conversion')))
                 ->schema([
                     TextInput::make('tracking.ga4_id')->label('Google Analytics 4')->placeholder('G-XXXXXXXXXX')
                         ->rule('nullable')->rule('regex:/^G-[A-Z0-9]{4,16}$/')->validationMessages(['regex' => 'Format: G-XXXXXXXXXX']),
@@ -83,6 +90,9 @@ class CompanySettings extends Page
                         ->helperText('Dacă folosești Tag Manager, GA4 se configurează acolo.'),
                     TextInput::make('tracking.meta_pixel_id')->label('Meta (Facebook) Pixel')->placeholder('123456789012345')
                         ->rule('nullable')->rule('regex:/^[0-9]{10,20}$/')->validationMessages(['regex' => 'Doar cifre (10–20).']),
+                    TextInput::make('tracking.ads_conversion')->label('Google Ads — conversie „Solicitare”')->placeholder('AW-123456789/AbCdEfGhIj')
+                        ->rule('nullable')->rule('regex:/^AW-[0-9]{6,12}\/[A-Za-z0-9_-]{4,40}$/')->validationMessages(['regex' => 'Format: AW-123456789/eticheta-conversiei'])
+                        ->helperText('Din Google Ads › Obiective › Conversii › Etichetă. Se trimite doar cu acordul de marketing, la fiecare formular trimis.'),
                 ]),
             Section::make('Firmă')->columns(2)->schema([
                 TextInput::make('company.legal_name')->label('Denumire legală')->required(),
@@ -140,8 +150,11 @@ class CompanySettings extends Page
         foreach (['ga4_id', 'gtm_id', 'meta_pixel_id'] as $k) {
             Setting::put('tracking', $k, filled($data['tracking'][$k] ?? null) ? strtoupper(trim($data['tracking'][$k])) : null);
         }
+        Setting::put('tracking', 'ads_conversion', filled($data['tracking']['ads_conversion'] ?? null) ? trim($data['tracking']['ads_conversion']) : null);
         Setting::put('leads', 'retention_spam_days', (int) $data['retention_spam_days']);
         Setting::put('leads', 'retention_closed_months', (int) $data['retention_closed_months']);
+        Setting::put('leads', 'alert_new_hours', (int) $data['alert_new_hours']);
+        Setting::put('leads', 'alert_offer_days', (int) $data['alert_offer_days']);
         Cache::flush(); // nav, page fragments and the settings cache read these values
         Notification::make()->title('Setări salvate')->success()->send();
     }

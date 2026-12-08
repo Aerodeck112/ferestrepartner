@@ -34,6 +34,13 @@ if (cfgEl && box) {
       addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids.ga4)}`);
       window.gtag('js', new Date()); window.gtag('config', ids.ga4, { anonymize_ip: true });
     }
+    // Google Ads conversion tag (marketing consent only); reuses gtag.js when GA4 already loaded it
+    if (ids.ads && c.mkt && !loaded.ads) {
+      loaded.ads = true;
+      const aw = ids.ads.split('/')[0];
+      if (!loaded.ga4) { addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(aw)}`); window.gtag('js', new Date()); }
+      window.gtag('config', aw);
+    }
     if (ids.meta && c.mkt && !loaded.meta) {
       loaded.meta = true;
       /* eslint-disable */
@@ -43,6 +50,14 @@ if (cfgEl && box) {
       window.fbq('init', ids.meta); window.fbq('track', 'PageView');
     }
     window.dataLayer?.push({ event: 'consent_update', consent_stats: c.stats, consent_marketing: c.mkt });
+    current = c;
+  };
+  let current = { stats: false, mkt: false };
+  // conversion of a sent form, to the tools the visitor agreed to (GTM reads the generate_lead event from dataLayer)
+  window.fpConversion = (formType) => {
+    if (loaded.ga4) window.gtag('event', 'generate_lead', { form_type: formType });
+    if (loaded.ads && current.mkt) window.gtag('event', 'conversion', { send_to: ids.ads });
+    if (loaded.meta && current.mkt) window.fbq('track', 'Lead', { content_category: formType });
   };
 
   const prefs = box.querySelector('[data-consent-prefs]');
