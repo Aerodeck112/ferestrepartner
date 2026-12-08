@@ -127,9 +127,11 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Linkuri defecte interne + externe (cache 7 zile), linkuri prin redirecționare, pagini fără linkuri interne
 - [x] Canonical, hreflang (referință proprie, x-default, reciprocitate), titluri / descrieri / conținut duplicat
 - [x] Scor intern + recomandări + „Corectează în editor”; analiză zilnică și la cerere
-- [ ] Texte alternative pentru cele 155 de imagini (Biblioteca media) — echipa
-- [ ] Descrieri Google pentru cele 49 de pagini fără descriere — echipa (sau propuse de AI în Faza 12, cu aprobare)
-- [ ] Linkuri interne către cele 8 pagini izolate (Cortizo etc.) — după ce se decide conținutul lor
+- [x] Scor intern 100 pe toate cele 270 de pagini (corecturi în șabloane, fără conținut inventat)
+- [ ] Texte alternative proprii pentru imaginile semnalate în Biblioteca media (acum: titlul paginii ca rezervă) — echipa
+- [ ] Descrieri Google scrise de om pentru cele 49 de pagini cu descriere generată din text — echipa (sau AI în Faza 12, cu aprobare)
+- [ ] Text mai bogat pe cele 128 de pagini scurte (sugestie editorială) — echipa / Faza 12
+- [ ] Conținut pentru Cortizo 4200 (acum ciornă cu 302) — client
 - [ ] Lighthouse SEO 100 pe tipurile principale de pagini — de măsurat pe staging
 
 ## Fazele 12–17

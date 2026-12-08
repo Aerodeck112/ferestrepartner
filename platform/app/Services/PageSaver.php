@@ -85,6 +85,18 @@ class PageSaver
                 $page->saveTranslation($locale, $fields);
                 if ($fields['path'] !== $old) {
                     $this->pathChanged($page, $locale, $old, $fields['path'], $wasPublished);
+                    if ($old !== null && $page->status === 'published') { // a hidden page published at a new address: its old one follows
+                        Redirect::where('source_hash', sha1(self::relative($locale, $old)))->where('code', 302)
+                            ->update(['target' => self::relative($locale, $fields['path']), 'code' => 301, 'reason' => 'Adresă schimbată din admin']);
+                    }
+                }
+            }
+
+            if ($page->status === 'published') {
+                foreach ($page->translations()->get() as $t) {
+                    if ($t->isPublic() && $t->path !== '') {
+                        $this->clearRedirectsFrom($t->locale, $t->path); // a page published again is no longer redirected away
+                    }
                 }
             }
 

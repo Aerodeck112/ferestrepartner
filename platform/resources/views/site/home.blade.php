@@ -13,7 +13,7 @@
   <section class="hero" data-hero aria-labelledby="hero-title">
     <div class="hero__slides" id="hero-slides" @if ($n > 1) data-slider data-interval="{{ $slideInterval * 1000 }}" role="group" aria-roledescription="carousel" aria-label="{{ __('site.slider_label') }}" @endif>
       @foreach ($slides as $i => $s)
-        @php $alt = $s['media']->publicAlt() ?: ($s['title'] ? __('site.slide_alt', ['title' => $s['title']]) : ''); @endphp
+        @php $alt = $s['media']->publicAlt() ?: ($s['title'] ? __('site.slide_alt', ['title' => $s['title']]) : __('site.slide_alt_generic', ['n' => $i + 1])); @endphp
         <figure @class(['hero__slide', 'is-active' => $i === 0]) data-slide @if ($n > 1) role="group" aria-roledescription="slide" aria-label="{{ __('site.slide_n', ['n' => $i + 1, 'total' => $n]) }}" @endif @if ($i > 0) aria-hidden="true" @endif>
           @if ($i === 0)
             <x-picture :media="$s['media']" class="hero__media" sizes="100vw" :eager="true" :max="2400" :alt="$alt" />
@@ -108,7 +108,7 @@
           @php $url = $c->url(); $img = isset($cardImages[$c->id]) ? ($cardMedia[$cardImages[$c->id]] ?? null) : null; $n = $c->children()->where('show_in_menu', true)->count(); @endphp
           @continue(! $url)
           <a class="range__item" href="{{ $url }}">
-            <div class="range__img">@if ($img)<x-picture :media="$img" sizes="(min-width: 900px) 50vw, 100vw" alt="" />@endif</div>
+            <div class="range__img">@if ($img)<x-picture :media="$img" sizes="(min-width: 900px) 50vw, 100vw" :decorative="true" />@endif</div>
             <div class="range__body">
               <h3>{{ $c->label() }}</h3>
               @if ($n)<span class="range__count">{{ __('site.subcategories', ['n' => $n]) }}</span>@endif

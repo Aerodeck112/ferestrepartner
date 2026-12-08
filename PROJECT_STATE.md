@@ -17,7 +17,7 @@ Ultima actualizare: **2026-12-08**
 | 9 – Formulare + CRM + configurator | 🟡 Contact, Solicită ofertă și Configurator tâmplărie (mai multe elemente, schiță DIN, număr de cerere, fără prețuri); CRM în admin cu schițe; retenție GDPR activă. CRM felia 2: pipeline 12 etape, Kanban, sarcini/remindere, alerte, scor, rapoarte, export Excel, reîncercare e-mail. Formularul de ofertă complet după §12. Felia 3: Contacte, Companii, Oportunități B2B, Proiecte, Istoric comunicări, Calendar — modulele CRM din brief §13 sunt acoperite |
 | 10 – Multilingv | 🟡 Translation Manager (stări, sincronizare cu româna, adrese traduse cu 301, export/import Excel), Limbi, Dicționar tehnic, Texte interfață, propunere de limbă la prima vizită. Lipsesc: conținutul ES/IT/BG (de tradus), verificarea nativă a EN/FR/HU, traducerea AI (Faza 12) |
 | 11 – SEO local / național / GEO | 🟡 Pagina „Zone deservite” cu harta României, pagini locale cu control de calitate (noindex până sunt complete, detecție duplicate), Service/FAQPage/areaServed, llms.txt, bloc FAQ, SEO › Zone deservite / Pagini locale / Servicii locale. Lipsesc: confirmarea acoperirii pe județe, textele paginilor locale (echipa), generarea AI (Faza 12), analiza concurenței (date externe) |
-| 11b – SEO Inspector (§18) | 🟡 Analiză zilnică a tuturor paginilor publice, scor intern, probleme + recomandări, link la editor. Rămân de corectat (conținut, de echipă): texte alternative la 155 de imagini, 49 descrieri Google, 8 pagini fără linkuri interne |
+| 11b – SEO Inspector (§18) | 🟡 Analiză zilnică a tuturor paginilor publice, scor intern, probleme + recomandări, link la editor. Toate cele 270 de pagini au scor intern 100; rămân sugestii editoriale (text mai bogat pe 128 de pagini, texte alternative proprii, descrieri scrise de om) |
 | 12 – 17 | ⏳ Neîncepute (AI, marketing, securitate, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
@@ -57,7 +57,8 @@ Ultima actualizare: **2026-12-08**
    CRM felia 3 gata (Contacte, Companii, Oportunități B2B, Proiecte, Istoric comunicări, Calendar).
    Faza 10 (multilingv) gata în admin: Conținut › Traduceri, Setări › Limbi, Dicționar tehnic, Texte interfață.
    Faza 11 gata în admin: SEO › Zone deservite, Pagini locale, Servicii locale; public: /zone-deservite/, /llms.txt.
-   SEO › SEO Inspector gata (analiză la 04:40 și la cerere).
+   SEO › SEO Inspector gata (analiză la 04:40 și la cerere). Pe server, o dată: `php artisan fp:hide-empty-pages`
+   (sau reimport), apoi `php artisan fp:seo-inspect`.
    Următorul pas: Faza 12 (AI & BI). Pe server după actualizare: `migrate --force`, o dată `fp:crm-link`,
    `db:seed --class=TranslationTermSeeder` și `db:seed --class=GeoSeeder` (județe, localități, servicii; doar creează,
    nu suprascrie nimic).

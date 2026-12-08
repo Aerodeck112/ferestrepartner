@@ -37,6 +37,8 @@ return [
     'hero_caption' => 'Hotel Agora — tâmplărie executată de Ferestre Partner',
     'slider_label' => 'Lucrări realizate de Ferestre Partner',
     'slide_n' => ':n din :total',
+    'slide_alt_generic' => 'Tâmplărie PVC și aluminiu Ferestre Partner — imaginea :n',
+    'desc_suffix' => 'Ferestre Partner, Târgu Mureș — consultanță, proiectare și montaj.',
     'slide_alt' => ':title — lucrare realizată de Ferestre Partner',
     'slider_goto' => 'Imaginea :n: :title',
     'slider_prev' => 'Imaginea anterioară',

@@ -115,6 +115,17 @@ Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina c
 
 Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.
 
+## 2026-12-08 — Toate paginile la scorul intern 100
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (101 teste, 781 aserțiuni) | ✅ 101/101 | `php artisan test` |
+| Un singur H1, fără niveluri sărite; descriere fără „Citește mai mult”, construită din titlu + subtitluri; link „Zone deservite” în subsol | ✅ | `SeoInspectorTest` |
+| Pagina goală → ciornă + 302; publicată din nou → 302 dispare, adresa veche → 301 spre cea nouă | ✅ | idem |
+| Sugestia „conținut puțin” nu scade scorul | ✅ | idem |
+| Analiză pe datele reale după corecturi | ✅ 270/270 pagini cu scor 100 (128 sugestii „conținut puțin”, 17 „noindex” intenționat) | `php artisan fp:seo-inspect` |
+| Paginile cu titluri reordonate (Uși pivotante, Montaj, Uși culisante aluminiu) + redirecționarea Cortizo 4200; erori consolă | ✅ 0 erori | Playwright |
+
 ## 2026-12-08 — SEO Inspector (§18)
 
 | Verificare | Rezultat | Cum |

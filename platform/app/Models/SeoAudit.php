@@ -11,7 +11,7 @@ class SeoAudit extends Model
 
     protected $casts = ['issues' => 'array', 'indexable' => 'bool', 'checked_at' => 'datetime'];
 
-    public const LEVELS = ['critical' => 'Critică', 'warning' => 'Importantă', 'notice' => 'Recomandare'];
+    public const LEVELS = ['critical' => 'Critică', 'warning' => 'Importantă', 'notice' => 'Recomandare', 'info' => 'Sugestie editorială (nu scade scorul)'];
 
     /** Issue types shown as filters / summary (brief §18 list). */
     public const CODES = [

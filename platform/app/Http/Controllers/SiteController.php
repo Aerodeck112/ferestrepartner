@@ -15,7 +15,6 @@ use App\Support\Locales;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 /**
  * Single public entry point: resolves the language prefix, then a project (/portofoliu/{slug}/) or a CMS page
@@ -98,7 +97,7 @@ class SiteController extends Controller
         }
         $seo = new Seo(
             title: $tr->meta_title ?: ($page->template === 'home' ? __('site.home_title') : $tr->title.' | Ferestre Partner'),
-            description: $tr->meta_description ?: $this->autoDescription($tr),
+            description: ($tr->meta_description && ! preg_match(self::READ_MORE, $tr->meta_description) ? $tr->meta_description : null) ?: $this->autoDescription($tr), // WordPress saved some link labels as descriptions
             canonical: Locales::url($tr->path, $locale),
             alternates: $alternates,
             indexable: $page->is_indexable && $page->status === 'published' && $tr->isPublic(),
@@ -118,15 +117,38 @@ class SiteController extends Controller
         return $seo;
     }
 
+    /** „Read more” link labels, in the site's languages (never part of a description). */
+    protected const READ_MORE = '/\b(Citește mai mult|Cite\?te mai mult|Read more|Lire la suite|En savoir plus|Tovább|Bővebben|Részletek)\b/iu';
+
+    /**
+     * Description for pages without one written: built only from the page's own text — its paragraphs (without
+     * „read more” link labels), else its title with the sub-headings / sub-pages it presents — never invented claims.
+     */
     protected function autoDescription(PageTranslation $tr): ?string
     {
+        $clean = fn (string $s) => trim((string) preg_replace([self::READ_MORE, '/\s+/u'], ['', ' '], strip_tags((string) iconv('UTF-8', 'UTF-8//IGNORE', $s))), " \t\n-–—|");
+        $text = '';
         foreach ($tr->blocks ?? [] as $b) {
-            if (($b['type'] ?? '') === 'paragraph' && mb_strlen($b['text']) > 60) {
-                return Str::limit($b['text'], 155);
+            if (($b['type'] ?? '') === 'paragraph' && mb_strlen($p = $clean((string) $b['text'])) >= 40 && substr_count($p, ' ') >= 6) {
+                $text = trim($text.' '.(preg_match('/[.!?…:]$/u', $p) ? $p : $p.'.'));
+                if (mb_strlen($text) >= 120) {
+                    break;
+                }
             }
         }
+        if (mb_strlen($text) < 70) {
+            $topics = collect($tr->blocks ?? [])->where('type', 'heading')->pluck('text')
+                ->merge($tr->page?->children?->where('status', 'published')->map(fn ($c) => $c->translations->first(fn ($x) => $x->locale === $tr->locale && $x->isPublic())?->title) ?? [])
+                ->map(fn ($h) => $clean((string) $h))->filter(fn ($h) => $h !== '' && mb_strtolower($h) !== mb_strtolower($tr->title))->unique()->take(5);
+            $base = $text !== '' ? $text : ($topics->isNotEmpty() ? $tr->title.': '.$topics->implode(', ').'.' : '');
+            $text = trim($base.' '.__('site.desc_suffix'));
+        }
+        if (mb_strlen($text) <= 160) {
+            return $text;
+        }
+        $cut = mb_substr($text, 0, 157);
 
-        return null;
+        return rtrim(mb_substr($cut, 0, mb_strrpos($cut, ' ') ?: 157), ' ,;:–—').'…';
     }
 
     protected function breadcrumbs(Page $page, string $locale): array

@@ -15,7 +15,7 @@
       <button class="window" type="button" data-open aria-haspopup="dialog">
         <span class="window__frame">
           <span class="window__opening">
-            @if ($cover)<x-picture :media="$cover" img-class="window__photo" sizes="(min-width: 1200px) 30vw, (min-width: 700px) 45vw, 92vw" alt="" :max="1024" :eager="$loop->index < 3 && ($eagerFirst ?? false)" />@endif
+            @if ($cover)<x-picture :media="$cover" img-class="window__photo" sizes="(min-width: 1200px) 30vw, (min-width: 700px) 45vw, 92vw" :decorative="true" :max="1024" :eager="$loop->index < 3 && ($eagerFirst ?? false)" />@endif
             <span class="window__sash window__sash--l">
               <span><span class="window__kind">{{ __('site.project') }}</span> <span class="window__name">{{ $t->title }}</span></span>
               <span class="window__handle" aria-hidden="true"></span>

@@ -1,9 +1,9 @@
 {{-- Renders ordered content blocks (imported pages / page builder). $blocks, $mediaMap --}}
-@php $pendingImages = []; @endphp
+@php $pendingImages = []; $prevLvl = $headingBase ?? 1; $altContext = $altContext ?? ($t->title ?? null); @endphp
 @foreach ($blocks as $b)
   @switch($b['type'])
     @case('heading')
-      @php $lvl = min(max((int) ($b['level'] ?? 2), 2), 4); @endphp
+      @php $lvl = min(max((int) ($b['level'] ?? 2), 2), 4, $prevLvl + 1); $prevLvl = $lvl; @endphp {{-- the page title is the only H1; no level is skipped --}}
       <h{{ $lvl }}>{{ $b['text'] }}</h{{ $lvl }}>
       @break
     @case('paragraph')
@@ -27,7 +27,7 @@
       @php $m = $mediaMap[$b['media_id']] ?? null; @endphp
       @if ($m)
         @php $cap = $m->captionText(); @endphp
-        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])" />@if ($cap)<figcaption>{{ $cap }}</figcaption>@endif</figure>
+        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="(\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])) ?: (string) $altContext" />@if ($cap)<figcaption>{{ $cap }}</figcaption>@endif</figure>
       @endif
       @break
     @case('button')

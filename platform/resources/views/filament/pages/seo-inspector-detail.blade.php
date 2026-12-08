@@ -9,7 +9,7 @@
     <div><dt>Descriere Google</dt><dd>{{ $audit->description ?: '—' }}</dd></div>
     <div><dt>În Google</dt><dd>{{ $audit->indexable ? 'da' : 'nu (noindex)' }} · {{ $audit->words }} cuvinte · {{ $audit->inbound === 1 ? '1 pagină are' : $audit->inbound.' pagini au' }} link aici</dd></div>
   </dl>
-  @forelse (['critical', 'warning', 'notice'] as $level)
+  @forelse (['critical', 'warning', 'notice', 'info'] as $level)
     @continue(! $groups->has($level))
     <h3 class="fp-seo__level fp-seo__level--{{ $level }}">{{ $levels[$level] }} ({{ $groups[$level]->count() }})</h3>
     <ul class="fp-seo__issues">

@@ -122,10 +122,10 @@ class SeoInspector extends Page implements HasTable
                 TextColumn::make('score')->label('Scor intern')->sortable()->badge()->alignCenter()
                     ->color(fn (int $state) => $state >= 90 ? 'success' : ($state >= 70 ? 'warning' : 'danger')),
                 TextColumn::make('problems')->label('Probleme')
-                    ->state(fn (SeoAudit $r) => collect(['critice' => $r->critical, 'importante' => $r->warnings, 'recomandări' => $r->notices])
-                        ->filter()->map(fn ($n, $k) => "$n $k")->implode(' · ') ?: 'niciuna'),
+                    ->state(fn (SeoAudit $r) => collect(['critice' => $r->critical, 'importante' => $r->warnings, 'recomandări' => $r->notices,
+                        'sugestii' => count($r->issuesOf('info'))])->filter()->map(fn ($n, $k) => "$n $k")->implode(' · ') ?: 'niciuna'),
                 TextColumn::make('codes')->label('Ce e de făcut')->badge()->wrap()
-                    ->state(fn (SeoAudit $r) => collect($r->issues)->sortBy(fn ($i) => array_search($i['level'], ['critical', 'warning', 'notice']))
+                    ->state(fn (SeoAudit $r) => collect($r->issues)->sortBy(fn ($i) => array_search($i['level'], ['critical', 'warning', 'notice', 'info']))
                         ->map(fn ($i) => SeoAudit::CODES[$i['code']] ?? $i['code'])->unique()->take(4)->values()->all())
                     ->color(fn (string $state, SeoAudit $record) => match (collect($record->issues)->first(fn ($i) => (SeoAudit::CODES[$i['code']] ?? $i['code']) === $state)['level'] ?? null) {
                         'critical' => 'danger', 'warning' => 'warning', default => 'gray'

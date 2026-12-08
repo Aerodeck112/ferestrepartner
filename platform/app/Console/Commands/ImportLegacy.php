@@ -74,6 +74,7 @@ class ImportLegacy extends Command
 
         $this->table(['step', 'count'], collect($this->stats)->map(fn ($v, $k) => [$k, $v])->values());
         $this->call('fp:system-pages'); // pages the platform adds (configurator)
+        $this->call('fp:hide-empty-pages'); // WordPress kept a few published pages with no content
 
         return self::SUCCESS;
     }

@@ -9,6 +9,7 @@ use App\Models\Redirect;
 use App\Models\SeoAudit;
 use App\Models\SeoLinkCheck;
 use App\Models\User;
+use App\Services\PageSaver;
 use App\Services\SeoInspector;
 use App\Support\Locales;
 use Database\Seeders\CompanySettingsSeeder;
@@ -216,6 +217,59 @@ class SeoInspectorTest extends TestCase
         $this->get($this->u('/en/request-a-quote/'))->assertOk()->assertSee('href="'.$this->u('/configurator/').'"', false)->assertDontSee($this->u('/en/configurator/'), false);
         app(SeoInspector::class)->run(external: false);
         $this->assertNotContains('links_broken', $this->codes('/en/request-a-quote/'));
+    }
+
+    public function test_templates_keep_headings_in_order_and_describe_pages_from_their_own_text(): void
+    {
+        config(['app.noindex' => false]);
+        $child = $this->page('ferestre/aluprof', 'Aluprof MB86', [['type' => 'paragraph', 'text' => 'Sistem de ferestre din aluminiu.']]);
+        $parent = $this->page('ferestre', 'Ferestre din aluminiu', [
+            ['type' => 'heading', 'level' => 1, 'text' => 'Titlu importat ca H1'],
+            ['type' => 'heading', 'level' => 4, 'text' => 'Beneficii'],
+            ['type' => 'paragraph', 'text' => 'Aluprof MB77HS Citește mai mult'],
+        ], extra: ['meta_description' => 'Aluprof MB77HS Citește mai mult Reynaers MasterPatio Citește mai mult']);
+        $child->update(['parent_id' => $parent->id]);
+
+        $html = $this->get('/ferestre/')->assertOk()->getContent();
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertStringContainsString('<h2>Titlu importat ca H1</h2>', $html);
+        $this->assertStringContainsString('<h3>Beneficii</h3>', $html); // no jump from H2 to H4
+        preg_match('/<meta name="description" content="([^"]*)"/', $html, $m);
+        $this->assertStringNotContainsString('Citește mai mult', $m[1]);
+        $this->assertStringContainsString('Ferestre din aluminiu: Titlu importat ca H1, Beneficii', html_entity_decode($m[1]));
+        $this->assertGreaterThanOrEqual(SeoInspector::DESC_MIN, mb_strlen(html_entity_decode($m[1])));
+        $this->assertStringContainsString('/zone-deservite/"', $html); // footer link to the service areas
+    }
+
+    public function test_empty_pages_are_hidden_with_a_temporary_redirect_until_published_again(): void
+    {
+        $this->page('tamplarie-aluminiu/usi-culisante-din-aluminiu', 'Uși culisante din aluminiu', [['type' => 'paragraph', 'text' => 'Text.']]);
+        $empty = $this->page('usi-culisante-de-aluminiu/cortizo-4200', 'Cortizo 4200', []);
+        $this->artisan('fp:hide-empty-pages')->assertSuccessful();
+        $this->assertSame('draft', $empty->fresh()->status);
+        $this->get('/usi-culisante-de-aluminiu/cortizo-4200/')->assertStatus(302)->assertRedirect($this->u('/tamplarie-aluminiu/usi-culisante-din-aluminiu/'));
+
+        $editor = User::factory()->create(['is_active' => true]);
+        $editor->assignRole('editor');
+        $this->actingAs($editor);
+        app(PageSaver::class)->save($empty->fresh(), ['status' => 'published', 'tr' => ['ro' => ['title' => 'Cortizo 4200', 'slug' => 'cortizo-4200', 'blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Text scris.']]]]]]);
+        $this->assertSame(0, Redirect::where('code', 302)->count());
+        $path = $empty->fresh()->translation('ro')->path;
+        $this->get('/'.$path.'/')->assertOk();
+        if ($path !== 'usi-culisante-de-aluminiu/cortizo-4200') {
+            $this->get('/usi-culisante-de-aluminiu/cortizo-4200/')->assertStatus(301)->assertRedirect($this->u('/'.$path.'/'));
+        }
+    }
+
+    public function test_suggestions_and_deliberate_noindex_do_not_lower_the_score(): void
+    {
+        $p = $this->page('scurta', 'Pagină scurtă', [['type' => 'paragraph', 'text' => 'Câteva cuvinte despre ferestre și uși din aluminiu, cu montaj.']],
+            extra: ['meta_title' => 'Pagină scurtă despre ferestre — Ferestre Partner', 'meta_description' => 'Ferestre și uși din aluminiu cu montaj făcut de echipa Ferestre Partner din Târgu Mureș, pentru case și blocuri.']);
+        $this->page('legaturi', 'Legături', [['type' => 'button', 'text' => 'Scurtă', 'href' => '/scurta/']]);
+        app(SeoInspector::class)->run(external: false);
+        $a = $this->audit('/scurta/');
+        $this->assertSame('info', collect($a->issues)->firstWhere('code', 'thin_content')['level']);
+        $this->assertSame(100, $a->score, json_encode($a->issues, JSON_UNESCAPED_UNICODE));
     }
 
     public function test_admin_screen_shows_results_details_and_starts_an_analysis(): void

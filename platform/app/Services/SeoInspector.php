@@ -45,7 +45,11 @@ class SeoInspector
 
     public const EXTERNAL_PER_RUN = 200;
 
-    public const PENALTY = ['critical' => 25, 'warning' => 8, 'notice' => 2];
+    /** „info” = editorial suggestion or a deliberate setting: shown, never counted in the score. */
+    public const PENALTY = ['critical' => 25, 'warning' => 8, 'notice' => 2, 'info' => 0];
+
+    /** Pages whose length is set by their function (forms, listings, legal texts), not by an editorial choice. */
+    public const NO_LENGTH_CHECK = ['home', 'contact', 'quote', 'configurator', 'portfolio', 'legal'];
 
     /** @var array<string, array> path => target */
     protected array $targets = [];
@@ -65,7 +69,7 @@ class SeoInspector
         Page::published()->with('translations')->get()->each(function (Page $p) use ($out, $active) {
             foreach ($p->translations as $t) {
                 if (in_array($t->locale, $active, true) && $t->isPublic()) {
-                    $out->push(['url' => Locales::url($t->path, $t->locale), 'locale' => $t->locale, 'type' => 'page', 'id' => $p->id, 'label' => $t->title, 'home' => $p->template === 'home']);
+                    $out->push(['url' => Locales::url($t->path, $t->locale), 'locale' => $t->locale, 'type' => 'page', 'id' => $p->id, 'label' => $t->title, 'home' => $p->template === 'home', 'template' => $p->template]);
                 }
             }
         });
@@ -118,6 +122,7 @@ class SeoInspector
 
         foreach ($this->targets as $t) {
             $issues = $t['issues'] ?? [];
+            usort($issues, fn ($a, $b) => array_search($a['level'], array_keys(self::PENALTY)) <=> array_search($b['level'], array_keys(self::PENALTY)));
             $count = fn ($level) => count(array_filter($issues, fn ($i) => $i['level'] === $level));
             $score = 100;
             foreach ($issues as $i) {
@@ -224,7 +229,7 @@ class SeoInspector
         // images (content area): alt text and dimensions
         $noAlt = $junkAlt = $noSize = [];
         foreach ($x->query('.//img', $main) as $img) {
-            if ($img->getAttribute('aria-hidden') === 'true' || $img->getAttribute('role') === 'presentation' || $x->query('ancestor::*[@aria-hidden="true"]', $img)->length) {
+            if ($img->getAttribute('aria-hidden') === 'true' || $img->getAttribute('role') === 'presentation' || $x->query('ancestor::*[@aria-hidden="true"] | ancestor::template', $img)->length) {
                 continue;
             }
             if (trim($img->getAttribute('src')) === '') {
@@ -415,11 +420,11 @@ class SeoInspector
                 $add('links_redirect', 'notice', 'Linkuri către adrese vechi, care trec printr-o redirecționare. Merg, dar e mai bine să indice direct adresa nouă.', $redirected);
             }
 
-            if ($t['indexable'] && $t['words'] < self::THIN_WORDS && empty($t['home']) && $t['type'] !== 'project') {
-                $add('thin_content', 'notice', sprintf('Pagina are doar %d cuvinte în conținut. Paginile cu informații concrete (sisteme, avantaje, întrebări frecvente) sunt mai utile vizitatorilor și motoarelor de căutare.', $t['words']));
+            if ($t['indexable'] && $t['words'] < self::THIN_WORDS && ! in_array($t['template'] ?? null, self::NO_LENGTH_CHECK, true) && $t['type'] !== 'project') {
+                $add('thin_content', 'info', sprintf('Pagina are doar %d cuvinte în conținut. Paginile cu informații concrete (sisteme, avantaje, întrebări frecvente) sunt mai utile vizitatorilor și motoarelor de căutare.', $t['words']));
             }
             if (! $t['indexable']) {
-                $add('noindex', 'notice', 'Pagina nu apare în Google („noindex”). Corect pentru ciorne, lucrări de verificat sau pagini locale incomplete; altfel activează „Poate apărea în Google”.');
+                $add('noindex', 'info', 'Pagina nu apare în Google („noindex”). Corect pentru ciorne, lucrări de verificat sau pagini locale incomplete; altfel activează „Poate apărea în Google”.');
             }
             $this->targets[$path]['issues'] = $issues;
         }

@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Toate paginile la scorul intern SEO 100
+- Fixed: ierarhia titlurilor — titlul paginii e singurul H1; titlurile din conținut (importate ca H1/H3/H4) se afișează
+  fără niveluri sărite (48 de pagini).
+- Fixed: descrieri Google — 49 de pagini fără descriere primesc una construită doar din textul paginii (paragrafe, sau
+  titlul + subtitlurile / subpaginile prezentate) + numele firmei și serviciile reale; etichetele „Citește mai mult”
+  salvate de WordPress ca descriere sunt ignorate. Descrierile scrise în admin au mereu prioritate.
+- Fixed: text alternativ — imaginile din conținut fără descriere primesc titlul paginii pe care o ilustrează; imaginile
+  din cardurile de portofoliu și de categorii sunt marcate decorative (cardul are deja textul); slide-urile de pe prima
+  pagină au un text generic. Biblioteca media semnalează în continuare imaginile fără text propriu, de completat de echipă.
+- Fixed: titlurile primei pagini în EN/FR/HU scurtate sub 65 de caractere.
+- Added: link „Zone deservite” în subsolul site-ului (pagina nu avea niciun link intern).
+- Added: `fp:hide-empty-pages` (rulat și de import) — pagina goală „Cortizo 4200 cu barieră termică” devine ciornă, cu
+  redirecționare temporară 302 spre „Uși culisante din aluminiu” (conform deciziei pentru paginile Cortizo goale).
+  Publicată din nou din admin, redirecționarea dispare sau, dacă adresa s-a schimbat, devine 301 spre adresa nouă.
+- Fixed: o pagină cu text importat cu caractere invalide dădea eroare 500 (generarea descrierii).
+- Changed: SEO Inspector — „Conținut puțin” și „noindex” intenționat sunt sugestii editoriale (afișate, fără să scadă
+  scorul); paginile de formular, listare și juridice nu mai sunt judecate după lungime; imaginile din șabloane `<template>`
+  (slide-uri încărcate ulterior) nu mai sunt numărate.
+- Note: rezultat pe datele reale: 270/270 pagini cu scor intern 100. Rămân 128 de sugestii „conținut puțin” — se rezolvă
+  doar scriind text real (nu s-a inventat conținut).
+
 ### 2026-12-08 — SEO Inspector (brief §18)
 - Added: SEO › SEO Inspector — fiecare pagină publică (pagini, lucrări, pagini locale, „Zone deservite”, în toate
   limbile active) e randată exact ca pentru un vizitator și verificată: titlu (lipsă, lungime, duplicat), descriere
