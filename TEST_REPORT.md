@@ -115,6 +115,24 @@ Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina c
 
 Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.
 
+## 2026-12-08 — SEO Inspector (§18)
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (98 teste, 760 aserțiuni) | ✅ 98/98 | `php artisan test` |
+| Pagină completă: fără probleme critice/importante; link intern rupt → critic cu adresa și codul 404; pagină fără linkuri → „fără linkuri interne” | ✅ | `SeoInspectorTest` |
+| Link către adresă veche → „prin redirecționare” cu ținta; adresă 410 → defect; contorul redirecționărilor rămâne 0 | ✅ | idem |
+| Titluri identice și text copiat între pagini semnalate, cu adresa celeilalte pagini | ✅ | idem |
+| hreflang + canonical corecte RO ↔ EN fără avertismente | ✅ | idem |
+| Cititorul de pagină: titlu scurt, descriere lipsă, 2× H1, salt H2→H4, imagine fără alt, alt = nume de fișier, fără dimensiuni, JSON-LD invalid | ✅ | idem |
+| Linkuri externe (simulate): 404 raportat, 403 (blocare roboți) nu, rezultat refolosit la a doua rulare | ✅ | idem |
+| Pagină trecută în ciornă dispare din raport; comanda `fp:seo-inspect` | ✅ | idem |
+| Linkurile către paginile de sistem nu duc la traduceri ciornă (regresie găsită pe datele reale) | ✅ | idem |
+| Admin: listă, filtru pe problemă, detalii, „Analizează acum” pune analiza în coadă; rolul „vânzări” fără acces | ✅ | idem (Livewire) |
+| Rulare pe datele reale (`fp_dev`): 274 pagini în ~23 s | ✅ scor intern mediu 92, 0 critice | `php artisan fp:seo-inspect` |
+| Browser: ecran SEO Inspector + fereastra de detalii; erori consolă | ✅ 0 erori | Playwright |
+| Linkuri externe reale | netestat aici (rețeaua sandbox-ului); se verifică pe server la prima rulare de noapte | — |
+
 ## 2026-12-08 — Faza 11: SEO local, național și GEO
 
 Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright).

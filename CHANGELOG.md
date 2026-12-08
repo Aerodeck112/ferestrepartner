@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — SEO Inspector (brief §18)
+- Added: SEO › SEO Inspector — fiecare pagină publică (pagini, lucrări, pagini locale, „Zone deservite”, în toate
+  limbile active) e randată exact ca pentru un vizitator și verificată: titlu (lipsă, lungime, duplicat), descriere
+  Google (lipsă, lungime, duplicată), titlul principal H1 (lipsă / mai multe), ierarhia titlurilor, imagini fără text
+  alternativ sau cu nume de fișier în loc de descriere, imagini fără dimensiuni, linkuri defecte (interne și către alte
+  site-uri), linkuri prin redirecționări, canonical, hreflang (referință proprie, x-default, legături reciproce),
+  conținut copiat între pagini, conținut puțin, pagini fără niciun link intern, Open Graph, JSON-LD invalid, noindex.
+- Added: scor intern 0–100 pe pagină (critică −25, importantă −8, recomandare −2), cu explicația problemei, lista exactă
+  (fișiere, linkuri, pagini duplicate) și butonul „Corectează în editor”. Ecranul spune explicit că scorul nu e
+  Lighthouse și nu e poziția în Google.
+- Added: analiza rulează în fiecare noapte la 04:40 (`fp:seo-inspect`) și la cerere („Analizează acum”, în fundal).
+  Linkurile către alte site-uri se reverifică o dată la 7 zile (max. 200 pe rulare); site-urile care blochează roboții
+  nu sunt raportate ca defecte. Analiza nu creează sesiuni și nu umflă contorul redirecționărilor.
+- Fixed: în EN/FR/HU, pagina de start și „Solicită ofertă” aveau link către configurator în limba respectivă, deși
+  acea traducere e ciornă (404). Linkurile către paginile de sistem folosesc acum versiunea publică, altfel pagina
+  românească — găsit de SEO Inspector la prima rulare.
+- Note: primul raport pe datele reale: 274 de pagini, scor intern mediu 92, 0 probleme critice; 155 de imagini fără text
+  alternativ (moștenite din WordPress), 49 de pagini fără descriere Google, 8 pagini fără niciun link intern.
+
 ### 2026-12-08 — Faza 11: SEO local, național și GEO (brief §20–22)
 - Added: pagina publică „Zone deservite” (/zone-deservite/, /en/service-areas/ …) cu harta interactivă a României
   (SVG inline, 21 KB gzip, fără bibliotecă externă): fiecare județ colorat după cum lucrăm acolo — zonă principală,

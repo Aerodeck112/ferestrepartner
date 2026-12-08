@@ -122,5 +122,15 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [ ] Analiza concurenței locale, Google Business Profile, recenzii reale — necesită acces/date externe
 - [ ] SEO Inspector (§18: titluri, descrieri, imagini fără alt, linkuri rupte) — de propus ca felie următoare
 
+## SEO Inspector (brief §18)
+- [x] Analiza paginilor randate: titlu, descriere, H1, ierarhie, alt text, dimensiuni imagini, Open Graph, JSON-LD, noindex
+- [x] Linkuri defecte interne + externe (cache 7 zile), linkuri prin redirecționare, pagini fără linkuri interne
+- [x] Canonical, hreflang (referință proprie, x-default, reciprocitate), titluri / descrieri / conținut duplicat
+- [x] Scor intern + recomandări + „Corectează în editor”; analiză zilnică și la cerere
+- [ ] Texte alternative pentru cele 155 de imagini (Biblioteca media) — echipa
+- [ ] Descrieri Google pentru cele 49 de pagini fără descriere — echipa (sau propuse de AI în Faza 12, cu aprobare)
+- [ ] Linkuri interne către cele 8 pagini izolate (Cortizo etc.) — după ce se decide conținutul lor
+- [ ] Lighthouse SEO 100 pe tipurile principale de pagini — de măsurat pe staging
+
 ## Fazele 12–17
 - [ ] vezi brief §35 — se detaliază la începutul fiecărei faze

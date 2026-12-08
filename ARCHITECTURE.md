@@ -126,6 +126,17 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
 - `/llms.txt` (`SeoFilesController::llms`): Markdown din datele firmei și paginile publicate indexabile; 404 pe staging.
 - `GeoSeeder`: doar creează (firstOrCreate) — modificările din admin rămân după actualizări.
 
+### SEO Inspector (§18)
+
+- `App\Services\SeoInspector`: lista URL-urilor publice (pagini, lucrări, pagini locale, hub) → fiecare e randată prin
+  kernelul HTTP al aplicației (fără rețea; atributul de request `fp.inspector` oprește contorul redirecționărilor;
+  sesiune `array`; `APP_NOINDEX` ignorat pe durata analizei ca paginile să arate ca în producție) → DOMDocument.
+  Verificări pe pagină + verificări între pagini (canonical, hreflang reciproc, duplicate, linkuri interne primite).
+- Linkurile interne se rezolvă din lista paginilor, din `redirects` (fără a le accesa) sau din `public/`; restul printr-o
+  sub-cerere. Gazdele considerate interne: `APP_URL` + `SITE_HOSTS` (implicit ferestrepartner.ro, www.ferestrepartner.ro).
+- `seo_audits` (un rând per URL, înlocuit la fiecare analiză; URL-urile care nu mai sunt publice se șterg),
+  `seo_link_checks` (cache 7 zile pentru linkuri externe). Job `RunSeoInspection` (unic) + `fp:seo-inspect` la 04:40.
+
 ### CRM (felia 3)
 
 - `contacts` (o persoană; `email` normalizat, `phone_key` = cifre în formă națională) și `companies` (`name_key` = nume fără

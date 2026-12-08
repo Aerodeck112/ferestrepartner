@@ -3,9 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Models\Redirect;
+use App\Support\Locales;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -33,11 +33,13 @@ class LegacyRedirects
         if (! $rule) {
             return $next($request);
         }
-        Redirect::whereKey($rule->id)->update(['hits' => $rule->hits + 1, 'last_hit_at' => now()]);
+        if (! $request->attributes->get('fp.inspector')) { // the SEO Inspector's own checks are not visits
+            Redirect::whereKey($rule->id)->update(['hits' => $rule->hits + 1, 'last_hit_at' => now()]);
+        }
         if ($rule->code === 410 || ! $rule->target) {
             $prefix = explode('/', trim($request->getPathInfo(), '/'))[0];
-            $lang = \App\Support\Locales::active()->first(fn ($l) => $l->url_prefix && $l->url_prefix === $prefix);
-            app()->setLocale($lang->code ?? \App\Support\Locales::default());
+            $lang = Locales::active()->first(fn ($l) => $l->url_prefix && $l->url_prefix === $prefix);
+            app()->setLocale($lang->code ?? Locales::default());
 
             return response()->view('site.errors.gone', [], 410);
         }

@@ -18,6 +18,9 @@ return [
     // Staging protection: noindex robots + meta robots everywhere (set APP_NOINDEX=false on production)
     'noindex' => (bool) env('APP_NOINDEX', true),
 
+    // other host names of the public site (links written with them count as internal for the SEO Inspector)
+    'site_hosts' => array_filter(explode(',', (string) env('SITE_HOSTS', 'ferestrepartner.ro,www.ferestrepartner.ro'))),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

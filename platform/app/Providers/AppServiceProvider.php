@@ -8,7 +8,7 @@ use App\Models\Company;
 use App\Models\Contact;
 use App\Models\CrmProject;
 use App\Models\Opportunity;
-use App\Models\PageTranslation;
+use App\Models\Page;
 use App\Models\Setting;
 use App\Models\User;
 use App\Policies\CrmRecordPolicy;
@@ -47,11 +47,19 @@ class AppServiceProvider extends ServiceProvider
             $view->with('nav', Cache::remember("fp.nav.$locale", 600, fn () => $this->navTree($locale)));
             $view->with('company', fn (string $k, $d = null) => Setting::get('company', $k, $d));
             $view->with('languages', Locales::active());
-            $view->with('sysPages', Cache::remember("fp.syspages.$locale", 600, fn () => PageTranslation::where('locale', $locale)
-                ->whereHas('page', fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'configurator', 'legal'])->orWhere('legacy_path', '/about-us'))
-                ->with('page:id,template,legacy_path')->get()
-                ->mapWithKeys(fn ($t) => [($t->page->legacy_path === '/about-us' ? 'about' : $t->page->template.($t->page->template === 'legal' ? '.'.$t->path : '')) => ['title' => $t->title, 'url' => Locales::url($t->path, $locale)]])
-                ->all()));
+            // links to system pages: the version in this language when it is public, else the default-language page (never a 404 link)
+            $view->with('sysPages', Cache::remember("fp.syspages.$locale", 600, fn () => Page::published()
+                ->where(fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'configurator', 'legal'])->orWhere('legacy_path', '/about-us'))
+                ->with('translations')->get()
+                ->mapWithKeys(function ($p) use ($locale) {
+                    $t = $p->translations->first(fn ($x) => $x->locale === $locale && $x->isPublic()) ?? $p->translations->firstWhere('locale', Locales::default());
+                    if (! $t) {
+                        return [];
+                    }
+                    $own = $p->translations->firstWhere('locale', $locale) ?? $t; // keys keep the per-language path (legal pages)
+
+                    return [($p->legacy_path === '/about-us' ? 'about' : $p->template.($p->template === 'legal' ? '.'.$own->path : '')) => ['title' => $t->title, 'url' => Locales::url($t->path, $t->locale)]];
+                })->all()));
         });
     }
 
