@@ -24,6 +24,7 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Cardul-fereastră pentru portofoliu + lightbox accesibil
 - [x] Strat de animații (reveal la scroll, cuvinte în titluri, ferestre care „se întredeschid”, header inteligent,
       bară de progres, marquee, lumină pe suprafețele închise, tranziții între pagini) — reduced-motion respectat
+- [x] Font din familia logo-ului (Mona Sans → „FP Sans”), la cererea clientului
 - [ ] Iconografie proprie (SVG) pentru categorii/beneficii
 
 ## Faza 5 – Nucleu
@@ -55,7 +56,7 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 
 ## Faza 9 – Formulare + CRM (prima felie)
 - [x] vezi Faza 7/8 de mai sus
-- [ ] Retenție date: ștergere automată spam / solicitări închise după X luni (de stabilit cu clientul)
+- [x] Retenție date: spam + coș 30 zile, închise 24 luni (`fp:prune-leads`, zilnic; configurabil în Setări)
 - [ ] Notificări WhatsApp/SMS (opțional), atribuire automată
 - [ ] Testare e-mail pe serverul real (SMTP cPanel)
 

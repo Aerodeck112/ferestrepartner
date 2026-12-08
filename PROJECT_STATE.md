@@ -29,6 +29,9 @@ Ultima actualizare: **2026-12-08**
 6. Clientul vrea **multe animații** → strat de mișcare implementat (vezi `DESIGN.md` › Mișcare), cu respectarea
    `prefers-reduced-motion` și a țintelor Lighthouse.
 7. Lucrările rămân deocamdată cu **titlurile actuale** (provizorii); paginile goale (Cortizo) rămân ciorne până se scrie conținutul.
+8. Solicitările merg la **office@ferestrepartner.ro** (e-mailul firmei). Retenție GDPR aprobată: spam/coș 30 de zile,
+   solicitări închise 24 de luni.
+9. Fontul trebuie să semene cu logo-ul → „FP Sans” (Mona Sans), titluri grele înclinate.
 
 ## Fapte stabilite (nu se mai re-verifică)
 
@@ -46,7 +49,7 @@ Ultima actualizare: **2026-12-08**
 2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
 3. Teste: `cd platform && php artisan test` (baza `fp_test`).
 4. Următorul pas: editorul de pagini + meniu în admin, biblioteca media (alt text pe limbi), utilizatori + 2FA,
-   cookie consent; apoi retenția datelor CRM și testarea e-mailului pe serverul real.
+   cookie consent; testarea e-mailului pe serverul real.
 5. Date locale de test în `fp_dev`: 2 solicitări (Ion Testescu, Maria Test) — nu ajung în producție.
 
 ## Blocaje / informații necesare de la client
@@ -56,5 +59,4 @@ Ultima actualizare: **2026-12-08**
 3. Conținut pentru paginile Cortizo (acum ciorne goale, ascunse) — fișe tehnice oficiale.
 4. Documentație tehnică oficială Salamander / Aluprof / Reynaers / Cortizo pentru catalog/comparator.
 5. Acces Google Search Console / Analytics pentru comparația de indexare și pentru Faza 11.
-6. Adresele de e-mail care primesc solicitările (Admin › Setări › Firmă; implicit e-mailul firmei) și datele SMTP.
-7. Perioada de păstrare a solicitărilor (GDPR) — propunere: spam 30 zile, închise 24 luni.
+6. Datele SMTP de pe cPanel pentru trimiterea e-mailurilor (destinatarul e confirmat: office@ferestrepartner.ro).

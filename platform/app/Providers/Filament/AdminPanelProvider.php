@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->brandName('Ferestre Partner')
             ->brandLogo(asset('images/logo-ferestre-partner.png'))->brandLogoHeight('2.6rem')
-            ->font('Archivo', url: asset('fonts/fonts.css'))
+            ->font('FP Sans', url: asset('fonts/fonts.css'))
             ->colors([
                 // brand palette (DESIGN.md): Partner red as primary, RAL 7016 anthracite as gray
                 'primary' => [ // shade 600 = Partner red #C4161C (white text 5.9:1), so Filament uses solid red buttons

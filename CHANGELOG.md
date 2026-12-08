@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Font din familia logo-ului, retenție GDPR
+- Changed: tipografia site-ului și a adminului trece de la Archivo la „FP Sans” (Mona Sans, OFL, subset redenumit):
+  titluri grele înclinate ca „PARTNER” din logo, date scurte late ca „FERESTRE”.
+- Added: `fp:prune-leads` (zilnic 03:15): șterge definitiv spam-ul și coșul după 30 de zile și solicitările închise
+  după 24 de luni; perioadele se pot schimba în Admin › Setări. Decizie client.
+- Added: test pentru retenție (18 teste).
+
 ### 2026-12-08 — Faza 9 (Contact, Solicită ofertă, CRM)
 - Added: pagina Contact (date firmă, ani de experiență calculați, formular, hartă Google încărcată doar la click).
 - Added: Solicită ofertă în 3 pași (produse, detalii proiect + atașamente, date de contact); produsul se precompletează

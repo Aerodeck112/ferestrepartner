@@ -26,7 +26,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#383e42">
   <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-  <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fp-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fp-sans-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   @stack('preload')
   @vite(['resources/css/site.css', 'resources/js/site.js'])
   @stack('head')

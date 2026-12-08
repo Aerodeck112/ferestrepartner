@@ -46,3 +46,11 @@ Mediu: același (local, `php artisan serve`).
 | Lighthouse mobil — Solicită ofertă | Perf 96 · A11y 100 · BP 100 · SEO 69* | Lighthouse 12 |
 
 Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPanel.
+
+## 2026-12-08 — Font nou + retenție
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 18 teste, 105 aserțiuni (nou: retenția șterge doar spam/coș > 30 zile și închise > 24 luni) | ✅ 18/18 | `php artisan test` |
+| Font încărcat (drept + italic), 0 erori în consolă pe acasă, portofoliu, pagină, ofertă, admin | ✅ | Playwright |
+| Lighthouse mobil — Acasă / Contact | Perf 94 / 97 · A11y 100 · BP 100 · SEO 69* | Lighthouse 12; LCP = imaginea hero, nu fontul |

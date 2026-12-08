@@ -49,6 +49,8 @@ class CompanySettings extends Page
         foreach (['ro', 'en', 'hu', 'fr'] as $l) {
             $data['hours'][$l] = Setting::get('company', 'hours', [])[$l] ?? null;
         }
+        $data['retention_spam_days'] = (int) Setting::get('leads', 'retention_spam_days', 30);
+        $data['retention_closed_months'] = (int) Setting::get('leads', 'retention_closed_months', 24);
         $data['notify_emails'] = array_values(array_filter(array_map('trim', explode(',', (string) Setting::get('leads', 'notify_emails')))));
         $this->form->fill($data);
     }
@@ -56,11 +58,16 @@ class CompanySettings extends Page
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
-            Section::make('Notificări pentru solicitări noi')
-                ->description('Cine primește e-mail la fiecare mesaj de contact sau cerere de ofertă. Dacă lista e goală, se folosește e-mailul firmei.')
+            Section::make('Solicitări')
+                ->description('Cine primește e-mail la fiecare mesaj de contact sau cerere de ofertă (dacă lista e goală, se folosește e-mailul firmei) și cât timp se păstrează datele (GDPR).')
+                ->columns(2)
                 ->schema([
                     TagsInput::make('notify_emails')->label('Adrese de e-mail')->placeholder('adaugă o adresă și apasă Enter')
-                        ->nestedRecursiveRules(['email']),
+                        ->nestedRecursiveRules(['email'])->columnSpanFull(),
+                    TextInput::make('retention_spam_days')->label('Spam și coș: ștergere definitivă după')->suffix('zile')
+                        ->numeric()->integer()->minValue(1)->maxValue(365)->required(),
+                    TextInput::make('retention_closed_months')->label('Solicitări închise (câștigate/pierdute): ștergere după')->suffix('luni')
+                        ->numeric()->integer()->minValue(1)->maxValue(120)->required(),
                 ]),
             Section::make('Firmă')->columns(2)->schema([
                 TextInput::make('company.legal_name')->label('Denumire legală')->required(),
@@ -115,6 +122,8 @@ class CompanySettings extends Page
         $hours = array_filter($data['hours'] ?? []);
         Setting::put('company', 'hours', $hours);
         Setting::put('leads', 'notify_emails', implode(', ', $data['notify_emails'] ?? []));
+        Setting::put('leads', 'retention_spam_days', (int) $data['retention_spam_days']);
+        Setting::put('leads', 'retention_closed_months', (int) $data['retention_closed_months']);
         Cache::flush(); // nav, page fragments and the settings cache read these values
         Notification::make()->title('Setări salvate')->success()->send();
     }

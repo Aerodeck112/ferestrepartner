@@ -27,9 +27,12 @@ Reguli: roșul apare cel mult o dată pe ecran ca suprafață (butonul principal
 Contrast verificat: anthracite pe float 10,1:1 · alu pe float 3,1:1 (doar text ≥ 18px sau decorativ) · alb pe partner 5,6:1.
 
 ## Tipografie
-- **Familie unică: Archivo (variabilă, axe `wght` 100–900 și `wdth` 62–125)**, self-hosted woff2 (fără Google Fonts CDN
-  → performanță + GDPR). Personalitatea vine din **axa de lățime**: titlurile sunt *expanded* (wdth 118–125, wght 500),
-  ca literele de pe planșele de arhitectură; textul curent e normal (wdth 100, wght 400).
+- **Familie unică: „FP Sans” = Mona Sans (OFL), variabilă `wght` + `wdth` 75–125, drept și italic** — aleasă la cererea
+  clientului (2026-12-08) să semene cu logo-ul: „PARTNER” e un grotesk gros înclinat, „FERESTRE” e lat, sloganul e
+  condensat înclinat. Self-hosted woff2, subset Latin + diacritice RO/HU/FR/PL, redenumită (cerința OFL pentru versiuni
+  modificate cu „Reserved Font Name”); ~90 KB + ~11 KB pe stil. Chirilica (BG) cade pe Golos Text.
+- Roluri: **titluri h1/h2 = vocea „PARTNER”** (italic, wght 800–860, wdth 100); **h3/h4 și textul curent drepte**
+  (wght 650–680 / 400); **date scurte (telefon, cifre, coloane footer) = vocea „FERESTRE”** (drept, wdth 112–125).
 - Scară (raport 1,25, bază 17px): 13 · 15 · 17 · 21 · 27 · 33 · 42 · 52 · 66 · 82px (`clamp()` între mobil și desktop).
 - Line-height: text 1,6 · titluri 1,05–1,15. Lungime rând ≤ 70 de caractere.
 - Interzis: cuvinte izolate colorate/italic în titluri, etichete ALL CAPS, „eyebrow” deasupra fiecărui titlu.
@@ -74,6 +77,7 @@ Contrast verificat: anthracite pe float 10,1:1 · alu pe float 3,1:1 (doar text 
 - Negru total cu un singur accent strident: prea agresiv pentru „eleganță și durabilitate”.
 - Carduri rotunjite cu umbră difuză pe toate secțiunile: aspect de șablon SaaS.
 - Două fonturi (serif editorial + sans): lățimea variabilă a unui singur font dă suficient contrast și e mai coerentă.
+- Archivo expanded, subțire (v0.1): clientul a respins-o — nu semăna cu logo-ul. Roboto Flex: prea grea (250 KB+) și prea „display”.
 
 ## Mișcare (v0.2 — clientul a cerut „multe animații”)
 Regula: doar `transform` și `opacity` (fără CLS), nimic ascuns dacă JS lipsește, totul oprit la `prefers-reduced-motion`.

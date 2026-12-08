@@ -164,4 +164,20 @@ class LeadFormTest extends TestCase
         $this->assertSame(['from' => 'new', 'to' => 'contacted'], $lead->activities()->first()->meta);
         $this->assertTrue(class_exists(LeadController::class));
     }
+
+    public function test_retention_erases_old_spam_trash_and_closed_leads_only(): void
+    {
+        $make = fn (array $a) => Lead::create(['type' => 'contact', 'name' => 'A', 'email' => 'a@example.com'] + $a);
+        $oldSpam = $make(['status' => 'spam']); $oldSpam->forceFill(['created_at' => now()->subDays(31)])->save();
+        $newSpam = $make(['status' => 'spam']);
+        $trashed = $make([]); $trashed->delete(); $trashed->forceFill(['deleted_at' => now()->subDays(31)])->save();
+        $oldWon = $make(['status' => 'won']); $oldWon->forceFill(['closed_at' => now()->subMonths(25)])->save();
+        $recentLost = $make(['status' => 'lost']); $recentLost->forceFill(['closed_at' => now()->subMonths(3)])->save();
+        $oldOpen = $make(['status' => 'qualified']); $oldOpen->forceFill(['created_at' => now()->subYears(3)])->save();
+
+        $this->artisan('fp:prune-leads')->assertSuccessful();
+
+        $left = Lead::withTrashed()->pluck('id')->all();
+        $this->assertEqualsCanonicalizing([$newSpam->id, $recentLost->id, $oldOpen->id], $left);
+    }
 }
