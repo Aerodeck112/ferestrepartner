@@ -170,8 +170,7 @@ class SiteController extends Controller
         $top = $root ? $root->children()->where('show_in_menu', true)->with(['translations', 'page.translations', 'descendants'])->defaultOrder()->get() : collect();
         $featured = Project::published()->with(['translations', 'category.translations', 'media', 'cover'])
             ->orderByDesc('is_featured')->orderBy('needs_review')->orderBy('sort')->limit(6)->get();
-        $heroId = Setting::get('home', 'hero_media_id');
-        $hero = ($heroId ? Media::find($heroId) : null) ?? Media::where('legacy_url', 'like', '%/002-img-1.jpg')->first();
+        $slides = \App\Support\HomeSlides::get();
 
         // first content image of each category page -> card image
         $cardImages = [];
@@ -190,7 +189,9 @@ class SiteController extends Controller
         }
 
         return [
-            'hero' => $hero,
+            'hero' => $slides->first()['media'] ?? null,
+            'slides' => $slides,
+            'slideInterval' => \App\Support\HomeSlides::interval(),
             'categories' => $top,
             'cardMedia' => Media::whereIn('id', $cardImages)->get()->keyBy('id'),
             'cardImages' => $cardImages,

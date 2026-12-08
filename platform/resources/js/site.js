@@ -1,6 +1,7 @@
 // Ferestre Partner — global behaviour (no framework, ~2 KB).
 import "./motion.js";
 import "./consent.js";
+import "./slider.js";
 
 // Hero: the window opens once the photo is ready (one orchestrated moment).
 const hero = document.querySelector('[data-hero]');

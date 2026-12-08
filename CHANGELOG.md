@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Slider pe prima pagină
+- Added: hero-ul primei pagini devine slider cu fotografii reale din lucrări (legendă + link spre lucrare); trei
+  tranziții inspirate din produse — canat, rulou, glisant; zoom lent, bare de progres, înainte/înapoi, pauză,
+  swipe, tastatură; oprire automată la hover/focus, tab ascuns, hero ieșit din ecran și la „mai puțină animație”.
+- Added: Admin › Conținut › Prima pagină — alegerea și ordinea fotografiilor (max. 6) și durata (4–15 s). Fără alegere:
+  automat din lucrările verificate cu fotografie lată. Biblioteca media arată și blochează ștergerea imaginilor din slider.
+- Changed: umbrire mai puternică pe partea cu text a hero-ului (lizibil și pe fotografii luminoase).
+- Fixed: pe telefoane mici (≤ 480 px) butonul „Meniu” ieșea din ecran.
+- Added: `HomeSliderTest` (3) → 38 teste.
+
 ### 2026-12-08 — Consimțământ cookie-uri (GDPR)
 - Added: Admin › Setări › Măsurare și marketing: GA4, Google Tag Manager, Meta Pixel (opționale).
 - Added: banner de cookie-uri (Necesare / Statistici / Marketing, „Doar necesare” și „Accept toate” egale ca greutate),

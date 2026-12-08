@@ -63,6 +63,8 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
       pagina de produs, atașamente) — anti-spam (honeypot, timp minim, limită pe IP), e-mail către birou și client,
       funcționează și fără JavaScript
 - [x] Cookie consent GDPR (Consent Mode v2, banner doar dacă e configurat un instrument, CSP pe instrument)
+- [x] Slider pe prima pagină (fotografii reale din portofoliu, tranziții canat/rulou/glisant, Admin › Conținut › Prima pagină)
+- [ ] Clientul: alege fotografiile sliderului (acum automat: Hotel Agora, Adial, Service Centru Adial, Smiley Detailing); ideal fotografii ≥ 1920 px, fără logo imprimat
 
 ## Faza 9 – Formulare + CRM (prima felie)
 - [x] vezi Faza 7/8 de mai sus

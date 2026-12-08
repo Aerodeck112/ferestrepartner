@@ -83,3 +83,12 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 |---|---|---|
 | Teste automate: 35 teste, 221 aserțiuni (nou: fără instrumente → fără banner și fără domenii terțe în CSP; cu GA4 → banner, Consent Mode refuzat implicit, niciun script Google în HTML; Meta deschide doar domeniile Meta) | ✅ 35/35 | `php artisan test` |
 | Browser, cu un cod GA4 de test: 0 cereri externe înainte de alegere și după „Doar necesare”; alegerea se păstrează la reîncărcare; linkul din subsol redeschide bannerul; după „Accept toate” se încarcă doar `gtag/js` și se trimite `consent update`; 0 erori CSP/consolă | ✅ | Playwright (codul de test a fost șters) |
+
+## 2026-12-08 — Slider pe prima pagină
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 38 teste, 238 aserțiuni (nou: selecția automată exclude lucrările nevericate și fotografiile înalte; ordinea aleasă, legendă + link, durata; doar prima fotografie se încarcă cu pagina; imaginea din slider apare la „unde e folosită”; permisiuni admin) | ✅ 38/38 | `php artisan test` |
+| Browser: la încărcare se descarcă o singură fotografie de hero; cele 3 tranziții capturate la jumătate; derulare automată după interval; pauză (eticheta butonului se schimbă); swipe pe telefon; 0 erori | ✅ | Playwright 1440 px și 390/360 px |
+| Admin: alegerea lucrării completează fotografia ei principală, salvare, site-ul afișează ordinea aleasă (apoi readus pe automat; cont temporar șters) | ✅ | Playwright |
+| Lighthouse prima pagină (server de dezvoltare, fără compresie): performanță 93, accesibilitate 100, bune practici 100; CLS 0, TBT 30 ms. SEO 69 doar din cauza `noindex` de staging | ✅ | Lighthouse 12 |

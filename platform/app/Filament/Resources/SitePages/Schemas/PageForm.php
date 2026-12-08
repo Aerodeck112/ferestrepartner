@@ -204,7 +204,7 @@ class PageForm
             ]);
     }
 
-    protected static function mediaOption(Media $m): string
+    public static function mediaOption(Media $m): string
     {
         $name = e(Str::limit($m->altText('ro') ?: ($m->original_name ?: basename($m->path)), 60));
 

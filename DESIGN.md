@@ -86,6 +86,7 @@ Conținutul vizibil la încărcare nu este ascuns/re-afișat (LCP neafectat); do
 | Unde | Ce se întâmplă |
 |---|---|
 | Hero | canaturile se deschid → fotografia se așază (zoom 1.12→1) → titlul, textul și butoanele urcă pe rând; parallax la ieșire (scroll timeline) |
+| Slider hero | fotografii reale din portofoliu, schimbate ca produsele firmei, prin rotație: **canat** (fotografia nouă se deschide din linia de mijloc), **rulou** (fotografia veche devine lamele și se ridică, cu bară de capăt), **glisant** (fotografia nouă alunecă pe profil, cea veche se retrage). Zoom lent (Ken Burns) pe fotografia curentă; legenda lucrării urcă. Ceasul este bara de progres a punctului curent (CSS) → pauza la hover/focus pe butoane, la butonul de pauză, la tab ascuns sau hero ieșit din ecran oprește tot. Swipe pe telefon, săgeți la tastatură. `prefers-reduced-motion` → fără derulare automată și fără efecte. Slide-urile 2..n sunt `<template>` construite după prima fotografie (LCP neafectat). |
 | Header | devine compact și primește umbră la scroll; se ascunde la scroll în jos, revine la scroll în sus; bară roșie de progres a lecturii |
 | Meniu | subliniere roșie care crește din centru; mega-meniul coboară scurt |
 | Marquee | familiile de produse defilează lent sub hero (pauză la hover) |

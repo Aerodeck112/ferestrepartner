@@ -31,8 +31,10 @@ class MediaUsage
         foreach (DB::table('categories')->where('image_media_id', $id)->pluck('id') as $cid) {
             $out[] = ['type' => 'Meniu', 'label' => 'element #'.$cid, 'url' => route('filament.admin.resources.meniu.edit', $cid)];
         }
-        if ((int) Setting::get('home', 'hero_media_id') === $id) {
-            $out[] = ['type' => 'Setări', 'label' => 'Imaginea principală de pe prima pagină', 'url' => null];
+        $inSlider = collect(Setting::get('home', 'slides', []))->contains(fn ($s) => (int) ($s['media_id'] ?? 0) === $id)
+            || (int) Setting::get('home', 'hero_media_id') === $id;
+        if ($inSlider) {
+            $out[] = ['type' => 'Prima pagină', 'label' => 'Slider', 'url' => route('filament.admin.pages.prima-pagina')];
         }
 
         return $out;
