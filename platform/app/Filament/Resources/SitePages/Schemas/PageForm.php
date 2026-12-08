@@ -1,0 +1,213 @@
+<?php
+
+namespace App\Filament\Resources\SitePages\Schemas;
+
+use App\Models\Language;
+use App\Models\Media;
+use App\Models\Page;
+use App\Services\PageSaver;
+use App\Support\Locales;
+use Filament\Forms\Components\Builder;
+use Filament\Forms\Components\Builder\Block;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+
+class PageForm
+{
+    public const TEMPLATES = [
+        'default' => 'Pagină de conținut', 'legal' => 'Pagină legală', 'home' => 'Pagina principală',
+        'contact' => 'Contact', 'quote' => 'Solicită ofertă', 'portfolio' => 'Portofoliu',
+    ];
+
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema->columns(3)->components([
+            Section::make('Conținut')
+                ->description('Româna este obligatorie. Pentru celelalte limbi, lasă titlul gol dacă pagina nu există în limba respectivă.')
+                ->schema([Tabs::make('Limbi')->contained(false)->tabs(self::languageTabs())])
+                ->columnSpan(2),
+
+            Group::make([
+                Section::make('Publicare')->schema([
+                    Select::make('status')->label('Stare')->required()->default('draft')->native(false)
+                        ->options(['draft' => 'Ciornă (nu apare pe site)', 'published' => 'Publicată']),
+                    DateTimePicker::make('published_at')->label('Data publicării')->seconds(false)
+                        ->helperText('Se completează automat la prima publicare.'),
+                    Toggle::make('is_indexable')->label('Poate apărea în Google')->default(true),
+                    Toggle::make('in_sitemap')->label('Inclusă în sitemap')->default(true),
+                ]),
+                Section::make('Structură')->schema([
+                    Select::make('template')->label('Tip pagină')->required()->default('default')->native(false)
+                        ->options(fn (?Page $record) => $record && in_array($record->template, PageSaver::SYSTEM_TEMPLATES, true)
+                            ? self::TEMPLATES
+                            : array_intersect_key(self::TEMPLATES, array_flip(['default', 'legal'])))
+                        ->disabled(fn (?Page $record) => $record && in_array($record->template, PageSaver::SYSTEM_TEMPLATES, true))
+                        ->dehydrated(fn (?Page $record) => ! ($record && in_array($record->template, PageSaver::SYSTEM_TEMPLATES, true))),
+                    Select::make('parent_id')->label('Pagina-părinte')->native(false)->searchable()
+                        ->options(fn (?Page $record) => self::parentOptions($record))
+                        ->placeholder('— niciuna (pagină de prim nivel) —')
+                        ->helperText('Adresa paginii începe cu adresa părintelui. Dacă o schimbi la o pagină publicată, adresa veche trimite automat (301) la cea nouă.')
+                        ->hidden(fn (?Page $record) => $record?->template === 'home'),
+                    TextInput::make('sort')->label('Ordine între pagini surori')->numeric()->default(0),
+                ]),
+            ])->columnSpan(1),
+        ]);
+    }
+
+    protected static function parentOptions(?Page $record): array
+    {
+        $exclude = [];
+        if ($record) { // a page cannot move under itself or its own subtree
+            $queue = [$record->id];
+            while ($queue) {
+                $id = array_shift($queue);
+                $exclude[] = $id;
+                $queue = array_merge($queue, Page::where('parent_id', $id)->pluck('id')->all());
+            }
+        }
+
+        return Page::with(['translations' => fn ($q) => $q->where('locale', Locales::default())])
+            ->whereNotIn('id', $exclude)->where('template', '!=', 'home')->get()
+            ->sortBy(fn ($p) => $p->translations->first()?->path)
+            ->mapWithKeys(function ($p) {
+                $t = $p->translations->first();
+                $depth = substr_count((string) $t?->path, '/');
+
+                return [$p->id => str_repeat('— ', $depth).($t?->title ?? '#'.$p->id)];
+            })->all();
+    }
+
+    protected static function languageTabs(): array
+    {
+        $default = Locales::default();
+
+        return Language::orderByDesc('is_default')->orderBy('sort')->get()->map(function (Language $lang) use ($default) {
+            $req = $lang->code === $default;
+
+            return Tab::make($lang->native_name ?? strtoupper($lang->code))
+                ->badge($lang->is_active ? null : 'inactivă')
+                ->schema([
+                    Group::make([
+                        Grid::make(2)->schema([
+                            TextInput::make('title')->label('Titlu')->required($req)->maxLength(160)
+                                ->live(onBlur: true)
+                                ->afterStateUpdated(function (Set $set, Get $get, ?string $state) {
+                                    if (blank($get('slug')) && filled($state)) {
+                                        $set('slug', Str::slug($state));
+                                    }
+                                }),
+                            TextInput::make('slug')->label('Adresă (ultima parte a URL-ului)')->maxLength(120)
+                                ->rule('nullable')->rule('regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
+                                ->validationMessages(['regex' => 'Doar litere mici fără diacritice, cifre și cratime.'])
+                                ->helperText(fn (?Page $record) => ($p = $record?->translations->firstWhere('locale', $lang->code)?->path) !== null
+                                    ? 'Adresa actuală: '.Locales::url($p, $lang->code)
+                                    : 'Se completează automat din titlu.')
+                                ->hidden(fn (?Page $record) => $record?->template === 'home'),
+                        ]),
+                        self::blocks(),
+                        Section::make('SEO și rezumat')->collapsed()->compact()->schema([
+                            TextInput::make('meta_title')->label('Titlu în Google')->maxLength(70)
+                                ->live(debounce: 500)->hint(fn (?string $state) => mb_strlen((string) $state).' / 60')
+                                ->helperText('Gol = titlul paginii + „| Ferestre Partner”.'),
+                            Textarea::make('meta_description')->label('Descriere în Google')->rows(2)->maxLength(170)
+                                ->live(debounce: 500)->hint(fn (?string $state) => mb_strlen((string) $state).' / 155')
+                                ->helperText('Gol = începutul primului paragraf.'),
+                            Textarea::make('excerpt')->label('Rezumat (pentru liste de pagini)')->rows(2)->maxLength(300),
+                        ]),
+                    ])->statePath('tr.'.$lang->code),
+                ]);
+        })->all();
+    }
+
+    protected static function blocks(): Builder
+    {
+        $preview = fn (?array $state, string $fallback, string $key = 'text') => filled($state[$key] ?? null) ? Str::limit(strip_tags((string) $state[$key]), 80) : $fallback;
+
+        return Builder::make('blocks')->label('Blocuri de conținut')
+            ->addActionLabel('Adaugă bloc')->addBetweenActionLabel('Inserează bloc aici')
+            ->collapsible()->collapsed()->cloneable()->reorderableWithButtons()->blockNumbers(false)
+            ->blockPickerColumns(3)
+            ->blocks([
+                Block::make('heading')->label(fn (?array $state) => $state === null ? 'Titlu de secțiune' : '§ '.$preview($state, 'Titlu'))
+                    ->icon('heroicon-o-hashtag')
+                    ->schema([
+                        Grid::make(4)->schema([
+                            Select::make('level')->label('Mărime')->native(false)->default('2')->selectablePlaceholder(false)
+                                ->options(['2' => 'Titlu secțiune', '3' => 'Subtitlu', '4' => 'Titlu mic']),
+                            TextInput::make('text')->label('Text')->required()->maxLength(200)->columnSpan(3),
+                        ]),
+                    ]),
+                Block::make('paragraph')->label(fn (?array $state) => $state === null ? 'Paragraf' : $preview($state, 'Paragraf'))
+                    ->icon('heroicon-o-bars-3-bottom-left')
+                    ->schema([Textarea::make('text')->hiddenLabel()->required()->rows(4)->autosize()]),
+                Block::make('list')->label(fn (?array $state) => $state === null ? 'Listă' : 'Listă: '.Str::limit(implode(' · ', array_slice(\Illuminate\Support\Arr::flatten((array) ($state['items'] ?? [])), 0, 3)), 70))
+                    ->icon('heroicon-o-list-bullet')
+                    ->schema([
+                        Repeater::make('items')->label('Elemente')->simple(TextInput::make('item')->required()->maxLength(300))
+                            ->addActionLabel('Adaugă element')->reorderableWithButtons()->minItems(1)->defaultItems(1),
+                        Toggle::make('ordered')->label('Listă numerotată (pași în ordine)'),
+                    ]),
+                Block::make('image')->label(fn (?array $state) => $state === null ? 'Imagine' : 'Imagine'.(filled($state['alt'] ?? null) ? ': '.Str::limit($state['alt'], 60) : ''))
+                    ->icon('heroicon-o-photo')
+                    ->schema([
+                        Grid::make(2)->schema([
+                            Select::make('media_id')->label('Alege din bibliotecă')->searchable()->allowHtml()->native(false)
+                                ->getSearchResultsUsing(fn (string $search) => Media::where('mime', 'like', 'image/%')
+                                    ->where(fn ($q) => $q->where('original_name', 'like', "%{$search}%")->orWhere('path', 'like', "%{$search}%")->orWhere('alt', 'like', "%{$search}%"))
+                                    ->latest('id')->limit(30)->get()->mapWithKeys(fn (Media $m) => [$m->id => self::mediaOption($m)])->all())
+                                ->getOptionLabelUsing(fn ($value) => ($m = Media::find($value)) ? self::mediaOption($m) : null)
+                                ->helperText('Caută după numele fișierului sau textul alternativ.'),
+                            FileUpload::make('upload')->label('sau încarcă o imagine nouă')
+                                ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                                ->disk('media')->directory('pagini/'.date('Y'))->visibility('public')->maxSize(20 * 1024)
+                                ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'imagine', 60, '')
+                                    .'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension())),
+                        ]),
+                        TextInput::make('alt')->label('Text alternativ (ce se vede în imagine)')->maxLength(200)
+                            ->helperText('Pentru cititoare de ecran și Google. Gol = textul alternativ din bibliotecă.'),
+                    ]),
+                Block::make('button')->label(fn (?array $state) => $state === null ? 'Link / buton' : 'Link: '.$preview($state, 'Link'))
+                    ->icon('heroicon-o-link')
+                    ->schema([
+                        Grid::make(2)->schema([
+                            TextInput::make('text')->label('Text')->required()->maxLength(80),
+                            TextInput::make('href')->label('Adresă')->required()->maxLength(500)
+                                ->placeholder('/solicita-oferta/ sau https://…')
+                                ->rule('regex:#^(/|https?://|mailto:|tel:)#')
+                                ->validationMessages(['regex' => 'Adresa trebuie să înceapă cu /, https://, mailto: sau tel:.']),
+                        ]),
+                    ]),
+                Block::make('video')->label(fn (?array $state) => $state === null ? 'Video YouTube' : 'Video: '.$preview($state, 'YouTube', 'src'))
+                    ->icon('heroicon-o-play')
+                    ->schema([
+                        TextInput::make('src')->label('Link YouTube')->required()->url()->maxLength(300)
+                            ->rule('regex:#^https://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)#')
+                            ->validationMessages(['regex' => 'Introdu un link YouTube (youtube.com/watch?v=… sau youtu.be/…).'])
+                            ->helperText('Video-ul se încarcă doar după ce vizitatorul apasă „Redă” (fără cookie-uri YouTube înainte).'),
+                        TextInput::make('title')->label('Titlul video-ului')->maxLength(150),
+                    ]),
+            ]);
+    }
+
+    protected static function mediaOption(Media $m): string
+    {
+        $name = e(Str::limit($m->altText('ro') ?: ($m->original_name ?: basename($m->path)), 60));
+
+        return '<span style="display:flex;gap:.6rem;align-items:center"><img src="'.e($m->fallbackUrl(480)).'" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:3px" loading="lazy"><span>'.$name.'</span></span>';
+    }
+}

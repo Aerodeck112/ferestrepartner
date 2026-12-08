@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'video_play' => 'Videó lejátszása',
+    'video_note' => 'A videót a YouTube tárolja, és csak a gomb megnyomása után töltődik be.',
+    'video' => 'Videó',
     'home' => 'Főoldal',
     'home_title' => 'Ferestre Partner — prémium PVC és alumínium nyílászárók, Marosvásárhely',
     'skip' => 'Ugrás a tartalomra',

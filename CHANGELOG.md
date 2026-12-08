@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Editor de pagini și meniu
+- Added: Admin › Conținut › Pagini — editor pe blocuri pe limbi, SEO, structură; `App\Services\PageSaver` (căi pe
+  limbă, unicitate, cuvinte rezervate, 301 automat la schimbarea adresei și la ștergere, fără lanțuri/bucle).
+- Added: Admin › Conținut › Meniu — arborele „Produse și servicii” (nested set), ordine, părinte, vizibilitate.
+- Added: bloc video YouTube încărcat doar la click (youtube-nocookie); liste numerotate.
+- Changed: titlurile din admin nu mai folosesc Majuscule La Fiecare Cuvânt.
+- Added: `PageEditorTest` (6), `MenuEditorTest` (1) → 25 teste.
+
 ### 2026-12-08 — Font din familia logo-ului, retenție GDPR
 - Changed: tipografia site-ului și a adminului trece de la Archivo la „FP Sans” (Mona Sans, OFL, subset redenumit):
   titluri grele înclinate ca „PARTNER” din logo, date scurte late ca „FERESTRE”.

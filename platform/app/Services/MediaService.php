@@ -63,6 +63,24 @@ class MediaService
         return $this->importLocalFile($file->getRealPath(), $folder, $attributes + ['original_name' => $file->getClientOriginalName()]);
     }
 
+    /** A file written to the media disk by a Filament FileUpload → Media row (deduplicated by sha256, variants generated). */
+    public function fromDiskPath(string $path, array $attributes = ['rights' => 'own']): Media
+    {
+        if ($m = Media::where('disk', 'media')->where('path', $path)->first()) {
+            return $m;
+        }
+        $disk = Storage::disk('media');
+        $abs = $disk->path($path);
+        $sha = hash_file('sha256', $abs);
+        if ($dupe = Media::where('sha256', $sha)->first()) { // same file uploaded twice
+            $disk->delete($path);
+
+            return $dupe;
+        }
+
+        return $this->register($path, mime_content_type($abs) ?: 'image/jpeg', $sha, basename($path), dirname($path), $attributes);
+    }
+
     /** Register a file that already exists on the media disk (e.g. written by a Filament FileUpload). */
     public function register(string $path, string $mime, ?string $sha, string $originalName, ?string $folder = null, array $attributes = []): Media
     {

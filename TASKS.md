@@ -45,7 +45,11 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Solicitări (CRM): listă cu filtre, fișă cu istoric, schimbare status, notă/apel/e-mail, WhatsApp, export CSV,
       marcare spam, ștergere definitivă (GDPR), widget-uri pe dashboard
 - [x] Setări firmă: date de contact, program pe limbi, rețele sociale, adrese care primesc solicitările
-- [ ] Pagini (editor de blocuri), Meniu, Bibliotecă media (alt text pe limbi), Utilizatori, 2FA
+- [x] Pagini: editor de blocuri (titlu, paragraf, listă, imagine din bibliotecă sau upload, link, video YouTube) pe limbi,
+      SEO cu numărător, părinte/ordine; adresă schimbată → 301 automat + mutarea subpaginilor; ștergere → 301 la părinte;
+      paginile de sistem (acasă, contact, ofertă, portofoliu) protejate
+- [x] Meniu „Produse și servicii”: arbore cu mutare sus/jos, schimbare părinte, afișare/ascundere, text scurt pe limbi
+- [ ] Bibliotecă media (alt text pe limbi), Utilizatori, 2FA
 
 ## Faza 8 – Frontend
 - [x] Acasă, pagină generică cu subnavigație, Portofoliu, pagină proiect cu galerie, 404, 410, sitemap.xml, robots.txt

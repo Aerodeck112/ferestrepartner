@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'video_play' => 'Play the video',
+    'video_note' => 'The video is hosted by YouTube and loads only when you press the button.',
+    'video' => 'Video',
     'home' => 'Home',
     'home_title' => 'Ferestre Partner — premium PVC and aluminium windows and doors, Târgu Mureș',
     'skip' => 'Skip to content',

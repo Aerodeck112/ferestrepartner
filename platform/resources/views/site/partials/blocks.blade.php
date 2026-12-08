@@ -10,7 +10,8 @@
       <p>{{ $b['text'] }}</p>
       @break
     @case('list')
-      <ul>@foreach ($b['items'] as $item)<li>{{ $item }}</li>@endforeach</ul>
+      @php $tag = ! empty($b['ordered']) ? 'ol' : 'ul'; @endphp
+      <{{ $tag }}>@foreach ($b['items'] as $item)<li>{{ $item }}</li>@endforeach</{{ $tag }}>
       @break
     @case('table')
       <table>@foreach ($b['rows'] as $i => $row)<tr>@foreach ($row as $cell)@if ($i === 0)<th scope="col">{{ $cell }}</th>@else<td>{{ $cell }}</td>@endif @endforeach</tr>@endforeach</table>
@@ -18,7 +19,7 @@
     @case('image')
       @php $m = $mediaMap[$b['media_id']] ?? null; @endphp
       @if ($m)
-        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="$b['alt'] ?: $m->altText()" /></figure>
+        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="($b['alt'] ?? '') ?: $m->altText()" /></figure>
       @endif
       @break
     @case('button')
@@ -26,6 +27,19 @@
       @if ($href && $href !== '#')<p><a class="link-arrow" href="{{ $href }}">{{ $b['text'] }}</a></p>@endif
       @break
     @case('video')
+      @php preg_match('#(?:v=|youtu\.be/)([A-Za-z0-9_-]{11})#', $b['src'] ?? '', $yt); @endphp
+      @if (! empty($yt[1]))
+        <figure class="video-block">
+          <div class="map-block__frame video-block__frame" data-map="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}?autoplay=1&rel=0" data-map-title="{{ $b['title'] ?? __('site.video') }}">
+            <div class="map-block__placeholder">
+              <p>{{ $b['title'] ?? __('site.video') }}</p>
+              <button class="btn" type="button" data-map-load>{{ __('site.video_play') }}</button>
+              <p class="map-block__note">{{ __('site.video_note') }}</p>
+            </div>
+          </div>
+        </figure>
+      @endif
+      @break
     @case('embed')
       @break
     @default

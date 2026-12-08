@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'video_play' => 'Redă video-ul',
+    'video_note' => 'Video-ul este găzduit de YouTube și se încarcă doar dacă apeși butonul.',
+    'video' => 'Video',
     'home' => 'Acasă',
     'home_title' => 'Ferestre Partner — tâmplărie PVC și aluminiu premium, Târgu Mureș',
     'skip' => 'Sari la conținut',

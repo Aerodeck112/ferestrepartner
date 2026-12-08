@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class ProjectCategoryResource extends Resource
 {
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?string $model = ProjectCategory::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;

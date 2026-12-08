@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'video_play' => 'Lire la vidéo',
+    'video_note' => 'La vidéo est hébergée par YouTube et ne se charge que si vous appuyez sur le bouton.',
+    'video' => 'Vidéo',
     'home' => 'Accueil',
     'home_title' => 'Ferestre Partner — menuiseries PVC et aluminium haut de gamme, Târgu Mureș',
     'skip' => 'Aller au contenu',

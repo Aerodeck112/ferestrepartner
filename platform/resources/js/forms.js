@@ -123,10 +123,3 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
 });
 
 // ---- click-to-load map (no Google request before consent by click)
-document.querySelectorAll('[data-map]').forEach((box) => {
-  box.querySelector('[data-map-load]')?.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = box.dataset.map; f.title = box.dataset.mapTitle; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-    box.replaceChildren(f);
-  });
-});

@@ -54,3 +54,11 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 | Teste automate: 18 teste, 105 aserțiuni (nou: retenția șterge doar spam/coș > 30 zile și închise > 24 luni) | ✅ 18/18 | `php artisan test` |
 | Font încărcat (drept + italic), 0 erori în consolă pe acasă, portofoliu, pagină, ofertă, admin | ✅ | Playwright |
 | Lighthouse mobil — Acasă / Contact | Perf 94 / 97 · A11y 100 · BP 100 · SEO 69* | Lighthouse 12; LCP = imaginea hero, nu fontul |
+
+## 2026-12-08 — Editor de pagini și meniu
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 25 teste, 145 aserțiuni (nou: cale din părinte, blocuri, 301 la schimbare + subpagini, fără buclă la revenire, ciorne fără 301, unicitate + cuvinte rezervate, interdicție ciclu, ștergere → 301 la părinte, pagini de sistem protejate, permisiuni; meniu: creare, ordine, mutare, etichetă scurtă, ascundere) | ✅ 25/25 | `php artisan test` |
+| Admin: listă pagini, editare pagină cu 244 de blocuri (4 limbi, ~3 s), salvare fără modificări = conținut identic (în afara câmpurilor goale eliminate) | ✅ | Playwright |
+| Admin: meniu, mutare sus/jos, editare element | ✅ (ordinea originală restaurată) | Playwright |

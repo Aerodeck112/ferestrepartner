@@ -64,3 +64,13 @@ menuBtn?.addEventListener('click', () => toggleMenu());
 document.querySelectorAll('[data-lang-choice]').forEach((a) => a.addEventListener('click', () => {
   document.cookie = `fp_lang=${a.dataset.langChoice};path=/;max-age=31536000;samesite=lax`;
 }));
+
+// Third-party frames (Google Maps, YouTube) load only after an explicit click — no requests before consent.
+document.querySelectorAll('[data-map]').forEach((box) => {
+  box.querySelector('[data-map-load]')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = box.dataset.map; f.title = box.dataset.mapTitle; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceChildren(f);
+  });
+});
+

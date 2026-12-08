@@ -70,6 +70,11 @@ Rutare publică: `LegacyRedirects` (înainte de rutare) → `SiteController` rez
 `/<portofoliu>/<slug>/` (segment tradus: portofoliu / portfolio / referenciak / realisations) sau pagina după cale.
 URL-urile canonice au slash final; lipsa lui → 301 (în PHP și în `.htaccess`).
 
+Editor de pagini: `PageSaver` transformă blocurile Filament Builder ({type,data}) în blocurile stocate ({type,…}); calea
+unei traduceri = calea părintelui în aceeași limbă + slug, unică pe limbă; dacă o pagină publicată își schimbă calea,
+se creează 301 de la vechea adresă (și redirecționările mai vechi sunt reîndreptate spre noua adresă), iar un redirect
+care ar umbri o pagină vie este șters.
+
 Formulare: `POST /formular/{contact|quote}` → `LeadController` (honeypot, token de timp criptat 3 s–2 zile, rate limit
 5/10 min pe hash-ul IP, validare localizată, tranzacție, e-mailuri trimise după răspuns). Destinatari: setarea
 `leads.notify_emails`, altfel e-mailul firmei.

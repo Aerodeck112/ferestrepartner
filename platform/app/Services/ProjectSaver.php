@@ -6,7 +6,6 @@ use App\Models\Media;
 use App\Models\Project;
 use App\Support\Locales;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -69,19 +68,7 @@ class ProjectSaver
 
     protected function mediaFor(string $path): Media
     {
-        if ($m = Media::where('disk', 'media')->where('path', $path)->first()) {
-            return $m;
-        }
-        $disk = Storage::disk('media');
-        $abs = $disk->path($path);
-        $sha = hash_file('sha256', $abs);
-        if ($dupe = Media::where('sha256', $sha)->first()) { // same photo uploaded twice
-            $disk->delete($path);
-
-            return $dupe;
-        }
-
-        return $this->media->register($path, mime_content_type($abs) ?: 'image/jpeg', $sha, basename($path), dirname($path), ['rights' => 'own']);
+        return $this->media->fromDiskPath($path);
     }
 
     protected function uniqueSlug(string $source, string $locale, int $projectId): string
