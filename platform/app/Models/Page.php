@@ -41,4 +41,14 @@ class Page extends Model
     {
         return $q->where('status', 'published')->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
     }
+
+    /** URL in $locale when that translation is public, otherwise the default-language URL (never a 404 link). */
+    public function publicUrl(?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+        $all = $this->relationLoaded('translations') ? $this->translations : $this->translations()->get();
+        $t = $all->first(fn ($x) => $x->locale === $locale && $x->isPublic()) ?? $all->firstWhere('locale', \App\Support\Locales::default());
+
+        return $t ? \App\Support\Locales::url($t->path, $t->locale) : null;
+    }
 }

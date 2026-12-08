@@ -83,10 +83,28 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] E-mailurile solicitărilor: încercare imediată, apoi reîncercare automată din coadă (6 încercări, ~7 ore), rezultat în istoric
 - [x] Conversii: `generate_lead` în dataLayer (GTM), eveniment GA4, conversie Google Ads (cod opțional în Setări), Meta „Lead” — doar cu acord
 - [x] CRM felia 3 (brief §13): Contacte și Companii ca entități separate, Proiecte, Oportunități B2B, Istoric comunicări, calendar programări
-- [ ] Pe server, după actualizare: `php artisan migrate --force` și o dată `php artisan fp:crm-link`
+- [ ] Pe server, după actualizare: `php artisan migrate --force`, o dată `php artisan fp:crm-link` și `php artisan db:seed --class=TranslationTermSeeder`
 - [x] Formularul de ofertă (brief §12): tip client, țară, stadiul proiectului, termen, buget orientativ opțional, acord separat de marketing
 - [ ] De confirmat cu clientul: intervalele de buget (acum în EUR: sub 5.000, 5–15.000, 15–50.000, 50–150.000, peste 150.000) și textul acordului de marketing
 - [ ] Testare e-mail pe serverul real (SMTP cPanel)
 
-## Fazele 10–17
+## Faza 10 – Multilingv și International SEO
+- [x] Germana: verificată — nu există pe site-ul vechi (/de/ = 404); limba e pregătită, inactivă
+- [x] Stare pe traducere (ciornă / de revizuit / aprobată), ciornele nu apar pe site, în hreflang sau sitemap
+- [x] hreflang bidirecțional + x-default doar între versiuni publice; sitemap multilingv cu alternate
+- [x] Translation Manager: acoperire pe limbi, traduceri lipsă, „de actualizat” după schimbări în română, aprobare
+- [x] Gestionarea slug-urilor: adrese traduse din titlu cu 301 (și pentru subpagini)
+- [x] Traduceri în masă: export / import Excel
+- [x] Dicționar tehnic (mărci = nu se traduce; termeni de meserie propuși, de verificat)
+- [x] Texte interfață editabile în admin (override în baza de date)
+- [x] Setări › Limbi: limbă nouă, activare cu verificare, dezactivare
+- [x] Propunere discretă de limbă la prima vizită, fără redirecționare (brief §17)
+- [ ] Verificare nativă EN/FR/HU (62 de pagini „De revizuit”), apoi „Adrese traduse din titlu” pe fiecare limbă
+- [ ] Descrieri Google (meta description) pentru EN/FR/HU — 62 de pagini pe limbă nu au (preluate așa din WordPress)
+- [ ] Conținut ES/IT/BG (traducere) → activare din Setări › Limbi
+- [ ] Traducerea lucrărilor din portofoliu (acum doar în română; versiunile străine trimit canonical la română)
+- [ ] Traducere asistată AI în Translation Manager — Faza 12
+- [ ] §17: selector de țară, prefixe telefonice, unități de măsură — de detaliat cu Faza 11 / formulare internaționale
+
+## Fazele 11–17
 - [ ] vezi brief §35 — se detaliază la începutul fiecărei faze

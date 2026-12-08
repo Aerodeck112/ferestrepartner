@@ -115,4 +115,8 @@ return [
     'not_found_text' => 'Cette adresse n’existe pas ou a été déplacée. Utilisez le menu ou revenez à l’accueil.',
     'go_home' => 'Revenir à l’accueil',
     'see_range' => 'Voir les produits',
+    'only_in_original' => 'Ce projet est décrit uniquement en roumain.',
+    'lang_suggest' => 'Cette page est aussi disponible en français.',
+    'lang_switch' => 'Ouvrir en français',
+    'lang_stay' => 'Non, merci',
 ];

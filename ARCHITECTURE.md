@@ -92,6 +92,24 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
 - Pagina are șablonul `configurator`; o creează `fp:system-pages` (idempotent, rulat și de `fp:import-legacy`).
 - Trimiterea: `POST /formular/configurator` (același `LeadController` ca Contact/Ofertă: honeypot, timp minim, limită pe IP).
 
+### Multilingv (Faza 10)
+
+- `page_translations.status`: draft (nu e publică) / review / approved (+ `reviewed_by`, `reviewed_at`). Limba principală
+  e mereu „approved”. Paginile, hreflang, sitemap, meniul și propunerea de limbă folosesc doar versiunile publice
+  (`PageTranslation::isPublic()`, `Page::publicUrl()`).
+- Sincronizare: `content_hash` = hash-ul textelor proprii (titlu, rezumat, blocuri, SEO), calculat la salvare;
+  `source_hash` = hash-ul textului românesc pe care a fost scrisă traducerea (se pune automat când conținutul
+  traducerii se schimbă, sau explicit la „Am verificat” / aprobare). „De actualizat” = `source_hash ≠ content_hash(ro)`.
+- `App\Support\Translations` (stări, texte traductibile pe chei `blocks.N.text`, potrivirea structurii, dicționar),
+  `App\Services\TranslationTransfer` (Excel, OpenSpout), `PageSaver::localizeSlug()` (adresă din titlu + 301 pe subarbore).
+- `translation_terms`: dicționar tehnic (termen RO, echivalente pe limbă cu variante „a|b”, nu se traduce, propus/aprobat).
+- `ui_translations`: override-uri pentru `lang/<limbă>/{site,forms,configurator}.php`; `OverrideTranslationLoader`
+  decorează loaderul Laravel, cache pe limbă (`fp.ui.<cod>`). Fișierele din cod rămân sursa implicită.
+- Limbi: `languages` (Setări › Limbi). Activare doar cu prima pagină tradusă; `url_prefix` imuabil după creare;
+  `LanguageSeeder` doar creează limbile lipsă.
+- Lucrările din portofoliu au doar română: în altă limbă se afișează cu canonical către versiunea română (fără duplicat).
+- Traducerea AI se adaugă în Faza 12 (furnizor configurat din admin; fără buton până atunci).
+
 ### CRM (felia 3)
 
 - `contacts` (o persoană; `email` normalizat, `phone_key` = cifre în formă națională) și `companies` (`name_key` = nume fără

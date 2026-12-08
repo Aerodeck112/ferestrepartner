@@ -3,7 +3,8 @@
   <header class="page-head">
     <div class="container">
       @include('site.partials.breadcrumbs')
-      <h1>{{ \Illuminate\Support\Str::ucfirst($t->title) }}</h1>
+      <h1{!! $translated ? '' : ' lang="'.e($t->locale).'"' !!}>{{ \Illuminate\Support\Str::ucfirst($t->title) }}</h1>
+      @unless ($translated)<p class="page-head__note">{{ __('site.only_in_original') }}</p>@endunless
       <dl class="spec">
         @if ($project->category)<dt>{{ __('site.category') }}</dt><dd>{{ $project->category->name() }}</dd>@endif
         @if ($project->locality)<dt>{{ __('site.location') }}</dt><dd>{{ $project->locality }}@if ($project->county), {{ $project->county }}@endif</dd>@endif
@@ -22,7 +23,7 @@
   <section class="section" data-portfolio data-i18n='@json(['photo' => __('site.photo')])'>
     <script type="application/json" data-gallery nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">@json($gallery)</script>
     <div class="container">
-      @if ($t->description)<div class="prose">{!! nl2br(e($t->description)) !!}</div>@endif
+      @if ($t->description)<div class="prose"{!! $translated ? '' : ' lang="'.e($t->locale).'"' !!}>{!! nl2br(e($t->description)) !!}</div>@endif
       <div class="project-gallery">
         @foreach ($project->media as $i => $m)
           <a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $i }}" aria-haspopup="dialog"><x-picture :media="$m" sizes="(min-width: 760px) 50vw, 100vw" :alt="$m->publicAlt() ?: $t->title.' — '.($i + 1)" /></a>

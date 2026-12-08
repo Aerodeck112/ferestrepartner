@@ -39,8 +39,8 @@ class SiteController extends Controller
 
         $tr = PageTranslation::where('locale', $locale)->where('path', $path)->first();
         $page = $tr?->page;
-        if (! $page || ($page->status !== 'published' && ! $request->user()?->can('content.manage'))) {
-            abort(404);
+        if (! $page || (($page->status !== 'published' || ! $tr->isPublic()) && ! $request->user()?->can('content.manage'))) {
+            abort(404); // draft pages and draft translations are visible only to the content team
         }
         $page->load(['translations', 'parent.translations', 'children.translations']);
 
@@ -86,7 +86,7 @@ class SiteController extends Controller
     {
         $alternates = [];
         foreach ($page->translations as $x) {
-            if (in_array($x->locale, Locales::activeCodes(), true)) {
+            if (in_array($x->locale, Locales::activeCodes(), true) && $x->isPublic()) {
                 $alternates[$x->locale] = Locales::url($x->path, $x->locale);
             }
         }
@@ -95,7 +95,7 @@ class SiteController extends Controller
             description: $tr->meta_description ?: $this->autoDescription($tr),
             canonical: Locales::url($tr->path, $locale),
             alternates: $alternates,
-            indexable: $page->is_indexable && $page->status === 'published',
+            indexable: $page->is_indexable && $page->status === 'published' && $tr->isPublic(),
         );
         $seo->breadcrumbs = $this->breadcrumbs($page, $locale);
         if ($page->template === 'home') {
@@ -221,6 +221,7 @@ class SiteController extends Controller
             ->with(['translations', 'category.translations', 'media'])->first();
         abort_unless($project, 404);
         $t = $project->translation($locale);
+        $translated = $t->locale === $locale; // otherwise the Romanian text is shown inside the localized site
         $alternates = [];
         foreach ($project->translations as $x) {
             if (in_array($x->locale, Locales::activeCodes(), true)) {
@@ -232,8 +233,8 @@ class SiteController extends Controller
         $seo = new Seo(
             title: ($t->meta_title ?: $t->title.' — '.__('site.portfolio')).' | Ferestre Partner',
             description: $t->meta_description ?: ($t->summary ?: __('site.project_auto_description', ['title' => $t->title, 'category' => $project->category?->name($locale)])),
-            canonical: $project->url($locale),
-            alternates: $alternates,
+            canonical: $translated ? $project->url($locale) : $project->url($t->locale), // no duplicate of the original
+            alternates: $translated ? $alternates : [],
             indexable: ! $project->needs_review,
         );
         $seo->breadcrumbs = [
@@ -245,6 +246,6 @@ class SiteController extends Controller
             $seo->image = url($cover->fallbackUrl());
         }
 
-        return view('site.project', compact('project', 't', 'seo', 'portfolio'));
+        return view('site.project', compact('project', 't', 'seo', 'portfolio', 'translated'));
     }
 }

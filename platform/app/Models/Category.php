@@ -41,8 +41,7 @@ class Category extends Model
     public function url(?string $locale = null): ?string
     {
         $locale ??= app()->getLocale();
-        $path = $this->page?->translation($locale)?->path;
 
-        return $path === null ? null : \App\Support\Locales::url($path, $locale);
+        return $this->page?->publicUrl($locale);
     }
 }

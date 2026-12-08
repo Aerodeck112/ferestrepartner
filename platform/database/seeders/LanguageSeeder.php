@@ -25,7 +25,8 @@ class LanguageSeeder extends Seeder
             ['de', 'German', 'Deutsch', 'de-DE', 'de', false, false],
         ];
         foreach ($langs as $i => [$code, $name, $native, $hreflang, $prefix, $default, $active]) {
-            Language::updateOrCreate(['code' => $code], [
+            // create only: activation, order and names changed in Admin › Limbi survive a re-run (updates)
+            Language::firstOrCreate(['code' => $code], [
                 'name' => $name, 'native_name' => $native, 'hreflang' => $hreflang, 'url_prefix' => $prefix,
                 'is_default' => $default, 'is_active' => $active, 'sort' => $i,
             ]);

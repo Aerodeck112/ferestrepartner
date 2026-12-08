@@ -115,4 +115,8 @@ return [
     'not_found_text' => 'This address does not exist or has moved. Use the menu or go to the home page.',
     'go_home' => 'Go to the home page',
     'see_range' => 'See products',
+    'only_in_original' => 'This project is described in Romanian only.',
+    'lang_suggest' => 'This page is also available in English.',
+    'lang_switch' => 'Open in English',
+    'lang_stay' => 'No, thanks',
 ];

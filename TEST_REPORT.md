@@ -114,3 +114,24 @@ Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina c
 | Browser (date demonstrative, șterse după test): contact cu 2 solicitări și firmă legate automat, companie cu tab-urile persoane / oportunități / solicitări / proiecte / comunicări / sarcini, oportunități cu valoare ponderată, proiect, calendar lună + agendă pe telefon, comunicare înregistrată din fișa contactului, „Creează proiect” din solicitare, rapoarte cu secțiunea B2B; 0 erori consolă. Găsit și reparat: câmpul „Când” refuza ora curentă (limită comparată în alt fus orar) și mesajele de validare din admin apăreau ca chei netraduse | ✅ | Playwright 1440 px / iPhone 13 |
 
 Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.
+
+## 2026-12-08 — Faza 10: multilingv
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright).
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (74 teste, 602 aserțiuni) | ✅ 74/74 | `php artisan test` |
+| Traduceri noi = „De revizuit”; ciorna: 404 pentru vizitatori, previzualizare pentru echipă, scoasă din hreflang, sitemap și din propunerea de limbă | ✅ | `TranslationManagerTest` |
+| Schimbare în română → „De actualizat”; doar slug schimbat → rămâne; text rescris / „Am verificat” / aprobare → la zi | ✅ | idem |
+| Aprobare în masă (cine/când), ascundere, filtre „lipsă” / „de actualizat” | ✅ | idem (Livewire) |
+| Adrese traduse din titlu: pagină + subpagină, 301 fără lanțuri, adresele românești neschimbate | ✅ | idem |
+| Export → import Excel: pagină incompletă sărită, pagină completă creată (adresă din titlu), structură diferită = doar titlu/SEO | ✅ | idem |
+| Dicționar: termen aprobat lipsă / marcă tradusă semnalate; termen propus nu | ✅ | idem |
+| Texte interfață: override EN, păstrarea `:field`, completare limbă fără fișiere (ES), revenire la textul inițial | ✅ | idem |
+| Limbi: activare refuzată fără prima pagină, acceptată cu ea (hreflang apare), limbă nouă inactivă, prefix care ar umbri o pagină refuzat, re-rularea seederului nu dezactivează | ✅ | idem |
+| Lucrare netradusă în /en/: canonical la română, `lang="ro"`, notă | ✅ | idem |
+| Propunerea de limbă: browser maghiar pe /about-us/ → „Ez az oldal magyarul is elérhető”; „Köszönöm, nem” → nu mai apare; browser englez pe iPhone 13 → „Open in English” duce la /en/… | ✅ | Playwright |
+| Admin pe date reale: Traduceri (7 limbi), Texte interfață, Dicționar, Limbi, editor pagină cu starea traducerii; export Excel maghiară (1.432 rânduri) | ✅ 0 erori în consolă | Playwright |
+| Verificare lingvistică a traducerilor EN/FR/HU și a termenilor propuși | ⏳ netestat — necesită vorbitori nativi | — |
+

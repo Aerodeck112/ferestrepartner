@@ -15,7 +15,8 @@ Ultima actualizare: **2026-12-08**
 | 7 – Admin | 🟡 Filament: Solicitări (CRM), Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări, Setări firmă; roluri + permisiuni |
 | 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, Contact, Solicită ofertă, 404/410, sitemap, robots |
 | 9 – Formulare + CRM + configurator | 🟡 Contact, Solicită ofertă și Configurator tâmplărie (mai multe elemente, schiță DIN, număr de cerere, fără prețuri); CRM în admin cu schițe; retenție GDPR activă. CRM felia 2: pipeline 12 etape, Kanban, sarcini/remindere, alerte, scor, rapoarte, export Excel, reîncercare e-mail. Formularul de ofertă complet după §12. Felia 3: Contacte, Companii, Oportunități B2B, Proiecte, Istoric comunicări, Calendar — modulele CRM din brief §13 sunt acoperite |
-| 10 – 17 | ⏳ Neîncepute (multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
+| 10 – Multilingv | 🟡 Translation Manager (stări, sincronizare cu româna, adrese traduse cu 301, export/import Excel), Limbi, Dicționar tehnic, Texte interfață, propunere de limbă la prima vizită. Lipsesc: conținutul ES/IT/BG (de tradus), verificarea nativă a EN/FR/HU, traducerea AI (Faza 12) |
+| 11 – 17 | ⏳ Neîncepute (SEO local, AI, marketing, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
 
@@ -52,7 +53,9 @@ Ultima actualizare: **2026-12-08**
    CRM felia 2 gata (pipeline, Kanban, sarcini, alerte, rapoarte, export).
    Formularul de ofertă după brief §12 gata (4 pași, stadiu, buget opțional, acord marketing separat).
    CRM felia 3 gata (Contacte, Companii, Oportunități B2B, Proiecte, Istoric comunicări, Calendar).
-   Următorul pas: Faza 10 (multilingv). Pe server după actualizare: `migrate --force` + o dată `fp:crm-link`.
+   Faza 10 (multilingv) gata în admin: Conținut › Traduceri, Setări › Limbi, Dicționar tehnic, Texte interfață.
+   Următorul pas: Faza 11 (SEO local / național / GEO). Pe server după actualizare: `migrate --force`, o dată
+   `fp:crm-link` și `db:seed --class=TranslationTermSeeder` (dicționarul inițial; nu suprascrie nimic).
    Pe server: cronul `schedule:run` la fiecare minut e OBLIGATORIU (alerte, remindere, reîncercarea e-mailurilor, retenție).
    Testarea e-mailului rămâne pentru serverul real.
 5. După import rulează și `php artisan fp:system-pages` (creează pagina Configurator dacă lipsește; idempotent —
@@ -60,6 +63,9 @@ Ultima actualizare: **2026-12-08**
 6. Date locale de test în `fp_dev`: câteva solicitări de test (Ion Testescu, Maria Test, Test Configurator FP-2026-00003) — nu ajung în producție.
 
 ## Blocaje / informații necesare de la client
+
+0. Traduceri: un vorbitor nativ (EN/FR/HU) care să verifice paginile „De revizuit” și termenii din Dicționarul tehnic;
+   textele ES/IT/BG (traducător sau, după Faza 12, AI + verificare). Germana nu a existat pe site-ul vechi.
 
 1. Logo vectorial (SVG/AI/PDF) — opțional, se înlocuiește ulterior.
 2. Denumirile reale (și ideal localitate/an/sisteme) pentru cele 17 lucrări cu titlu provizoriu — se pot completa direct în admin.

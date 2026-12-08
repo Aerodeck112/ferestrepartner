@@ -115,4 +115,8 @@ return [
     'not_found_text' => 'Adresa nu există sau a fost mutată. Folosește meniul sau mergi la pagina principală.',
     'go_home' => 'Mergi la pagina principală',
     'see_range' => 'Vezi produsele',
+    'only_in_original' => 'Descrierea acestui proiect este disponibilă în limba română.',
+    'lang_suggest' => 'Această pagină este disponibilă și în limba română.',
+    'lang_switch' => 'Deschide în română',
+    'lang_stay' => 'Nu, mulțumesc',
 ];

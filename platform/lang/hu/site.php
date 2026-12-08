@@ -115,4 +115,8 @@ return [
     'not_found_text' => 'Ez a cím nem létezik vagy elköltözött. Használja a menüt, vagy lépjen a főoldalra.',
     'go_home' => 'Ugrás a főoldalra',
     'see_range' => 'Termékek megtekintése',
+    'only_in_original' => 'A projekt leírása csak román nyelven érhető el.',
+    'lang_suggest' => 'Ez az oldal magyarul is elérhető.',
+    'lang_switch' => 'Megnyitás magyarul',
+    'lang_stay' => 'Köszönöm, nem',
 ];

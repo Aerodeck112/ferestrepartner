@@ -48,6 +48,7 @@
   </main>
   @include('site.partials.footer', ['quoteUrl' => $quoteUrl, 'phone' => $phone])
   @if (! empty($tracking))@include('site.partials.consent')@endif
+  @include('site.partials.lang-suggest')
   @stack('scripts')
 </body>
 </html>

@@ -12,7 +12,11 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        // interface texts edited in Admin › Traduceri override lang/*.php (database, survives code updates)
+        $this->app->extend('translation.loader', fn ($loader) => new \App\Support\OverrideTranslationLoader($loader));
+    }
 
     public function boot(): void
     {

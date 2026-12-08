@@ -7,6 +7,8 @@ use App\Models\Media;
 use App\Models\Page;
 use App\Services\PageSaver;
 use App\Support\Locales;
+use App\Support\Translations;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\DateTimePicker;
@@ -119,6 +121,19 @@ class PageForm
                                     : 'Se completează automat din titlu.')
                                 ->hidden(fn (?Page $record) => $record?->template === 'home'),
                         ]),
+                        Grid::make(2)->visible(! $req)->schema([
+                            Select::make('status')->label('Stare traducere')->native(false)->selectablePlaceholder(false)
+                                ->options(Translations::STATES)->default('review')->helperText(Translations::STATES_HELP),
+                            Group::make([
+                                TextEntry::make('sync')->label('Față de textul în română')
+                                    ->state(fn (?Page $record) => self::syncState($record, $lang->code)),
+                                Toggle::make('mark_synced')->label('Am verificat traducerea față de textul românesc actual')
+                                    ->visible(fn (?Page $record) => $record && Translations::state($record, $lang->code) === 'outdated'),
+                            ]),
+                        ]),
+                        TextEntry::make('terms')->label('Dicționar tehnic pentru această pagină')->html()
+                            ->state(fn (?Page $record) => self::termsHint($record, $lang->code))
+                            ->visible(fn (?Page $record) => ! $req && filled(self::termsHint($record, $lang->code))),
                         self::blocks(),
                         Section::make('SEO și rezumat')->collapsed()->compact()->schema([
                             TextInput::make('meta_title')->label('Titlu în Google')->maxLength(70)
@@ -132,6 +147,34 @@ class PageForm
                     ])->statePath('tr.'.$lang->code),
                 ]);
         })->all();
+    }
+
+    protected static function syncState(?Page $record, string $locale): string
+    {
+        return match ($record ? Translations::state($record, $locale) : 'missing') {
+            'missing' => 'Pagina nu are încă versiune în această limbă.',
+            'outdated' => 'Textul în română s-a modificat după ultima actualizare a acestei traduceri. Actualizează traducerea sau confirmă mai jos că e încă valabilă.',
+            default => 'La zi cu versiunea în română.',
+        };
+    }
+
+    /** Terms from the technical dictionary that appear in the Romanian page, with the equivalent to use. */
+    protected static function termsHint(?Page $record, string $locale): ?string
+    {
+        static $cache = [];
+        if (! $record) {
+            return null;
+        }
+        $key = $record->id.$locale;
+        if (! array_key_exists($key, $cache)) {
+            $ro = $record->translations->firstWhere('locale', Locales::default());
+            $terms = Translations::termsIn(implode(' ', Translations::texts($ro)), $locale);
+            $cache[$key] = $terms ? '<ul class="fp-terms">'.collect($terms)->map(fn ($t) => '<li><strong>'.e($t['term']).'</strong> → '
+                .($t['keep'] ? 'nu se traduce' : e($t['expected'] ?: '— lipsește din dicționar'))
+                .($t['approved'] ? '' : ' <em>(propus, de verificat)</em>').'</li>')->implode('').'</ul>' : null;
+        }
+
+        return $cache[$key];
     }
 
     protected static function blocks(): Builder

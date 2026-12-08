@@ -25,7 +25,7 @@ class SeoFilesController extends Controller
         $urls = [];
         Page::published()->where('is_indexable', true)->where('in_sitemap', true)->with(['translations', 'hero'])->get()
             ->each(function ($p) use (&$urls, $active) {
-                $alts = $p->translations->whereIn('locale', $active)->mapWithKeys(fn ($t) => [$t->locale => Locales::url($t->path, $t->locale)])->all();
+                $alts = $p->translations->whereIn('locale', $active)->filter->isPublic()->mapWithKeys(fn ($t) => [$t->locale => Locales::url($t->path, $t->locale)])->all();
                 foreach ($alts as $loc => $u) {
                     $urls[] = ['loc' => $u, 'lastmod' => $p->updated_at, 'alts' => $alts, 'images' => []];
                 }

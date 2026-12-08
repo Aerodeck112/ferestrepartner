@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Faza 10: multilingv — Translation Manager, limbi, dicționar tehnic, texte interfață (brief §16–17)
+- Added: Conținut › Traduceri — pe fiecare limbă: câte pagini au versiune pe site, aprobate / de revizuit / de actualizat
+  / lipsă, pagini fără descriere Google, lucrări din portofoliu traduse, texte de interfață traduse. Tabel pagini × limbi
+  cu filtre („lipsă în maghiară”, „de actualizat în engleză”, „fără descriere Google”…).
+- Added: stare pe fiecare traducere — Ciornă (nu apare pe site, nici în hreflang/sitemap), De revizuit (apare, de
+  verificat de un vorbitor nativ), Aprobată (cine și când). Toate traducerile EN/FR/HU preluate din WordPress sunt
+  „De revizuit”, ca înainte pe site.
+- Added: „De actualizat” — când textul românesc se schimbă după traducere, traducerea e marcată automat; se rezolvă
+  actualizând-o sau confirmând „Am verificat traducerea față de textul românesc actual”.
+- Added: acțiuni pe mai multe pagini: aprobă, trimite la revizuire, ascunde (ciornă), marchează la zi, „Adrese traduse
+  din titlu” (ex. /en/about-us/ → /en/who-we-are/; adresa veche → 301, inclusiv subpaginile; adresele românești nu se schimbă).
+- Added: traduceri în masă prin Excel — export pe limbă (text român, traducere actuală, coloană de completat), import
+  înapoi ca „De revizuit”; o pagină nouă se creează doar dacă toate textele ei sunt traduse.
+- Added: Dicționar tehnic — termenul românesc și echivalentul folosit de meserie în fiecare limbă; mărcile (Salamander,
+  Aluprof, Reynaers, Cortizo, MACO, bluEvolution…) marcate „nu se traduce”. 18 termeni de meserie propuși, toți
+  „de verificat” de un vorbitor nativ; în editorul paginii apar termenii relevanți, iar cei aprobați se verifică automat.
+- Added: Texte interfață — meniuri, butoane, formulare, mesaje de eroare, e-mailuri, configurator, editabile pe limbă
+  în admin (salvate în baza de date, nu se pierd la actualizări); spaniola/italiana/bulgara/germana se pot completa aici.
+- Added: Setări › Limbi — adăugarea unei limbi noi (creată inactivă), activare doar după ce prima pagină are versiune
+  în acea limbă, dezactivare cu avertisment; directorul din adresă nu se mai poate schimba după creare.
+- Added: la prima vizită, dacă limba browserului diferă de a paginii și pagina există în acea limbă, o propunere
+  discretă („Ez az oldal magyarul is elérhető”) — fără redirecționare; alegerea se ține minte.
+- Fixed: o lucrare din portofoliu fără traducere deschisă în /en/ avea canonical propriu (duplicat al paginii românești);
+  acum canonical → versiunea românească, textul marcat `lang="ro"` și o notă pentru vizitator.
+- Fixed: linkurile din meniu către o pagină fără versiune publică într-o limbă duc la pagina românească, nu la 404.
+- Changed: `LanguageSeeder` doar creează limbile lipsă — activarea/ordinea schimbate în admin rămân după actualizări.
+- Note: germana nu există pe site-ul vechi (/de/ dădea 404) — e pregătită, inactivă. Traducerea asistată AI vine în Faza 12.
+
 ### 2026-12-08 — CRM felia 3: contacte, companii, proiecte, oportunități B2B, comunicări, calendar (brief §13)
 - Added: CRM › Contacte — o fișă pe persoană; solicitările cu același e-mail sau telefon ajung pe același contact
   (telefonul e comparat fără spații / prefix +40). Pe fișă: solicitări, comunicări, sarcini, oportunități, proiecte,

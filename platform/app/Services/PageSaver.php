@@ -20,7 +20,7 @@ use Illuminate\Validation\ValidationException;
  */
 class PageSaver
 {
-    public const TR_FIELDS = ['title', 'slug', 'excerpt', 'blocks', 'meta_title', 'meta_description'];
+    public const TR_FIELDS = ['title', 'slug', 'excerpt', 'blocks', 'meta_title', 'meta_description', 'status'];
 
     public const BASE_FIELDS = ['parent_id', 'template', 'status', 'published_at', 'is_indexable', 'in_sitemap', 'sort'];
 
@@ -61,7 +61,14 @@ class PageSaver
             $page->fill($base)->save();
 
             foreach ($tr as $locale => $fields) {
+                $synced = (bool) ($fields['mark_synced'] ?? false);
                 $fields = array_intersect_key($fields ?? [], array_flip(self::TR_FIELDS));
+                if ($locale === Locales::default() || blank($fields['status'] ?? null)) {
+                    unset($fields['status']); // the model keeps the current state (new translations: "review")
+                }
+                if ($synced) { // the editor confirmed the translation against the current Romanian text
+                    $fields['source_hash'] = $page->translations()->where('locale', Locales::default())->value('content_hash');
+                }
                 $fields = array_map(fn ($v) => is_string($v) ? trim($v) : $v, $fields);
                 if (blank($fields['title'] ?? null)) {
                     if ($locale !== Locales::default()) {
@@ -110,6 +117,35 @@ class PageSaver
             Cache::forget("fp.nav.{$l->code}");
             Cache::forget("fp.syspages.{$l->code}");
         }
+    }
+
+    /**
+     * Localized address for one language (brief §16 „Gestionarea slug-urilor”): the slug follows the translated title,
+     * the subtree follows, and the old URL answers with a 301. Returns the new path, or null when nothing changed.
+     */
+    public function localizeSlug(Page $page, string $locale, ?string $slug = null): ?string
+    {
+        $t = $page->translations()->where('locale', $locale)->first();
+        if (! $t || $page->template === 'home') {
+            return null;
+        }
+        $slug = Str::slug($slug ?? $t->title) ?: null;
+        if (! $slug || $slug === $t->slug) {
+            return null;
+        }
+        $new = DB::transaction(function () use ($page, $t, $slug, $locale) {
+            $old = $t->path;
+            $path = $this->uniquePath($this->parentPath($page, $locale), $slug, $locale, $page->id);
+            $t->forceFill(['slug' => $slug, 'path' => $path])->save();
+            if ($path !== $old) {
+                $this->pathChanged($page, $locale, $old, $path, $page->status === 'published' && $t->isPublic());
+            }
+
+            return $path;
+        });
+        self::flushCaches();
+
+        return $new;
     }
 
     // ------------------------------------------------------------------ paths
