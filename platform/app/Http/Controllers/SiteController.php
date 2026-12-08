@@ -48,6 +48,8 @@ class SiteController extends Controller
         $view = match ($page->template) {
             'home' => 'site.home',
             'portfolio' => 'site.portfolio',
+            'contact' => 'site.contact',
+            'quote' => 'site.quote',
             default => 'site.page',
         };
 
@@ -143,7 +145,23 @@ class SiteController extends Controller
             $children = $kids->map(fn ($c) => $c->page)->filter();
         }
 
-        return ['subpages' => $children, 'category' => $category];
+        return ['subpages' => $children, 'category' => $category, 'quoteProduct' => self::productFor($page->translation('ro')?->path ?? '')];
+    }
+
+    /** Which product family to pre-select in the quote form when the visitor comes from a product page. */
+    public static function productFor(string $roPath): ?string
+    {
+        foreach ([
+            'usi-culisante' => 'sliding_doors', 'usi-' => 'entrance_doors', 'compartimentari' => 'glass_partitions',
+            'sisteme-umbrire' => 'shading', 'automatizari' => 'automation_fire',
+            'tamplarie-din-pvc' => 'pvc_windows', 'tamplarie-aluminiu' => 'alu_windows',
+        ] as $needle => $key) {
+            if (str_contains($roPath, $needle)) {
+                return $key;
+            }
+        }
+
+        return null;
     }
 
     protected function homeData(): array

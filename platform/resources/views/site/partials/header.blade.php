@@ -2,7 +2,10 @@
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="site-logo" href="{{ \App\Support\Locales::url('') }}" aria-label="Ferestre Partner — {{ __('site.home') }}">
-      <img src="{{ asset('images/logo-ferestre-partner.png') }}" alt="Ferestre Partner" width="320" height="160">
+      <picture>
+        <source type="image/webp" srcset="{{ asset('images/logo-ferestre-partner-160.webp') }} 160w, {{ asset('images/logo-ferestre-partner.webp') }} 320w" sizes="128px">
+        <img src="{{ asset('images/logo-ferestre-partner.png') }}" alt="Ferestre Partner" width="320" height="160">
+      </picture>
     </a>
     <nav class="nav" id="site-nav" aria-label="{{ __('site.menu') }}">
       <ul class="nav__list">

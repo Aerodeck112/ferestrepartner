@@ -32,3 +32,17 @@ Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve` (server de dezvoltare:
 `public/.htaccess`). De re-măsurat pe staging-ul cPanel.
 
 Netestat încă: instalare pe cPanel/Apache real, AVIF (GD-ul local nu are AVIF), cititoare de ecran reale, Safari/iOS real.
+
+## 2026-12-08 — Faza 9 (Contact, Solicită ofertă, CRM)
+
+Mediu: același (local, `php artisan serve`).
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Teste automate: 17 teste, 103 aserțiuni (cele 7 de mai sus + 10 pentru formulare: afișare, trimitere JSON, atașamente, validare localizată, fișiere periculoase respinse, honeypot/timp/limită IP, fallback fără JS, acces la fișiere pe rol, ștergere GDPR, istoric status) | ✅ 17/17 | `php artisan test` |
+| Formular contact + ofertă în browser (pași, validare, upload, mesaj de succes), 0 erori în consolă | ✅ | Playwright |
+| Admin: listă solicitări, fișă, schimbare status, notă, setări firmă | ✅ | Playwright |
+| Lighthouse mobil — Contact | Perf 96 · A11y 100 · BP 100 · SEO 69* | Lighthouse 12 |
+| Lighthouse mobil — Solicită ofertă | Perf 96 · A11y 100 · BP 100 · SEO 69* | Lighthouse 12 |
+
+Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPanel.

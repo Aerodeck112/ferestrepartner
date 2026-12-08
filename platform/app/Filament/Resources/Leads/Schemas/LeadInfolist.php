@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Filament\Resources\Leads\Schemas;
+
+use App\Models\Lead;
+use App\Models\LeadActivity;
+use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
+
+class LeadInfolist
+{
+    public static function configure(Schema $schema): Schema
+    {
+        $opts = fn (string $g) => fn ($state) => collect((array) $state)->map(fn ($k) => trans("forms.options.$g.$k", [], 'ro'))->implode(', ');
+
+        return $schema->columns(3)->components([
+            Section::make(fn (Lead $r) => $r->type === 'quote' ? 'Cerere de ofertă' : 'Mesaj din formularul de contact')
+                ->description(fn (Lead $r) => 'Primită '.$r->created_at->timezone('Europe/Bucharest')->format('d.m.Y, H:i').' · pagina în '.strtoupper($r->locale))
+                ->columnSpan(2)->columns(2)->schema([
+                    TextEntry::make('name')->label('Nume')->weight('bold')->size('lg'),
+                    TextEntry::make('company')->label('Companie')->placeholder('—'),
+                    TextEntry::make('phone')->label('Telefon')->placeholder('—')->copyable()
+                        ->url(fn (Lead $r) => $r->phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $r->phone) : null),
+                    TextEntry::make('email')->label('E-mail')->copyable()->url(fn (Lead $r) => 'mailto:'.$r->email),
+                    TextEntry::make('preferred_contact')->label('Preferă să fie contactat prin')->placeholder('—')
+                        ->formatStateUsing(fn ($state) => trans("forms.options.contact_methods.$state", [], 'ro')),
+                    TextEntry::make('subject')->label('Subiect')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'contact')
+                        ->formatStateUsing(fn ($state) => trans("forms.options.subjects.$state", [], 'ro')),
+                    TextEntry::make('products')->label('Produse')->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'quote')
+                        ->formatStateUsing($opts('products'))->badge()->separator(','),
+                    TextEntry::make('project_type')->label('Tip proiect')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
+                        ->formatStateUsing(fn ($state) => trans("forms.options.project_types.$state", [], 'ro')),
+                    TextEntry::make('openings')->label('Nr. aproximativ de elemente')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote'),
+                    TextEntry::make('location')->label('Localitate')->placeholder('—')
+                        ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : ''), ', ') ?: null),
+                    TextEntry::make('services')->label('Servicii')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
+                        ->formatStateUsing($opts('services')),
+                    TextEntry::make('message')->label(fn (Lead $r) => $r->type === 'quote' ? 'Descrierea proiectului' : 'Mesaj')
+                        ->placeholder('—')->columnSpanFull()->prose()
+                        ->formatStateUsing(fn ($state) => new HtmlString(nl2br(e($state)))),
+                    RepeatableEntry::make('files')->label('Fișiere atașate')->columnSpanFull()->visible(fn (Lead $r) => $r->files->isNotEmpty())
+                        ->schema([
+                            TextEntry::make('original_name')->hiddenLabel()->icon('heroicon-o-paper-clip')->color('primary')
+                                ->url(fn ($record) => route('lead.file', $record), shouldOpenInNewTab: true)
+                                ->suffix(fn ($record) => ' · '.number_format($record->size / 1048576, 1, ',', '.').' MB'),
+                        ])->contained(false),
+                ]),
+            Section::make('Urmărire')->columnSpan(1)->schema([
+                TextEntry::make('status')->label('Stare')->badge()
+                    ->formatStateUsing(fn ($state) => Lead::STATUSES[$state] ?? $state)
+                    ->color(fn ($state) => self::statusColor($state)),
+                TextEntry::make('assignee.name')->label('Responsabil')->placeholder('Nealocat'),
+                TextEntry::make('estimated_value')->label('Valoare estimată')->placeholder('—')->money('RON', locale: 'ro'),
+                TextEntry::make('first_contacted_at')->label('Primul contact')->placeholder('—')->dateTime('d.m.Y H:i', 'Europe/Bucharest'),
+                TextEntry::make('source')->label('Sursă')
+                    ->state(fn (Lead $r) => collect([
+                        $r->utm['utm_source'] ?? null ? 'utm: '.$r->utm['utm_source'].(isset($r->utm['utm_medium']) ? ' / '.$r->utm['utm_medium'] : '').(isset($r->utm['utm_campaign']) ? ' / '.$r->utm['utm_campaign'] : '') : null,
+                        isset($r->utm['gclid']) ? 'Google Ads (gclid)' : null,
+                        isset($r->utm['fbclid']) ? 'Facebook (fbclid)' : null,
+                        $r->referrer ? 'venit de pe: '.parse_url($r->referrer, PHP_URL_HOST) : null,
+                    ])->filter()->implode("\n") ?: 'Direct / necunoscut'),
+                TextEntry::make('source_page')->label('Pagina formularului')->placeholder('—')->limit(60)
+                    ->url(fn (Lead $r) => $r->source_page, shouldOpenInNewTab: true),
+                TextEntry::make('consent_at')->label('Acord GDPR')->dateTime('d.m.Y H:i', 'Europe/Bucharest')
+                    ->helperText(fn (Lead $r) => $r->consent_text),
+            ]),
+            Section::make('Istoric')->columnSpanFull()->schema([
+                RepeatableEntry::make('activities')->hiddenLabel()->contained(false)->schema([
+                    TextEntry::make('body')->hiddenLabel()
+                        ->state(fn (LeadActivity $a) => self::activityText($a))
+                        ->helperText(fn (LeadActivity $a) => ($a->user?->name ?? 'Sistem').' · '.$a->created_at->timezone('Europe/Bucharest')->format('d.m.Y H:i')),
+                ]),
+            ]),
+        ]);
+    }
+
+    public static function statusColor(?string $s): string
+    {
+        return match ($s) {
+            'new' => 'danger', 'contacted', 'qualified' => 'warning', 'offer_sent' => 'info', 'won' => 'success', default => 'gray',
+        };
+    }
+
+    protected static function activityText(LeadActivity $a): string
+    {
+        if ($a->type === 'status') {
+            $from = Lead::STATUSES[$a->meta['from'] ?? ''] ?? '—';
+            $to = Lead::STATUSES[$a->meta['to'] ?? ''] ?? '—';
+
+            return "Stare schimbată: {$from} → {$to}".($a->body ? " — {$a->body}" : '');
+        }
+        $prefix = ['note' => 'Notă', 'call' => 'Apel', 'email' => 'E-mail'][$a->type] ?? null;
+
+        return ($prefix ? $prefix.': ' : '').$a->body;
+    }
+}

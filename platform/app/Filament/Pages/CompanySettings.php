@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\Setting;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\EmbeddedSchema;
+use Filament\Schemas\Components\Form;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Cache;
+
+/** Company facts used on the site (header, footer, contact page, schema.org, e-mails) and where new requests are sent. */
+class CompanySettings extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Setări';
+
+    protected static ?string $navigationLabel = 'Date firmă și notificări';
+
+    protected static ?string $title = 'Date firmă și notificări';
+
+    protected static ?string $slug = 'setari/firma';
+
+    public ?array $data = [];
+
+    protected const COMPANY = ['legal_name', 'brand', 'vat_id', 'trade_register', 'founded', 'street', 'city', 'county', 'postal_code',
+        'phone', 'email', 'whatsapp', 'facebook', 'instagram', 'google_review_url', 'geo_lat', 'geo_lng', 'maps_query'];
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('settings.manage') ?? false;
+    }
+
+    public function mount(): void
+    {
+        $data = [];
+        foreach (self::COMPANY as $k) {
+            $data['company'][$k] = Setting::get('company', $k);
+        }
+        foreach (['ro', 'en', 'hu', 'fr'] as $l) {
+            $data['hours'][$l] = Setting::get('company', 'hours', [])[$l] ?? null;
+        }
+        $data['notify_emails'] = array_values(array_filter(array_map('trim', explode(',', (string) Setting::get('leads', 'notify_emails')))));
+        $this->form->fill($data);
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema->statePath('data')->components([
+            Section::make('Notificări pentru solicitări noi')
+                ->description('Cine primește e-mail la fiecare mesaj de contact sau cerere de ofertă. Dacă lista e goală, se folosește e-mailul firmei.')
+                ->schema([
+                    TagsInput::make('notify_emails')->label('Adrese de e-mail')->placeholder('adaugă o adresă și apasă Enter')
+                        ->nestedRecursiveRules(['email']),
+                ]),
+            Section::make('Firmă')->columns(2)->schema([
+                TextInput::make('company.legal_name')->label('Denumire legală')->required(),
+                TextInput::make('company.brand')->label('Brand')->required(),
+                TextInput::make('company.vat_id')->label('CUI'),
+                TextInput::make('company.trade_register')->label('Nr. Registrul Comerțului'),
+                TextInput::make('company.founded')->label('Anul înființării')->numeric()->minValue(1900)->maxValue((int) date('Y'))
+                    ->helperText('Din el se calculează „ani de experiență” pe site.'),
+            ]),
+            Section::make('Contact și adresă')->columns(2)->schema([
+                TextInput::make('company.phone')->label('Telefon')->tel()->required(),
+                TextInput::make('company.email')->label('E-mail')->email()->required(),
+                TextInput::make('company.whatsapp')->label('WhatsApp (număr)')->tel(),
+                TextInput::make('company.street')->label('Stradă și număr'),
+                TextInput::make('company.city')->label('Localitate'),
+                TextInput::make('company.county')->label('Județ'),
+                TextInput::make('company.postal_code')->label('Cod poștal'),
+                TextInput::make('company.maps_query')->label('Căutare pentru hartă')->placeholder('Ferestre Partner, Strada Livezeni 4A, Târgu Mureș')
+                    ->helperText('Textul după care Google Maps găsește showroomul pe pagina Contact.'),
+                TextInput::make('company.geo_lat')->label('Latitudine')->numeric(),
+                TextInput::make('company.geo_lng')->label('Longitudine')->numeric(),
+            ]),
+            Section::make('Program')->columns(2)->schema([
+                TextInput::make('hours.ro')->label('Română')->required(),
+                TextInput::make('hours.en')->label('English'),
+                TextInput::make('hours.hu')->label('Magyar'),
+                TextInput::make('hours.fr')->label('Français'),
+            ]),
+            Section::make('Rețele sociale și recenzii')->columns(2)->schema([
+                TextInput::make('company.facebook')->label('Facebook')->url(),
+                TextInput::make('company.instagram')->label('Instagram')->url(),
+                TextInput::make('company.google_review_url')->label('Link „Lasă o recenzie” Google')->url(),
+            ]),
+        ]);
+    }
+
+    public function content(Schema $schema): Schema
+    {
+        return $schema->components([
+            Form::make([EmbeddedSchema::make('form')])->id('form')->livewireSubmitHandler('save')
+                ->footer([Actions::make([Action::make('save')->label('Salvează')->submit('save')])]),
+        ]);
+    }
+
+    public function save(): void
+    {
+        $data = $this->form->getState();
+        foreach (self::COMPANY as $k) {
+            $v = $data['company'][$k] ?? null;
+            Setting::put('company', $k, $k === 'founded' && $v ? (int) $v : ($v === '' ? null : $v));
+        }
+        $hours = array_filter($data['hours'] ?? []);
+        Setting::put('company', 'hours', $hours);
+        Setting::put('leads', 'notify_emails', implode(', ', $data['notify_emails'] ?? []));
+        Cache::flush(); // nav, page fragments and the settings cache read these values
+        Notification::make()->title('Setări salvate')->success()->send();
+    }
+}

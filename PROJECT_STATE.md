@@ -8,13 +8,14 @@ Ultima actualizare: **2026-12-08**
 |---|---|
 | 1 – Audit și salvare integrală WordPress | ✅ Complet pentru tot ce e public (lead-urile vechi NU se recuperează — decizie client) |
 | 2 – Inventar conținut și URL mapping | ✅ Complet |
-| 3 – Arhitectură | 🟡 Decizii + model de date pentru conținut/portofoliu/redirect-uri implementate; CRM/configurator/AI/marketing de modelat |
+| 3 – Arhitectură | 🟡 Decizii + model de date pentru conținut/portofoliu/redirect-uri/CRM implementate; configurator/AI/marketing de modelat |
 | 4 – Design system | 🟡 v0.1 implementat (`DESIGN.md`, `platform/resources/css/site.css`) + strat de animații |
 | 5 – Nucleu Laravel | 🟡 Funcțional local: multilingv, SEO de bază, media, redirect-uri, securitate (CSP cu nonce) |
 | 6 – Import | 🟡 `fp:import-legacy`: 65 pagini × 4 limbi, 452 media, 54 categorii, 21 lucrări, 452 redirect-uri |
-| 7 – Admin | 🟡 Filament: Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări; roluri + permisiuni |
-| 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, 404/410, sitemap, robots |
-| 9 – 17 | ⏳ Neîncepute (CRM, configurator, formulare, multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
+| 7 – Admin | 🟡 Filament: Solicitări (CRM), Lucrări efectuate (upload poze), Categorii lucrări, Redirecționări, Setări firmă; roluri + permisiuni |
+| 8 – Frontend | 🟡 Acasă, pagini de conținut, Portofoliu „ferestre”, pagină proiect, Contact, Solicită ofertă, 404/410, sitemap, robots |
+| 9 – Formulare + CRM | 🟡 Formulare reale cu anti-spam, e-mailuri, fișiere private, CRM în admin; retenția datelor de stabilit |
+| 10 – 17 | ⏳ Neîncepute (configurator, multilingv ES/IT/BG, SEO local, AI, marketing, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
 
@@ -27,6 +28,7 @@ Ultima actualizare: **2026-12-08**
 5. **Cortizo se vinde**; firma are **drept de folosire** pentru imaginile terților preluate.
 6. Clientul vrea **multe animații** → strat de mișcare implementat (vezi `DESIGN.md` › Mișcare), cu respectarea
    `prefers-reduced-motion` și a țintelor Lighthouse.
+7. Lucrările rămân deocamdată cu **titlurile actuale** (provizorii); paginile goale (Cortizo) rămân ciorne până se scrie conținutul.
 
 ## Fapte stabilite (nu se mai re-verifică)
 
@@ -43,8 +45,9 @@ Ultima actualizare: **2026-12-08**
 1. Citește `PROJECT_STATE.md`, `TASKS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `MIGRATION_REPORT.md`.
 2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
 3. Teste: `cd platform && php artisan test` (baza `fp_test`).
-4. Următorul pas: paginile Contact/Ofertă cu formulare + CRM (Faza 9), apoi editorul de pagini în admin, setări firmă,
-   biblioteca media în admin, cookie consent.
+4. Următorul pas: editorul de pagini + meniu în admin, biblioteca media (alt text pe limbi), utilizatori + 2FA,
+   cookie consent; apoi retenția datelor CRM și testarea e-mailului pe serverul real.
+5. Date locale de test în `fp_dev`: 2 solicitări (Ion Testescu, Maria Test) — nu ajung în producție.
 
 ## Blocaje / informații necesare de la client
 
@@ -53,3 +56,5 @@ Ultima actualizare: **2026-12-08**
 3. Conținut pentru paginile Cortizo (acum ciorne goale, ascunse) — fișe tehnice oficiale.
 4. Documentație tehnică oficială Salamander / Aluprof / Reynaers / Cortizo pentru catalog/comparator.
 5. Acces Google Search Console / Analytics pentru comparația de indexare și pentru Faza 11.
+6. Adresele de e-mail care primesc solicitările (Admin › Setări › Firmă; implicit e-mailul firmei) și datele SMTP.
+7. Perioada de păstrare a solicitărilor (GDPR) — propunere: spam 30 zile, închise 24 luni.

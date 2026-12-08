@@ -16,7 +16,8 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 ## Faza 3 – Arhitectură
 - [x] Decizii principale (ARCHITECTURE.md)
 - [x] Model de date: limbi, setări, media, pagini, categorii (nested set), redirect-uri, portofoliu, roluri/permisiuni
-- [ ] Model de date: CRM, configurator, SEO local, marketing, AI, BI
+- [x] Model de date CRM: `leads`, `lead_files`, `lead_activities` (soft delete, ștergere definitivă GDPR)
+- [ ] Model de date: configurator, SEO local, marketing, AI, BI
 
 ## Faza 4 – Design system
 - [x] Tokens, tipografie (Archivo variabil + Golos pentru chirilică), grilă, componente de bază
@@ -40,12 +41,23 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 ## Faza 7 – Admin
 - [x] Lucrări efectuate: upload multiplu cu reordonare (prima = copertă), categorie, texte pe limbi, stare, „de verificat”
 - [x] Categorii lucrări, Redirecționări; culori de brand; politici pe permisiuni
-- [ ] Pagini (editor de blocuri), Meniu, Setări firmă, Bibliotecă media (alt text pe limbi), Utilizatori, 2FA
+- [x] Solicitări (CRM): listă cu filtre, fișă cu istoric, schimbare status, notă/apel/e-mail, WhatsApp, export CSV,
+      marcare spam, ștergere definitivă (GDPR), widget-uri pe dashboard
+- [x] Setări firmă: date de contact, program pe limbi, rețele sociale, adrese care primesc solicitările
+- [ ] Pagini (editor de blocuri), Meniu, Bibliotecă media (alt text pe limbi), Utilizatori, 2FA
 
 ## Faza 8 – Frontend
 - [x] Acasă, pagină generică cu subnavigație, Portofoliu, pagină proiect cu galerie, 404, 410, sitemap.xml, robots.txt
-- [ ] Contact + Solicită ofertă (formulare reale) — Faza 9
+- [x] Contact (date firmă, formular, hartă încărcată la click) + Solicită ofertă (3 pași, produs precompletat din
+      pagina de produs, atașamente) — anti-spam (honeypot, timp minim, limită pe IP), e-mail către birou și client,
+      funcționează și fără JavaScript
 - [ ] Cookie consent GDPR
 
-## Fazele 9–17
+## Faza 9 – Formulare + CRM (prima felie)
+- [x] vezi Faza 7/8 de mai sus
+- [ ] Retenție date: ștergere automată spam / solicitări închise după X luni (de stabilit cu clientul)
+- [ ] Notificări WhatsApp/SMS (opțional), atribuire automată
+- [ ] Testare e-mail pe serverul real (SMTP cPanel)
+
+## Fazele 10–17
 - [ ] vezi brief §35 — se detaliază la începutul fiecărei faze

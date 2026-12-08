@@ -1,0 +1,1 @@
+data-msg-required="{{ __('forms.errors.required') }}" data-msg-email="{{ __('forms.errors.email') }}" data-msg-invalid="{{ __('forms.errors.invalid') }}" data-msg-privacy="{{ __('forms.errors.privacy') }}" data-msg-products="{{ __('forms.errors.products') }}" data-msg-files-max="{{ __('forms.errors.files_max') }}" data-msg-file-size="{{ __('forms.errors.file_size') }}"

@@ -22,6 +22,14 @@ use Illuminate\Support\Str;
  */
 class ImportLegacy extends Command
 {
+    /** Legacy titles typed without diacritics / lowercase. Same words, corrected spelling. */
+    protected const TITLE_FIXES = [
+        'ro' => ['Solicita oferta' => 'Solicită ofertă', 'Politica de confidentialitate' => 'Politica de confidențialitate', 'politica de cookie' => 'Politica de cookie-uri'],
+        'en' => ['politica de cookie' => 'Cookie policy'],
+        'fr' => ['politica de cookie' => 'Politique de cookies'],
+        'hu' => ['politica de cookie' => 'Cookie-szabályzat'],
+    ];
+
     protected $signature = 'fp:import-legacy {--path= : migration archive folder} {--only= : comma separated steps}';
 
     protected $description = 'Import pages, media, menu tree, portfolio and redirects from the WordPress migration archive';
@@ -143,6 +151,7 @@ class ImportLegacy extends Command
                 $blocks[] = $b;
             }
             $title = $data['h1'] ?: preg_replace('/\s+[–-]\s+Ferestre Partner.*$/u', '', html_entity_decode($data['title']));
+            $title = self::TITLE_FIXES[$r['lang']][$title] ?? $title; // spelling only (missing diacritics), never new wording
             $meta = trim(html_entity_decode($data['meta_description'] ?? ''));
             if ($r['lang'] === 'ro') {
                 $roMeta[$path] = $meta;

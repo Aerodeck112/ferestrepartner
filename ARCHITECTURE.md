@@ -61,11 +61,18 @@ deliverables/          pachetele finale (Faza 17)
 | `project_categories` (+ translations) | categoriile lucrărilor (rezidențial, comercial, industrial, … adăugabile din admin) |
 | `projects` + `project_translations` | lucrări: categorie, stare, „pe prima pagină”, „de verificat”, localitate, județ, an, coordonate aproximative (opțional), copertă, ordine; texte și slug pe limbă |
 | `project_media` | fotografiile lucrării, ordonate (prima = copertă) |
+| `leads` | solicitări (contact / ofertă / manual): date client, produse/servicii (JSON), detalii proiect, pagină sursă, referrer, UTM, hash IP, consimțământ (dată + text), status, responsabil, valoare estimată; soft delete |
+| `lead_files` | atașamente pe discul privat (`storage/app/private/leads/Y/m/uuid.ext`), descărcabile doar prin `/admin-files/lead/{id}` cu `crm.view` |
+| `lead_activities` | istoric: notă, status, apel, e-mail, sistem (cu autor) |
 | `roles`, `permissions` (spatie) | super-admin, admin, editor, sales, marketing; 16 permisiuni (`portfolio.manage`, `redirects.manage`, …) |
 
 Rutare publică: `LegacyRedirects` (înainte de rutare) → `SiteController` rezolvă prefixul de limbă, apoi
 `/<portofoliu>/<slug>/` (segment tradus: portofoliu / portfolio / referenciak / realisations) sau pagina după cale.
 URL-urile canonice au slash final; lipsa lui → 301 (în PHP și în `.htaccess`).
+
+Formulare: `POST /formular/{contact|quote}` → `LeadController` (honeypot, token de timp criptat 3 s–2 zile, rate limit
+5/10 min pe hash-ul IP, validare localizată, tranzacție, e-mailuri trimise după răspuns). Destinatari: setarea
+`leads.notify_emails`, altfel e-mailul firmei.
 
 Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă e protejată de o politică pe permisiune
 (`App\Policies\PermissionPolicy`); super-admin trece prin `Gate::before`.

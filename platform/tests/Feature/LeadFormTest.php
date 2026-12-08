@@ -1,0 +1,167 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\LeadController;
+use App\Mail\LeadConfirmation;
+use App\Mail\LeadReceived;
+use App\Models\Lead;
+use App\Models\Page;
+use App\Models\User;
+use App\Support\Locales;
+use Database\Seeders\CompanySettingsSeeder;
+use Database\Seeders\LanguageSeeder;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class LeadFormTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function prepareUrlForRequest($uri)
+    {
+        $uri = (string) $uri;
+
+        return str_starts_with($uri, 'http') ? $uri : rtrim(url('/'), '/').'/'.ltrim($uri, '/');
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Cache::flush();
+        $this->seed([LanguageSeeder::class, RoleSeeder::class, CompanySettingsSeeder::class]);
+        Locales::flush();
+        foreach (['contact' => 'contact', 'quote' => 'solicita-oferta'] as $tpl => $path) {
+            $p = Page::create(['template' => $tpl, 'status' => 'published', 'is_indexable' => true]);
+            $p->saveTranslation('ro', ['title' => $tpl, 'slug' => $path, 'path' => $path, 'blocks' => []]);
+            $p->saveTranslation('en', ['title' => $tpl, 'slug' => $path, 'path' => $path, 'blocks' => []]);
+        }
+        Mail::fake();
+        Storage::fake('private');
+    }
+
+    private function token(int $ago = 10): string
+    {
+        return Crypt::encryptString((string) (time() - $ago));
+    }
+
+    private function contact(array $over = []): array
+    {
+        return array_merge(['name' => 'Ion Pop', 'email' => 'ion@example.com', 'phone' => '0744 000 000', 'subject' => 'showroom',
+            'message' => 'Programare showroom', 'privacy' => '1', 'locale' => 'ro', 'ts' => $this->token()], $over);
+    }
+
+    public function test_pages_render_the_forms(): void
+    {
+        $this->get('/contact/')->assertOk()->assertSee('data-lead-form="contact"', false)->assertSee('name="website"', false);
+        $this->get('/solicita-oferta/?produs=alu_windows')->assertOk()->assertSee('data-lead-form="quote"', false)
+            ->assertSee('value="alu_windows" checked', false);
+        $this->get('/en/solicita-oferta/')->assertOk()->assertSee('Request a quote');
+    }
+
+    public function test_contact_form_creates_a_lead_and_sends_both_emails(): void
+    {
+        $this->postJson('/formular/contact', $this->contact(['utm_source' => 'google']))->assertOk()->assertJson(['ok' => true]);
+        $lead = Lead::sole();
+        $this->assertSame(['contact', 'new', 'showroom', 'ion@example.com'], [$lead->type, $lead->status, $lead->subject, $lead->email]);
+        $this->assertSame('google', $lead->utm['utm_source']);
+        $this->assertNotNull($lead->consent_at);
+        $this->assertSame(64, strlen($lead->ip_hash)); // IP never stored in clear
+        Mail::assertSent(LeadReceived::class, fn ($m) => $m->hasTo('office@ferestrepartner.ro'));
+        Mail::assertSent(LeadConfirmation::class, fn ($m) => $m->hasTo('ion@example.com'));
+    }
+
+    public function test_quote_form_with_attachment_is_stored_privately(): void
+    {
+        $data = ['name' => 'Maria', 'email' => 'maria@example.com', 'phone' => '+40 744 111 222', 'privacy' => '1', 'locale' => 'en',
+            'ts' => $this->token(), 'products' => ['pvc_windows', 'sliding_doors'], 'project_type' => 'new_build', 'city' => 'Târgu Mureș',
+            'services' => ['installation'], 'openings' => 8, 'preferred_contact' => 'whatsapp',
+            'attachments' => [UploadedFile::fake()->image('plan.jpg', 800, 600)]];
+        $this->post('/formular/quote', $data, ['Accept' => 'application/json'])->assertOk();
+        $lead = Lead::with('files')->sole();
+        $this->assertSame(['quote', 'en', 8], [$lead->type, $lead->locale, $lead->openings]);
+        $this->assertCount(1, $lead->files);
+        Storage::disk('private')->assertExists($lead->files[0]->path);
+        $this->assertStringNotContainsString('plan', $lead->files[0]->path); // random stored name
+    }
+
+    public function test_validation_messages_are_localized(): void
+    {
+        $this->postJson('/formular/contact', $this->contact(['email' => 'not-an-email', 'privacy' => null, 'message' => '']))
+            ->assertStatus(422)->assertJsonValidationErrors(['email', 'privacy', 'message'])
+            ->assertJsonPath('errors.message.0', 'Completează câmpul „Mesaj”.');
+        $this->postJson('/formular/quote', ['locale' => 'en', 'ts' => $this->token(), 'name' => 'X', 'email' => 'x@example.com', 'privacy' => '1'])
+            ->assertStatus(422)->assertJsonPath('errors.products.0', 'Choose at least one category.');
+        $this->assertSame(0, Lead::count());
+    }
+
+    public function test_rejects_dangerous_attachments(): void
+    {
+        $data = $this->contact() + ['products' => ['other'], 'project_type' => 'other', 'city' => 'X',
+            'attachments' => [UploadedFile::fake()->create('shell.php', 10, 'application/x-php')]];
+        $this->postJson('/formular/quote', $data)->assertStatus(422)->assertJsonValidationErrors(['attachments.0']);
+    }
+
+    public function test_spam_protection(): void
+    {
+        // honeypot: pretend success, store nothing
+        $this->postJson('/formular/contact', $this->contact(['website' => 'http://spam.example']))->assertOk();
+        // submitted faster than a human can type
+        $this->postJson('/formular/contact', $this->contact(['ts' => $this->token(0)]))->assertStatus(422)->assertJsonValidationErrors(['form']);
+        // forged / missing token
+        $this->postJson('/formular/contact', $this->contact(['ts' => 'x']))->assertStatus(422);
+        $this->assertSame(0, Lead::count());
+        // rate limit: 5 per 10 minutes per visitor
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/formular/contact', $this->contact())->assertOk();
+        }
+        $this->postJson('/formular/contact', $this->contact())->assertStatus(422)->assertJsonValidationErrors(['form']);
+        $this->assertSame(5, Lead::count());
+    }
+
+    public function test_without_javascript_the_form_redirects_back_with_a_success_message(): void
+    {
+        $this->from('/contact/')->post('/formular/contact', $this->contact())
+            ->assertRedirect(url('/contact/').'#formular')->assertSessionHas('lead_sent', 'contact');
+        $this->from('/contact/')->post('/formular/contact', $this->contact(['email' => '']))
+            ->assertRedirect(url('/contact/').'#formular')->assertSessionHasErrors('email');
+    }
+
+    public function test_attachments_are_only_downloadable_by_crm_users(): void
+    {
+        $lead = Lead::create(['type' => 'quote', 'name' => 'A', 'email' => 'a@example.com']);
+        Storage::disk('private')->put('leads/x.pdf', '%PDF-1.4');
+        $file = $lead->files()->create(['disk' => 'private', 'path' => 'leads/x.pdf', 'original_name' => 'oferta.pdf', 'mime' => 'application/pdf', 'size' => 8]);
+
+        $this->get('/admin-files/lead/'.$file->id)->assertRedirect('/admin/login');
+        $editor = User::factory()->create(); $editor->assignRole('editor');
+        $this->actingAs($editor)->get('/admin-files/lead/'.$file->id)->assertForbidden();
+        $sales = User::factory()->create(); $sales->assignRole('sales');
+        $this->actingAs($sales)->get('/admin-files/lead/'.$file->id)->assertOk()->assertDownload('oferta.pdf');
+    }
+
+    public function test_gdpr_erasure_removes_files(): void
+    {
+        $lead = Lead::create(['type' => 'quote', 'name' => 'A', 'email' => 'a@example.com']);
+        Storage::disk('private')->put('leads/y.pdf', 'x');
+        $lead->files()->create(['disk' => 'private', 'path' => 'leads/y.pdf', 'original_name' => 'y.pdf', 'mime' => 'application/pdf', 'size' => 1]);
+        $lead->forceDelete();
+        Storage::disk('private')->assertMissing('leads/y.pdf');
+        $this->assertSame(0, Lead::withTrashed()->count());
+    }
+
+    public function test_status_change_is_recorded(): void
+    {
+        $lead = Lead::create(['type' => 'contact', 'name' => 'A', 'email' => 'a@example.com']);
+        $lead->setStatus('contacted');
+        $this->assertNotNull($lead->first_contacted_at);
+        $this->assertSame(['from' => 'new', 'to' => 'contacted'], $lead->activities()->first()->meta);
+        $this->assertTrue(class_exists(LeadController::class));
+    }
+}

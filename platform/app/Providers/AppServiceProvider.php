@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
 
         // Shared data for the public page views (inherited by the layout and partials): nav tree, company facts, languages.
-        View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
+        View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
             $locale = app()->getLocale();
             $view->with('nav', Cache::remember("fp.nav.$locale", 600, fn () => $this->navTree($locale)));
             $view->with('company', fn (string $k, $d = null) => Setting::get('company', $k, $d));

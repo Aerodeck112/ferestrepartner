@@ -1,0 +1,202 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Mail\LeadConfirmation;
+use App\Mail\LeadReceived;
+use App\Models\Lead;
+use App\Models\Setting;
+use App\Support\Locales;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Receives the Contact and "Solicită ofertă" forms → CRM lead + e-mails.
+ * Anti-spam without third-party captchas (GDPR-friendly): honeypot field, signed render time (min. 3 s), rate limit per IP hash.
+ * Works without JavaScript (POST → redirect with flash); with JS the same endpoint answers JSON.
+ */
+class LeadController extends Controller
+{
+    public const FILE_MIMES = ['jpg', 'jpeg', 'png', 'webp', 'pdf', 'doc', 'docx', 'xls', 'xlsx'];
+
+    public static function formToken(): string
+    {
+        return Crypt::encryptString((string) time());
+    }
+
+    public function store(Request $request, string $type)
+    {
+        try {
+            return $this->handle($request, $type);
+        } catch (ValidationException $e) {
+            throw $request->expectsJson() ? $e : $e->redirectTo(url()->previous().'#formular');
+        }
+    }
+
+    protected function handle(Request $request, string $type)
+    {
+        abort_unless(in_array($type, ['contact', 'quote'], true), 404);
+        $locale = in_array($request->input('locale'), Locales::activeCodes(), true) ? $request->input('locale') : Locales::default();
+        app()->setLocale($locale);
+
+        $ipHash = hash_hmac('sha256', (string) $request->ip(), config('app.key'));
+
+        // honeypot: bots fill every field; answer "success" so they learn nothing
+        if (filled($request->input('website'))) {
+            return $this->done($request, $type);
+        }
+        $this->checkTiming($request);
+
+        $key = 'lead:'.$ipHash;
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            throw ValidationException::withMessages(['form' => __('forms.errors.throttle')]);
+        }
+        RateLimiter::hit($key, 600);
+
+        $data = $this->validate($request, $type);
+
+        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash) {
+            $lead = Lead::create([
+                'type' => $type, 'status' => 'new', 'locale' => $locale,
+                'name' => $data['name'], 'email' => Str::lower($data['email']), 'phone' => $data['phone'] ?? null,
+                'company' => $data['company'] ?? null, 'preferred_contact' => $data['preferred_contact'] ?? null,
+                'subject' => $data['subject'] ?? null,
+                'message' => $type === 'contact' ? $data['message'] : ($data['details'] ?? null),
+                'products' => $data['products'] ?? null, 'services' => $data['services'] ?? null,
+                'project_type' => $data['project_type'] ?? null, 'openings' => $data['openings'] ?? null,
+                'city' => $data['city'] ?? null, 'county' => $data['county'] ?? null,
+                'source_page' => Str::limit((string) $request->input('source_page', $request->headers->get('referer')), 490, ''),
+                'referrer' => Str::limit((string) $request->input('ref'), 490, '') ?: null,
+                'utm' => array_filter($request->only(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'])) ?: null,
+                'ip_hash' => $ipHash, 'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
+                'consent_at' => now(),
+                'consent_text' => strip_tags(__('forms.privacy_'.$type, ['link' => __('forms.privacy_link')])),
+            ]);
+            foreach ($request->file('attachments', []) as $file) {
+                $this->storeFile($lead, $file);
+            }
+            $lead->activities()->create(['type' => 'system', 'body' => 'Solicitare primită prin formularul de pe site.']);
+
+            return $lead;
+        });
+
+        // e-mails after the response: the visitor never waits for SMTP, and a mail failure never loses the lead
+        dispatch(function () use ($lead) {
+            $lead->refresh();
+            $to = array_filter(array_map('trim', explode(',', (string) (Setting::get('leads', 'notify_emails') ?: Setting::get('company', 'email')))));
+            try {
+                if ($to) {
+                    Mail::to($to)->send(new LeadReceived($lead));
+                }
+                Mail::to($lead->email, $lead->name)->send(new LeadConfirmation($lead));
+            } catch (\Throwable $e) {
+                report($e);
+                $lead->activities()->create(['type' => 'system', 'body' => 'E-mailul de notificare nu a putut fi trimis: '.Str::limit($e->getMessage(), 200)]);
+            }
+        })->afterResponse();
+
+        return $this->done($request, $type, $lead);
+    }
+
+    protected function checkTiming(Request $request): void
+    {
+        try {
+            $rendered = (int) Crypt::decryptString((string) $request->input('ts'));
+        } catch (\Throwable) {
+            $rendered = 0;
+        }
+        $age = time() - $rendered;
+        if ($rendered === 0 || $age < 3 || $age > 86400 * 2) {
+            throw ValidationException::withMessages(['form' => __('forms.too_fast')]);
+        }
+    }
+
+    protected function validate(Request $request, string $type): array
+    {
+        $f = fn (string $k) => __('forms.'.$k);
+        $rules = [
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:190'],
+            'phone' => [$type === 'quote' ? 'required' : 'nullable', 'string', 'max:40', 'regex:/^[0-9+().\/\s-]{6,}$/'],
+            'privacy' => ['accepted'],
+        ];
+        if ($type === 'contact') {
+            $rules += [
+                'subject' => ['nullable', Rule::in(Lead::SUBJECTS)],
+                'message' => ['required', 'string', 'max:5000'],
+            ];
+        } else {
+            $rules += [
+                'products' => ['required', 'array', 'min:1'], 'products.*' => [Rule::in(Lead::PRODUCTS)],
+                'project_type' => ['required', Rule::in(Lead::PROJECT_TYPES)],
+                'openings' => ['nullable', 'integer', 'min:1', 'max:5000'],
+                'city' => ['required', 'string', 'max:120'],
+                'county' => ['nullable', 'string', 'max:120'],
+                'services' => ['nullable', 'array'], 'services.*' => [Rule::in(Lead::SERVICES)],
+                'details' => ['nullable', 'string', 'max:5000'],
+                'company' => ['nullable', 'string', 'max:160'],
+                'preferred_contact' => ['nullable', Rule::in(Lead::CONTACT_METHODS)],
+                'attachments' => ['nullable', 'array', 'max:5'],
+                'attachments.*' => ['file', 'max:8192', 'mimes:'.implode(',', self::FILE_MIMES)],
+            ];
+        }
+        $names = ['name' => $f('name'), 'email' => $f('email'), 'phone' => $f('phone'), 'message' => $f('message'),
+            'project_type' => $f('project_type'), 'city' => $f('city'), 'county' => $f('county'), 'openings' => $f('openings'),
+            'details' => $f('details'), 'company' => $f('company'), 'subject' => $f('subject')];
+        $messages = [
+            'required' => __('forms.errors.required'), 'accepted' => __('forms.errors.privacy'),
+            'email' => __('forms.errors.email'), 'phone.regex' => __('forms.errors.phone'),
+            'max' => __('forms.errors.too_long'), 'in' => __('forms.errors.invalid'), 'integer' => __('forms.errors.invalid'),
+            'min' => __('forms.errors.invalid'), 'products.required' => __('forms.errors.products'), 'products.min' => __('forms.errors.products'),
+            'attachments.max' => __('forms.errors.files_max'),
+        ];
+        $v = Validator::make($request->all(), $rules, $messages);
+        $v->setAttributeNames($names);
+        // per-file messages carry the file name
+        foreach ($request->file('attachments', []) as $i => $file) {
+            if ($file instanceof UploadedFile) {
+                $v->setCustomMessages([
+                    "attachments.$i.mimes" => __('forms.errors.file_type', ['file' => $file->getClientOriginalName()]),
+                    "attachments.$i.max" => __('forms.errors.file_size', ['file' => $file->getClientOriginalName()]),
+                    "attachments.$i.file" => __('forms.errors.file_type', ['file' => $file->getClientOriginalName()]),
+                ]);
+            }
+        }
+        try { // our messages use ":field" (display name of the field)
+            $data = $v->validate();
+        } catch (ValidationException $e) {
+            $errors = collect($e->errors())->map(fn ($msgs, $field) => array_map(
+                fn ($m) => str_replace(':field', $names[explode('.', $field)[0]] ?? $field, $m), $msgs))->all();
+            throw ValidationException::withMessages($errors);
+        }
+
+        return $data;
+    }
+
+    protected function storeFile(Lead $lead, UploadedFile $file): void
+    {
+        $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension());
+        $path = $file->storeAs('leads/'.now()->format('Y/m'), Str::uuid().'.'.$ext, 'private');
+        $lead->files()->create([
+            'disk' => 'private', 'path' => $path, 'original_name' => Str::limit($file->getClientOriginalName(), 180, ''),
+            'mime' => $file->getMimeType() ?: 'application/octet-stream', 'size' => $file->getSize(),
+        ]);
+    }
+
+    protected function done(Request $request, string $type, ?Lead $lead = null)
+    {
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'type' => $type]);
+        }
+
+        return redirect()->to(url()->previous().'#formular')->with('lead_sent', $type);
+    }
+}

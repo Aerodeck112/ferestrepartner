@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Faza 9 (Contact, Solicită ofertă, CRM)
+- Added: pagina Contact (date firmă, ani de experiență calculați, formular, hartă Google încărcată doar la click).
+- Added: Solicită ofertă în 3 pași (produse, detalii proiect + atașamente, date de contact); produsul se precompletează
+  când vizitatorul vine dintr-o pagină de produs (`?produs=`).
+- Added: `LeadController` — honeypot, timp minim de completare (token criptat), limită 5 trimiteri / 10 min / IP (hash),
+  validare localizată (RO/EN/HU/FR), fișiere în disc privat, UTM + pagină sursă, consimțământ GDPR salvat cu textul exact,
+  răspuns JSON + variantă fără JavaScript.
+- Added: e-mail către birou (răspunsul merge direct la client) și confirmare către client, în limba lui.
+- Added: CRM în admin — Solicitări (filtre, fișă, istoric, status, note/apeluri, WhatsApp, export CSV, spam, ștergere
+  definitivă GDPR), widget-uri pe dashboard, pagina Setări firmă.
+- Added: `tests/Feature/LeadFormTest.php` (10 teste).
+- Changed: logo servit și în WebP; CSP permite iframe-ul Google Maps; titluri legale cu diacritice.
+- Fixed: contrastul fundalului hărții pe Contact.
+
 ### 2026-12-08 — Fazele 3–8 (prima felie funcțională)
 - Added: aplicația `platform/` (Laravel 12, Filament 4, spatie/permission, nestedset, intervention/image).
 - Added: model de date pentru limbi, setări, media, pagini, categorii, redirect-uri, portofoliu; seedere (limbi, roluri,
