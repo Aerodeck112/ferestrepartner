@@ -8,7 +8,6 @@ use App\Models\Page;
 use App\Services\PageSaver;
 use App\Support\Locales;
 use App\Support\Translations;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\DateTimePicker;
@@ -18,6 +17,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -26,6 +26,7 @@ use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -177,7 +178,7 @@ class PageForm
         return $cache[$key];
     }
 
-    protected static function blocks(): Builder
+    public static function blocks(): Builder
     {
         $preview = fn (?array $state, string $fallback, string $key = 'text') => filled($state[$key] ?? null) ? Str::limit(strip_tags((string) $state[$key]), 80) : $fallback;
 
@@ -198,7 +199,7 @@ class PageForm
                 Block::make('paragraph')->label(fn (?array $state) => $state === null ? 'Paragraf' : $preview($state, 'Paragraf'))
                     ->icon('heroicon-o-bars-3-bottom-left')
                     ->schema([Textarea::make('text')->hiddenLabel()->required()->rows(4)->autosize()]),
-                Block::make('list')->label(fn (?array $state) => $state === null ? 'Listă' : 'Listă: '.Str::limit(implode(' · ', array_slice(\Illuminate\Support\Arr::flatten((array) ($state['items'] ?? [])), 0, 3)), 70))
+                Block::make('list')->label(fn (?array $state) => $state === null ? 'Listă' : 'Listă: '.Str::limit(implode(' · ', array_slice(Arr::flatten((array) ($state['items'] ?? [])), 0, 3)), 70))
                     ->icon('heroicon-o-list-bullet')
                     ->schema([
                         Repeater::make('items')->label('Elemente')->simple(TextInput::make('item')->required()->maxLength(300))
@@ -234,6 +235,19 @@ class PageForm
                                 ->rule('regex:#^(/|https?://|mailto:|tel:)#')
                                 ->validationMessages(['regex' => 'Adresa trebuie să înceapă cu /, https://, mailto: sau tel:.']),
                         ]),
+                    ]),
+                Block::make('faq')->label(fn (?array $state) => $state === null ? 'Întrebări frecvente' : 'Întrebări frecvente ('.count($state['items'] ?? []).')')
+                    ->icon('heroicon-o-question-mark-circle')
+                    ->schema([
+                        Repeater::make('items')->label('Întrebări')->addActionLabel('Adaugă întrebare')->reorderableWithButtons()
+                            ->minItems(1)->defaultItems(1)->collapsible()
+                            ->itemLabel(fn (array $state) => $state['q'] ?? null)
+                            ->schema([
+                                TextInput::make('q')->label('Întrebarea')->required()->maxLength(200)
+                                    ->helperText('Cum ar întreba un client, ex. „Ce profil PVC aleg pentru o casă pasivă?”'),
+                                Textarea::make('a')->label('Răspunsul')->required()->rows(3)->autosize()->maxLength(3000)
+                                    ->helperText('Răspuns verificat, fără promisiuni comerciale. Apare pe pagină și în datele structurate FAQPage.'),
+                            ]),
                     ]),
                 Block::make('video')->label(fn (?array $state) => $state === null ? 'Video YouTube' : 'Video: '.$preview($state, 'YouTube', 'src'))
                     ->icon('heroicon-o-play')

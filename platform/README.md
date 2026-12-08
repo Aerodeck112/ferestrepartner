@@ -12,6 +12,7 @@ php artisan migrate --seed
 php artisan fp:import-legacy --path=../migration   # pages, menu, portfolio, redirects, media
 php artisan fp:crm-link                           # once after upgrading: links existing requests to contacts/companies
 php artisan db:seed --class=TranslationTermSeeder  # starter technical dictionary (create-only, safe to re-run)
+php artisan db:seed --class=GeoSeeder              # counties, Mureș localities, local services (create-only, safe to re-run)
 npm run build                                      # assets are built locally; the server needs no Node
 php artisan serve
 ```

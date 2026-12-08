@@ -13,6 +13,13 @@
       @php $tag = ! empty($b['ordered']) ? 'ol' : 'ul'; @endphp
       <{{ $tag }}>@foreach ($b['items'] as $item)<li>{{ $item }}</li>@endforeach</{{ $tag }}>
       @break
+    @case('faq')
+      <div class="faq">
+        @foreach ($b['items'] ?? [] as $f)
+          <details class="faq__item"><summary>{{ $f['q'] }}</summary><div class="faq__a">@foreach (preg_split('/\n\s*\n/', trim($f['a'])) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div></details>
+        @endforeach
+      </div>
+      @break
     @case('table')
       <table>@foreach ($b['rows'] as $i => $row)<tr>@foreach ($row as $cell)@if ($i === 0)<th scope="col">{{ $cell }}</th>@else<td>{{ $cell }}</td>@endif @endforeach</tr>@endforeach</table>
       @break

@@ -3,7 +3,9 @@
 @foreach ($urls as $u)
   <url>
     <loc>{{ $u['loc'] }}</loc>
-    <lastmod>{{ $u['lastmod']?->toAtomString() }}</lastmod>
+@if ($u['lastmod'])
+    <lastmod>{{ $u['lastmod']->toAtomString() }}</lastmod>
+@endif
 @if (count($u['alts']) > 1)
 @foreach ($u['alts'] as $code => $href)
     <xhtml:link rel="alternate" hreflang="{{ \App\Support\Locales::find($code)->hreflang ?? $code }}" href="{{ $href }}"/>

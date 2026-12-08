@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\GeoCounty;
 use App\Models\Setting;
 
 /** Per-request SEO data rendered by the layout (title, description, canonical, hreflang, robots, OG, JSON-LD). */
@@ -88,6 +89,16 @@ class Seo
             ])->all(),
             'sameAs' => array_values(array_filter([$c('facebook'), $c('instagram')])),
         ];
+        // areas the team actually covers (Admin › SEO › Zone deservite); "on request" counties are not claimed
+        try {
+            $served = GeoCounty::whereIn('coverage', ['local', 'regular'])->orderBy('name')->get()
+                ->map(fn ($g) => ['@type' => 'AdministrativeArea', 'name' => $g->code === 'B' ? 'București' : $g->name.' County'])->all();
+        } catch (\Throwable) {
+            $served = [];
+        }
+        if ($served) {
+            $data['areaServed'] = $served;
+        }
         if ($c('geo_lat') && $c('geo_lng')) {
             $data['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => $c('geo_lat'), 'longitude' => $c('geo_lng')];
         }

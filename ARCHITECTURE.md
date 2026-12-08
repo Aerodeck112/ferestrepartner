@@ -110,6 +110,22 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
 - Lucrările din portofoliu au doar română: în altă limbă se afișează cu canonical către versiunea română (fără duplicat).
 - Traducerea AI se adaugă în Faza 12 (furnizor configurat din admin; fără buton până atunci).
 
+### SEO local / GEO (Faza 11)
+
+- `geo_counties` (cod ISO, regiune, reședință + coordonate aproximative, `coverage`: local / regular / on_request / none,
+  note interne), `geo_localities` (pe județ, tip, deservită), `geo_services` (nume și adresă pe limbă în JSON, pagină de
+  produs legată), `geo_pages` (+ `geo_page_translations`: titlu, introducere, blocuri, deplasare, FAQ, SEO; soft delete;
+  combinația județ + localitate + serviciu unică).
+- Rute: prefixul tradus `routes.areas` e interceptat în `SiteController::show()` și trimis la `GeoController`
+  (hub cu harta; pagina locală rezolvată ca județ / [localitate] / [serviciu-pe-limbă]).
+- `App\Support\GeoSeo`: regulile de calitate (≥300 cuvinte proprii, ≥2 FAQ, deplasare, descriere, suprapunere < 50%
+  pe 5-grame fără numele locurilor), distanța față de showroom (haversine, rotunjită la 10 km, ascunsă sub 15 km),
+  lucrările din zonă, cererea din CRM pe județ. `GeoPage::isIndexable()` decide meta robots și includerea în sitemap.
+- Harta: `resources/data/romania-map.json` — contururi din @svg-maps/romania (CC BY 4.0, atribuire afișată),
+  simplificate (Douglas-Peucker); randare SVG pe server, interacțiune minimă în `site.js` (fără bibliotecă).
+- `/llms.txt` (`SeoFilesController::llms`): Markdown din datele firmei și paginile publicate indexabile; 404 pe staging.
+- `GeoSeeder`: doar creează (firstOrCreate) — modificările din admin rămân după actualizări.
+
 ### CRM (felia 3)
 
 - `contacts` (o persoană; `email` normalizat, `phone_key` = cifre în formă națională) și `companies` (`name_key` = nume fără

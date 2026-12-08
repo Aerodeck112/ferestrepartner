@@ -3,10 +3,21 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\Communication;
+use App\Models\Company;
+use App\Models\Contact;
+use App\Models\CrmProject;
+use App\Models\Opportunity;
 use App\Models\PageTranslation;
 use App\Models\Setting;
+use App\Models\User;
+use App\Policies\CrmRecordPolicy;
 use App\Support\Locales;
+use App\Support\OverrideTranslationLoader;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,23 +26,23 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         // interface texts edited in Admin › Traduceri override lang/*.php (database, survives code updates)
-        $this->app->extend('translation.loader', fn ($loader) => new \App\Support\OverrideTranslationLoader($loader));
+        $this->app->extend('translation.loader', fn ($loader) => new OverrideTranslationLoader($loader));
     }
 
     public function boot(): void
     {
-        \Illuminate\Support\Facades\Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
-        foreach ([\App\Models\Contact::class, \App\Models\Company::class, \App\Models\Opportunity::class, \App\Models\CrmProject::class, \App\Models\Communication::class] as $m) {
-            \Illuminate\Support\Facades\Gate::policy($m, \App\Policies\CrmRecordPolicy::class);
+        Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
+        foreach ([Contact::class, Company::class, Opportunity::class, CrmProject::class, Communication::class] as $m) {
+            Gate::policy($m, CrmRecordPolicy::class);
         }
-        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, function ($e) {
-            if ($e->user instanceof \App\Models\User) {
+        Event::listen(Login::class, function ($e) {
+            if ($e->user instanceof User) {
                 $e->user->forceFill(['last_login_at' => now()])->saveQuietly();
             }
         });
 
         // Shared data for the public page views (inherited by the layout and partials): nav tree, company facts, languages.
-        View::composer(['site.home', 'site.page', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.configurator', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
+        View::composer(['site.home', 'site.page', 'site.areas', 'site.area', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.configurator', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
             $locale = app()->getLocale();
             $view->with('nav', Cache::remember("fp.nav.$locale", 600, fn () => $this->navTree($locale)));
             $view->with('company', fn (string $k, $d = null) => Setting::get('company', $k, $d));

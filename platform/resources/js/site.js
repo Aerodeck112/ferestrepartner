@@ -108,3 +108,18 @@ document.querySelectorAll('[data-map]').forEach((box) => {
   });
 });
 
+
+// Service-area map: name and coverage of the county under the pointer / keyboard focus
+document.querySelectorAll('[data-geo-map]').forEach((fig) => {
+  const info = fig.querySelector('[data-geo-info]');
+  const initial = info?.textContent;
+  let active = null;
+  const set = (el) => {
+    active?.classList.remove('is-active');
+    active = el; el?.classList.add('is-active');
+    if (info) info.textContent = el ? el.dataset.geoName : initial;
+  };
+  fig.addEventListener('pointerover', (e) => set(e.target.closest('[data-geo-name]')));
+  fig.addEventListener('pointerleave', () => set(null));
+  fig.addEventListener('focusin', (e) => set(e.target.closest('[data-geo-name]')));
+});

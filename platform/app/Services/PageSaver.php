@@ -6,6 +6,7 @@ use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\Redirect;
 use App\Support\Locales;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -185,7 +186,7 @@ class PageSaver
     protected function uniquePath(string $parent, string $slug, string $locale, ?int $pageId): string
     {
         $make = fn ($s) => ltrim($parent.'/'.$s, '/');
-        $reserved = [__('routes.portfolio', [], $locale), 'admin', 'admin-files', 'formular', 'sitemap.xml', 'robots.txt', 'build', 'media', 'fonts', 'images', 'livewire'];
+        $reserved = [__('routes.portfolio', [], $locale), __('routes.areas', [], $locale), 'llms.txt', 'admin', 'admin-files', 'formular', 'sitemap.xml', 'robots.txt', 'build', 'media', 'fonts', 'images', 'livewire'];
         $candidate = $slug;
         for ($i = 2; ; $i++) {
             $path = $make($candidate);
@@ -271,8 +272,15 @@ class PageSaver
             if ($type === 'heading') {
                 $d['level'] = (int) ($d['level'] ?? 2);
             }
+            if ($type === 'faq') {
+                $d['items'] = array_values(array_filter(array_map(fn ($f) => ['q' => trim((string) ($f['q'] ?? '')), 'a' => trim((string) ($f['a'] ?? ''))], (array) ($d['items'] ?? [])),
+                    fn ($f) => $f['q'] !== '' && $f['a'] !== ''));
+                if (! $d['items']) {
+                    continue;
+                }
+            }
             if ($type === 'list') {
-                $d['items'] = array_values(array_filter(array_map(fn ($v) => trim((string) $v), \Illuminate\Support\Arr::flatten((array) ($d['items'] ?? []))), 'strlen'));
+                $d['items'] = array_values(array_filter(array_map(fn ($v) => trim((string) $v), Arr::flatten((array) ($d['items'] ?? []))), 'strlen'));
                 if (! $d['items']) {
                     continue;
                 }

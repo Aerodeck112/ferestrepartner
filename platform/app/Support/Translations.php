@@ -25,7 +25,7 @@ class Translations
     public const CONTENT_FIELDS = ['title', 'excerpt', 'blocks', 'meta_title', 'meta_description'];
 
     /** Text fields of each block type that are translated (links, media and video ids are not). */
-    public const BLOCK_TEXT = ['heading' => ['text'], 'paragraph' => ['text'], 'list' => ['items'], 'image' => ['alt'], 'button' => ['text'], 'video' => ['title']];
+    public const BLOCK_TEXT = ['heading' => ['text'], 'paragraph' => ['text'], 'list' => ['items'], 'faq' => ['items'], 'image' => ['alt'], 'button' => ['text'], 'video' => ['title']];
 
     public static function hashOf(array $row): string
     {
@@ -74,7 +74,12 @@ class Translations
             foreach (self::BLOCK_TEXT[$b['type'] ?? ''] ?? [] as $f) {
                 if ($f === 'items') {
                     foreach (array_values((array) ($b['items'] ?? [])) as $j => $item) {
-                        $out["blocks.$i.items.$j"] = (string) $item;
+                        if (is_array($item)) { // FAQ: question + answer
+                            $out["blocks.$i.items.$j.q"] = (string) ($item['q'] ?? '');
+                            $out["blocks.$i.items.$j.a"] = (string) ($item['a'] ?? '');
+                        } else {
+                            $out["blocks.$i.items.$j"] = (string) $item;
+                        }
                     }
                 } else {
                     $out["blocks.$i.$f"] = (string) ($b[$f] ?? '');
@@ -88,7 +93,7 @@ class Translations
     /** Same block types in the same order: block texts can be matched one to one. */
     public static function sameStructure(?array $a, ?array $b): bool
     {
-        $shape = fn ($blocks) => array_map(fn ($x) => ($x['type'] ?? '').(($x['type'] ?? '') === 'list' ? ':'.count((array) ($x['items'] ?? [])) : ''), array_values($blocks ?? []));
+        $shape = fn ($blocks) => array_map(fn ($x) => ($x['type'] ?? '').(in_array($x['type'] ?? '', ['list', 'faq'], true) ? ':'.count((array) ($x['items'] ?? [])) : ''), array_values($blocks ?? []));
 
         return $shape($a) === $shape($b);
     }
@@ -107,7 +112,11 @@ class Translations
             }
             if (($p[2] ?? '') === 'items') {
                 $items = array_values((array) ($blocks[(int) $p[1]]['items'] ?? []));
-                $items[(int) ($p[3] ?? 0)] = trim($value);
+                if (isset($p[4])) { // FAQ q / a
+                    $items[(int) $p[3]][$p[4]] = trim($value);
+                } else {
+                    $items[(int) ($p[3] ?? 0)] = trim($value);
+                }
                 $blocks[(int) $p[1]]['items'] = $items;
             } else {
                 $blocks[(int) $p[1]][$p[2]] = trim($value);

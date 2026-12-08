@@ -9,10 +9,13 @@ use App\Models\PageTranslation;
 use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\Setting;
+use App\Support\Configurator;
+use App\Support\HomeSlides;
 use App\Support\Locales;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Single public entry point: resolves the language prefix, then a project (/portofoliu/{slug}/) or a CMS page
@@ -33,6 +36,9 @@ class SiteController extends Controller
         app()->setLocale($locale);
 
         $segments = $path === '' ? [] : explode('/', $path);
+        if ($segments && $segments[0] === __('routes.areas')) {
+            return app(GeoController::class)->show($request, $locale, array_slice($segments, 1));
+        }
         if (count($segments) === 2 && $segments[0] === __('routes.portfolio')) {
             return $this->project($segments[1], $locale);
         }
@@ -59,8 +65,8 @@ class SiteController extends Controller
             match ($page->template) {
                 'home' => $this->homeData(),
                 'portfolio' => $this->portfolioData(),
-                'quote' => $this->pageData($page) + ['countries' => \App\Support\Configurator::countries($locale)],
-                'configurator' => $this->pageData($page) + ['options' => \App\Support\Configurator::options($locale), 'countries' => \App\Support\Configurator::countries($locale)],
+                'quote' => $this->pageData($page) + ['countries' => Configurator::countries($locale)],
+                'configurator' => $this->pageData($page) + ['options' => Configurator::options($locale), 'countries' => Configurator::countries($locale)],
                 default => $this->pageData($page),
             }
         ));
@@ -98,6 +104,12 @@ class SiteController extends Controller
             indexable: $page->is_indexable && $page->status === 'published' && $tr->isPublic(),
         );
         $seo->breadcrumbs = $this->breadcrumbs($page, $locale);
+        $faq = collect($tr->blocks ?? [])->where('type', 'faq')->flatMap(fn ($b) => $b['items'] ?? [])->filter(fn ($f) => filled($f['q'] ?? null) && filled($f['a'] ?? null));
+        if ($faq->isNotEmpty()) { // FAQPage only for questions visible on the page (brief §18)
+            $seo->jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq->map(fn ($f) => [
+                '@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+            ])->values()->all()];
+        }
         if ($page->template === 'home') {
             $seo->jsonld[] = Seo::organization();
             $seo->jsonld[] = Seo::website();
@@ -110,7 +122,7 @@ class SiteController extends Controller
     {
         foreach ($tr->blocks ?? [] as $b) {
             if (($b['type'] ?? '') === 'paragraph' && mb_strlen($b['text']) > 60) {
-                return \Illuminate\Support\Str::limit($b['text'], 155);
+                return Str::limit($b['text'], 155);
             }
         }
 
@@ -173,7 +185,7 @@ class SiteController extends Controller
         $top = $root ? $root->children()->where('show_in_menu', true)->with(['translations', 'page.translations', 'descendants'])->defaultOrder()->get() : collect();
         $featured = Project::published()->with(['translations', 'category.translations', 'media', 'cover'])
             ->orderByDesc('is_featured')->orderBy('needs_review')->orderBy('sort')->limit(6)->get();
-        $slides = \App\Support\HomeSlides::get();
+        $slides = HomeSlides::get();
 
         // first content image of each category page -> card image
         $cardImages = [];
@@ -194,7 +206,7 @@ class SiteController extends Controller
         return [
             'hero' => $slides->first()['media'] ?? null,
             'slides' => $slides,
-            'slideInterval' => \App\Support\HomeSlides::interval(),
+            'slideInterval' => HomeSlides::interval(),
             'categories' => $top,
             'cardMedia' => Media::whereIn('id', $cardImages)->get()->keyBy('id'),
             'cardImages' => $cardImages,

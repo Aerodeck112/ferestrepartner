@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/robots.txt', [SeoFilesController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
+Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
 Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');

@@ -6,7 +6,7 @@
     <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows ?? 5 }}" @if ($ph ?? null) placeholder="{{ $ph }}" @endif @required($required ?? false)
       maxlength="5000" @if ($err) aria-invalid="true" @endif aria-describedby="{{ $id }}-err">{{ old($name) }}</textarea>
   @else
-    <input id="{{ $id }}" name="{{ $name }}" type="{{ $type ?? 'text' }}" value="{{ old($name) }}" @if ($ph ?? null) placeholder="{{ $ph }}" @endif
+    <input id="{{ $id }}" name="{{ $name }}" type="{{ $type ?? 'text' }}" value="{{ old($name, $value ?? null) }}" @if ($ph ?? null) placeholder="{{ $ph }}" @endif
       @if ($auto ?? null) autocomplete="{{ $auto }}" @endif @required($required ?? false) {!! $attrs ?? '' !!}
       @if ($err) aria-invalid="true" @endif aria-describedby="{{ $id }}-err">
   @endif

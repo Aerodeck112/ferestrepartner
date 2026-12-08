@@ -115,6 +115,26 @@ Netestat: trimiterea reală a e-mailurilor (SMTP cPanel), Lighthouse pe pagina c
 
 Netestat: trimiterea reală a e-mailurilor de alertă și reîncercarea pe SMTP-ul cPanel; cronul `schedule:run` pe server; conversiile Google Ads/GA4 cu conturi reale.
 
+## 2026-12-08 — Faza 11: SEO local, național și GEO
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright).
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (89 teste, 703 aserțiuni) | ✅ 89/89 | `php artisan test` |
+| Seeder: 42 județe, 14 localități, 13 servicii legate de pagini; re-rulare fără duplicate | ✅ | `GeoSeoTest` |
+| Hub /zone-deservite/ + /en/service-areas/ cu harta și hreflang | ✅ | idem |
+| Pagină locală ciornă: 404 vizitator, previzualizare editor; județ/localitate/serviciu rezolvate, adrese necunoscute 404 | ✅ | idem |
+| Pagină completă: indexabilă, `Service` + `FAQPage` + `areaServed`, fără `aggregateRating`, în sitemap | ✅ | idem |
+| Pagină subțire: `noindex`, lipsă din sitemap; copie cu numele localității schimbat semnalată, text diferit acceptat | ✅ | idem |
+| Formular ofertă precompletat din link (județ, localitate); bloc FAQ în pagini → `FAQPage` | ✅ | idem |
+| `Organization.areaServed` doar pentru acoperire confirmată; distanța față de showroom | ✅ | idem |
+| /llms.txt: 404 pe staging, Markdown cu paginile publicate, `X-Robots-Tag: noindex` | ✅ | idem |
+| Admin: creare pagină locală, duplicat refuzat, publicare, acoperire în masă, note județ, adresă serviciu invalidă refuzată, cererea din CRM (fără spam); rolul „vânzări” fără acces | ✅ | idem (Livewire) |
+| Browser: hub desktop + mobil (fără depășire orizontală), hover pe hartă, pagină locală demo (creată și ștearsă), ecrane admin; erori consolă | ✅ 0 erori | Playwright |
+| Pagina locală vizitată anonim când e ciornă | ✅ 404 | Playwright |
+| Lighthouse pe /zone-deservite/ | netestat (de rulat pe staging) | — |
+
 ## 2026-12-08 — Faza 10: multilingv
 
 Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright).

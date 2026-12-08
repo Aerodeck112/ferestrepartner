@@ -106,5 +106,21 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [ ] Traducere asistată AI în Translation Manager — Faza 12
 - [ ] §17: selector de țară, prefixe telefonice, unități de măsură — de detaliat cu Faza 11 / formulare internaționale
 
-## Fazele 11–17
+## Faza 11 – SEO local, național și GEO (brief §20–22)
+- [x] Model: județe (42, coduri ISO, regiuni), localități (14 din Mureș, brief §20), servicii (13, brief §20), pagini locale pe limbi
+- [x] Pagina „Zone deservite” cu harta interactivă a României și acoperirea pe județe
+- [x] Pagini locale județ / localitate / serviciu, cu FAQ, deplasare, distanță, lucrări din zonă, ofertă precompletată
+- [x] Control de calitate: noindex + scoatere din sitemap până la conținut suficient; detecția paginilor copiate
+- [x] Schema `Service` + `areaServed`, `FAQPage`, `Organization.areaServed` doar pentru acoperire confirmată
+- [x] Admin: SEO › Zone deservite (acoperire, localități, cerere din CRM), Pagini locale, Servicii locale
+- [x] GEO/AEO: bloc „Întrebări frecvente” în pagini, /llms.txt
+- [ ] Confirmarea acoperirii pe județe și a coordonatelor showroomului (client)
+- [ ] Județ / localitate pe lucrările din portofoliu (client, din admin)
+- [ ] Textele paginilor locale (echipa) — începând cu Târgu Mureș, Reghin, Sighișoara
+- [ ] Traducerea adreselor serviciilor locale în EN/FR/HU (SEO › Servicii locale) când se scriu paginile locale în acele limbi
+- [ ] Generare asistată AI a paginilor locale cu aprobare editorială — Faza 12
+- [ ] Analiza concurenței locale, Google Business Profile, recenzii reale — necesită acces/date externe
+- [ ] SEO Inspector (§18: titluri, descrieri, imagini fără alt, linkuri rupte) — de propus ca felie următoare
+
+## Fazele 12–17
 - [ ] vezi brief §35 — se detaliază la începutul fiecărei faze

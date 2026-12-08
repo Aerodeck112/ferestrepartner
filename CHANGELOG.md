@@ -2,6 +2,36 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Faza 11: SEO local, național și GEO (brief §20–22)
+- Added: pagina publică „Zone deservite” (/zone-deservite/, /en/service-areas/ …) cu harta interactivă a României
+  (SVG inline, 21 KB gzip, fără bibliotecă externă): fiecare județ colorat după cum lucrăm acolo — zonă principală,
+  deplasări regulate, proiecte analizate la cerere. Mureș = zonă principală; restul „la cerere” până confirmă clientul.
+  Mesajul public: disponibilitatea, costurile de deplasare și termenele se confirmă individual (§17, §21).
+- Added: pagini locale /zone-deservite/<județ>/[<localitate>/][<serviciu>/] — ex. /zone-deservite/mures/reghin/ferestre-termopan/.
+  Conțin text scris pentru zonă, deplasare și montaj, întrebări frecvente, distanța aproximativă față de showroom,
+  lucrări din portofoliu din județ (când sunt completate), legătura la pagina produsului și butonul de ofertă care
+  precompletează județul și localitatea în formular.
+- Added: control de calitate înainte de indexare: o pagină locală intră în Google și în sitemap doar dacă are ≥300 de
+  cuvinte proprii, ≥2 întrebări frecvente, informații de deplasare, descriere Google și NU seamănă ≥50% cu altă pagină
+  locală (comparație pe secvențe de 5 cuvinte, cu numele localităților scoase). Altfel rămâne „noindex”, cu motivele
+  afișate în admin. Ciornele dau 404 vizitatorilor; echipa le poate previzualiza.
+- Added: SEO › Zone deservite — acoperirea pe fiecare județ (schimbare și în masă), note interne, coordonate,
+  localitățile deservite (14 din Mureș, din brief §20), numărul de solicitări din CRM din ultimele 12 luni pe județ
+  (semnal pentru unde merită o pagină; nu apare public).
+- Added: SEO › Pagini locale — editor pe limbi (introducere, blocuri ca la pagini, deplasare, FAQ, SEO), verificarea de
+  indexare în timp real, refuzul paginilor duplicate (aceeași zonă + serviciu, inclusiv șterse).
+- Added: SEO › Servicii locale — cele 13 servicii din brief §20, cu adresa pe fiecare limbă și pagina de produs legată.
+- Added: date structurate reale: `Service` cu `areaServed` (oraș/județ) și furnizor = organizația; `FAQPage` din
+  întrebările frecvente; în `Organization`, `areaServed` doar pentru județele cu acoperire confirmată. Fără ratinguri,
+  prețuri sau recenzii.
+- Added: bloc „Întrebări frecvente” în editorul de pagini (cu `FAQPage` automat) — pentru răspunsuri clare citate de
+  motoarele AI (GEO/AEO, §22).
+- Added: /llms.txt — harta site-ului în Markdown pentru instrumentele de căutare AI, construită doar din paginile
+  publicate și indexabile și din datele firmei; dezactivat pe staging (`APP_NOINDEX`).
+- Added: sitemap: pagina „Zone deservite” pe toate limbile + paginile locale indexabile.
+- Note: nu s-au creat adrese sau sedii fictive; nu s-au generat pagini automate. Generarea asistată AI (cu aprobare
+  editorială) vine în Faza 12.
+
 ### 2026-12-08 — Faza 10: multilingv — Translation Manager, limbi, dicționar tehnic, texte interfață (brief §16–17)
 - Added: Conținut › Traduceri — pe fiecare limbă: câte pagini au versiune pe site, aprobate / de revizuit / de actualizat
   / lipsă, pagini fără descriere Google, lucrări din portofoliu traduse, texte de interfață traduse. Tabel pagini × limbi

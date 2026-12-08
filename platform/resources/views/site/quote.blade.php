@@ -78,8 +78,8 @@
                 </select>
                 <p class="field__error" id="f-project_type-err" data-error-for="project_type">{{ $err }}</p>
               </div>
-              @include('site.forms.field', ['name' => 'city', 'label' => __('forms.city'), 'required' => true, 'ph' => __('forms.city_ph'), 'auto' => 'address-level2'])
-              @include('site.forms.field', ['name' => 'county', 'label' => __('forms.county'), 'ph' => __('forms.county_ph'), 'auto' => 'address-level1'])
+              @include('site.forms.field', ['name' => 'city', 'label' => __('forms.city'), 'required' => true, 'ph' => __('forms.city_ph'), 'auto' => 'address-level2', 'value' => \Illuminate\Support\Str::limit((string) request()->query('localitate'), 120, '')])
+              @include('site.forms.field', ['name' => 'county', 'label' => __('forms.county'), 'ph' => __('forms.county_ph'), 'auto' => 'address-level1', 'value' => \Illuminate\Support\Str::limit((string) request()->query('judet'), 80, '')])
               <div class="field span-2">
                 <label for="f-country">{{ __('forms.country') }}</label>
                 <select id="f-country" name="country" autocomplete="country">

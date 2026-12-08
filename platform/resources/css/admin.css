@@ -188,3 +188,4 @@
 .fp-terms{display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:.8125rem}
 .fp-terms em{color:var(--gray-500)}
 .dark .fp-meter,.dark .fp-lang__badge{background:var(--gray-800)}
+.fp-issues{list-style:disc;padding-left:1.1rem;font-size:.8125rem;color:var(--gray-600);margin:.25rem 0 .5rem}
