@@ -46,7 +46,9 @@ return [
     'remove' => 'Törlés',
     'edit' => 'Módosítás',
     'done' => 'Kész ezzel az elemmel',
-    'items_count' => ':n elem, összesen :q darab',
+    'items_count' => ':items, összesen :pieces',
+    'items_n' => ['one' => ':n elem', 'other' => ':n elem'],
+    'pieces_n' => ['one' => ':n darab', 'other' => ':n darab'],
     'max_items' => 'Egy kérésben legfeljebb :n elem adható meg. Nagyobb projekthez csatolja a nyílászáró-jegyzéket.',
 
     's3_title' => 'Beépítés, helyszín és határidő',

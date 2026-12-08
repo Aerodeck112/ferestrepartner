@@ -140,4 +140,11 @@ class ConfiguratorTest extends TestCase
         $this->assertSame(1, Lead::count());
         $this->get('/configurator/')->assertSee(Lead::sole()->reference);
     }
+
+    public function test_counts_use_correct_plural_forms(): void
+    {
+        $this->assertSame('un element, o bucată în total', Configurator::count([['qty' => 1]], 'ro'));
+        $this->assertSame('2 elemente, 25 de bucăți în total', Configurator::count([['qty' => 5], ['qty' => 20]], 'ro'));
+        $this->assertSame('1 element, 3 pieces in total', Configurator::count([['qty' => 3]], 'en'));
+    }
 }

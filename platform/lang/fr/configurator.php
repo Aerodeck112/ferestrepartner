@@ -46,7 +46,9 @@ return [
     'remove' => 'Supprimer',
     'edit' => 'Modifier',
     'done' => 'Terminer cet élément',
-    'items_count' => ':n éléments, :q pièces au total',
+    'items_count' => ':items, :pieces au total',
+    'items_n' => ['one' => ':n élément', 'other' => ':n éléments'],
+    'pieces_n' => ['one' => ':n pièce', 'other' => ':n pièces'],
     'max_items' => 'Vous pouvez ajouter au maximum :n éléments par demande. Pour un projet plus grand, joignez votre tableau des menuiseries.',
 
     's3_title' => 'Pose, lieu et délai',

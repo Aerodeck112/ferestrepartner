@@ -97,7 +97,7 @@ Netestat: livrarea reală a e-mailurilor (local `MAIL_MAILER=log`), SMTP pe cPan
 
 | Verificare | Rezultat | Cum |
 |---|---|---|
-| Teste automate: 45 teste (nou: pagina în 4 limbi oferă doar sistemele cu pagină publicată; trimiterea creează lead cu număr `FP-…`, elemente curățate — valori necunoscute eliminate, HTML scos din observații; sistem nepublicat / alt material → „recomandați-mi”; canate limitate la tipul elementului; dimensiuni greșite / fără elemente / tip necunoscut → 422; trimitere dublă → o singură solicitare; fără JavaScript; e-mailurile conțin numărul; `fp:system-pages` idempotent) | ✅ 45/45 | `php artisan test` |
+| Teste automate: 46 teste (nou: pluralul corect „un element / 2 elemente / 25 de bucăți”; pagina în 4 limbi oferă doar sistemele cu pagină publicată; trimiterea creează lead cu număr `FP-…`, elemente curățate — valori necunoscute eliminate, HTML scos din observații; sistem nepublicat / alt material → „recomandați-mi”; canate limitate la tipul elementului; dimensiuni greșite / fără elemente / tip necunoscut → 422; trimitere dublă → o singură solicitare; fără JavaScript; e-mailurile conțin numărul; `fp:system-pages` idempotent) | ✅ 46/46 | `php artisan test` |
 | Browser, cap-coadă: 2 elemente (fereastră PVC 3 canate + culisantă ALU HST 4200 mm), duplicare → 3 elemente, renumerotare corectă, trimitere → FP-2026-00003; retrimitere → același număr; 0 erori consolă | ✅ | Playwright 1440 px |
 | Mobil 390 px: fără derulare orizontală, 0 erori | ✅ | Playwright |
 | CRM: fișa solicitării cu schițele și descrierea fiecărui element | ✅ (cont temporar, șters) | Playwright |

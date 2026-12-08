@@ -46,7 +46,9 @@ return [
     'remove' => 'Șterge',
     'edit' => 'Modifică',
     'done' => 'Gata cu acest element',
-    'items_count' => ':n elemente, :q bucăți în total',
+    'items_count' => ':items, :pieces în total',
+    'items_n' => ['one' => 'un element', 'few' => ':n elemente', 'other' => ':n de elemente'],
+    'pieces_n' => ['one' => 'o bucată', 'few' => ':n bucăți', 'other' => ':n de bucăți'],
     'max_items' => 'Poți adăuga cel mult :n elemente într-o cerere. Pentru proiecte mai mari, atașează tabloul de tâmplărie.',
 
     's3_title' => 'Montaj, loc și termen',

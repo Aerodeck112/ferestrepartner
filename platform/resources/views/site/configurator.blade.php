@@ -24,7 +24,7 @@
           <script type="application/json" id="cfg-options" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">{!! json_encode($options + ['labels' => [
             'item_n' => $c('item_n'), 'sashes' => $c('sashes'), 'panels' => $c('panels'), 'mm' => $c('mm'), 'system_unsure' => $c('system_unsure'),
             'color_in' => $c('color_in'), 'color_out' => $c('color_out'), 'glazing' => $c('glazing'), 'accessories' => $c('accessories'),
-            'items_count' => $c('items_count'), 'summary_empty' => $c('summary_empty'), 'max_items' => $c('max_items', ['n' => $options['max_items']]),
+            'items_count' => $c('items_count'), 'items_n' => $c('items_n'), 'pieces_n' => $c('pieces_n'), 'locale' => app()->getLocale(), 'summary_empty' => $c('summary_empty'), 'max_items' => $c('max_items', ['n' => $options['max_items']]),
             'remove_confirm' => $c('remove').'?',
           ]], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) !!}</script>
 

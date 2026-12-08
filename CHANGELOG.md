@@ -12,7 +12,7 @@
 - Added: același proiect trimis de două ori în 30 de minute nu mai creează două solicitări (și pentru Contact/Ofertă).
 - Added: CRM — tip „Configurator”, coloană „Nr.”, fișa arată schița și descrierea fiecărui element, tip client, țară, termen.
 - Added: link spre configurator în subsol și pe pagina „Solicită ofertă”.
-- Added: `ConfiguratorTest` (7) → 45 teste.
+- Added: `ConfiguratorTest` (8) → 46 teste (inclusiv forme corecte de plural: „un element”, „25 de bucăți”).
 
 ### 2026-12-08 — Slider pe prima pagină
 - Added: hero-ul primei pagini devine slider cu fotografii reale din lucrări (legendă + link spre lucrare); trei

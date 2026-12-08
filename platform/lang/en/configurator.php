@@ -46,7 +46,9 @@ return [
     'remove' => 'Remove',
     'edit' => 'Edit',
     'done' => 'Done with this element',
-    'items_count' => ':n elements, :q pieces in total',
+    'items_count' => ':items, :pieces in total',
+    'items_n' => ['one' => '1 element', 'other' => ':n elements'],
+    'pieces_n' => ['one' => '1 piece', 'other' => ':n pieces'],
     'max_items' => 'You can add up to :n elements per request. For larger projects, attach your window schedule.',
 
     's3_title' => 'Installation, place and timing',

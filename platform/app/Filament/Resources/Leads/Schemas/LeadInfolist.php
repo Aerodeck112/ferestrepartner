@@ -42,7 +42,7 @@ class LeadInfolist
                         ->formatStateUsing($opts('services')),
                     TextEntry::make('timeline')->label('Termen dorit')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'configurator')
                         ->formatStateUsing(fn ($state) => trans("configurator.options.timelines.$state", [], 'ro')),
-                    TextEntry::make('items')->label(fn (Lead $r) => 'Elemente ('.count($r->items ?? []).', '.collect($r->items)->sum('qty').' bucăți)')
+                    TextEntry::make('items')->label(fn (Lead $r) => 'Elemente: '.\App\Support\Configurator::count($r->items ?? [], 'ro'))
                         ->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'configurator' && $r->items)
                         ->state(fn (Lead $r) => self::itemsHtml($r)),
                     TextEntry::make('message')->label(fn (Lead $r) => $r->type === 'contact' ? 'Mesaj' : 'Descrierea proiectului')

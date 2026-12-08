@@ -33,6 +33,20 @@ class Configurator
         return $out;
     }
 
+    /** "3 elemente, 5 bucăți în total" with the right plural forms (same CLDR rules as the page script). */
+    public static function count(array $items, string $locale): string
+    {
+        $q = (int) collect($items)->sum('qty');
+        $form = function (string $key, int $n) use ($locale) {
+            $forms = trans('configurator.'.$key, [], $locale);
+            $cat = $n === 1 ? 'one' : ($locale === 'ro' && ($n === 0 || ($n % 100 >= 1 && $n % 100 <= 19)) ? 'few' : 'other');
+
+            return str_replace(':n', (string) $n, $forms[$cat] ?? $forms['other']);
+        };
+
+        return trans('configurator.items_count', ['items' => $form('items_n', count($items)), 'pieces' => $form('pieces_n', $q)], $locale);
+    }
+
     public static function flush(): void
     {
         self::$published = null;

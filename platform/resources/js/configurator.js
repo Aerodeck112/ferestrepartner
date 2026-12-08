@@ -4,6 +4,9 @@ const form = document.querySelector('[data-configurator]');
 if (form) {
   const OPT = JSON.parse(document.getElementById('cfg-options').textContent);
   const L = OPT.labels;
+  // plural forms by CLDR category (ro: one / few / other = "20 de …")
+  const rules = new Intl.PluralRules(L.locale || document.documentElement.lang || 'ro');
+  const plural = (forms, n) => (forms[rules.select(n)] ?? forms.other).replace(':n', n);
   const list = form.querySelector('[data-items]');
   const tpl = form.querySelector('[data-item-template]');
   const addRow = form.querySelector('[data-add-row]');
@@ -212,7 +215,7 @@ if (form) {
   const refreshList = () => {
     const all = items();
     const q = all.reduce((sum, el) => sum + (Number(val(el, 'qty')) || 0), 0);
-    countNote.textContent = all.length >= OPT.max_items ? L.max_items : L.items_count.replace(':n', all.length).replace(':q', q);
+    countNote.textContent = all.length >= OPT.max_items ? L.max_items : L.items_count.replace(':items', plural(L.items_n, all.length)).replace(':pieces', plural(L.pieces_n, q));
     addBtn.disabled = all.length >= OPT.max_items;
     all.forEach((el) => { el.querySelector('[data-item-remove]').hidden = all.length < 2; });
     // summary for the last step
