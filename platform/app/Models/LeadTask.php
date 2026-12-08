@@ -17,7 +17,7 @@ class LeadTask extends Model
     /** Types shown in the calendar sense ("programări"). */
     public const APPOINTMENTS = ['measurement', 'meeting', 'installation'];
 
-    protected $fillable = ['lead_id', 'contact_id', 'company_id', 'opportunity_id', 'crm_project_id', 'assigned_to', 'created_by', 'type', 'title', 'notes', 'location', 'due_at', 'done_at', 'reminded_at'];
+    protected $fillable = ['lead_id', 'contact_id', 'company_id', 'opportunity_id', 'crm_project_id', 'prospect_id', 'assigned_to', 'created_by', 'type', 'title', 'notes', 'location', 'due_at', 'done_at', 'reminded_at'];
 
     protected $casts = ['due_at' => 'datetime', 'done_at' => 'datetime', 'reminded_at' => 'datetime'];
 
@@ -29,6 +29,9 @@ class LeadTask extends Model
                 $t->reminded_at = null;
             }
             // the person and the firm follow the record the task was made for
+            if ($t->prospect?->company_id) {
+                $t->company_id ??= $t->prospect->company_id;
+            }
             foreach ([$t->lead, $t->opportunity, $t->project] as $parent) {
                 if ($parent) {
                     $t->contact_id ??= $parent->contact_id;
@@ -58,6 +61,11 @@ class LeadTask extends Model
         return $this->belongsTo(Opportunity::class);
     }
 
+    public function prospect(): BelongsTo
+    {
+        return $this->belongsTo(Prospect::class);
+    }
+
     public function project(): BelongsTo
     {
         return $this->belongsTo(CrmProject::class, 'crm_project_id');
@@ -75,6 +83,7 @@ class LeadTask extends Model
             (bool) $this->opportunity => [$this->opportunity->title, $u($res.'Opportunities\\OpportunityResource', $this->opportunity)],
             (bool) $this->contact => [$this->contact->name, $u($res.'Contacts\\ContactResource', $this->contact)],
             (bool) $this->company => [$this->company->name, $u($res.'Companies\\CompanyResource', $this->company)],
+            (bool) $this->prospect => ['Prospect · '.$this->prospect->name, $u($res.'Prospects\\ProspectResource', $this->prospect)],
             default => null,
         };
     }

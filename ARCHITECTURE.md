@@ -108,7 +108,7 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
 - Limbi: `languages` (Setări › Limbi). Activare doar cu prima pagină tradusă; `url_prefix` imuabil după creare;
   `LanguageSeeder` doar creează limbile lipsă.
 - Lucrările din portofoliu au doar română: în altă limbă se afișează cu canonical către versiunea română (fără duplicat).
-- Traducerea AI se adaugă în Faza 12 (furnizor configurat din admin; fără buton până atunci).
+- Traducerea AI: furnizorul există din Faza 12 (felia 1); butonul din Translation Manager vine în felia 3 a Fazei 12.
 
 ### SEO local / GEO (Faza 11)
 
@@ -125,6 +125,53 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
   simplificate (Douglas-Peucker); randare SVG pe server, interacțiune minimă în `site.js` (fără bibliotecă).
 - `/llms.txt` (`SeoFilesController::llms`): Markdown din datele firmei și paginile publicate indexabile; 404 pe staging.
 - `GeoSeeder`: doar creează (firstOrCreate) — modificările din admin rămân după actualizări.
+
+### Partner AI (Faza 12, felia 1 — brief §14)
+
+- Furnizori: `app/Services/Ai` — `AiClient::send(feature, AiRequest)` alege driverul (Anthropic / OpenAI / Gemini, HTTP
+  direct prin `Http`, testabil cu `Http::fake`), refuză fără cheie sau peste buget (`AiUnavailable`) și scrie fiecare
+  cerere în `ai_usage` (tokeni, cost estimat din tarifele din setări, latență, eroare fără cheie). Chei: `settings`
+  (criptate) sau `.env`. Setări: `App\Support\AiSettings` (grupul `ai`).
+- Baza de cunoștințe: `KnowledgeBase::rebuild()` randează paginile publicate și lucrările prin kernelul HTTP
+  (`SeoInspector::fetch`), împarte `<main>` pe titluri în pasaje de ~1100 de caractere (`ai_chunks`) + datele firmei,
+  zonele deservite și `ai_knowledge` aprobate. Căutare BM25 pe limbă, cu româna ca rezervă. `fp:ai-index` la 05:10.
+- Asistentul: `Assistant::answer()` — prompt de sistem fix, mesajul vizitatorului și sursele încadrate ca date
+  (`<visitor_message>`, `<sources>`), unelte `prepare_quote_request` / `handoff_to_team`. `Guard`: mascare date de
+  contact, semnalare tentative de manipulare, înlocuirea răspunsurilor cu cifre (preț, termen, garanție, valori
+  tehnice) negăsite în surse. Datele de contact se colectează în formular, nu ajung la furnizor.
+- Public: `POST /asistent/mesaj`, `POST /asistent/trimite` (`AssistantController`), widget `resources/js/assistant.js`.
+  Conversațiile (`ai_conversations`, `ai_messages`) se șterg după perioada setată (`fp:ai-prune`).
+
+### Partner Business Intelligence (Faza 12, felia 2 — brief §15)
+
+- `prospects` (firmă potențială, separată de CRM până la import): categorie (10 din brief), țară/județ/localitate,
+  site + `domain`, telefon și e-mail **ale firmei** (`Prospecting::isRoleEmail`: doar office@, contact@ …), CUI, CAEN,
+  dimensiune, tipuri de proiecte, sursă + detalii, `verified_at/by/source`, scor 0–100 + motive (`ProspectScore`,
+  reguli fixe: categorie, zonă, dimensiune, tipuri de proiecte, site, contact, ANAF), stare, `company_id`.
+- Google Places (`Services\Prospecting\PlacesSearch`, Text Search New, field mask fără coordonate): se păstrează
+  `place_id` (permis nelimitat). Restul datelor Google au `google_content = true` și `google_expires_at` (max. 30 de
+  zile); `fp:prospects-prune` le șterge dacă nimeni nu le-a confirmat/importat; pentru firmele respinse rămâne doar
+  `place_id` în `prospect_exclusions`. Exportul nu include datele Google neconfirmate; harta folosește coordonatele
+  noastre (reședința de județ / capitala țării), nu pe ale Google.
+- Deduplicare (`Dedupe`): place ID, CUI, domeniu, denumire normalizată + localitate — între prospecți și față de `companies`.
+- Verificări (`prospect_checks` = istoricul): găsit, adăugat/importat, confirmat, ANAF (`Anaf`, registrul public v9),
+  site (`WebsiteCheck`: doar adrese publice, IP fixat cu `CURLOPT_RESOLVE`, redirecționări verificate), stare, CRM, propuneri.
+- `CrmImport`: leagă de compania existentă sau o creează (tip din categorie), opțional oportunitate „Identificată” și
+  follow-up (`lead_tasks.prospect_id`). `CsvImport`: sursa obligatorie, max. 2000 de rânduri.
+- Propuneri (`prospect_proposals`): ciornă din șablon sau cu AI (`ProposalWriter`, funcția `proposal`, doar date ale
+  firmei și conținut aprobat; cifrele negăsite și formulările „cel mai ieftin” se semnalează), apoi „Trimite la
+  aprobare” → aprobare/respingere cu `prospecting.approve` (admin) → trimitere **manuală** (mailto / copiere) și
+  „Marchează trimisă” (comunicare în CRM). Orice editare după aprobare o readuce la ciornă. Platforma nu trimite nimic.
+- Permisiuni: `prospecting.manage` (admin, vânzări), `prospecting.approve` (admin). `prospect_searches` = istoric căutări.
+
+### Tablou de bord BI (Faza 12, felia 2 — brief §31)
+
+- `App\Filament\Pages\Dashboard` (filtru de perioadă, export) + widgetul `BusinessOverview` (secțiuni după permisiuni).
+- `App\Support\BiReport` refolosește `CrmReport` (perioade, grupări); fiecare cifră e marcată `real` sau `estimate`
+  (valori introduse de echipă, valoare ponderată, scoruri, cost AI). „Calificate” / „oferte transmise” = solicitările
+  care au ajuns cel puțin în acea etapă (din istoricul de etape). Integrări, backup și securitate se raportează din
+  configurare (fără a declara funcțional ce nu are cheie); cronul e verificat printr-un heartbeat la 5 minute.
+  `BiExport` = Excel cu aceleași secțiuni.
 
 ### SEO Inspector (§18)
 

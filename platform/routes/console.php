@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -19,3 +20,8 @@ Schedule::command('fp:seo-inspect')->dailyAt('04:40')->withoutOverlapping();
 // Partner AI (brief §14): knowledge index rebuilt from the published site each night; conversations deleted after the retention period
 Schedule::command('fp:ai-index')->dailyAt('05:10')->withoutOverlapping();
 Schedule::command('fp:ai-prune')->dailyAt('03:25')->withoutOverlapping();
+Schedule::command('fp:prospects-prune')->dailyAt('03:35')->withoutOverlapping();
+
+// heartbeat: the dashboard (brief §31 "Starea integrărilor") shows when the scheduler last ran
+Schedule::call(fn () => Cache::forever('fp.scheduler.heartbeat', now()->toIso8601String()))
+    ->everyFiveMinutes()->name('fp-heartbeat');

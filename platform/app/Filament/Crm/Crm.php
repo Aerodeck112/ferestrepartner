@@ -10,6 +10,8 @@ use App\Models\CrmProject;
 use App\Models\Lead;
 use App\Models\LeadTask;
 use App\Models\Opportunity;
+use App\Models\Prospect;
+use App\Support\Configurator;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -17,6 +19,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
+use Filament\Resources\RelationManagers\RelationManager;
 use Illuminate\Database\Eloquent\Model;
 
 /** Fields and actions shared by the CRM screens (contacts, companies, opportunities, projects, requests). */
@@ -33,13 +36,15 @@ class Crm
             $record instanceof Company => 'company_id',
             $record instanceof Opportunity => 'opportunity_id',
             $record instanceof CrmProject => 'crm_project_id',
+            $record instanceof Prospect => 'prospect_id',
         };
     }
 
     public static function title(Model $record): string
     {
         return match (true) {
-            $record instanceof Lead, $record instanceof Contact, $record instanceof Company, $record instanceof CrmProject => $record->name,
+            $record instanceof Lead, $record instanceof Contact, $record instanceof Company, $record instanceof CrmProject,
+            $record instanceof Prospect => $record->name,
             $record instanceof Opportunity => $record->title,
             default => '',
         };
@@ -48,7 +53,7 @@ class Crm
     /** Hide a link field inside a relation manager whose owner already is that record. */
     public static function ownedBy(string $key): \Closure
     {
-        return fn ($livewire) => $livewire instanceof \Filament\Resources\RelationManagers\RelationManager && self::key($livewire->getOwnerRecord()) === $key;
+        return fn ($livewire) => $livewire instanceof RelationManager && self::key($livewire->getOwnerRecord()) === $key;
     }
 
     public static function contactSelect(): Select
@@ -173,7 +178,7 @@ class Crm
 
     public static function location($r): ?string
     {
-        $country = $r->country && $r->country !== 'RO' ? \App\Support\Configurator::countryName($r->country, 'ro') : null;
+        $country = $r->country && $r->country !== 'RO' ? Configurator::countryName($r->country, 'ro') : null;
 
         return collect([$r->city, $r->county ? 'jud. '.$r->county : null, $country])->filter()->implode(', ') ?: null;
     }

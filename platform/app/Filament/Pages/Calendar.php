@@ -13,6 +13,7 @@ use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 
 /** Calendar of tasks and appointments (brief §13 "Programări"): month view, agenda on phones, installations from projects. */
@@ -32,7 +33,7 @@ class Calendar extends Page
 
     protected string $view = 'filament.pages.calendar';
 
-    protected \Filament\Support\Enums\Width|string|null $maxContentWidth = \Filament\Support\Enums\Width::Full;
+    protected \Filament\Support\Enums\Width|string|null $maxContentWidth = Width::Full;
 
     public string $month = '';      // Y-m
 
@@ -80,7 +81,7 @@ class Calendar extends Page
             ->when($this->owner === 'me', fn ($w) => $w->where($col, auth()->id()))
             ->when(ctype_digit($this->owner), fn ($w) => $w->where($col, (int) $this->owner));
 
-        $tasks = $owner(LeadTask::query()->with(['lead', 'contact', 'company', 'opportunity', 'project', 'assignee:id,name'])
+        $tasks = $owner(LeadTask::query()->with(['lead', 'contact', 'company', 'opportunity', 'project', 'prospect', 'assignee:id,name'])
             ->whereBetween('due_at', [$start->startOfDay()->utc(), $end->endOfDay()->utc()])
             ->when($this->appointments, fn ($w) => $w->whereIn('type', LeadTask::APPOINTMENTS))
             ->when(! $this->showDone, fn ($w) => $w->whereNull('done_at'))

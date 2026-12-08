@@ -134,5 +134,21 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [ ] Conținut pentru Cortizo 4200 (acum ciornă cu 302) — client
 - [ ] Lighthouse SEO 100 pe tipurile principale de pagini — de măsurat pe staging
 
-## Fazele 12–17
+## Faza 12 – AI și Business Intelligence (brief §14, §15, §31)
+- [x] Furnizori AI (Anthropic / OpenAI / Gemini), chei criptate, limite, buget lunar, cost estimat pe cerere
+- [x] Partner AI pe site: bază de cunoștințe din conținut aprobat, cerere de ofertă, transfer la consultant, protecții
+- [x] Admin Partner AI: setări și consum, conversații, cunoștințe aprobate; retenție conversații
+- [x] Prospectare B2B: Google Places (cu respectarea condițiilor de stocare), manual, CSV, deduplicare, scor + motive
+- [x] Verificare ANAF și site, confirmare date, istoric verificări, liste, hartă, export, import în CRM, follow-up
+- [x] Propuneri de colaborare asistate, cu aprobarea administratorului; trimitere doar manuală
+- [x] Tablou de bord BI (§31) cu filtru de perioadă, export, date reale separate de estimări
+- [ ] Felia 3: traducere asistată AI în Translation Manager (cu revizuire), ciorne AI pentru paginile locale și pentru
+      descrierile Google, toate cu aprobare editorială
+- [ ] Cheie API AI + pornirea asistentului — client (până atunci asistentul nu apare pe site)
+- [ ] Cheie Google Places (Google Cloud al firmei, cu buget) — client, dacă vrea căutarea automată
+- [ ] Paragraf despre asistentul AI în politica de confidențialitate — client / consultant juridic
+- [ ] Verificarea bazei legale pentru mesajele comerciale B2B (GDPR, Legea 506/2004) — client / consultant juridic
+- [ ] Rulare reală cu cheile (calitatea răspunsurilor, costuri) — pe staging, după primirea cheilor
+
+## Fazele 13–17
 - [ ] vezi brief §35 — se detaliază la începutul fiecărei faze

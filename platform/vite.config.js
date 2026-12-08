@@ -6,7 +6,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/site.css', 'resources/js/site.js', 'resources/js/portfolio.js', 'resources/js/forms.js', 'resources/js/configurator.js', 'resources/js/assistant.js', 'resources/css/admin.css'],
+            input: ['resources/css/site.css', 'resources/js/site.js', 'resources/js/portfolio.js', 'resources/js/forms.js', 'resources/js/configurator.js', 'resources/js/assistant.js', 'resources/js/prospect-map.js', 'resources/css/admin.css'],
             refresh: true,
         }),
     ],

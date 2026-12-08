@@ -2,6 +2,29 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-08 — Faza 12: Partner AI, Prospectare B2B, tablou de bord BI
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright). Furnizorii externi (Anthropic,
+OpenAI, Gemini, Google Places, ANAF) sunt simulați în teste cu `Http::fake`; niciun apel real cu chei.
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (122 teste, 1112 aserțiuni) | ✅ 122/122 | `php artisan test` |
+| Partner AI: chei criptate, widget doar când e configurat, cererea către Anthropic (prompt în cache, surse, cost $0,008) | ✅ | `PartnerAiTest` |
+| Cifre inventate înlocuite; cerere de ofertă și transfer → solicitare în CRM; limite, buget, erori; manipulare semnalată; OpenAI și Gemini; baza de cunoștințe doar din conținut publicat/aprobat; retenție; admin + permisiuni | ✅ | idem (11 teste) |
+| Browser: conversație completă cu server Claude simulat, formular de ofertă, solicitare creată, reîncărcare, Esc, mobil | ✅ 0 erori consolă | Playwright + server local simulat |
+| Google Places: forma cererii (cheie în antet, field mask fără coordonate, text, rază 20 km din Târgu Mureș), firmă nouă / din CRM / închisă, scor și motive, a doua căutare fără duplicate, firmă respinsă exclusă | ✅ | `PartnerBusinessIntelligenceTest` |
+| Eroare Google fără cheia în jurnal; fără cheie butonul de căutare nu apare | ✅ | idem |
+| Adăugare manuală: e-mail personal refuzat, duplicat refuzat; import CSV: sursă, duplicate CRM, e-mailuri personale eliminate, listă | ✅ | idem |
+| ANAF (răspuns simulat după forma reală v9, verificată cu un apel public), verificarea site-ului, adrese private / porturi refuzate | ✅ | idem |
+| Import în CRM: confirmare obligatorie pentru datele Google, companie + oportunitate + follow-up, a doua firmă cu același domeniu legată | ✅ | idem |
+| Propuneri: șablon fără AI, ciornă AI cu 2 semnalări, vânzări nu pot aproba, notificare administrator, bifa obligatorie, editare după aprobare → ciornă, „Marchează trimisă” → comunicare | ✅ | idem |
+| Ștergerea datelor Google expirate (confirmate păstrate, respinse → doar place ID), export fără date Google neconfirmate, harta pe coordonatele noastre | ✅ | idem |
+| Tablou BI: cifre pe perioadă (3 solicitări, 1 nouă, 2 calificate, 2 oferte, 1 câștigată, 1 pierdută), estimări marcate, integrări/backup reale, export, secțiuni după permisiuni | ✅ | idem |
+| Browser: tablou, firme potențiale, fișa firmei, hartă (OpenStreetMap), propunere, import în CRM și ciornă din șablon cap-coadă | ✅ 0 erori consolă | Playwright; datele de test șterse după |
+| Apeluri reale către furnizorii AI și Google Places | netestat — nu există chei; se testează pe staging după primirea lor | — |
+| Trimiterea e-mailurilor | netestat aici; serverul real | — |
+
 ## 2026-12-08 — Verificări migrare (Faza 1–2)
 
 | Verificare | Rezultat | Cum |

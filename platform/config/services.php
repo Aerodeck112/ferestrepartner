@@ -2,6 +2,11 @@
 
 return [
 
+    // ANAF public register of economic operators (no key); the path changes when ANAF publishes a new version
+    'anaf' => [
+        'endpoint' => env('ANAF_ENDPOINT', 'https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

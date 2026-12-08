@@ -2,6 +2,49 @@
 
 ## [Unreleased]
 
+### 2026-12-08 — Faza 12, felia 2: Partner Business Intelligence (§15) și tabloul de bord BI (§31)
+- Added: Prospectare B2B › Firme potențiale — firmele care ar putea deveni parteneri, în cele 10 categorii din brief,
+  cu filtre (țară, județ, localitate, categorie, dimensiune, tipuri de proiecte, relevanță, sursă, listă, stare),
+  scor de oportunitate 0–100 cu motivele afișate (estimare după reguli, nu predicție) și relevanță ridicată/medie/scăzută.
+- Added: căutare în Google Places (categorie, domeniu, țară, județ, localitate, rază până la 50 km, 20/40/60 rezultate).
+  Fără cheie, butonul nu apare; administratorul vede în locul lui legătura spre setări. Duplicatele, firmele din CRM,
+  cele respinse și cele închise definitiv sunt sărite și numărate. Istoric căutări.
+- Added: respectarea condițiilor Google Places: se păstrează doar ID-ul locului; restul datelor Google se șterg după
+  cel mult 30 de zile dacă nu sunt confirmate de un om (`fp:prospects-prune`, 03:35), nu apar în exporturi și nu se
+  afișează pe altă hartă (harta folosește coordonatele noastre pe județe).
+- Added: adăugare manuală și import CSV (sursa e obligatorie); se păstrează doar adresele de e-mail generale ale
+  firmelor (office@, contact@ …), nu ale persoanelor.
+- Added: verificare în registrul public ANAF după CUI (denumire, sediu, CAEN, activ/inactiv), verificarea site-ului
+  (doar adrese publice), confirmarea datelor de către un om, istoric verificări pe fiecare firmă.
+- Added: import în CRM (companie nouă sau legată de cea existentă, oportunitate B2B opțională, follow-up în calendar),
+  liste de prospectare, export Excel, hartă interactivă pe județe și țări.
+- Added: propuneri de colaborare — ciornă din șablon sau scrisă cu asistentul AI din datele firmei și conținutul aprobat;
+  cifrele negăsite în conținutul firmei și formulările nepotrivite cu poziționarea premium sunt semnalate; aprobare
+  obligatorie de către administrator (permisiunea nouă `prospecting.approve`); trimiterea e manuală, din e-mailul
+  propriu, apoi „Marchează trimisă” (apare în istoricul de comunicări). Nimic nu se trimite automat.
+- Added: tabloul de bord principal (§31): solicitări totale / noi / calificate / oferte transmise / câștigate /
+  pierdute, conversie, timp de răspuns, valori, produse, județe, țări, surse, campanii, asistentul AI, B2B și
+  prospectare, calitatea paginilor (scor intern, nu Lighthouse), starea integrărilor, backup și securitate. Filtru de
+  perioadă și export Excel. Cifrele estimate sunt marcate „estimare”; fără predicții. Fiecare secțiune apare doar cu
+  permisiunea ei.
+- Changed: cardul „Bun venit” și statisticile vechi de pe prima pagină a panoului au fost înlocuite de tablou.
+- Added: heartbeat la 5 minute pentru a arăta pe tablou dacă rulează cronul.
+- Fixed: textul „filament::loading.label” afișat în timpul încărcării taburilor (traducere lipsă în Filament).
+
+### 2026-12-08 — Faza 12, felia 1: Partner AI (§14)
+- Added: asistentul Partner AI pe site, în RO/EN/FR/HU (nume și descriere editabile), cu furnizor la alegere:
+  Anthropic Claude (implicit), OpenAI sau Google Gemini. Cheile se salvează criptat în admin sau în `.env`.
+- Added: bază de cunoștințe doar din conținut aprobat: paginile publicate, portofoliul, datele firmei, zonele deservite
+  și „Cunoștințe aprobate” (cu flux de aprobare). Reindexare noaptea (`fp:ai-index`) și la cerere.
+- Added: recomandări, comparații, colectarea dimensiunilor și a zonei, cerere de ofertă și transfer la consultant prin
+  formularul de sub răspuns (creează solicitarea în CRM cu transcrierea conversației).
+- Added: protecții — nu inventează prețuri, garanții, termene sau valori tehnice (răspunsul e înlocuit dacă apare o
+  cifră negăsită în surse), protecție la manipulare (sursele și mesajul vizitatorului sunt date, nu instrucțiuni),
+  date de contact mascate, limite pe conexiune / conversație / zi, buget lunar cu oprire automată.
+- Added: admin Partner AI — setări și consum (cost estimat), conversații (citite și de vânzări), cunoștințe aprobate.
+  Conversațiile se șterg după perioada setată (`fp:ai-prune`).
+- Note: asistentul nu funcționează până nu se salvează o cheie API și nu este pornit din admin.
+
 ### 2026-12-08 — Toate paginile la scorul intern SEO 100
 - Fixed: ierarhia titlurilor — titlul paginii e singurul H1; titlurile din conținut (importate ca H1/H3/H4) se afișează
   fără niveluri sărite (48 de pagini).

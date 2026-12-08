@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\LeadTasks;
 
-use App\Filament\Resources\LeadTasks\Pages\ManageLeadTasks;
 use App\Filament\Resources\Leads\Actions\LeadActions;
+use App\Filament\Resources\LeadTasks\Pages\ManageLeadTasks;
 use App\Models\LeadTask;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -18,6 +18,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 /** Sarcini și programări: calls to make, follow-ups, measurements and meetings, each with a reminder. */
 class LeadTaskResource extends Resource
@@ -67,7 +68,7 @@ class LeadTaskResource extends Resource
         $tz = 'Europe/Bucharest';
 
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->with(['lead', 'assignee', 'contact', 'company', 'opportunity', 'project']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['lead', 'assignee', 'contact', 'company', 'opportunity', 'project', 'prospect']))
             ->defaultSort('due_at')
             ->columns([
                 TextColumn::make('due_at')->label('Când')->dateTime('D d.m.Y, H:i', $tz)->sortable()
@@ -76,7 +77,7 @@ class LeadTaskResource extends Resource
                 TextColumn::make('type')->label('Tip')->badge()->formatStateUsing(fn ($state) => LeadTask::TYPES[$state] ?? $state)
                     ->color(fn ($state) => in_array($state, LeadTask::APPOINTMENTS, true) ? 'info' : 'gray'),
                 TextColumn::make('title')->label('Ce')->weight('medium')->searchable()->wrap()
-                    ->description(fn (LeadTask $t) => collect([$t->location, \Illuminate\Support\Str::limit((string) $t->notes, 80)])->filter()->implode(' · ') ?: null),
+                    ->description(fn (LeadTask $t) => collect([$t->location, Str::limit((string) $t->notes, 80)])->filter()->implode(' · ') ?: null),
                 TextColumn::make('about')->label('Despre')->placeholder('—')->wrap()
                     ->state(fn (LeadTask $t) => $t->about()[0] ?? null)
                     ->url(fn (LeadTask $t) => $t->about()[1] ?? null),
