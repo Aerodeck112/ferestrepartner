@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+### 2026-12-09 — Faza 12, felia 3: conținut asistat AI, cu aprobare editorială (§16, §19, §21)
+- Added: Conținut › Sugestii AI — tot ce scrie asistentul AI pentru editori ajunge întâi aici, nu pe site. Pentru
+  fiecare sugestie: textul actual alături de propunere, lista lucrurilor de verificat, „Aplică” (cu formular de
+  corectare), „Respinge”, „Generează din nou”. Sugestiile se generează în coada de lucru (cronul de la minut).
+- Added: traducere asistată AI (§16) — din „Traduceri” (pagini alese în masă, doar cele lipsă / ciornă / de actualizat
+  sau toate) și din editorul paginii („Asistent AI › Traduce cu AI”). Se trimite textul românesc salvat și dicționarul
+  tehnic (termenii aprobați obligatorii, cei propuși preferați). Se semnalează textele netraduse sau rămase în română,
+  termenii aprobați nefolosiți, titlurile/descrierile prea lungi. Aplicarea alege starea: ciornă sau „De revizuit”.
+- Added: ciornă AI pentru paginile locale (§21) — din pagina locală sau în masă din listă. Folosește doar datele reale
+  ale zonei (distanța de la showroom, acoperirea, notele echipei, lucrările publicate din zonă) și conținutul aprobat;
+  ce trebuie completat local apare ca „Ce trebuie să completeze editorul”. Editorul alege ce intră în pagină
+  (introducere, secțiuni, deplasare, întrebări, Google); starea paginii și regulile de indexare nu se schimbă.
+- Added: descriere Google propusă de AI (§19), pentru pagini și pagini locale, în orice limbă existentă.
+- Added: valorile negăsite în sursă (prețuri, termene, garanții, valori tehnice) blochează aplicarea până sunt
+  șterse sau corectate — bifa „am verificat” nu e suficientă. O traducere generată înainte de o modificare a textului
+  românesc nu se mai poate aplica (se generează din nou).
+- Changed: importul Excel de traduceri și traducerea AI folosesc aceeași funcție de scriere (`applyTexts`).
+- Changed: `Guard` recunoaște și forma „10-year” (cifră-unitate legate prin cratimă).
+- Security: permisiuni pe tip — traduceri (`translations.manage`), pagini locale (`seo.manage`), descrieri
+  (`seo.manage` / `content.manage` / `translations.manage`); butoanele AI apar doar cu furnizor configurat și în buget.
+
 ### 2026-12-08 — Faza 12, felia 2: Partner Business Intelligence (§15) și tabloul de bord BI (§31)
 - Added: Prospectare B2B › Firme potențiale — firmele care ar putea deveni parteneri, în cele 10 categorii din brief,
   cu filtre (țară, județ, localitate, categorie, dimensiune, tipuri de proiecte, relevanță, sursă, listă, stare),

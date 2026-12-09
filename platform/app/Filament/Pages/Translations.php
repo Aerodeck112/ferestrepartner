@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\AiSuggestions\AiSuggestionResource;
 use App\Filament\Resources\Languages\LanguageResource;
 use App\Filament\Resources\SitePages\PageResource;
 use App\Filament\Resources\TranslationTerms\TranslationTermResource;
@@ -9,6 +10,7 @@ use App\Models\Language;
 use App\Models\Page as SitePage;
 use App\Models\PageTranslation;
 use App\Models\Project;
+use App\Services\Ai\ContentWriter;
 use App\Services\PageSaver;
 use App\Services\TranslationTransfer;
 use App\Support\Locales;
@@ -21,6 +23,7 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -37,8 +40,8 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Translation Manager (brief §16): coverage per language, review / approval, changes of the Romanian source,
- * localized addresses, Excel round-trip for translators. AI-assisted translation arrives with the AI phase (12):
- * there is no button for it until a provider is configured.
+ * localized addresses, Excel round-trip for translators. AI-assisted translation (and descriptions for Google) create
+ * „Sugestii AI” that a person applies; the buttons exist only while an AI provider is configured and within budget.
  */
 class Translations extends Page implements HasTable
 {
@@ -167,6 +170,29 @@ class Translations extends Page implements HasTable
                         ->modalDescription('Adresa paginii în limba aleasă se generează din titlul tradus (ex. /en/about-us/). Adresa veche trimite automat (301) la cea nouă, inclusiv pentru subpagini. Fă asta după ce titlul a fost verificat.')
                         ->schema([Select::make('locale')->label('Limba')->options(self::localeOptions())->required()->native(false)])
                         ->action(fn (Collection $records, array $data) => $this->localizeSlugs($records, $data['locale'])),
+                    BulkAction::make('ai_translate')->label('Traduce cu AI')->icon(Heroicon::OutlinedSparkles)
+                        ->visible(fn () => ContentWriter::available())
+                        ->modalDescription('Pentru fiecare pagină aleasă se cere o traducere furnizorului AI, folosind dicționarul tehnic. Rezultatele apar în „Sugestii AI”; nimic nu ajunge pe site până nu le aplici. Fiecare pagină înseamnă o cerere plătită (vezi Partner AI › Setări).')
+                        ->schema([
+                            Select::make('locale')->label('Limba')->options(self::localeOptions())->required()->native(false),
+                            Radio::make('scope')->label('Ce pagini')->default('needed')->required()->options([
+                                'needed' => 'Doar cele fără traducere, cu traducere ciornă sau de actualizat',
+                                'all' => 'Toate paginile alese (și cele deja traduse)',
+                            ]),
+                        ])
+                        ->action(fn (Collection $records, array $data) => $this->queueAi('translation', $records, $data['locale'], $data['scope'] === 'all'))
+                        ->deselectRecordsAfterCompletion(),
+                    BulkAction::make('ai_meta')->label('Descrieri Google cu AI')->icon(Heroicon::OutlinedSparkles)
+                        ->visible(fn () => ContentWriter::available())
+                        ->modalDescription('Se propune descrierea afișată în Google pentru paginile care există în limba aleasă. Rezultatele apar în „Sugestii AI”, pentru verificare.')
+                        ->schema([
+                            Select::make('locale')->label('Limba')->options(Language::orderBy('sort')->pluck('native_name', 'code')->all())->required()->native(false),
+                            Radio::make('scope')->label('Ce pagini')->default('needed')->required()->options([
+                                'needed' => 'Doar cele fără descriere', 'all' => 'Toate paginile alese',
+                            ]),
+                        ])
+                        ->action(fn (Collection $records, array $data) => $this->queueAi('meta', $records, $data['locale'], $data['scope'] === 'all'))
+                        ->deselectRecordsAfterCompletion(),
                     BulkAction::make('export')->label('Export Excel pentru traducător')->icon(Heroicon::OutlinedArrowDownTray)
                         ->schema([Select::make('locale')->label('Limba')->options(self::localeOptions())->required()->native(false)])
                         ->action(fn (Collection $records, array $data) => $this->download($data['locale'], $records->modelKeys())),
@@ -247,6 +273,31 @@ class Translations extends Page implements HasTable
             ->success()->send();
     }
 
+    /** At most this many AI requests from one click (each one is billed). */
+    public const AI_BATCH = 40;
+
+    protected function queueAi(string $kind, Collection $records, string $locale, bool $all): void
+    {
+        $records->load('translations');
+        $todo = $records->filter(function (SitePage $p) use ($kind, $locale, $all) {
+            $t = $p->translations->firstWhere('locale', $locale);
+            if ($kind === 'meta') {
+                return $t && ($all || blank($t->meta_description));
+            }
+
+            return $locale !== Locales::default() && ($all || in_array(Tr::state($p, $locale), ['missing', 'draft', 'outdated'], true));
+        });
+        $skipped = $todo->count() > self::AI_BATCH ? $todo->count() - self::AI_BATCH : 0;
+        foreach ($todo->take(self::AI_BATCH) as $page) {
+            ContentWriter::queue($kind, $page, $locale);
+        }
+        $n = min($todo->count(), self::AI_BATCH);
+        Notification::make()->title($n ? "Cereri trimise: $n" : 'Nicio pagină de tratat')
+            ->body($n ? 'Rezultatele apar în „Sugestii AI” în câteva minute.'.($skipped ? " Restul de $skipped pagini: alege-le într-un pas următor." : '') : 'Paginile alese sunt deja traduse / au descriere. Alege „Toate paginile alese” pentru a le reface.')
+            ->actions($n ? [Action::make('open')->label('Sugestii AI')->url(AiSuggestionResource::getUrl('index'))] : [])
+            ->{$n ? 'success' : 'warning'}()->send();
+    }
+
     public function download(string $locale, ?array $pageIds = null)
     {
         $file = tempnam(sys_get_temp_dir(), 'fptr').'.xlsx';
@@ -286,6 +337,7 @@ class Translations extends Page implements HasTable
                         ->{$r['skipped'] ? 'warning' : 'success'}()->persistent()->send();
                 }),
             ActionGroup::make([
+                Action::make('ai')->label('Sugestii AI')->icon(Heroicon::OutlinedSparkles)->url(AiSuggestionResource::getUrl('index')),
                 Action::make('ui')->label('Texte interfață')->icon(Heroicon::OutlinedChatBubbleBottomCenterText)->url(UiTexts::getUrl()),
                 Action::make('terms')->label('Dicționar tehnic')->icon(Heroicon::OutlinedBookOpen)->url(TranslationTermResource::getUrl()),
                 Action::make('langs')->label('Limbi')->icon(Heroicon::OutlinedGlobeAlt)->url(LanguageResource::getUrl())

@@ -142,8 +142,8 @@ Legendă: [x] făcut · [ ] de făcut · [!] blocat (motivul în paranteză)
 - [x] Verificare ANAF și site, confirmare date, istoric verificări, liste, hartă, export, import în CRM, follow-up
 - [x] Propuneri de colaborare asistate, cu aprobarea administratorului; trimitere doar manuală
 - [x] Tablou de bord BI (§31) cu filtru de perioadă, export, date reale separate de estimări
-- [ ] Felia 3: traducere asistată AI în Translation Manager (cu revizuire), ciorne AI pentru paginile locale și pentru
-      descrierile Google, toate cu aprobare editorială
+- [x] Felia 3: traducere asistată AI în Translation Manager (cu revizuire), ciorne AI pentru paginile locale și
+      descrieri Google propuse de AI — toate prin „Sugestii AI”, aplicate doar de un om
 - [ ] Cheie API AI + pornirea asistentului — client (până atunci asistentul nu apare pe site)
 - [ ] Cheie Google Places (Google Cloud al firmei, cu buget) — client, dacă vrea căutarea automată
 - [ ] Paragraf despre asistentul AI în politica de confidențialitate — client / consultant juridic

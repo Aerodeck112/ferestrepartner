@@ -18,7 +18,7 @@ Ultima actualizare: **2026-12-08**
 | 10 – Multilingv | 🟡 Translation Manager (stări, sincronizare cu româna, adrese traduse cu 301, export/import Excel), Limbi, Dicționar tehnic, Texte interfață, propunere de limbă la prima vizită. Lipsesc: conținutul ES/IT/BG (de tradus), verificarea nativă a EN/FR/HU, traducerea AI (Faza 12) |
 | 11 – SEO local / național / GEO | 🟡 Pagina „Zone deservite” cu harta României, pagini locale cu control de calitate (noindex până sunt complete, detecție duplicate), Service/FAQPage/areaServed, llms.txt, bloc FAQ, SEO › Zone deservite / Pagini locale / Servicii locale. Lipsesc: confirmarea acoperirii pe județe, textele paginilor locale (echipa), generarea AI (Faza 12), analiza concurenței (date externe) |
 | 11b – SEO Inspector (§18) | 🟡 Analiză zilnică a tuturor paginilor publice, scor intern, probleme + recomandări, link la editor. Toate cele 270 de pagini au scor intern 100; rămân sugestii editoriale (text mai bogat pe 128 de pagini, texte alternative proprii, descrieri scrise de om) |
-| 12 – AI și BI | 🟡 Partner AI (asistent pe site, bază de cunoștințe, cerere ofertă, transfer, limite, buget), Prospectare B2B (Google Places, ANAF, CSV, scor, liste, hartă, import CRM, propuneri cu aprobare), tablou de bord BI cu date reale vs estimări. **Nefuncționale până la primirea cheilor** (AI, Google Places). Rămâne felia 3: traducere / pagini locale / descrieri asistate AI |
+| 12 – AI și BI | 🟡 Partner AI (asistent pe site, bază de cunoștințe, cerere ofertă, transfer, limite, buget), Prospectare B2B (Google Places, ANAF, CSV, scor, liste, hartă, import CRM, propuneri cu aprobare), tablou de bord BI cu date reale vs estimări; Sugestii AI (traducere, ciorne pentru paginile locale, descrieri Google — aplicate doar de un om). **Nefuncționale până la primirea cheilor** (AI, Google Places) |
 | 13 – 17 | ⏳ Neîncepute (marketing, securitate, instalator, update manager…) |
 
 ## Decizii client (2026-12-08)
@@ -61,7 +61,8 @@ Ultima actualizare: **2026-12-08**
    SEO › SEO Inspector gata (analiză la 04:40 și la cerere). Pe server, o dată: `php artisan fp:hide-empty-pages`
    (sau reimport), apoi `php artisan fp:seo-inspect`.
    Faza 12 felia 1–2 gata: Partner AI (admin › Partner AI), Prospectare B2B (admin › Prospectare B2B), tabloul de bord BI.
-   Următorul pas: Faza 12 felia 3 (traducere / pagini locale / descrieri asistate AI, cu aprobare), apoi Faza 13.
+   Faza 12 felia 3 gata: Conținut › Sugestii AI (traducere, ciorne pagini locale, descrieri Google, cu aprobare).
+   Următorul pas: Faza 13 (Marketing Center și integrări).
    Pe server după actualizare: `migrate --force`, o dată `fp:crm-link`, `db:seed --class=RoleSeeder` (permisiuni noi),
    `db:seed --class=TranslationTermSeeder` și `db:seed --class=GeoSeeder` (doar creează, nu suprascriu nimic),
    apoi `fp:ai-index`.

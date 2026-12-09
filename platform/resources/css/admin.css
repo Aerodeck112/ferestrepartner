@@ -268,3 +268,17 @@
 .dark .fp-bi__title,.dark .fp-bi__list dd{color:var(--gray-50)}
 .dark .fp-bi__list div{border-color:var(--gray-800)}
 .dark .fp-bi__list dt,.dark .fp-bi__legend{color:var(--gray-300)}
+
+/* Sugestii AI: what is on the page now next to what the AI proposes */
+.fp-compare-wrap { overflow-x: auto; }
+.fp-compare { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.fp-compare th, .fp-compare td { border-bottom: 1px solid rgb(0 0 0 / .08); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+.fp-compare thead th { font-weight: 600; color: rgb(75 85 99); white-space: nowrap; }
+.fp-compare tbody th { font-weight: 500; color: rgb(75 85 99); white-space: nowrap; width: 1%; }
+.fp-compare td:last-child { background: rgb(240 253 244 / .6); }
+.dark .fp-compare th, .dark .fp-compare td { border-color: rgb(255 255 255 / .08); }
+.dark .fp-compare td:last-child { background: rgb(20 83 45 / .25); }
+.fp-draft h4 { font-weight: 600; margin: 1rem 0 .25rem; }
+.fp-draft h4:first-child { margin-top: 0; }
+.fp-draft p, .fp-draft dd { line-height: 1.6; }
+.fp-draft dt { font-weight: 500; margin-top: .5rem; }

@@ -97,45 +97,62 @@ class TranslationTransfer
         $out = ['updated' => 0, 'created' => 0, 'skipped' => []];
         foreach ($texts as $pageId => $new) {
             $page = Page::with('translations')->find($pageId);
-            $ro = $page?->translations->firstWhere('locale', Locales::default());
-            if (! $ro) {
-                $out['skipped'][] = "#$pageId: pagina nu mai există";
-
-                continue;
+            $r = $page ? $this->applyTexts($page, $locale, $new, 'review') : ['ok' => false, 'reason' => 'pagina nu mai există', 'label' => null];
+            if ($r['ok']) {
+                $r['created'] ? $out['created']++ : $out['updated']++;
             }
-            $tr = $page->translations->firstWhere('locale', $locale);
-            $label = $ro->title;
-            if (! $tr) {
-                $needed = array_keys(array_filter(Translations::texts($ro), 'filled'));
-                $missing = array_diff($needed, array_keys($new));
-                if ($missing) {
-                    $out['skipped'][] = "„{$label}”: pagina nouă are ".count($missing).' texte netraduse';
-
-                    continue;
-                }
-                $fields = ['blocks' => Translations::applyBlockTexts($ro->blocks ?? [], $new)];
-            } else {
-                $fields = ['blocks' => $tr->blocks ?? []];
-                $blockKeys = array_filter(array_keys($new), fn ($k) => str_starts_with($k, 'blocks.'));
-                if ($blockKeys && ! Translations::sameStructure($ro->blocks, $tr->blocks)) {
-                    $out['skipped'][] = "„{$label}”: blocurile au altă structură, s-au importat doar titlul și textele SEO";
-                } elseif ($blockKeys) {
-                    $fields['blocks'] = Translations::applyBlockTexts($tr->blocks ?? [], $new);
-                }
+            if ($r['reason']) {
+                $out['skipped'][] = ($r['label'] ? "„{$r['label']}”" : "#$pageId").': '.$r['reason'];
             }
-            foreach (['title', 'meta_title', 'meta_description', 'excerpt'] as $f) {
-                $fields[$f] = $new[$f] ?? $tr?->{$f};
-            }
-            $data = $this->saver->fill($page);
-            $current = $data['tr'][$locale] ?? ['slug' => null];
-            $data['tr'][$locale] = array_merge($current, $fields, [
-                'blocks' => PageSaver::toBuilder($fields['blocks']),
-                'status' => 'review', // imported text is public but waits for a native check
-            ]);
-            $this->saver->save($page, $data);
-            $tr ? $out['updated']++ : $out['created']++;
         }
 
         return $out;
+    }
+
+    /**
+     * Writes translated texts (keys as Translations::texts()) into a page in $locale and gives the translation $status.
+     * Imported texts (Excel) are public as „De revizuit”; AI texts are applied by a person who chooses the status.
+     *
+     * @return array{ok: bool, created: bool, reason: ?string, label: ?string} reason = why nothing (or only part) was written
+     */
+    public function applyTexts(Page $page, string $locale, array $new, string $status): array
+    {
+        $page->loadMissing('translations');
+        $ro = $page->translations->firstWhere('locale', Locales::default());
+        if (! $ro) {
+            return ['ok' => false, 'created' => false, 'reason' => 'pagina nu are text în română', 'label' => null];
+        }
+        $tr = $page->translations->firstWhere('locale', $locale);
+        $label = $ro->title;
+        $reason = null;
+        if (! $tr) {
+            $needed = array_keys(array_filter(Translations::texts($ro), 'filled'));
+            $missing = array_diff($needed, array_keys(array_filter($new, 'filled')));
+            if ($missing) {
+                return ['ok' => false, 'created' => false, 'reason' => 'pagina nouă are '.count($missing).' texte netraduse', 'label' => $label];
+            }
+            $fields = ['blocks' => Translations::applyBlockTexts($ro->blocks ?? [], $new)];
+        } else {
+            $fields = ['blocks' => $tr->blocks ?? []];
+            $blockKeys = array_filter(array_keys($new), fn ($k) => str_starts_with($k, 'blocks.'));
+            if ($blockKeys && ! Translations::sameStructure($ro->blocks, $tr->blocks)) {
+                $reason = 'blocurile au altă structură, s-au importat doar titlul și textele SEO';
+            } elseif ($blockKeys) {
+                $fields['blocks'] = Translations::applyBlockTexts($tr->blocks ?? [], $new);
+            }
+        }
+        foreach (['title', 'meta_title', 'meta_description', 'excerpt'] as $f) {
+            $fields[$f] = filled($new[$f] ?? null) ? $new[$f] : $tr?->{$f};
+        }
+        $data = $this->saver->fill($page);
+        $current = $data['tr'][$locale] ?? ['slug' => null];
+        $data['tr'][$locale] = array_merge($current, $fields, [
+            'blocks' => PageSaver::toBuilder($fields['blocks']),
+            'status' => $status,
+        ]);
+        $this->saver->save($page, $data);
+        $page->unsetRelation('translations');
+
+        return ['ok' => true, 'created' => ! $tr, 'reason' => $reason, 'label' => $label];
     }
 }

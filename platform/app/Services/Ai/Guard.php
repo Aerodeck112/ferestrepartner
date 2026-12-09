@@ -43,7 +43,7 @@ class Guard
                 $known[self::digits($piece)] = true;
             }
         }
-        $pattern = '/(?:(?:€|\$|£)\s?(\d[\d.,]*\d|\d))|(?:(\d[\d.,]*\d|\d)\s?(?:[-–]\s?(\d[\d.,]*\d|\d)\s?)?(?:de\s+)?('.self::UNITS.'))(?![\p{L}])/iu';
+        $pattern = '/(?:(?:€|\$|£)\s?(\d[\d.,]*\d|\d))|(?:(\d[\d.,]*\d|\d)\s?(?:[-–]\s?(\d[\d.,]*\d|\d)\s?)?(?:de\s+|-)?('.self::UNITS.'))(?![\p{L}])/iu';
         preg_match_all($pattern, $answer, $hits, PREG_SET_ORDER);
         $bad = [];
         foreach ($hits as $h) {

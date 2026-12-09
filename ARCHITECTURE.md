@@ -173,6 +173,17 @@ Admin (Filament, `/admin`): acces doar pentru roluri cu panou; fiecare resursă 
   configurare (fără a declara funcțional ce nu are cheie); cronul e verificat printr-un heartbeat la 5 minute.
   `BiExport` = Excel cu aceleași secțiuni.
 
+### Conținut asistat AI (Faza 12, felia 3 — brief §16, §19, §21)
+
+- `ai_suggestions` (`App\Models\AiSuggestion`): `kind` = translation | geo_draft | meta, subiect polimorf (Page /
+  GeoPage), limbă, stare queued → pending → applied | rejected (sau failed), `proposed` / `current` (pentru comparație),
+  `flags`, `figures` (valori negăsite în sursă), `source_hash` (hash-ul textului românesc la generare).
+- `Services\Ai\ContentWriter`: `queue()` (înlocuiește sugestia deschisă identică, pornește `GenerateAiSuggestion` în
+  coadă), `generate()` (prompt de sistem cu reguli fixe, datele încadrate ca date, răspuns JSON), `apply()` (scrie
+  doar dacă nu mai rămân valori semnalate; traducerile prin `TranslationTransfer::applyTexts`, paginile locale prin
+  `GeoPageSaver`, descrierile direct în traducere — fără a marca „la zi” o traducere depășită).
+- Funcții în `ai_usage`: `translation`, `geo_draft`, `meta`. Permisiuni: `AiSuggestion::PERMISSIONS` + `AiSuggestionPolicy`.
+
 ### SEO Inspector (§18)
 
 - `App\Services\SeoInspector`: lista URL-urilor publice (pagini, lucrări, pagini locale, hub) → fiecare e randată prin

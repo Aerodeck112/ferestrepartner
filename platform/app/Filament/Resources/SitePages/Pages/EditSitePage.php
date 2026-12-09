@@ -2,10 +2,16 @@
 
 namespace App\Filament\Resources\SitePages\Pages;
 
+use App\Filament\Resources\AiSuggestions\AiSuggestionResource;
 use App\Filament\Resources\SitePages\PageResource;
+use App\Models\AiSuggestion;
+use App\Models\Language;
+use App\Services\Ai\ContentWriter;
 use App\Services\PageSaver;
 use App\Support\Locales;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -30,11 +36,34 @@ class EditSitePage extends EditRecord
         $this->fillForm(); // show the final slugs/paths (deduplicated) right away
     }
 
+    protected function queueAi(string $kind, string $locale): void
+    {
+        $s = ContentWriter::queue($kind, $this->record, $locale);
+        Notification::make()->title('Cererea a fost trimisă asistentului AI')->body('Textul apare în „Sugestii AI” în cel mult câteva minute.')
+            ->actions([Action::make('open')->label('Deschide sugestia')->url(AiSuggestionResource::getUrl('view', ['record' => $s]))])
+            ->success()->send();
+    }
+
     protected function getHeaderActions(): array
     {
         $ro = Locales::default();
 
         return [
+            ActionGroup::make([
+                Action::make('ai_translate')->label('Traduce cu AI')->icon('heroicon-o-language')
+                    ->visible(fn () => AiSuggestion::allowed(auth()->user(), 'translation'))
+                    ->modalDescription('Se traduce textul românesc salvat (nu și modificările nesalvate), folosind dicționarul tehnic. Rezultatul apare în „Sugestii AI”, pentru verificare.')
+                    ->schema([Select::make('locale')->label('Limba')->required()->native(false)
+                        ->options(fn () => Language::where('code', '!=', $ro)->orderBy('sort')->pluck('native_name', 'code')->all())])
+                    ->action(fn (array $data) => $this->queueAi('translation', $data['locale'])),
+                Action::make('ai_meta')->label('Propune descrierea Google')->icon('heroicon-o-magnifying-glass')
+                    ->visible(fn () => AiSuggestion::allowed(auth()->user(), 'meta'))
+                    ->modalDescription('Se citește textul salvat al paginii în limba aleasă. Rezultatul apare în „Sugestii AI”, pentru verificare.')
+                    ->schema([Select::make('locale')->label('Limba')->required()->native(false)->default($ro)
+                        ->options(fn () => Language::whereIn('code', $this->record->translations->pluck('locale'))->orderBy('sort')->pluck('native_name', 'code')->all())])
+                    ->action(fn (array $data) => $this->queueAi('meta', $data['locale'])),
+            ])->label('Asistent AI')->icon('heroicon-o-sparkles')->button()->color('gray')
+                ->visible(fn () => ContentWriter::available() && ! $this->record->trashed()),
             Action::make('view')->label('Vezi pe site')->icon('heroicon-o-arrow-top-right-on-square')->color('gray')
                 ->url(fn () => Locales::url($this->record->translation($ro)?->path ?? '', $ro), shouldOpenInNewTab: true)
                 ->visible(fn () => $this->record->status === 'published' && ! $this->record->trashed()),

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\GeoPages;
 
+use App\Filament\Resources\AiSuggestions\AiSuggestionResource;
 use App\Filament\Resources\GeoPages\Pages\CreateGeoPage;
 use App\Filament\Resources\GeoPages\Pages\EditGeoPage;
 use App\Filament\Resources\GeoPages\Pages\ListGeoPages;
@@ -12,10 +13,12 @@ use App\Models\GeoPage;
 use App\Models\GeoService;
 use App\Models\Language;
 use App\Models\Media;
+use App\Services\Ai\ContentWriter;
 use App\Support\GeoSeo;
 use App\Support\Locales;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
@@ -25,6 +28,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -40,11 +44,12 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\HtmlString;
 
 /**
- * Local landing pages (brief §21). Written by the team (AI drafts arrive with phase 12, still with editorial approval);
- * the quality checks decide whether Google may index them.
+ * Local landing pages (brief §21). Written by the team, optionally from an AI draft that an editor reviews and applies
+ * („Sugestii AI”); the quality checks decide whether Google may index them.
  */
 class GeoPageResource extends Resource
 {
@@ -198,6 +203,20 @@ class GeoPageResource extends Resource
                 EditAction::make()->label('Editează'),
                 DeleteAction::make()->label('Șterge'),
                 RestoreAction::make(),
+            ])
+            ->toolbarActions([
+                BulkAction::make('ai_draft')->label('Ciorne cu AI (română)')->icon(Heroicon::OutlinedSparkles)
+                    ->visible(fn () => ContentWriter::available())
+                    ->modalDescription('Pentru fiecare pagină aleasă, asistentul scrie o ciornă din datele reale ale zonei. Ciornele apar în „Sugestii AI”; nimic nu se schimbă în pagini până nu le aplici. Fiecare pagină înseamnă o cerere plătită.')
+                    ->action(function (Collection $records) {
+                        $n = 0;
+                        foreach ($records->reject->trashed()->take(20) as $page) {
+                            ContentWriter::queue('geo_draft', $page, Locales::default());
+                            $n++;
+                        }
+                        Notification::make()->title("Cereri trimise: $n")->body('Ciornele apar în „Sugestii AI” în câteva minute.'.($records->count() > 20 ? ' S-au luat primele 20 de pagini.' : ''))
+                            ->actions([Action::make('open')->label('Sugestii AI')->url(AiSuggestionResource::getUrl('index'))])->success()->send();
+                    })->deselectRecordsAfterCompletion(),
             ])
             ->emptyStateHeading('Nicio pagină locală încă')
             ->emptyStateDescription('Creează pagini doar pentru zonele și serviciile unde ai ceva specific de spus (lucrări, particularități, montaj). Mureș e zona principală.');

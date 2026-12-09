@@ -2,6 +2,23 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-09 — Faza 12, felia 3: conținut asistat AI
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright). Furnizorul AI e simulat
+(`Http::fake` în teste; în browser, un server local care imită API-ul Claude). Niciun apel real cu chei.
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (129 teste, 1248 aserțiuni) | ✅ 129/129 | `php artisan test` |
+| Fără furnizor: butoanele AI lipsesc, o cerere rămasă în coadă se încheie cu „nu este configurat”, niciun apel extern | ✅ | `AiContentTest` |
+| Traducere: dicționarul în prompt (obligatoriu / preferat), valoare inventată „10-year” blocată chiar cu bifa, „Generează din nou”, termen aprobat nefolosit semnalat, aplicare ca ciornă, imaginile și legăturile păstrate | ✅ | idem |
+| Răspuns parțial nu creează pagină nouă; textul românesc schimbat după generare → aplicare refuzată; răspuns întrerupt / fără JSON → eșec explicat | ✅ | idem |
+| Descriere Google pentru o traducere depășită: rămâne „de actualizat” după aplicare; valoare inventată semnalată | ✅ | idem |
+| Ciornă pagină locală: lucrarea reală din zonă și datele zonei în cerere; „900 lei” / „3 zile” semnalate și blocate; editorul alege părțile; starea și regulile de indexare neschimbate | ✅ | idem |
+| Permisiuni: vânzări fără acces, marketing vede descrierile dar nu traducerile | ✅ | idem |
+| Browser: meniul „Asistent AI” în pagină, cerere → coadă → sugestie, tabel de comparație, aplicare traducere, ciornă locală cu prețul blocat la aplicare | ✅ 0 erori consolă | Playwright + server AI simulat; datele de test șterse după |
+| Calitatea traducerilor și a ciornelor cu un model real, costuri | netestat — nu există cheie; se verifică pe staging | — |
+
 ## 2026-12-08 — Faza 12: Partner AI, Prospectare B2B, tablou de bord BI
 
 Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright). Furnizorii externi (Anthropic,
