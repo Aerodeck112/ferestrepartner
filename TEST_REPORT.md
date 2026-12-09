@@ -2,6 +2,21 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-09 — Audit de paritate cu site-ul vechi
+
+Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve` pe datele importate (`fp_dev`), Chromium (Playwright).
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Toată suita automată (132 teste, 1269 aserțiuni) | ✅ 132/132 | `php artisan test` |
+| Pagina principală: prezentările vechi, linkul vechi rezolvat prin redirecționare, introducerea clientului la gamă | ✅ | `MigrationParityTest` |
+| Submeniul are link către pagina-hub „Produse și servicii” | ✅ | idem |
+| Pagini goale importate ca ciorne → 302 către pagina publicată de deasupra; pagina cu text neatinsă; a doua rulare nu schimbă nimic | ✅ | idem |
+| 713 adrese vechi, text pe 260 pagini, 2.080 imagini | ✅ 0 abateri de status, 0 imagini pierdute, 357 cuvinte diferit formulate (explicate în MIGRATION_REPORT §9) | `migration/tools/08_parity_audit.py` |
+| Meniu vechi (60 intrări × 4 limbi), footer, titluri/descrieri, portofoliu, video | ✅ | scripturi locale de comparație |
+| Browser: secțiunea de produse pe prima pagină (ro/en/fr/hu), submeniul pe desktop și telefon, meniul pe telefon la înălțime completă | ✅ 0 erori consolă | Playwright 1440×900 și 390×844 |
+| Aceleași verificări pe serverul real | netestat — se repetă pe staging după `fp:hide-empty-pages` | — |
+
 ## 2026-12-09 — Faza 12, felia 3: conținut asistat AI
 
 Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve`, Chromium (Playwright). Furnizorul AI e simulat

@@ -62,6 +62,8 @@ Ultima actualizare: **2026-12-08**
    (sau reimport), apoi `php artisan fp:seo-inspect`.
    Faza 12 felia 1–2 gata: Partner AI (admin › Partner AI), Prospectare B2B (admin › Prospectare B2B), tabloul de bord BI.
    Faza 12 felia 3 gata: Conținut › Sugestii AI (traducere, ciorne pagini locale, descrieri Google, cu aprobare).
+   Audit de paritate cu site-ul vechi făcut (MIGRATION_REPORT §9): 0 adrese greșite, 0 imagini pierdute, textul complet.
+   Pe server, după actualizare, rulează din nou `php artisan fp:hide-empty-pages` (paginile Cortizo → 302).
    Următorul pas: Faza 13 (Marketing Center și integrări).
    Pe server după actualizare: `migrate --force`, o dată `fp:crm-link`, `db:seed --class=RoleSeeder` (permisiuni noi),
    `db:seed --class=TranslationTermSeeder` și `db:seed --class=GeoSeeder` (doar creează, nu suprascriu nimic),

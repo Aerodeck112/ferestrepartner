@@ -24,6 +24,7 @@ return [
     'skip' => 'Skip to content',
     'menu' => 'Menu',
     'products' => 'Products and services',
+    'all_products' => 'All products and services',
     'portfolio' => 'Portfolio',
     'about' => 'About us',
     'contact' => 'Contact',

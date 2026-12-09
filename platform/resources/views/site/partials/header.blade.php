@@ -17,6 +17,7 @@
           </button>
           <div class="mega" id="mega" hidden>
             <div class="container mega__inner">
+              <div class="mega__side">
               <ul class="mega__tabs" role="tablist" aria-orientation="vertical" data-mega-tabs>
                 @foreach ($nav['children'] as $i => $top)
                   <li role="presentation">
@@ -28,6 +29,8 @@
                   </li>
                 @endforeach
               </ul>
+              @if (! empty($nav['url']))<a class="mega__all link-arrow" href="{{ $nav['url'] }}">{{ __('site.all_products') }}</a>@endif
+              </div>
               @foreach ($nav['children'] as $i => $top)
                 @continue(! count($top['children']))
                 <div class="mega__panel" role="tabpanel" id="mp-{{ $top['id'] }}" aria-labelledby="mt-{{ $top['id'] }}" @if ($i !== 0) hidden @endif>

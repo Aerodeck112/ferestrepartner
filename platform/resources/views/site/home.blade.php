@@ -96,12 +96,36 @@
     </div>
   </section>
 
+  {{-- The product presentations written for the old home page (home page blocks, editable in the page editor) --}}
+  @if (! empty($features))
+  <section class="section featured" @if ($statement) aria-labelledby="featured-title" @else aria-label="{{ $features[0]['title'] }}" @endif>
+    <div class="container">
+      @if ($statement)<h2 id="featured-title" class="featured__statement">{{ $statement }}</h2>@endif
+      <div class="featured__list">
+        @foreach ($features as $f)
+          <article class="featured__item">
+            @if ($f['media'])
+              <div class="featured__img"><x-picture :media="$f['media']" sizes="(min-width: 900px) 50vw, 100vw" :alt="\App\Models\Media::isWeakAlt($f['media']->publicAlt()) ? $f['title'] : $f['media']->publicAlt()" /></div>
+            @endif
+            <div class="featured__body">
+              @if ($f['tagline'])<p class="featured__tagline">{{ $f['tagline'] }}</p>@endif
+              <h3>{{ $f['title'] }}</h3>
+              <p>{{ $f['text'] }}</p>
+              @if ($f['href'] && $f['link'])<p><a class="link-arrow" href="{{ $f['href'] }}">{{ $f['link'] }}</a></p>@endif
+            </div>
+          </article>
+        @endforeach
+      </div>
+    </div>
+  </section>
+  @endif
+
   {{-- Product range (from the category tree) --}}
   <section class="section section--pvc" aria-labelledby="range-title">
     <div class="container">
       <div class="grid section-head">
         <h2 id="range-title" class="span-6">{{ __('site.range_title') }}</h2>
-        <p class="lead span-6">{{ __('site.range_lead') }}</p>
+        <p class="lead span-6">{{ $rangeLead ?? __('site.range_lead') }}</p>
       </div>
       <div class="range">
         @foreach ($categories as $c)

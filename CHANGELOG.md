@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### 2026-12-09 — Audit de paritate cu site-ul vechi, înainte de lansare
+- Fixed: paginile Cortizo importate ca ciorne răspundeau 404; `fp:hide-empty-pages` tratează și ciornele venite din
+  WordPress (fără text, fără redirecționare încă) → 302 către cea mai apropiată pagină publicată de deasupra.
+- Fixed: pagina principală afișează din nou prezentările de produs ale clientului (titlu, text, imagine, „Descoperă
+  modelele”) și fraza de deschidere, din conținutul importat; linkurile vechi trec prin harta de redirecționări.
+- Changed: introducerea secțiunii „Gama de produse și servicii” folosește textul clientului, când există.
+- Added: „Toate produsele și serviciile” în submeniul „Produse și servicii” (pagina-hub avea link în meniul vechi).
+- Fixed: pe telefon, meniul deschis era tăiat la înălțimea antetului (`backdrop-filter` al antetului).
+- Added: `migration/tools/08_parity_audit.py` — compară adresele, textul și imaginile site-ului vechi cu platforma.
+
 ### 2026-12-09 — Faza 12, felia 3: conținut asistat AI, cu aprobare editorială (§16, §19, §21)
 - Added: Conținut › Sugestii AI — tot ce scrie asistentul AI pentru editori ajunge întâi aici, nu pe site. Pentru
   fiecare sugestie: textul actual alături de propunere, lista lucrurilor de verificat, „Aplică” (cu formular de

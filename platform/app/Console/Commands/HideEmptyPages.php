@@ -9,10 +9,11 @@ use App\Support\Locales;
 use Illuminate\Console\Command;
 
 /**
- * Published content pages with no content at all (WordPress kept a few empty ones, e.g. Cortizo 4200) become drafts,
- * as decided for the empty Cortizo pages; their addresses answer with a temporary 302 to the closest real page, so
- * no visitor or bookmark lands on a 404. Publishing the page again from the admin removes the 302 (PageSaver).
- * Idempotent; never touches pages with text, images or system templates.
+ * Content pages with no content at all (WordPress kept a few empty ones: the Cortizo pages) become drafts, as decided
+ * for the empty Cortizo pages; their addresses answer with a temporary 302 to the closest published page above them,
+ * so no visitor or bookmark lands on a 404. Pages imported from WordPress are handled even when they arrived as drafts
+ * (their old address was public). Publishing the page again from the admin removes the 302 (PageSaver).
+ * Idempotent; never touches pages with text, images or system templates, nor drafts created in the admin.
  */
 class HideEmptyPages extends Command
 {
@@ -26,11 +27,17 @@ class HideEmptyPages extends Command
     public function handle(): int
     {
         $ro = Locales::default();
-        $pages = Page::published()->where('template', 'default')->with(['translations', 'parent.translations'])->get()
+        $pages = Page::where('template', 'default')->where(fn ($q) => $q->where('status', 'published')->orWhereNotNull('legacy_wp_id'))
+            ->with(['translations', 'parent.translations'])->get()
             ->filter(function (Page $p) use ($ro) {
                 $t = $p->translations->firstWhere('locale', $ro);
+                if (! $t || ! empty($t->blocks) || filled($t->excerpt) || $p->children()->published()->exists()) {
+                    return false;
+                }
 
-                return $t && empty($t->blocks) && blank($t->excerpt) && ! $p->children()->published()->exists();
+                // a legacy draft is handled once (no redirect yet); a draft with a redirect is already hidden
+                return $p->status === 'published'
+                    || ! Redirect::where('source_hash', sha1(Redirect::normalize(parse_url(Locales::url($t->path, $ro), PHP_URL_PATH))))->exists();
             });
         foreach ($pages as $page) {
             $this->line('Empty: /'.$page->translations->firstWhere('locale', $ro)->path.'/');
@@ -38,7 +45,11 @@ class HideEmptyPages extends Command
                 continue;
             }
             foreach ($page->translations as $t) {
-                $target = $page->parent?->translations->firstWhere('locale', $t->locale)?->path;
+                $above = $page->parent;
+                while ($above && $above->status !== 'published') { // the closest published page above it
+                    $above = $above->parent;
+                }
+                $target = $above?->translations->firstWhere('locale', $t->locale)?->path;
                 $target ??= Page::whereHas('translations', fn ($q) => $q->where('locale', $t->locale)
                     ->where('path', self::FALLBACK[explode('/', $page->translations->firstWhere('locale', $ro)->path)[0]] ?? '__none__'))
                     ->first()?->translations->firstWhere('locale', $t->locale)?->path;

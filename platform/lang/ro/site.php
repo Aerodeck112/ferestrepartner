@@ -24,6 +24,7 @@ return [
     'skip' => 'Sari la conținut',
     'menu' => 'Meniu',
     'products' => 'Produse și servicii',
+    'all_products' => 'Toate produsele și serviciile',
     'portfolio' => 'Portofoliu',
     'about' => 'Despre noi',
     'contact' => 'Contact',

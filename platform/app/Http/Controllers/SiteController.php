@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\Project;
 use App\Models\ProjectCategory;
+use App\Models\Redirect;
 use App\Models\Setting;
 use App\Support\Configurator;
 use App\Support\HomeSlides;
@@ -15,6 +16,7 @@ use App\Support\Locales;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Single public entry point: resolves the language prefix, then a project (/portofoliu/{slug}/) or a CMS page
@@ -62,7 +64,7 @@ class SiteController extends Controller
         return response()->view($view, array_merge(
             ['page' => $page, 't' => $tr, 'seo' => $seo, 'mediaMap' => $this->mediaForBlocks($tr->blocks ?? [])],
             match ($page->template) {
-                'home' => $this->homeData(),
+                'home' => $this->homeData($tr),
                 'portfolio' => $this->portfolioData(),
                 'quote' => $this->pageData($page) + ['countries' => Configurator::countries($locale)],
                 'configurator' => $this->pageData($page) + ['options' => Configurator::options($locale), 'countries' => Configurator::countries($locale)],
@@ -201,7 +203,7 @@ class SiteController extends Controller
         return null;
     }
 
-    protected function homeData(): array
+    protected function homeData(PageTranslation $tr): array
     {
         $root = Category::whereIsRoot()->with('translations')->first();
         $top = $root ? $root->children()->where('show_in_menu', true)->with(['translations', 'page.translations', 'descendants'])->defaultOrder()->get() : collect();
@@ -235,7 +237,64 @@ class SiteController extends Controller
             'projects' => $featured,
             'systems' => $systems,
             'company' => fn ($k, $d = null) => Setting::get('company', $k, $d),
+        ] + $this->homeFeatures($tr->blocks ?? []);
+    }
+
+    /**
+     * The product presentations written for the old home page (entrance doors, windows, sliding doors, shading), kept in
+     * the home page's blocks and editable in the page editor: each heading followed by its text, with the short line before
+     * it as a tagline; the image + button pairs follow in the same order. The first heading is the company statement.
+     */
+    protected function homeFeatures(array $blocks): array
+    {
+        $blocks = array_values($blocks);
+        $features = [];
+        $pairs = [];
+        $range = null;
+        foreach ($blocks as $i => $b) {
+            $type = $b['type'] ?? null;
+            if ($type === 'heading' && $i > 0 && (($blocks[$i + 1]['type'] ?? null) === 'list')) {
+                $range ??= trim($b['text'] ?? '') ?: null;
+            }
+            if ($type === 'image' && (($blocks[$i + 1]['type'] ?? null) === 'button')) {
+                $pairs[] = [$b, $blocks[$i + 1]];
+            }
+            if ($type === 'heading' && $i > 0 && (($blocks[$i + 1]['type'] ?? null) === 'paragraph')) {
+                $prev = $blocks[$i - 1];
+                $features[] = [
+                    'tagline' => ($prev['type'] ?? null) === 'paragraph' && mb_strlen($prev['text'] ?? '') <= 90 ? $prev['text'] : null,
+                    'title' => Str::ucfirst(trim($b['text'] ?? '')),
+                    'text' => $blocks[$i + 1]['text'],
+                ];
+            }
+        }
+        $media = Media::whereIn('id', array_filter(array_map(fn ($p) => $p[0]['media_id'] ?? null, $pairs)))->get()->keyBy('id');
+        foreach ($features as $k => &$f) {
+            [$img, $btn] = $pairs[$k] ?? [null, null];
+            $f['media'] = $img ? ($media[$img['media_id'] ?? 0] ?? null) : null;
+            $f['link'] = $btn['text'] ?? null;
+            $f['href'] = $btn ? $this->localHref($btn['href'] ?? '') : null;
+        }
+        unset($f);
+
+        return [
+            'statement' => (($blocks[0]['type'] ?? null) === 'heading') ? $blocks[0]['text'] : null,
+            'features' => $features,
+            // the client's own introduction to the full range (a heading above the old category list)
+            'rangeLead' => $range,
         ];
+    }
+
+    /** An address of the old site → the current address (redirect map applied), relative to this site. */
+    protected function localHref(string $href): ?string
+    {
+        $path = preg_replace('#^https?://(www\.)?ferestrepartner\.ro#', '', $href);
+        if ($path === '' || $path === '#' || preg_match('#^[a-z]+:#i', $path)) {
+            return $path !== '' && $path !== '#' ? $path : null;
+        }
+        $target = Redirect::where('source_hash', sha1(Redirect::normalize(parse_url($path, PHP_URL_PATH) ?: '/')))->where('is_active', true)->value('target');
+
+        return $target ?: $path;
     }
 
     protected function portfolioData(): array

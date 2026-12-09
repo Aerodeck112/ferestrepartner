@@ -154,3 +154,41 @@ neindexabile, până la decizia clientului).
 - [ ] Confirmare: sistemele Cortizo se mai comercializează?
 - [ ] Confirmare drepturi pentru cele 8 imagini terțe.
 - [ ] Documentație tehnică oficială (fișe Salamander/Aluprof/Reynaers/Cortizo) pentru catalog și comparator.
+
+## 9. Audit de paritate înainte de lansare (2026-12-09)
+
+Site-ul vechi (arhiva de migrare) comparat cu platforma nouă rulată local pe datele importate
+(`migration/tools/08_parity_audit.py`, plus verificări separate pentru meniu, footer, SEO, portofoliu și video).
+
+| Verificare | Rezultat |
+|---|---|
+| 713 adrese vechi: 252 păstrate 200, 324 cu 301 către ținta din plan, 128 cu 410, 5 cu 404/410 | ✅ 0 abateri (înainte de corecturi: 12 — paginile Cortizo dădeau 404) |
+| Text: 260 pagini reale, 44.847 cuvinte | ✅ 357 cuvinte rămase diferit formulate, toate explicate mai jos (înainte: 1.385) |
+| Imagini: 2.080 pe paginile reale, comparate după conținutul fișierului (sha256) | ✅ 0 pierdute |
+| Meniul principal: 60 de intrări × 4 limbi | ✅ toate există în meniul nou (după corectura „Produse și servicii”) |
+| Footer: telefon, e-mail, adresă, program, CUI, Reg. Com., Facebook, Instagram, recenzie Google, ANPC, slogan | ✅ toate, în toate limbile |
+| SEO: titlu și descriere pe toate cele 260 de pagini | ✅ titlurile păstrate (separator „–” → „\|”); descrierile rescrise intenționat în optimizarea SEO |
+| Portofoliu: 21 de lucrări cu fotografiile lor | ✅ 21/21, același număr de fotografii la fiecare, în toate limbile |
+| Video (Vimeo/YouTube) pe paginile reale | ✅ 4/4 (restul de 180 de apariții Vimeo sunt în paginile demo ale temei → 301/410) |
+| Documente (PDF etc.) legate din pagini | — nu există niciunul pe site-ul vechi |
+
+Lipsuri găsite și corectate:
+- Paginile Cortizo (sistem-cortizo, cortizo-70-industrial, cortizo-cor60 × 4 limbi) răspundeau 404, fiindcă fuseseră
+  importate ca ciorne. Acum răspund cu 302 către „Ferestre din aluminiu” până la scrierea textului
+  (`fp:hide-empty-pages` tratează și ciornele venite din WordPress).
+- Pagina principală pierduse prezentările de produs ale clientului (uși rezidențiale, ferestre, uși culisante,
+  soluții de umbrire: text, imagine, „Descoperă modelele”) și fraza de deschidere. Sunt din nou afișate, din
+  conținutul importat, cu linkurile vechi trecute prin harta de redirecționări.
+- Introducerea clientului la gama de produse („Descoperă gama completă…”) înlocuiește textul generic, în toate limbile.
+- „Produse și servicii” din meniu ducea doar la submeniu; pagina-hub nu mai avea link. Submeniul are acum
+  „Toate produsele și serviciile”.
+- Pe telefon, meniul deschis se vedea doar într-o fâșie de 80 px (efectul de blur al antetului). Corectat.
+
+Diferențe intenționate (nu sunt pierderi):
+- Contact: aceleași date (telefon, e-mail, adresă, program, ani de experiență, formular, hartă), formulate în
+  textele interfeței noi; „22+” ani din pagina veche devine „23+”, calculat din anul înființării (2003).
+- Solicită ofertă EN/FR/HU: pe site-ul vechi textul era netradus (în română); formularul nou e tradus.
+- Etichete de buton („En savoir plus”, „Voir le projet”) înlocuite de legăturile din cardurile noi.
+- Configuratorul (pagină nouă, nu exista pe site-ul vechi) e public doar în română până la aprobarea
+  traducerilor titlului în Translation Manager.
+

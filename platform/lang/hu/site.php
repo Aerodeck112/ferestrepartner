@@ -24,6 +24,7 @@ return [
     'skip' => 'Ugrás a tartalomra',
     'menu' => 'Menü',
     'products' => 'Termékek és szolgáltatások',
+    'all_products' => 'Összes termék és szolgáltatás',
     'portfolio' => 'Referenciák',
     'about' => 'Rólunk',
     'contact' => 'Kapcsolat',
