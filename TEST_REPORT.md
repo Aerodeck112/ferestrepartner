@@ -2,6 +2,19 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-09 — Corecție „Marchează trimisă” (propuneri de colaborare)
+
+Mediu: local, PHP 8.3, MariaDB 10.11, Chromium (Playwright) pe o copie a datelor `fp_dev`, cu Google Places și
+furnizorul AI înlocuite de un server local de simulare (firme fictive); baza a fost restaurată după înregistrare.
+
+| Verificare | Rezultat | Cum |
+|---|---|---|
+| Fără corecție: ora locală curentă e refuzată | ❌ reprodus (test eșuat, apoi în browser) | `test_proposals_are_drafted_…` pe codul vechi |
+| Cu corecție: ora locală acceptată, ora +20 min refuzată, `sent_at` salvat corect | ✅ | același test |
+| Fluxul complet în browser: căutare → fișă → propunere AI → aprobare → marcată trimisă | ✅ (date simulate) | înregistrare Playwright |
+| Toată suita automată (132 teste, 1278 aserțiuni) | ✅ 132/132 | `php artisan test` |
+| Căutare Google Places și AI cu chei reale | netestat (lipsesc cheile) | — |
+
 ## 2026-12-09 — Audit de paritate cu site-ul vechi
 
 Mediu: local, PHP 8.3, MariaDB 10.11, `php artisan serve` pe datele importate (`fp_dev`), Chromium (Playwright).

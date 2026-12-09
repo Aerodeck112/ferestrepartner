@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 2026-12-09 — Corecție: „Marchează trimisă” la propunerile de colaborare
+- Fixed: formularul „Marchează trimisă” respingea ora curentă („nu poate fi după …”). Câmpul arată ora României, dar
+  limita „cel mult 5 minute în viitor” era comparată în UTC, deci orice oră locală din ultimele 2–3 ore era refuzată.
+  Limita se calculează acum în același fus orar ca selectorul. Găsită la înregistrarea demonstrației video.
+- Tests: testul propunerilor trimite acum ora locală (cum o completează un om) și verifică și refuzul unei ore viitoare.
+
 ### 2026-12-09 — Audit de paritate cu site-ul vechi, înainte de lansare
 - Fixed: paginile Cortizo importate ca ciorne răspundeau 404; `fp:hide-empty-pages` tratează și ciornele venite din
   WordPress (fără text, fără redirecționare încă) → 302 către cea mai apropiată pagină publicată de deasupra.

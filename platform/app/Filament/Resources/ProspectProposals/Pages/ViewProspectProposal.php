@@ -89,7 +89,9 @@ class ViewProspectProposal extends ViewRecord
                 ->visible(fn () => $r()->status === 'approved' && auth()->user()->can('markSent', $r()))
                 ->modalDescription('Confirmă că ai trimis propunerea, din e-mailul tău. Dacă firma este în CRM, trimiterea apare și în istoricul ei de comunicări.')
                 ->fillForm(fn () => ['at' => now()])
-                ->schema([DateTimePicker::make('at')->label('Când')->required()->seconds(false)->timezone('Europe/Bucharest')->native(false)->maxDate(now()->addMinutes(5))])
+                ->schema([DateTimePicker::make('at')->label('Când')->required()->seconds(false)->timezone('Europe/Bucharest')->native(false)
+                    // the limit is compared with the picker's local (Bucharest) value, so it is given in that time zone too
+                    ->maxDate(fn () => now('Europe/Bucharest')->addMinutes(5)->format('Y-m-d H:i:s'))])
                 ->action(function (array $data) use ($r) {
                     $r()->forceFill(['status' => 'sent', 'sent_by' => auth()->id(), 'sent_at' => $data['at']])->save();
                     $r()->prospect->log('proposal', 'Propunere trimisă manual de '.auth()->user()->name.'.', 'ok');

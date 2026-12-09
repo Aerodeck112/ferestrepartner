@@ -311,9 +311,15 @@ class PartnerBusinessIntelligenceTest extends TestCase
         $ai->forceFill(['status' => 'approved', 'approved_by' => $this->admin->id, 'approved_at' => now()])->save();
 
         $this->actingAs($sales);
+        // the picker shows Romanian time: "now" there must be accepted, a time more than 5 minutes ahead must not
         Livewire::test(ViewProspectProposal::class, ['record' => $ai->getRouteKey()])
-            ->assertActionVisible('mail')->callAction('sent', ['at' => now()->toDateTimeString()])->assertHasNoActionErrors();
+            ->callAction('sent', ['at' => now('Europe/Bucharest')->addMinutes(20)->format('Y-m-d H:i:s')])->assertHasActionErrors(['at']);
+        $this->assertSame('approved', $ai->fresh()->status);
+        $local = now('Europe/Bucharest')->startOfMinute();
+        Livewire::test(ViewProspectProposal::class, ['record' => $ai->getRouteKey()])
+            ->assertActionVisible('mail')->callAction('sent', ['at' => $local->format('Y-m-d H:i:s')])->assertHasNoActionErrors();
         $this->assertSame('sent', $ai->fresh()->status);
+        $this->assertTrue($ai->fresh()->sent_at->equalTo($local));
         $this->assertSame(['email', $p->company_id], [Communication::sole()->channel, Communication::sole()->company_id]);
         $this->assertTrue($sales->cannot('update', $ai->fresh()));
     }
