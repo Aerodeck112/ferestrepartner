@@ -12,7 +12,7 @@ aceeași bază de date, pe Apache 2.4 cu PHP 8.3 și MariaDB 10.11. Ce nu s-a pu
 |---|---|---|
 | `ferestrepartner-aplicatie.zip` | aplicația (cod, `vendor/`, fișierele compilate ale site-ului și ale panoului) | în `/home/UTILIZATOR/ferestrepartner/` |
 | `ferestrepartner-media.zip` | toate imaginile site-ului (aprox. 340 MB) | în `/home/UTILIZATOR/ferestrepartner/public/` |
-| `ferestrepartner-baza-de-date.sql.gz` | baza de date: paginile în 4 limbi, meniul, portofoliul, cele 452 de redirecționări de la adresele vechi și sliderul | se importă în phpMyAdmin |
+| `ferestrepartner-baza-de-date.sql.gz` | baza de date: paginile în 4 limbi, meniul, portofoliul, cele 468 de redirecționări de la adresele vechi și sliderul | se importă în phpMyAdmin |
 | `INSTALARE.md` | acest ghid | — |
 
 `UTILIZATOR` este numele contului tău de cPanel. Îl vezi în cPanel, în dreapta sus, sau în calea din File Manager (`/home/UTILIZATOR`).
@@ -270,7 +270,7 @@ php artisan fp:ai-index && php artisan fp:seo-inspect
    - `https://www.ferestrepartner.ro/` duce la `https://ferestrepartner.ro/`.
    - Formularul de contact funcționează (din nou, cu e-mailul tău).
 6. Google Search Console: proprietatea `ferestrepartner.ro` → Sitemaps → adaugă `sitemap.xml`. Adresele vechi
-   trec prin cele 452 de redirecționări 301, deci pozițiile din Google se transferă la paginile noi.
+   trec prin cele 468 de redirecționări 301, deci pozițiile din Google se transferă la paginile noi.
 7. Subdomeniul de probă îl poți șterge sau păstra pentru teste. Dacă îl păstrezi, folosește o copie separată
    a aplicației și a bazei, cu `APP_NOINDEX=1`.
 
