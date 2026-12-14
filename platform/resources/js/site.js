@@ -3,14 +3,6 @@ import "./motion.js";
 import "./consent.js";
 import "./slider.js";
 
-// Hero: the window opens once the photo is ready (one orchestrated moment).
-const hero = document.querySelector('[data-hero]');
-if (hero) {
-  const img = hero.querySelector('img');
-  const open = () => requestAnimationFrame(() => hero.classList.add('is-open'));
-  if (!img || img.complete) open(); else { img.addEventListener('load', open, { once: true }); setTimeout(open, 1200); }
-}
-
 // Disclosure buttons (mega menu, language list): aria-expanded + aria-controls.
 const closeAll = (except) => {
   document.querySelectorAll('[data-disclosure][aria-expanded="true"]').forEach((b) => {

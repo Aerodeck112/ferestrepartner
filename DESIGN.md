@@ -9,7 +9,7 @@
 ## Ideea centrală: „profilul”
 Totul pornește din **secțiunea unui profil de fereastră**: un toc (cadru exterior), o cercevea (cadru interior), o garnitură
 și sticla dintre ele. Ramele duble, grosimile diferite de linie și „fereastra care se deschide” sunt vocabularul vizual
-— nu ornamente generice. **Momentul memorabil este unul singur:** fereastra care se deschide (hero + cardurile de portofoliu).
+— nu ornamente generice. **Momentul memorabil:** sliderul principal, păstrat ca pe site-ul vechi, și fereastra care se deschide pe cardurile de portofoliu.
 Restul paginii e liniștit, disciplinat, cu mult aer.
 
 ## Culoare (5 valori de bază)
@@ -85,8 +85,8 @@ Conținutul vizibil la încărcare nu este ascuns/re-afișat (LCP neafectat); do
 
 | Unde | Ce se întâmplă |
 |---|---|
-| Hero | canaturile se deschid → fotografia se așază (zoom 1.12→1) → titlul, textul și butoanele urcă pe rând; parallax la ieșire (scroll timeline) |
-| Slider hero | fotografii reale din portofoliu, schimbate ca produsele firmei, prin rotație: **canat** (fotografia nouă se deschide din linia de mijloc), **rulou** (fotografia veche devine lamele și se ridică, cu bară de capăt), **glisant** (fotografia nouă alunecă pe profil, cea veche se retrage). Zoom lent (Ken Burns) pe fotografia curentă; legenda lucrării urcă. Ceasul este bara de progres a punctului curent (CSS) → pauza la hover/focus pe butoane, la butonul de pauză, la tab ascuns sau hero ieșit din ecran oprește tot. Swipe pe telefon, săgeți la tastatură. `prefers-reduced-motion` → fără derulare automată și fără efecte. Slide-urile 2..n sunt `<template>` construite după prima fotografie (LCP neafectat). |
+| Hero | sliderul site-ului vechi, refăcut (vezi rândul următor); `h1` = deviza firmei, ascuns vizual |
+| Slider hero | **identic cu sliderul de pe WordPress** (Slider Revolution „slider-1”), fără pluginul comercial. Fotografia apare treptat (1000 ms) și face zoom 100→110 % în 10 s. Titlul este Bebas Neue 140/120 px (grila 1920); literele urcă de la +20 % cu rotație de 5°, câte 1200 ms, la 30 ms una după alta, începând de la 390 ms. Butonul alb (Bebas 18 px, înalt de 54 px, umbră 0 8 26) urcă 30 px de la 970 ms. Bara verticală de 2 px, la 76 px de margine (albă, cu umplere #ffce53), este și ceasul. Numerele 01/02 sunt rotite pe bară. Facebook și Instagram stânga-jos, „Glisează în jos” cu săgeată care oscilează dreapta-jos. Grilele 1920×980, 1440×750, 778×680 și 480×600 se scalează cu ecranul (`--u` = un pixel al grilei). Pauza: la focus din tastatură, la butonul de pauză (vizibil la focus), la tab ascuns, la slider ieșit din ecran și la `prefers-reduced-motion`. Swipe cu degetul sau cu mouse-ul, săgeți la tastatură. Slide-urile 2..n sunt `<template>` (LCP neafectat). |
 | Header | devine compact și primește umbră la scroll; se ascunde la scroll în jos, revine la scroll în sus; bară roșie de progres a lecturii |
 | Meniu | subliniere roșie care crește din centru; mega-meniul coboară scurt |
 | Marquee | familiile de produse defilează lent sub hero (pauză la hover) |

@@ -52,7 +52,7 @@ Ultima actualizare: **2026-12-08**
 1. Citește `PROJECT_STATE.md`, `TASKS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `MIGRATION_REPORT.md`.
 2. Local: vezi `platform/README.md` (MariaDB `fp_dev`, `php artisan fp:import-legacy --path=../migration`, `npm run build`).
 3. Teste: `cd platform && php artisan test` (baza `fp_test`).
-4. Gata local: editor pagini + meniu, bibliotecă media, utilizatori + 2FA, cookie consent, slider, configurator.
+4. Gata local: editor pagini + meniu, bibliotecă media, utilizatori + 2FA, cookie consent, slider (refăcut identic cu cel vechi; `fp:import-legacy` îl aduce automat), configurator.
    CRM felia 2 gata (pipeline, Kanban, sarcini, alerte, rapoarte, export).
    Formularul de ofertă după brief §12 gata (4 pași, stadiu, buget opțional, acord marketing separat).
    CRM felia 3 gata (Contacte, Companii, Oportunități B2B, Proiecte, Istoric comunicări, Calendar).

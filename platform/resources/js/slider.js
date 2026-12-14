@@ -1,23 +1,55 @@
-// Home hero slider. Slides 2..n arrive as <template>s and are only built after the first photo has loaded (LCP stays
-// the first photo). The clock is the CSS progress bar of the current dot: when it ends, the next slide comes — so
-// pausing that animation (hover, focus, pause button, tab hidden, hero off screen) pauses the slider too.
-const root = document.querySelector('[data-slider]');
-const deck = document.querySelector('[data-slider-deck]');
-if (root && deck) {
-  const hero = root.closest('[data-hero]');
-  const slides = [...root.querySelectorAll('[data-slide]')];
-  const dots = [...deck.querySelectorAll('[data-goto]')];
-  const caps = [...deck.querySelectorAll('[data-caption]')];
-  const captions = deck.querySelector('[data-captions]');
-  const counter = deck.querySelector('[data-counter]');
-  const playBtn = deck.querySelector('[data-play]');
+// Home slider — behaviour of the WordPress site's slider (see site.css "Hero slider" for the timeline).
+// Slides 2..n arrive as <template>s and are built only after the first photo has loaded (LCP stays the first photo).
+// The clock is the CSS animation of the yellow rail: when it ends the next slide comes, so pausing that animation
+// (pause button, keyboard focus inside, tab hidden, slider scrolled away, reduced motion) pauses the slider too.
+const hero = document.querySelector('.fps[data-hero]');
+if (hero) {
+  const root = hero.querySelector('[data-slider]');
+  const slides = [...hero.querySelectorAll('[data-slide]')];
+  const fill = hero.querySelector('[data-fill]');
+  const counter = hero.querySelector('[data-counter]');
+  const playBtn = hero.querySelector('[data-play]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FX = ['sash', 'shutter', 'slide'];
-  const ms = Number(root.dataset.interval) || 7000;
-  let index = 0, step = 0, busy = false;
-  const hold = { user: reduce, hover: false, focus: false, hidden: document.hidden, away: false };
+  const ms = Number(root?.dataset.interval) || 9000;
+  const pad = (n) => String(n).padStart(2, '0');
+  let index = 0, busy = false;
+  const hold = { user: reduce, focus: false, hidden: document.hidden, away: false };
 
   hero.style.setProperty('--slide-ms', `${ms}ms`);
+
+  // title → words → letters, each letter with its place in the line-up (--i) for the 30 ms stagger
+  const split = (title) => {
+    if (!title || title.dataset.split) return;
+    title.dataset.split = '1';
+    const said = document.createElement('span'); // screen readers read the words, not the letters
+    said.className = 'visually-hidden';
+    said.textContent = title.textContent.replace(/\s+/g, ' ').trim();
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType !== Node.TEXT_NODE) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span');
+          w.className = 'fps__w';
+          w.setAttribute('aria-hidden', 'true');
+          for (const ch of part) {
+            const c = document.createElement('span');
+            c.className = 'fps__c';
+            c.style.setProperty('--i', String(i++));
+            c.textContent = ch;
+            w.append(c);
+          }
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+    };
+    walk(title);
+    title.append(said);
+  };
 
   const build = (slide) => {
     const tpl = slide.querySelector('template[data-slide-media]');
@@ -26,84 +58,97 @@ if (root && deck) {
       frag.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
       tpl.replaceWith(frag);
     }
+    split(slide.querySelector('[data-title]'));
     const img = slide.querySelector('img');
     if (!img) return Promise.resolve();
     return (img.complete ? Promise.resolve() : new Promise((ok) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }))
       .then(() => (img.decode ? img.decode().catch(() => {}) : null));
   };
 
-  const sync = () => {
-    const paused = Object.values(hold).some(Boolean);
-    deck.classList.toggle('is-paused', paused);
-    deck.classList.toggle('is-stopped', hold.user);
-    captions.setAttribute('aria-live', hold.user ? 'polite' : 'off');
-    const label = playBtn.dataset[hold.user ? 'labelPlay' : 'labelPause'];
-    playBtn.setAttribute('aria-label', label);
+  // restart the rail animation for the new slide
+  const restartClock = () => {
+    if (!fill) return;
+    hero.classList.remove('is-running');
+    void fill.offsetWidth;
+    hero.classList.add('is-running');
   };
 
-  const go = async (to, dir = 1) => {
+  const sync = () => {
+    hero.classList.toggle('is-paused', Object.values(hold).some(Boolean));
+    hero.classList.toggle('is-stopped', hold.user);
+    if (playBtn) playBtn.setAttribute('aria-label', playBtn.dataset[hold.user ? 'labelPlay' : 'labelPause']);
+  };
+
+  const go = async (to) => {
     to = (to + slides.length) % slides.length;
     if (busy || to === index) return;
     busy = true;
     await build(slides[to]);
     const from = slides[index], next = slides[to];
-    const fx = FX[step++ % FX.length];
-    slides.forEach((s) => s.classList.remove('is-leaving', 'is-entering'));
-    for (const s of [from, next]) { s.dataset.fx = fx; s.dataset.dir = String(dir); }
     from.classList.remove('is-active');
     from.classList.add('is-leaving');
     from.setAttribute('aria-hidden', 'true');
-    next.classList.add('is-active', 'is-entering');
+    from.inert = true;
+    next.classList.remove('is-in', 'is-leaving');
+    void next.offsetWidth; // replay its entrance from the start
+    next.classList.add('is-active', 'is-in');
     next.removeAttribute('aria-hidden');
-
-    dots.forEach((d, k) => { d.classList.toggle('is-current', k === to); if (k === to) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    caps.forEach((c, k) => { c.hidden = k !== to; c.classList.toggle('is-current', k === to); });
-    if (counter) counter.textContent = String(to + 1);
+    next.inert = false;
+    if (counter) counter.textContent = pad(to + 1);
     index = to;
-    // warm up the one after, so the next change never waits for the network
-    build(slides[(to + 1) % slides.length]);
-    setTimeout(() => { from.classList.remove('is-leaving'); next.classList.remove('is-entering'); busy = false; }, reduce ? 0 : 1350);
+    restartClock();
+    build(slides[(to + 1) % slides.length]); // warm up the one after
+    setTimeout(() => { from.classList.remove('is-leaving', 'is-in'); busy = false; }, reduce ? 0 : 1000);
   };
 
-  // the clock
-  deck.addEventListener('animationend', (e) => {
-    if (e.animationName === 'fp-progress' && e.target.closest('.hero__dot')?.classList.contains('is-current')) go(index + 1);
+  // first slide: in as soon as its photo is ready (the white page, then the photo fades in — as on the old site)
+  const first = slides[0];
+  const start = () => requestAnimationFrame(() => {
+    split(first?.querySelector('[data-title]'));
+    first?.classList.add('is-in');
+    hero.classList.add('is-open');
+    if (root) restartClock();
   });
+  const img0 = first?.querySelector('img');
+  if (!img0 || img0.complete) start(); else { img0.addEventListener('load', start, { once: true }); img0.addEventListener('error', start, { once: true }); setTimeout(start, 2500); }
 
-  dots.forEach((d) => d.addEventListener('click', () => { const k = Number(d.dataset.goto); go(k, k < index ? -1 : 1); }));
-  deck.querySelector('[data-prev]').addEventListener('click', () => go(index - 1, -1));
-  deck.querySelector('[data-next]').addEventListener('click', () => go(index + 1, 1));
-  playBtn.addEventListener('click', () => { hold.user = !hold.user; sync(); });
+  if (root && slides.length > 1) {
+    fill?.addEventListener('animationend', (e) => { if (e.animationName === 'fps-rail') go(index + 1); });
+    playBtn?.addEventListener('click', () => { hold.user = !hold.user; sync(); if (!hold.user) restartClock(); });
+    hero.addEventListener('focusin', (e) => { if (e.target !== playBtn) { hold.focus = true; sync(); } });
+    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) { hold.focus = false; sync(); } });
+    hero.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+    });
+    document.addEventListener('visibilitychange', () => { hold.hidden = document.hidden; sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { hold.away = !en.isIntersecting; sync(); }, { threshold: 0.25 }).observe(hero);
+    }
 
-  const controls = deck.querySelector('[data-slider-controls]');
-  controls.addEventListener('pointerenter', () => { hold.hover = true; sync(); });
-  controls.addEventListener('pointerleave', () => { hold.hover = false; sync(); });
-  deck.addEventListener('focusin', () => { hold.focus = true; sync(); });
-  deck.addEventListener('focusout', (e) => { if (!deck.contains(e.relatedTarget)) { hold.focus = false; sync(); } });
-  controls.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, -1); }
-  });
-  document.addEventListener('visibilitychange', () => { hold.hidden = document.hidden; sync(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { hold.away = !en.isIntersecting; sync(); }, { threshold: 0.25 }).observe(hero);
+    // swipe (touch, and mouse drag as on the old slider)
+    let x0 = null, y0 = 0;
+    hero.addEventListener('pointerdown', (e) => { if (!e.target.closest('a, button')) { x0 = e.clientX; y0 = e.clientY; } }, { passive: true });
+    hero.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    hero.addEventListener('pointercancel', () => { x0 = null; });
+
+    const warm = () => build(slides[1]);
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+    if (document.readyState === 'complete') idle(warm); else window.addEventListener('load', () => idle(warm), { once: true });
+    sync();
   }
 
-  // swipe on touch screens
-  let x0 = null, y0 = 0;
-  hero.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } }, { passive: true });
-  hero.addEventListener('pointerup', (e) => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-  }, { passive: true });
-  hero.addEventListener('pointercancel', () => { x0 = null; });
-
-  // second photo: after the page has loaded and the browser is idle
-  const warm = () => build(slides[1]);
-  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
-  if (document.readyState === 'complete') idle(warm); else window.addEventListener('load', () => idle(warm), { once: true });
-
-  sync();
+  // "Glisează în jos": smooth scroll to what follows the slider (1 s, as before)
+  hero.querySelector('[data-scroll-below]')?.addEventListener('click', (e) => {
+    const target = document.getElementById('after-hero');
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    target.focus({ preventScroll: true });
+  });
 }

@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### 2026-12-14 — Sliderul principal, la fel ca pe site-ul vechi
+- Changed: sliderul de pe prima pagină are acum aspectul și mișcarea sliderului de pe www.ferestrepartner.ro (Slider
+  Revolution „slider-1”), refăcut fără pluginul comercial (CSS/JS propriu). Fotografie pe toată lățimea, care apare
+  treptat și face un zoom lent. Titlu mare Bebas Neue, cu literele urcând pe rând, și un buton alb cu săgeată. Pe
+  dreapta, bara verticală galbenă de progres cu numărul slide-ului (01/02). Facebook și Instagram stânga-jos,
+  „Glisează în jos” dreapta-jos. Dimensiunile sunt preluate din grilele vechiului slider (1920×980, 1440×750,
+  778×680, 480×600) și se micșorează odată cu ecranul.
+- Added: `fp:import-legacy` (pasul `slider`) aduce cele 2 slide-uri vechi: aceleași fotografii, „Descoperă Produsele
+  și Serviciile noastre” → Produse și Servicii, „Calitate Precizie Eficiență” → Contact, câte 9 secunde fiecare. Pasul
+  rulează doar cât timp clientul nu a ales singur slide-urile.
+- Added: în Admin › Prima pagină, la fiecare slide se pot edita fotografia, titlul (rând cu rând), textul butonului,
+  pagina deschisă de buton și traducerile. Fără traducere se afișează textul în română, ca pe site-ul vechi. Butonul
+  ia automat numele și adresa paginii în limba vizitatorului.
+- Added: fontul Bebas Neue (OFL), găzduit local (`public/fonts`).
+- Accessibility: un singur `h1` (deviza firmei, ascuns vizual). Cititoarele de ecran aud titlul întreg, nu literă cu
+  literă. Butonul de pauză apare la navigarea cu tastatura. Cu `prefers-reduced-motion` sliderul nu mai derulează
+  singur.
+
 ### 2026-12-09 — Corecție: „Marchează trimisă” la propunerile de colaborare
 - Fixed: formularul „Marchează trimisă” respingea ora curentă („nu poate fi după …”). Câmpul arată ora României, dar
   limita „cel mult 5 minute în viitor” era comparată în UTC, deci orice oră locală din ultimele 2–3 ore era refuzată.

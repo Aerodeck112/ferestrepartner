@@ -7,63 +7,52 @@
   @if ($hero && $hero->srcset('webp'))<link rel="preload" as="image" imagesrcset="{{ $hero->srcset('avif') ?: $hero->srcset('webp') }}" imagesizes="100vw" fetchpriority="high">@endif
 @endpush
 @section('content')
-  {{-- Hero: the window opens once onto real project photos; then they change like the products themselves —
-       a casement swinging open, a roller shutter rolling up, a sliding door gliding across (slider.js). --}}
-  @php $n = $slides->count(); @endphp
-  <section class="hero" data-hero aria-labelledby="hero-title">
-    <div class="hero__slides" id="hero-slides" @if ($n > 1) data-slider data-interval="{{ $slideInterval * 1000 }}" role="group" aria-roledescription="carousel" aria-label="{{ __('site.slider_label') }}" @endif>
+  {{-- Hero: the slider of the WordPress site, rebuilt without Slider Revolution (slider.js + site.css "Hero slider").
+       Full-width photo that fades in and slowly zooms, a large Bebas Neue title whose letters rise one by one, one white
+       button, a vertical yellow progress rail with the slide number, social links and "scroll down". --}}
+  @php $n = $slides->count(); $fb = $company('facebook'); $ig = $company('instagram'); @endphp
+  <section class="fps" data-hero aria-labelledby="hero-title">
+    <h1 id="hero-title" class="visually-hidden">{{ __('site.hero_title') }}</h1>
+    <div class="fps__slides" id="hero-slides" @if ($n > 1) data-slider data-interval="{{ $slideInterval * 1000 }}" role="group" aria-roledescription="carousel" aria-label="{{ __('site.slider_label') }}" @endif>
       @foreach ($slides as $i => $s)
         @php $alt = $s['media']->publicAlt() ?: ($s['title'] ? __('site.slide_alt', ['title' => $s['title']]) : __('site.slide_alt_generic', ['n' => $i + 1])); @endphp
-        <figure @class(['hero__slide', 'is-active' => $i === 0]) data-slide @if ($n > 1) role="group" aria-roledescription="slide" aria-label="{{ __('site.slide_n', ['n' => $i + 1, 'total' => $n]) }}" @endif @if ($i > 0) aria-hidden="true" @endif>
-          @if ($i === 0)
-            <x-picture :media="$s['media']" class="hero__media" sizes="100vw" :eager="true" :max="2400" :alt="$alt" />
-          @else
-            <template data-slide-media><x-picture :media="$s['media']" class="hero__media" sizes="100vw" :max="2400" :alt="$alt" /></template>
-          @endif
-        </figure>
+        <div @class(['fps__slide', 'is-active' => $i === 0]) data-slide @if ($n > 1) role="group" aria-roledescription="slide" aria-label="{{ __('site.slide_n', ['n' => $i + 1, 'total' => $n]) }}" @endif @if ($i > 0) aria-hidden="true" inert @endif>
+          <div class="fps__bg">
+            @if ($i === 0)
+              <x-picture :media="$s['media']" class="fps__media" sizes="100vw" :eager="true" :max="2400" :alt="$alt" />
+            @else
+              <template data-slide-media><x-picture :media="$s['media']" class="fps__media" sizes="100vw" :max="2400" :alt="$alt" /></template>
+            @endif
+          </div>
+          <div class="fps__mid">
+            <p class="fps__title" data-title>{!! collect(preg_split('/\R/u', $s['heading']))->map(fn ($l) => e(trim($l)))->filter()->implode('<br>') !!}</p>
+            @if ($s['url'])
+              <a class="fps__btn" href="{{ $s['url'] }}">{{ $s['button'] }}<svg class="fps__btn-arrow" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            @endif
+          </div>
+        </div>
       @endforeach
     </div>
-    <div class="hero__sashes" aria-hidden="true"><span class="hero__sash hero__sash--l"></span><span class="hero__sash hero__sash--r"></span></div>
-    <div class="container hero__content">
-      <h1 id="hero-title">{{ __('site.hero_title') }}</h1>
-      <p class="lead">{{ __('site.hero_lead') }}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="{{ $sysPages['quote']['url'] ?? '#' }}">{{ __('site.request_quote') }}</a>
-        @isset($sysPages['portfolio'])<a class="btn" href="{{ $sysPages['portfolio']['url'] }}">{{ __('site.see_projects') }}</a>@endisset
-      </div>
-      @if ($n)
-      <div class="hero__deck" data-slider-deck>
-        <div class="hero__captions" aria-live="off" data-captions>
-          @foreach ($slides as $i => $s)
-            <p @class(['hero__caption', 'is-current' => $i === 0]) data-caption @if ($i > 0) hidden @endif>
-              @if ($s['url'])<a href="{{ $s['url'] }}">@endif
-              @if ($s['title'])<span class="hero__caption-title">{{ $s['title'] }}</span>@endif
-              @if ($s['category'])<span class="hero__caption-cat">{{ $s['category'] }}</span>@endif
-              @if ($s['url'])</a>@endif
-            </p>
-          @endforeach
-        </div>
-        @if ($n > 1)
-        <div class="hero__controls" data-slider-controls>
-          <span class="hero__counter" aria-hidden="true"><span data-counter>1</span> / {{ $n }}</span>
-          <ol class="hero__dots">
-            @foreach ($slides as $i => $s)
-              <li><button type="button" @class(['hero__dot', 'is-current' => $i === 0]) data-goto="{{ $i }}" aria-controls="hero-slides"
-                  aria-label="{{ __('site.slider_goto', ['n' => $i + 1, 'title' => $s['title'] ?? '']) }}" @if ($i === 0) aria-current="true" @endif><span class="hero__dot-fill"></span></button></li>
-            @endforeach
-          </ol>
-          <button type="button" class="hero__ctl" data-prev aria-controls="hero-slides" aria-label="{{ __('site.slider_prev') }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-          <button type="button" class="hero__ctl" data-next aria-controls="hero-slides" aria-label="{{ __('site.slider_next') }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-          <button type="button" class="hero__ctl" data-play aria-controls="hero-slides" aria-label="{{ __('site.slider_pause') }}" data-label-pause="{{ __('site.slider_pause') }}" data-label-play="{{ __('site.slider_play') }}">
-            <svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
-          </button>
-        </div>
-        @endif
-      </div>
+    @if ($n > 1)
+      <div class="fps__rail" aria-hidden="true"><span class="fps__fill" data-fill></span></div>
+      <span class="fps__num fps__num--cur" aria-hidden="true" data-counter>01</span>
+      <span class="fps__num fps__num--tot" aria-hidden="true">{{ sprintf('%02d', $n) }}</span>
+      <button type="button" class="fps__pause" data-play aria-controls="hero-slides" aria-label="{{ __('site.slider_pause') }}" data-label-pause="{{ __('site.slider_pause') }}" data-label-play="{{ __('site.slider_play') }}">
+        <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+      </button>
+    @endif
+    <div class="fps__bottom">
+      @if ($fb || $ig)
+        <ul class="fps__social">
+          @if ($fb)<li><a href="{{ $fb }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg><span class="visually-hidden">Facebook</span></a></li>@endif
+          @if ($ig)<li><a href="{{ $ig }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span class="visually-hidden">Instagram</span></a></li>@endif
+        </ul>
       @endif
+      <a class="fps__down" href="#after-hero" data-scroll-below>{{ __('site.scroll_down') }}<svg class="fps__down-arrow" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
   </section>
+  <div id="after-hero" tabindex="-1"></div>
 
   {{-- Product names gliding past like profiles on a production line (decorative; the real links are in the menu) --}}
   @if (! empty($nav['children']))

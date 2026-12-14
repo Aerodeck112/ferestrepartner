@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\Redirect;
+use App\Models\Setting;
 use App\Services\MediaService;
 use App\Support\Locales;
 use Illuminate\Console\Command;
@@ -18,7 +19,7 @@ use Illuminate\Support\Str;
  * Imports the archived WordPress site (migration/ folder produced by migration/tools/01-07) into the platform.
  * Idempotent: re-running updates existing rows (matched by legacy path / legacy source) instead of duplicating.
  *
- *   php artisan fp:import-legacy --path=../migration [--only=media,pages,menu,portfolio,redirects]
+ *   php artisan fp:import-legacy --path=../migration [--only=media,pages,menu,portfolio,redirects,slider]
  */
 class ImportLegacy extends Command
 {
@@ -70,6 +71,9 @@ class ImportLegacy extends Command
             if ($run('redirects')) {
                 $this->importRedirects();
             }
+            if ($run('slider')) {
+                $this->importSlider($media);
+            }
         });
 
         $this->table(['step', 'count'], collect($this->stats)->map(fn ($v, $k) => [$k, $v])->values());
@@ -112,6 +116,47 @@ class ImportLegacy extends Command
         $this->stats['media'] = count($this->mediaCache);
 
         return $m;
+    }
+
+    // ------------------------------------------------------------------ slider
+    /**
+     * The home slider of the old site (Slider Revolution "slider-1", read from the archived home page): two photos,
+     * their titles and buttons. Written only while the client has not chosen slides in Admin › Prima pagină.
+     * EN/FR/HU titles: the old site showed the Romanian words in every language; these are their translations.
+     */
+    protected const LEGACY_SLIDES = [
+        ['image' => 'https://ferestrepartner.ro/wp-content/uploads/2025/06/ChatGPT-Image-Jun-24-2025-10_07_32-AM.png', 'page' => '/produse-si-servicii', 'alt' => 'Casă modernă cu ferestre mari, între copaci',
+            'heading' => ['ro' => "Descoperă Produsele\nși Serviciile noastre", 'en' => "Discover our Products\nand Services", 'fr' => "Découvrez nos Produits\net Services", 'hu' => "Fedezze fel termékeinket\nés szolgáltatásainkat"],
+            'button' => ['ro' => 'Produse și Servicii']],
+        ['image' => 'https://ferestrepartner.ro/wp-content/uploads/2025/06/ChatGPT-Image-Jun-24-2025-09_57_10-AM.png', 'page' => '/contact', 'alt' => 'Casă modernă cu ferestre mari și piscină, seara',
+            'heading' => ['ro' => "Calitate\nPrecizie\nEficiență", 'en' => "Quality\nPrecision\nEfficiency", 'fr' => "Qualité\nPrécision\nEfficacité", 'hu' => "Minőség\nPrecizitás\nHatékonyság"],
+            'button' => ['ro' => 'Contact']],
+    ];
+
+    protected function importSlider(MediaService $svc): void
+    {
+        if (collect(Setting::get('home', 'slides', []))->filter(fn ($s) => filled($s['media_id'] ?? null))->isNotEmpty()) {
+            $this->stats['slider'] = 'kept (chosen in admin)';
+
+            return;
+        }
+        $rows = [];
+        foreach (self::LEGACY_SLIDES as $s) {
+            $m = $this->mediaFor($s['image'], $svc, 'legacy');
+            if (! $m) {
+                continue;
+            }
+            if (blank($m->alt)) { // the WordPress file had no alternative text, only "ChatGPT Image …" as its title
+                $m->forceFill(['alt' => ['ro' => $s['alt']]])->save();
+            }
+            $rows[] = ['media_id' => $m->id, 'page_id' => Page::where('legacy_path', $s['page'])->value('id'),
+                'heading' => $s['heading'], 'button' => $s['button'], 'project_id' => null];
+        }
+        if ($rows) {
+            Setting::put('home', 'slides', $rows);
+            Setting::put('home', 'slide_interval', \App\Support\HomeSlides::DEFAULT_INTERVAL);
+        }
+        $this->stats['slider'] = count($rows);
     }
 
     // ------------------------------------------------------------------ pages

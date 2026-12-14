@@ -2,6 +2,26 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-14 — Sliderul principal refăcut după cel vechi
+Ce a fost rulat efectiv:
+- Măsurarea sliderului live (https://ferestrepartner.ro/) cu Playwright la 1920×1080, 1440×900 și 390×844: cadre la
+  fiecare ~0,5 s timp de ~20 s, plus poziția, fontul și culoarea fiecărui element. Configurația lui (grile, timpi,
+  culori, linkuri) a fost citită din pagina arhivată.
+- Sliderul nou, înregistrat la fel (40 de cadre la 1920×1080, plus 1440×900 și 390×844) și comparat vizual cadru cu
+  cadru. Aspectul și ordinea animațiilor coincid. Nu apare nicio eroare în consolă.
+- `/en/`: titlurile traduse, butonul „Products & Services” duce la `/en/produse-si-servicii/`.
+- Admin › Prima pagină, deschisă în browser: cele 2 slide-uri importate apar cu fotografie, titlu, buton și pagină.
+- `tests/Feature/HomeSliderTest.php`: 6 teste trec. Trei sunt noi: randarea completă (titlu pe rânduri, buton, bară,
+  01/02, rețele sociale, „Glisează în jos”, un singur h1, revenire la română și numele paginii traduse), importul din
+  arhivă (o singură dată, fără să suprascrie alegerea clientului) și salvarea din admin.
+- Suita completă: **135 teste trecute (1311 aserțiuni)**.
+
+Diferențe față de vechiul slider:
+- Antetul site-ului nou rămâne deasupra sliderului (pe cel vechi, meniul stătea peste fotografie).
+- Rândul de jos (rețele sociale, „Glisează în jos”) apare animat o singură dată, la încărcare, nu la fiecare slide.
+- Ieșirea titlului este un fade de 300 ms, fără „ștergerea” albă a pluginului. Oricum e acoperită de fotografia nouă.
+- Ă/Ș/Ț apar cu diacritice; pe site-ul vechi, „DESCOPERA” apărea fără căciulă.
+
 ## 2026-12-09 — Corecție „Marchează trimisă” (propuneri de colaborare)
 
 Mediu: local, PHP 8.3, MariaDB 10.11, Chromium (Playwright) pe o copie a datelor `fp_dev`, cu Google Places și
