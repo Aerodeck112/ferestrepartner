@@ -88,6 +88,8 @@ class PublicSiteTest extends TestCase
     public function test_robots_and_sitemap(): void
     {
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
+        // a static public/robots.txt would be served by Apache instead of this route (staging indexable, no Sitemap line)
+        $this->assertFileDoesNotExist(public_path('robots.txt'));
         $this->get('/sitemap.xml')->assertOk()->assertSee('<urlset', false)->assertSee('/portofoliu/hotel-agora/', false);
     }
 

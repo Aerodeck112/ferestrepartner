@@ -2,6 +2,32 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-14 — Instalare de probă pe Apache, din pachetul de livrare
+Pachetul livrat a fost instalat pe un Apache 2.4 + PHP 8.3 + MariaDB local, cu `.env` de producție (`APP_ENV=production`,
+`APP_DEBUG=false`, 2FA obligatoriu). Baza de date a fost importată din `ferestrepartner-baza-de-date.sql.gz`, exact cum
+o va face administratorul. Ce a fost rulat efectiv:
+- Comenzile din `INSTALARE.md`: `fp:ai-index` (758 pasaje), `fp:seo-inspect` (273 de pagini, scor 100, 0 probleme
+  critice), cache-urile, `fp:create-admin`.
+- Auditul de paritate cu site-ul vechi, pe instalarea Apache: 713 adrese, 0 probleme de status. 260 de pagini, 357 din
+  44.847 de cuvinte diferă (aceleași diferențe acceptate la auditul din 2026-12-09). 0 din 2.080 de imagini pierdute.
+- Primul login în admin cu activarea 2FA (cod TOTP, coduri de recuperare), apoi un al doilea login care cere codul.
+- Toate cele 46 de ecrane din admin (GET) răspund 200. Singurul mesaj în consolă e avertismentul COOP, care apare
+  doar pentru că proba rulează pe HTTP simplu.
+- Formularele de contact și de ofertă trimise din browser: s-au creat lead-urile 1 și 2. Ambele e-mailuri
+  (notificarea internă și confirmarea pentru client) se generează corect (mailer `log`).
+- `schedule:run` pornește coada. `schedule:list` arată 8 sarcini.
+- Redirecționări vechi (301 și 410), pagina 404, sitemap-ul, `noindex` pe staging, `robots.txt` pe staging și în
+  producție, fontul servit ca `font/woff2`, capturi ale primei pagini (desktop RO, telefon EN).
+- Redirecționarea canonică pe Apache: `www` → adresa fără `www`, cu calea, slash-ul final și parametrii păstrați.
+  POST nu este redirecționat.
+- Suita completă: **137 teste trecute (1325 aserțiuni)**.
+
+Probleme găsite și reparate: `public/robots.txt` static ascundea regulile aplicației; lipsea redirecționarea
+`www`/`http` → `https://ferestrepartner.ro` (vezi CHANGELOG).
+
+Netestat: trimiterea reală prin SMTP, hostingul real (HTTPS, versiunea PHP a gazdei), cheile API (AI, Google Places,
+GA4), care trebuie completate de administrator.
+
 ## 2026-12-14 — Sliderul principal refăcut după cel vechi
 Ce a fost rulat efectiv:
 - Măsurarea sliderului live (https://ferestrepartner.ro/) cu Playwright la 1920×1080, 1440×900 și 390×844: cadre la

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\LegacyRedirects;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(SecurityHeaders::class); // global: also covers 301/410 answered by LegacyRedirects
+        $middleware->prepend(CanonicalHost::class);   // http → https, www → bare host (production)
         $middleware->web(prepend: [LegacyRedirects::class]);
         $middleware->redirectGuestsTo('/admin/login');
     })

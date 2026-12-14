@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### 2026-12-14 — Verificare de instalare pe Apache; robots.txt și adresa canonică
+- Fixed: fișierul static `public/robots.txt` (rămas de la instalarea Laravel) era servit direct de Apache în locul
+  regulilor generate de aplicație. Pe staging nu bloca indexarea, iar în producție nu trimitea spre sitemap. Fișierul
+  a fost șters; `/robots.txt` vine acum mereu din aplicație.
+- Added: redirecționare permanentă (301) `www.ferestrepartner.ro` → `ferestrepartner.ro` și `http` → `https`, cum face
+  site-ul vechi, ca să nu existe două adrese pentru aceeași pagină. Funcționează doar în producție, doar pentru
+  GET/HEAD, și păstrează calea și parametrii. Se poate opri cu `FP_CANONICAL_REDIRECT=false`.
+- Docs: `INSTALARE.md`, ghid pas cu pas de instalare pe hosting (backup WordPress, bază de date, fișiere, `.env`,
+  comenzi, cron, primul cont de admin, verificări, trecerea domeniului și revenirea înapoi).
+
 ### 2026-12-14 — Sliderul principal, la fel ca pe site-ul vechi
 - Changed: sliderul de pe prima pagină are acum aspectul și mișcarea sliderului de pe www.ferestrepartner.ro (Slider
   Revolution „slider-1”), refăcut fără pluginul comercial (CSS/JS propriu). Fotografie pe toată lățimea, care apare
