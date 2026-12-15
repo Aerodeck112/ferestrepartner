@@ -28,6 +28,7 @@ return [
     'portfolio' => 'Réalisations',
     'about' => 'À propos',
     'contact' => 'Contact',
+    'careers' => 'Carrières',
     'call' => 'Appeler',
     'language' => 'Langue',
     'request_quote' => 'Demander un devis personnalisé',

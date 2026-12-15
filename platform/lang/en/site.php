@@ -28,6 +28,7 @@ return [
     'portfolio' => 'Portfolio',
     'about' => 'About us',
     'contact' => 'Contact',
+    'careers' => 'Careers',
     'call' => 'Call',
     'language' => 'Language',
     'request_quote' => 'Request a tailored quote',

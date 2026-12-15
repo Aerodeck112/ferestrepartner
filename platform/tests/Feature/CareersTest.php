@@ -56,6 +56,21 @@ class CareersTest extends TestCase
         $this->assertStringContainsString('/cariera/', $this->get('http://localhost/?x=1')->getContent());
     }
 
+    public function test_the_hiring_poster_is_shown_and_the_page_is_in_the_top_menu(): void
+    {
+        $html = $this->get('http://localhost/cariera/?x=1')->getContent();
+        $this->assertStringNotContainsString('careers-poster', $html);   // no poster uploaded: nothing empty is shown
+        $this->assertMatchesRegularExpression('#class="nav__link" href="[^"]*/cariera/"\s+aria-current="page"#', $html);
+
+        \App\Models\Media::create(['disk' => 'media', 'path' => 'cariera/afis.jpg', 'folder' => 'cariera', 'original_name' => 'afis.jpg',
+            'mime' => 'image/jpeg', 'size' => 1, 'width' => 1200, 'height' => 1200, 'alt' => ['ro' => 'Afiș: Căutăm coleg! Montator tâmplărie PVC']]);
+        $html = $this->get('http://localhost/cariera/?x=2')->getContent();
+        $this->assertStringContainsString('class="careers-poster"', $html);
+        $this->assertStringContainsString('alt="Afiș: Căutăm coleg! Montator tâmplărie PVC"', $html);
+        // the menu link is on every page, not only on the careers page
+        $this->assertMatchesRegularExpression('#class="nav__link" href="[^"]*/cariera/"#', $this->get('http://localhost/?x=1')->getContent());
+    }
+
     public function test_an_application_is_saved_with_its_cv_and_the_office_is_told(): void
     {
         Setting::put('leads', 'notify_emails', 'birou@example.ro');

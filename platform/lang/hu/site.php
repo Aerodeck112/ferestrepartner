@@ -28,6 +28,7 @@ return [
     'portfolio' => 'Referenciák',
     'about' => 'Rólunk',
     'contact' => 'Kapcsolat',
+    'careers' => 'Karrier',
     'call' => 'Hívás',
     'language' => 'Nyelv',
     'request_quote' => 'Egyedi árajánlatot kérek',

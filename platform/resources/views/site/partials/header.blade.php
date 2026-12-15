@@ -90,6 +90,7 @@
         @endif
         @isset($sysPages['portfolio'])<li><a class="nav__link" href="{{ $sysPages['portfolio']['url'] }}" @if (url()->current().'/' === $sysPages['portfolio']['url'] || url()->current() === rtrim($sysPages['portfolio']['url'], '/')) aria-current="page" @endif>{{ __('site.portfolio') }}</a></li>@endisset
         @isset($sysPages['about'])<li><a class="nav__link" href="{{ $sysPages['about']['url'] }}">{{ __('site.about') }}</a></li>@endisset
+        @isset($sysPages['careers'])<li><a class="nav__link" href="{{ $sysPages['careers']['url'] }}" @if (url()->current().'/' === $sysPages['careers']['url'] || url()->current() === rtrim($sysPages['careers']['url'], '/')) aria-current="page" @endif>{{ __('site.careers') }}</a></li>@endisset
         @isset($sysPages['contact'])<li><a class="nav__link" href="{{ $sysPages['contact']['url'] }}">{{ __('site.contact') }}</a></li>@endisset
       </ul>
     </nav>

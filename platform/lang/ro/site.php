@@ -28,6 +28,7 @@ return [
     'portfolio' => 'Portofoliu',
     'about' => 'Despre noi',
     'contact' => 'Contact',
+    'careers' => 'Carieră',
     'call' => 'Sună',
     'language' => 'Limba',
     'request_quote' => 'Solicită o ofertă personalizată',

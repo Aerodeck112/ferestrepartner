@@ -1191,6 +1191,8 @@ a.geo-map__area:focus-visible path { stroke: var(--c-anthracite); stroke-width: 
 /* careers: the job text and the application form side by side */
 .careers-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
 @media (max-width: 960px) { .careers-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+.careers-poster { margin: 0 0 var(--s-6); }
+.careers-poster img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .careers-call { margin-top: var(--s-6); padding: var(--s-5); background: var(--c-anthracite); color: var(--c-alu-light); }
 .careers-call a { color: #fff; font-weight: 650; white-space: nowrap; }
 

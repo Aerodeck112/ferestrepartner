@@ -6,6 +6,8 @@
   $sent = session('job_sent');
   $cvErr = $errors->first('cv');
   $privacy = $sysPages['legal.politica-de-confidentialitate']['url'] ?? null;
+  // the hiring poster: newest picture of the media folder "cariera" (the team replaces it there)
+  $poster = \App\Models\Media::where('folder', 'cariera')->where('mime', 'like', 'image/%')->latest('id')->first();
 @endphp
 @section('content')
   <header class="page-head">
@@ -18,6 +20,9 @@
   <section class="section">
     <div class="container careers-grid">
       <article class="content-main">
+        @if ($poster)
+          <figure class="careers-poster"><x-picture :media="$poster" sizes="(min-width: 1280px) 620px, (min-width: 961px) 50vw, 100vw" :eager="true" :alt="$poster->publicAlt() ?: $t->title" /></figure>
+        @endif
         @include('site.partials.blocks', ['blocks' => $blocks, 'mediaMap' => $mediaMap])
         @if ($phone)
           <p class="careers-call">Preferi să vorbim direct? Sună-ne la <a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" data-track="click_phone">{{ $phone }}</a>.</p>

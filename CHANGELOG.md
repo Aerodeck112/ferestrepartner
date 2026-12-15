@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Afișul de angajare și „Carieră” în meniul de sus
+- Added: afișul „Căutăm coleg! Montator tâmplărie PVC” (primit de la firmă) apare sus pe pagina /cariera/, lângă
+  formular. Este în Biblioteca media, folderul „cariera”. Pagina arată cea mai nouă poză din acel folder, deci afișul se
+  schimbă încărcând altul acolo. Textul alternativ redă ce scrie pe afiș.
+- Changed: „Carieră” apare în meniul principal, între „Despre noi” și „Contact” (și în meniul de pe telefon).
+  Verificat: meniul rămâne pe un singur rând de la 1101 px în sus, în toate cele 4 limbi.
+
 ### 2026-12-15 — Prospectare automată, Carieră, poze showroom, popup, cron și SMTP în panou
 - Added: la firmele găsite în prospectare, platforma caută adresa de e-mail pe site-ul fiecărei firme (pagina principală
   și paginile de contact). Păstrează doar adrese de firmă (office@, contact@ sau cu numele firmei), nu adrese de persoane,
