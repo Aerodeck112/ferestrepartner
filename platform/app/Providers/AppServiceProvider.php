@@ -39,6 +39,11 @@ class AppServiceProvider extends ServiceProvider
                 @unlink($cached);
             }
         }
+        // the same for the config cache when a new config file arrives (e.g. config/livewire.php, upload limits)
+        $cachedConfig = $this->app->getCachedConfigPath();
+        if (is_file($cachedConfig) && (@filemtime(config_path()) ?: 0) > (@filemtime($cachedConfig) ?: PHP_INT_MAX)) {
+            @unlink($cachedConfig);   // read from the files from the next request on
+        }
     }
 
     public function boot(): void
