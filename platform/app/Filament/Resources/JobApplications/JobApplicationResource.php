@@ -42,7 +42,11 @@ class JobApplicationResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        $n = JobApplication::where('status', 'new')->count();
+        try {
+            $n = JobApplication::where('status', 'new')->count();
+        } catch (\Throwable) {
+            return null;   // the update was uploaded but the database is not updated yet
+        }
 
         return $n ? (string) $n : null;
     }

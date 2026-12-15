@@ -28,6 +28,17 @@ class AppServiceProvider extends ServiceProvider
     {
         // interface texts edited in Admin › Traduceri override lang/*.php (database, survives code updates)
         $this->app->extend('translation.loader', fn ($loader) => new OverrideTranslationLoader($loader));
+
+        // an update uploaded over the files (no Terminal): a route cache older than the code would hide new pages and
+        // forms, so it is dropped and Laravel reads the routes directly until the next "php artisan route:cache"
+        $cached = $this->app->getCachedRoutesPath();
+        if (is_file($cached)) {
+            $code = max(@filemtime(base_path('routes/web.php')) ?: 0, @filemtime(app_path('Providers/Filament/AdminPanelProvider.php')) ?: 0,
+                @filemtime(app_path('Filament/Pages')) ?: 0, @filemtime(app_path('Filament/Resources')) ?: 0);
+            if ($code > (@filemtime($cached) ?: PHP_INT_MAX)) {
+                @unlink($cached);
+            }
+        }
     }
 
     public function boot(): void
