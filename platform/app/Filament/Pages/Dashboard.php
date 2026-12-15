@@ -34,7 +34,7 @@ class Dashboard extends BaseDashboard
     {
         return [
             Action::make('export')->label('Exportă (Excel)')->icon('heroicon-o-arrow-down-tray')->color('gray')
-                ->action(fn () => BiExport::download(...CrmReport::period($this->filters['period'] ?? '30', $this->filters['from'] ?? null, $this->filters['to'] ?? null))),
+                ->action(fn () => \App\Support\Xlsx::guard() ? BiExport::download(...CrmReport::period($this->filters['period'] ?? '30', $this->filters['from'] ?? null, $this->filters['to'] ?? null)) : null),
         ];
     }
 }

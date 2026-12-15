@@ -53,6 +53,10 @@ class LeadExport
 
     public static function download(Builder $query, string $format = 'xlsx'): StreamedResponse
     {
+        if ($format === 'xlsx' && ! Xlsx::available()) {
+            Xlsx::fallbackNotice();
+            $format = 'csv';
+        }
         $query = $query->with(['assignee'])->reorder()->orderByDesc('created_at');
         $name = 'solicitari-'.now('Europe/Bucharest')->format('Y-m-d-Hi').'.'.$format;
 

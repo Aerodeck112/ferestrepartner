@@ -57,6 +57,9 @@ class Reports extends Page
 
     public function download()
     {
+        if (! \App\Support\Xlsx::guard()) {
+            return null;
+        }
         $r = $this->report();
         $name = 'raport-crm-'.$r->from->format('Y-m-d').'-'.$r->to->format('Y-m-d').'.xlsx';
 

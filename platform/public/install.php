@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 const FP_MIN_PHP = '8.2.0';
 const FP_EXTENSIONS = ['ctype', 'curl', 'dom', 'fileinfo', 'filter', 'gd', 'iconv', 'intl', 'json', 'mbstring', 'openssl',
-    'pdo_mysql', 'session', 'tokenizer', 'xml', 'xmlreader', 'zip'];
+    'pdo_mysql', 'session', 'tokenizer', 'xml', 'xmlreader'];
 
 /** Quote a value for .env so phpdotenv reads it back exactly (single quotes are literal; no ${} expansion). */
 function fp_env_value(string $v): string
@@ -170,6 +170,10 @@ $add(version_compare(PHP_VERSION, FP_MIN_PHP, '>=') ? 'ok' : 'bad', 'PHP '.PHP_V
     version_compare(PHP_VERSION, FP_MIN_PHP, '>=') ? '' : 'E nevoie de PHP 8.3 (minimum 8.2): cPanel → MultiPHP Manager.');
 $missing = array_values(array_filter(FP_EXTENSIONS, fn ($e) => ! extension_loaded($e)));
 $add($missing ? 'bad' : 'ok', 'Extensii PHP', $missing ? 'Lipsesc: '.implode(', ', $missing).'. cPanel → Select PHP Version → Extensions.' : '');
+if (! extension_loaded('zip')) {
+    $add('warn', 'Extensia zip lipsește', 'Site-ul și panoul funcționează. Fără ea, exporturile se fac în CSV, nu în Excel (.xlsx), iar rapoartele Excel cu '
+        .'mai multe foi nu se pot descărca. Activeaz-o când poți: cPanel → Select PHP Version → Extensions → bifează zip.');
+}
 if (! extension_loaded('exif')) {
     $add('warn', 'Extensia exif lipsește', 'Recomandată pentru fotografiile încărcate din telefon (orientare corectă).');
 }

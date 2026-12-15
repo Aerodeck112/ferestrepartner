@@ -44,9 +44,33 @@ class ProspectExport
     public static function download(Builder $query, string $name = 'prospecti'): StreamedResponse
     {
         $query = $query->with(['assignee', 'lists'])->reorder()->orderByDesc('score')->orderBy('name');
-        $file = $name.'-'.now('Europe/Bucharest')->format('Y-m-d-Hi').'.xlsx';
+        $file = $name.'-'.now('Europe/Bucharest')->format('Y-m-d-Hi');
+        $googleNote = fn (int $n) => "$n rânduri au date Google încă neconfirmate: condițiile Google Places nu permit exportul lor. Confirmați datele pe site-ul oficial al firmei sau la ANAF, apoi exportați din nou.";
 
-        return response()->streamDownload(function () use ($query) {
+        if (! Xlsx::available()) {
+            Xlsx::fallbackNotice();
+
+            return response()->streamDownload(function () use ($query, $googleNote) {
+                $out = fopen('php://output', 'w');
+                fwrite($out, "\xEF\xBB\xBF"); // Excel: UTF-8 BOM
+                fputcsv($out, self::HEADINGS, ';');
+                $google = 0;
+                $query->chunk(200, function ($rows) use ($out, &$google) {
+                    foreach ($rows as $p) {
+                        $google += $p->google_content ? 1 : 0;
+                        fputcsv($out, self::row($p), ';');
+                    }
+                });
+                if ($google) {
+                    fputcsv($out, [], ';');
+                    fputcsv($out, [$googleNote($google)], ';');
+                }
+                fclose($out);
+            }, $file.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }
+        $file .= '.xlsx';
+
+        return response()->streamDownload(function () use ($query, $googleNote) {
             $w = new Writer;
             $w->openToFile('php://output');
             $w->getCurrentSheet()->setName('Prospecți');
@@ -61,7 +85,7 @@ class ProspectExport
             });
             if ($google) {
                 $w->addRow(Row::fromValues([]));
-                $w->addRow(Row::fromValues(["$google rânduri au date Google încă neconfirmate: condițiile Google Places nu permit exportul lor. Confirmați datele pe site-ul oficial al firmei sau la ANAF, apoi exportați din nou."]));
+                $w->addRow(Row::fromValues([$googleNote($google)]));
             }
             $w->close();
         }, $file, ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);

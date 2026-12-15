@@ -2,6 +2,15 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-15 — Hosting fără extensia PHP zip
+- Pe Apache, cu `zip` dezactivat pentru PHP 8.3: installer-ul arată „Extensia zip lipsește” ca avertisment, iar
+  formularul rămâne activ. O instalare completă din browser a reușit (15 s: import, admin, e-mail de test, ștergerea
+  installer-ului); prima pagină, Contact și login-ul din panou răspund 200.
+- `tests/Feature/ExportWithoutZipTest.php` (3 teste): exportul cererilor și al prospecților iese CSV, cu BOM și
+  conținutul corect, și apare notificarea. Rapoartele cu mai multe foi refuză cu mesaj și funcționează când extensia există.
+- Suita completă: **144 de teste trecute**.
+- Netestat: butoanele de export apăsate în panou pe serverul fără `zip`. Comportamentul e acoperit doar de testele de mai sus.
+
 ## 2026-12-15 — Installer din browser, instalare în public_html
 Ce a fost rulat efectiv, pe Apache 2.4 + PHP 8.3 + MariaDB 10.11, cu `DocumentRoot` = un `public_html` gol în care s-a
 dezarhivat `ferestrepartner-instalare.zip`, fără nicio comandă din Terminal:

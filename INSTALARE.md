@@ -34,8 +34,12 @@ Arhiva nu conține parole sau chei API. Le scrii tu în installer și ajung doar
 
 - **PHP 8.3** (minimum 8.2) pentru domeniu: cPanel → **MultiPHP Manager** → bifezi domeniul → PHP 8.3 → Apply.
 - **Extensii PHP** (cPanel → **Select PHP Version** → Extensions): `ctype, curl, dom, fileinfo, filter, gd, iconv,
-  intl, json, mbstring, openssl, pdo_mysql, session, tokenizer, xml, xmlreader, zip`; recomandat și `exif`.
+  intl, json, mbstring, openssl, pdo_mysql, session, tokenizer, xml, xmlreader`. Recomandate: `zip` și `exif`.
   Installer-ul le verifică și îți spune dacă lipsește ceva.
+  - Fără `zip` totul funcționează, doar exporturile ies în CSV în loc de Excel (.xlsx). CSV-ul se deschide tot în Excel.
+    Rapoartele Excel cu mai multe foi (Rapoarte CRM, tabloul de bord) nu se pot descărca până activezi extensia.
+  - Dacă în Select PHP Version nu poți bifa extensii (scrie „native”), alege acolo versiunea 8.3 sau cere firmei de
+    hosting: „activați extensia PHP zip pentru PHP 8.3 pe contul meu”.
 - **Opțiuni PHP** (Select PHP Version → Options): `memory_limit = 256M`, `max_execution_time = 120`, `upload_max_filesize = 20M`, `post_max_size = 64M`.
 - **MySQL 8** sau **MariaDB 10.6+**.
 - **Certificat SSL** activ pe domeniu: cPanel → **SSL/TLS Status** → AutoSSL. Domeniul are deja certificat dacă

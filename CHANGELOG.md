@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Instalare și pe hosting fără extensia PHP zip
+- Changed: installer-ul nu mai blochează instalarea când lipsește extensia `zip`. O arată ca avertisment și explică
+  ce înseamnă. Găsit la instalarea reală: hostingul clientului nu avea extensia activă.
+- Added: fără `zip`, exportul cererilor și al prospecților iese în CSV (se deschide în Excel), cu un mesaj care spune de
+  ce și cum se activează extensia. Rapoartele Excel cu mai multe foi (Rapoarte CRM, tabloul de bord) afișează un mesaj
+  clar în loc de eroare.
+
 ### 2026-12-15 — Installer din browser, instalare direct în public_html
 - Added: `install.php`, un installer din browser, ca la WordPress. Verifică serverul (PHP, extensii, fișiere, drepturi
   de scriere, HTTPS) și cere într-o singură pagină baza de date, contul de administrator, adresele pentru cereri și
