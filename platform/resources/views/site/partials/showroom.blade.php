@@ -17,6 +17,17 @@
       $picked = collect($pick)->map(fn ($k) => $photos->search(fn ($m) => str_starts_with($m->original_name, $k)))->filter(fn ($i) => $i !== false);
       $shown = $picked->count() === 5 ? $picked->map(fn ($i) => $photos[$i]) : $photos->take(5);
   }
+  // teaser mosaic: a large landscape photo, a portrait one beside it, three landscape photos below. Each place has the
+  // shape of its photo, so the photos are shown whole. Missing shapes are taken from the other showroom photos.
+  if ($mode === 'teaser') {
+      $isP = fn ($m) => \App\Support\ImageRatio::isPortrait($m);
+      $rest = $photos->reject(fn ($m) => $shown->contains(fn ($x) => $x->is($m)));
+      $wide = $shown->reject($isP)->concat($rest->reject($isP))->values();   // chosen photos first, then the others
+      $tall = $shown->filter($isP)->concat($rest->filter($isP))->values();
+      $shown = $tall->isEmpty() || $wide->count() < 4
+          ? $shown->values()   // not enough photos of each shape: the chosen ones, in their order
+          : collect([$wide[0], $tall[0], $wide[1], $wide[2], $wide[3]]);
+  }
 @endphp
 @if ($photos->count())
 <section @class(['section', 'showroom', 'showroom--'.$mode]) aria-labelledby="showroom-title" data-portfolio
@@ -35,8 +46,8 @@
         </div>
         <ul class="showroom__mosaic">
           @foreach ($shown as $m)
-            <li><a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $photos->search(fn ($x) => $x->is($m)) }}" aria-haspopup="dialog">
-              <x-picture :media="$m" :sizes="$loop->first ? '(min-width: 960px) 26vw, 50vw' : '(min-width: 960px) 18vw, 50vw'" :max="1024" />
+            <li @class(['showroom__big' => $loop->first, 'showroom__tall' => $loop->index === 1])><a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $photos->search(fn ($x) => $x->is($m)) }}" aria-haspopup="dialog">
+              <x-picture :media="$m" :sizes="$loop->first ? '(min-width: 960px) 36vw, 100vw' : '(min-width: 960px) 18vw, 50vw'" :max="1024" />
             </a></li>
           @endforeach
         </ul>
@@ -44,9 +55,9 @@
     @else
       <h2 id="showroom-title">{{ $title }}</h2>
       <p class="lead showroom__lead">{{ __('site.showroom_text') }}</p>
-      <ul class="showroom__all">
+      <ul class="showroom__all jg">
         @foreach ($photos as $m)
-          <li><a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $loop->index }}" aria-haspopup="dialog">
+          <li class="{{ \App\Support\ImageRatio::class($m) }}"><a class="jg__box" href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $loop->index }}" aria-haspopup="dialog">
             <x-picture :media="$m" sizes="(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw" :max="1024" />
           </a></li>
         @endforeach

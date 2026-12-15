@@ -92,7 +92,8 @@
       @if ($statement)<h2 id="featured-title" class="featured__statement">{{ $statement }}</h2>@endif
       <div class="featured__list">
         @foreach ($features as $f)
-          <article class="featured__item">
+          {{-- a portrait picture gets a narrower column, so it is shown whole without towering over the text --}}
+          <article @class(['featured__item', 'featured__item--portrait' => $f['media'] && (\App\Support\ImageRatio::of($f['media']) ?? 2) < 1.2])>
             @if ($f['media'])
               <div class="featured__img"><x-picture :media="$f['media']" sizes="(min-width: 900px) 50vw, 100vw" :alt="\App\Models\Media::isWeakAlt($f['media']->publicAlt()) ? $f['title'] : $f['media']->publicAlt()" /></div>
             @endif

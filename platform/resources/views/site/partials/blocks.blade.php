@@ -35,7 +35,7 @@
         @foreach ($seg['items'] as $c)
           @php $m = $c['image'] ? ($mediaMap[$c['image']['media_id'] ?? 0] ?? null) : null; $eager = $m && $firstImage; if ($m) $firstImage = false; @endphp
           <li class="blk-card">
-            @if ($m)<div class="blk-card__img"><x-picture :media="$m" sizes="(min-width: 1280px) 420px, (min-width: 700px) 45vw, 100vw" :eager="$eager" :alt="$alt($c['image'], $m)" /></div>@endif
+            @if ($m)<div @class(['blk-card__img', 'blk-card__img--whole' => \App\Support\ImageRatio::wouldCrop($m, 4 / 3)])><x-picture :media="$m" sizes="(min-width: 1280px) 420px, (min-width: 700px) 45vw, 100vw" :eager="$eager" :alt="$alt($c['image'], $m)" /></div>@endif
             <div class="blk-card__body">
               <h{{ $lvl }} class="blk-card__title">@if ($c['href'])<a href="{{ $c['href'] }}">{{ $c['heading']['text'] }}</a>@else{{ $c['heading']['text'] }}@endif</h{{ $lvl }}>
               @if ($c['href'] && $c['text'])<span class="blk-card__more" aria-hidden="true">{{ $c['text'] }}</span>@endif
@@ -56,10 +56,11 @@
       @php
         $ms = collect($seg['items'])->map(fn ($g) => $mediaMap[$g['image']['media_id'] ?? 0] ?? null);
         $portrait = $ms->filter()->filter(fn ($m) => $m->width && $m->height && $m->height > $m->width * 1.15)->count() > $ms->filter()->count() / 2;
-        // a catalogue of door models packs many narrow columns; two or three portrait photos stay large
+        // a catalogue of door models packs many narrow pictures in a row; photos get taller rows. Every picture is
+        // shown whole, in its own proportion (justified rows, .jg)
         $tall = $portrait && $ms->filter()->count() >= 5;
       @endphp
-      <ul @class(['blk-gallery', 'blk-gallery--tall' => $tall, 'blk-gallery--portrait' => $portrait && ! $tall])>
+      <ul @class(['blk-gallery', 'jg', 'blk-gallery--tall' => $tall, 'blk-gallery--portrait' => $portrait && ! $tall])>
         @foreach ($seg['items'] as $k => $g)
           @php $m = $ms[$k]; @endphp
           @continue(! $m)
@@ -69,9 +70,11 @@
             $gAlt = $alt($g['image'], $m);
             // the caption already names the picture: repeating it as alt text makes screen readers say it twice
             if ($cap && mb_strtolower(trim($gAlt)) === mb_strtolower(trim($cap))) { $gAlt = ''; }
+            $r = \App\Support\ImageRatio::of($m) ?? 1.33;
+            $px = (int) min(1360, round($r * ($tall ? 300 : 260)));
           @endphp
-          <li><figure>
-            <div class="blk-gallery__img"><x-picture :media="$m" :sizes="$tall ? '(min-width: 1024px) 220px, 45vw' : ($portrait ? '(min-width: 1024px) 320px, 50vw' : '(min-width: 1024px) 420px, (min-width: 600px) 45vw, 100vw')" :eager="$eager" :alt="$gAlt" :decorative="$gAlt === ''" /></div>
+          <li class="{{ \App\Support\ImageRatio::class($m) }}"><figure>
+            <div class="blk-gallery__img jg__box"><x-picture :media="$m" :sizes="'(min-width: 1024px) '.$px.'px, '.($r > 1.6 ? '100vw' : '60vw')" :eager="$eager" :alt="$gAlt" :decorative="$gAlt === ''" /></div>
             @if ($cap)<figcaption>{{ $cap }}</figcaption>@endif
           </figure></li>
         @endforeach

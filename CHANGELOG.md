@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Pozele se văd întregi, fără tăieturi
+- Fixed: scanare a tuturor celor 68 de pagini în română, pe calculator (1440 px) și pe telefon (390 px): 897 de imagini.
+  Înainte, galeriile, cardurile de produse, showroom-ul și paginile de proiect puneau orice poză într-o casetă fixă 4:3
+  și tăiau restul: până la 88% din poză (mostrele de culoare, sigla KÖMMERLING, desenele de geam, ușile).
+- Changed: galeriile din paginile de produs, galeria showroom de la Contact și galeriile proiectelor din portofoliu
+  aranjează pozele pe rânduri, fiecare cu proporția ei. Pozele de pe un rând au aceeași înălțime și umplu lățimea. O poză
+  lată (mostre de culoare, sigle) ia un rând întreg.
+- Changed: în cardurile de produse, o poză mult diferită de 4:3 (desen de produs, grilă lată) apare întreagă, pe alb.
+- Changed: mozaicul showroom de pe prima pagină are un loc pentru o poză verticală (sediul) și locuri orizontale pentru
+  celelalte, deci nicio poză nu mai e tăiată. Secțiunea „Uși rezidențiale” arată poza verticală întreagă, pe o coloană
+  mai îngustă.
+- Changed: cardurile-fereastră din portofoliu au acum proporția pozelor de proiect (aproape 16:9). Tăietura a scăzut de
+  la 32% la 14% sau mai puțin, iar poza întreagă se vede la click.
+- Rămase intenționat: pozele mari din sliderul de pe prima pagină umplu ecranul, deci marginile lor se taie (pe
+  telefon mai mult). O singură poză de proiect, cu alte proporții, pierde 24% din margini în cardul-fereastră.
+  Rezultat după corectare: 8 din 897 de imagini tăiate cu peste 12%, toate din aceste două cazuri.
+
 ### 2026-12-15 — Afișul de angajare și „Carieră” în meniul de sus
 - Added: afișul „Căutăm coleg! Montator tâmplărie PVC” (primit de la firmă) apare sus pe pagina /cariera/, lângă
   formular. Este în Biblioteca media, folderul „cariera”. Pagina arată cea mai nouă poză din acel folder, deci afișul se

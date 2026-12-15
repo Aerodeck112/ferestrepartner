@@ -24,9 +24,10 @@
     <script type="application/json" data-gallery nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">@json($gallery)</script>
     <div class="container">
       @if ($t->description)<div class="prose"{!! $translated ? '' : ' lang="'.e($t->locale).'"' !!}>{!! nl2br(e($t->description)) !!}</div>@endif
-      <div class="project-gallery">
+      {{-- every photo whole, in its own proportion (justified rows) --}}
+      <div class="project-gallery jg">
         @foreach ($project->media as $i => $m)
-          <a href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $i }}" aria-haspopup="dialog"><x-picture :media="$m" sizes="(min-width: 760px) 50vw, 100vw" :alt="$m->publicAlt() ?: $t->title.' — '.($i + 1)" /></a>
+          <a class="jg__box {{ \App\Support\ImageRatio::class($m) }}" href="{{ $m->fallbackUrl(1600) }}" data-index="{{ $i }}" aria-haspopup="dialog"><x-picture :media="$m" sizes="(min-width: 760px) 50vw, 100vw" :eager="$i === 0" :alt="$m->publicAlt() ?: $t->title.' — '.($i + 1)" /></a>
         @endforeach
       </div>
       <p><a class="link-arrow" href="{{ $seo->breadcrumbs[1]['url'] }}">{{ __('site.back_to_portfolio') }}</a></p>
