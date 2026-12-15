@@ -146,4 +146,9 @@ return [
     'coverage_on_request' => 'Projets étudiés sur demande',
     'coverage_none' => 'Zone non desservie actuellement',
     'map_credit' => 'Carte : svg-maps/romania (Victor Cazanave), licence CC BY 4.0, simplifiée.',
+    'showroom_title' => 'Notre showroom à :city',
+    'showroom_text' => "Venez voir en vrai les fenêtres, portes, volets roulants, stores et persiennes : touchez les profilés, comparez les couleurs et discutons de votre projet, échantillons à l'appui.",
+    'showroom_all' => 'Voir les :n photos',
+    'showroom_route' => 'Comment nous trouver',
+    'showroom_gallery' => 'Showroom Ferestre Partner',
 ];

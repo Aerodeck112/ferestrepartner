@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AssistantController;
+use App\Http\Controllers\CareerController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\LeadFileController;
 use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
@@ -12,6 +14,8 @@ Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
 Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
+Route::post('/cariera/aplica', [CareerController::class, 'apply'])->middleware('throttle:10,1')->name('career.apply');
+Route::get('/admin-files/cv/{application}', \App\Http\Controllers\JobApplicationFileController::class)->middleware(['auth'])->name('career.cv');
 Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');
 
 // Partner AI (brief §14): answers + turning the conversation into a CRM request. Limits are applied in the controller.
@@ -19,6 +23,14 @@ Route::post('/asistent/mesaj', [AssistantController::class, 'message'])->name('a
 Route::post('/asistent/trimite', [AssistantController::class, 'submit'])->name('assistant.submit');
 
 // Lead attachments are private: streamed only to logged-in users with CRM access.
+// opened from e-mails through signed links: suggested proposals (administrator) and "do not contact us again" (firms)
+Route::middleware('signed')->group(function () {
+    Route::get('/prospectare/propunere/{proposal}', [OutreachController::class, 'review'])->name('outreach.review');
+    Route::post('/prospectare/propunere/{proposal}', [OutreachController::class, 'decide'])->middleware('throttle:20,1')->name('outreach.decide');
+    Route::get('/dezabonare', [OutreachController::class, 'optOutForm'])->name('outreach.optout');
+    Route::post('/dezabonare', [OutreachController::class, 'optOut'])->middleware('throttle:20,1')->name('outreach.optout.confirm');
+});
+
 Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware(['auth'])->name('lead.file');
 
 // Catch-all public route (pages + localized prefixes). Reserved prefixes are excluded.

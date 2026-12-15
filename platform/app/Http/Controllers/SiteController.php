@@ -58,6 +58,7 @@ class SiteController extends Controller
             'contact' => 'site.contact',
             'quote' => 'site.quote',
             'configurator' => 'site.configurator',
+            'careers' => 'site.careers',
             default => 'site.page',
         };
 
@@ -114,6 +115,9 @@ class SiteController extends Controller
         if ($page->template === 'home') {
             $seo->jsonld[] = Seo::organization();
             $seo->jsonld[] = Seo::website();
+        }
+        if ($page->template === 'careers' && $seo->indexable) {
+            $seo->jsonld[] = Seo::jobPosting($tr);
         }
 
         return $seo;

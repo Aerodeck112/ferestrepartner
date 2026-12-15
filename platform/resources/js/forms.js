@@ -80,15 +80,15 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
     status.textContent = n ? (n === 1 ? files.files[0].name : status.dataset.count.replace('{n}', n)) : status.dataset.none;
     let msg = '';
     if (n > Number(files.dataset.maxFiles || 5)) msg = files.dataset.msgFilesMax || form.dataset.msgFilesMax;
-    [...files.files].forEach((f) => { if (!msg && f.size > 8 * 1024 * 1024) msg = (form.dataset.msgFileSize || '').replace(':file', f.name); });
-    setError(form, 'attachments', msg);
+    [...files.files].forEach((f) => { if (!msg && f.size > Number(files.dataset.maxBytes || 8 * 1024 * 1024)) msg = (form.dataset.msgFileSize || '').replace(':file', f.name); });
+    setError(form, files.name.replace('[]', ''), msg);
   });
 
   // ---- submit
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!clientCheck(form, steps.length ? steps[current - 1] : form)) return;
-    if (form.querySelector('[data-error-for="attachments"]')?.textContent.trim()) return;
+    if (form.querySelector('[data-error-for="attachments"], [data-error-for="cv"]')?.textContent.trim()) return;
     const data = new FormData(form);
     try { Object.entries(JSON.parse(sessionStorage.getItem('fp_utm') || '{}')).forEach(([k, v]) => data.append(k, v)); } catch (_) { /* ignore */ }
     if (sessionStorage.getItem('fp_ref')) data.append('ref', sessionStorage.getItem('fp_ref'));
@@ -101,6 +101,7 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
         const ok = await res.json().catch(() => ({}));
         if (ok.reference) { success.querySelector('[data-reference]').textContent = ok.reference; success.querySelector('[data-reference-box]').hidden = false; }
         form.hidden = true; success.hidden = false; success.focus();
+        if (form.dataset.leadForm === 'career') { window.dataLayer?.push({ event: 'job_application' }); return; } // not a sales lead: no ad conversion
         window.dataLayer?.push({ event: 'generate_lead', form_type: form.dataset.leadForm, lead_reference: ok.reference });
         window.fpConversion?.(form.dataset.leadForm);
         return;

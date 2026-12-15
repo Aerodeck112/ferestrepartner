@@ -2,6 +2,37 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Prospectare automată, Carieră, poze showroom, popup, cron și SMTP în panou
+- Added: la firmele găsite în prospectare, platforma caută adresa de e-mail pe site-ul fiecărei firme (pagina principală
+  și paginile de contact). Păstrează doar adrese de firmă (office@, contact@ sau cu numele firmei), nu adrese de persoane,
+  și nu ghicește adrese. Notează pagina unde a găsit adresa.
+- Added: prospectare automată (Prospectare B2B › Prospectare automată). La câte zile alegi (implicit 3), dimineața,
+  ia următorul județ în ordine alfabetică (începe cu Alba). Caută firme în categoriile alese, găsește-le adresele și
+  alege cele mai potrivite (implicit 6). Apoi trimite un e-mail pe parteneraluplast@yahoo.com cu sugestiile și cu un
+  mesaj de colaborare pentru fiecare. Mesajul către firmă pleacă doar după ce apeși „Sunt de acord — trimite” în e-mail.
+  Textul se poate corecta înainte. Fiecare mesaj spune unde am găsit adresa și are un link de dezabonare. O firmă
+  contactată nu mai este propusă.
+- Added: Setări › Actualizare bază de date. După încărcarea unei actualizări, baza se actualizează dintr-un buton, fără
+  terminal. Un banner din panou anunță când este nevoie.
+- Added: pagina „Carieră” (/cariera/) pentru postul de montator tâmplărie PVC și aluminiu. Are un formular de aplicare
+  cu nume, telefon, experiență și CV opțional (PDF, Word sau poză, cel mult 5 MB). Candidaturile apar în CRM ›
+  Candidaturi, iar biroul primește un e-mail. CV-ul se descarcă doar din panou. Candidaturile se șterg automat după 12
+  luni. Textul paginii se editează la Conținut › Pagini › Carieră. Nu conține salariu sau beneficii inventate. Link în
+  subsolul site-ului. Date structurate JobPosting, fără salariu.
+- Added: 14 poze din showroom și de la sediu, în Biblioteca media (folderul „showroom”), cu descrieri. Prima pagină are
+  secțiunea „Showroom-ul nostru din Târgu Mureș”, cu cinci poze. Pagina Contact arată toate pozele, iar fiecare se
+  deschide mărită în galerie.
+- Added: popup la intrarea în site cu jaluzelele interioare (Conținut › Popup site). Apare după câteva secunde, o
+  singură dată pentru fiecare vizitator, doar pe paginile în română. Nu apare pe paginile cu formulare și nici peste
+  bannerul de cookie-uri. Pe telefon e mic, în partea de jos. Textul vine de pe pagina „Jaluzele interioare” și nu are
+  prețuri. Se poate opri sau schimba din panou.
+- Added: Setări › Cron și e-mail. Tab-ul „Cron” arată comanda exactă de pus în cPanel (cu buton Copiază) și dacă cron-ul
+  rulează. Tab-ul „E-mail (SMTP)” salvează serverul de e-mail din panou, cu parola criptată în baza de date. Are și un
+  buton pentru e-mail de test. Datele din panou au prioritate față de `.env`.
+- Fixed: unele pagini aveau linkuri spre ferestrepartner.eu. Meniul era păstrat 10 minute cu adresa domeniului pe care
+  intrase ultimul vizitator. Acum orice alt domeniu de pe același hosting trimite (301) la ferestrepartner.ro, iar
+  linkurile folosesc mereu adresa din `APP_URL`.
+
 ### 2026-12-15 — Antet nou, gama de produse cu iconițe, paginile aranjate
 - Changed: antetul site-ului are acum o bandă de sus, antracit, cu adresa (link spre hartă), programul, telefonul,
   e-mailul, Facebook, Instagram și limba. Banda dispare la derulare. Sub ea sunt logo-ul, meniul și butonul „Solicită

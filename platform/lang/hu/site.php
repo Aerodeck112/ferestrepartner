@@ -146,4 +146,9 @@ return [
     'coverage_on_request' => 'Egyedi elbírálás alapján',
     'coverage_none' => 'Jelenleg nem dolgozunk itt',
     'map_credit' => 'Térkép: svg-maps/romania (Victor Cazanave), CC BY 4.0 licenc, egyszerűsítve.',
+    'showroom_title' => 'Bemutatótermünk – :city',
+    'showroom_text' => 'Nézze meg élőben az ablakokat, ajtókat, redőnyöket, reluxákat és zsalugátereket: tapintsa meg a profilokat, hasonlítsa össze a színeket, és beszéljük át a tervet a minták mellett.',
+    'showroom_all' => 'Mind a(z) :n fotó megtekintése',
+    'showroom_route' => 'Így talál meg minket',
+    'showroom_gallery' => 'Ferestre Partner bemutatóterem',
 ];

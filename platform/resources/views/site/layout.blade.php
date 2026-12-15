@@ -49,6 +49,9 @@
   @include('site.partials.footer', ['quoteUrl' => $quoteUrl, 'phone' => $phone])
   @if (! empty($tracking))@include('site.partials.consent')@endif
   @include('site.partials.lang-suggest')
+  @unless (in_array($page->template ?? null, ['quote', 'contact', 'configurator', 'careers'], true) || isset($exception))
+    @include('site.partials.promo')
+  @endunless
   @include('site.partials.assistant', ['phone' => $phone])
   @stack('scripts')
 </body>

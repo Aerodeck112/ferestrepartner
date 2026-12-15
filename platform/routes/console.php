@@ -21,6 +21,9 @@ Schedule::command('fp:seo-inspect')->dailyAt('04:40')->withoutOverlapping();
 Schedule::command('fp:ai-index')->dailyAt('05:10')->withoutOverlapping();
 Schedule::command('fp:ai-prune')->dailyAt('03:25')->withoutOverlapping();
 Schedule::command('fp:prospects-prune')->dailyAt('03:35')->withoutOverlapping();
+Schedule::command('fp:prune-job-applications')->dailyAt('03:45')->withoutOverlapping();
+// automatic prospecting: checked every morning (09:20 Romania, winter), runs every N days (default 3)
+Schedule::command('fp:prospects-digest')->dailyAt('07:20')->withoutOverlapping(60);
 
 // heartbeat: the dashboard (brief §31 "Starea integrărilor") shows when the scheduler last ran
 Schedule::call(fn () => Cache::forever('fp.scheduler.heartbeat', now()->toIso8601String()))

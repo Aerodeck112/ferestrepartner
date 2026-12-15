@@ -146,4 +146,9 @@ return [
     'coverage_on_request' => 'Proiecte analizate la cerere',
     'coverage_none' => 'Momentan nu lucrăm aici',
     'map_credit' => 'Hartă: svg-maps/romania (Victor Cazanave), licență CC BY 4.0, simplificată.',
+    'showroom_title' => 'Showroom-ul nostru din :city',
+    'showroom_text' => 'Vino să vezi pe viu ferestrele, ușile, rulourile, jaluzelele și obloanele: atingi profilele, compari culorile și discutăm proiectul la masă, cu mostrele în față.',
+    'showroom_all' => 'Vezi toate cele :n fotografii',
+    'showroom_route' => 'Cum ajungi la noi',
+    'showroom_gallery' => 'Showroom Ferestre Partner',
 ];

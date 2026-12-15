@@ -113,7 +113,8 @@ cd /home/UTILIZATOR/public_html && php artisan schedule:run >> /dev/null 2>&1
 Dacă hostingul folosește altă versiune de PHP pentru comenzi, scrie `/usr/local/bin/ea-php83` în loc de `php`.
 
 Fără cron nu se retrimit e-mailurile eșuate și nu vin remindere pentru cereri. Nici analiza SEO și baza asistentului nu
-se mai refac în fiecare noapte. În panou, pe prima pagină, „Starea integrărilor” arată când a rulat ultima oară.
+se mai refac în fiecare noapte. În panou, la **Setări › Cron și e-mail**, tab-ul „Cron” arată comanda exactă pentru
+serverul tău, cu buton „Copiază”, și dacă cron-ul rulează.
 
 ---
 
@@ -170,7 +171,11 @@ funcționare fără probleme. Păstrează backup-urile de la pasul 1.
 
 ## 12. Schimbarea datelor de e-mail mai târziu
 
-Ai ales „Completez mai târziu” sau s-a schimbat parola contului de e-mail? Atunci:
+Ai ales „Completez mai târziu” sau s-a schimbat parola contului de e-mail? Cel mai simplu: în panou, **Setări › Cron
+și e-mail › E-mail (SMTP)**, completezi serverul, portul, utilizatorul și parola, apoi apeși „Salvează și trimite un
+e-mail de test”. Parola se păstrează criptată în baza de date. Datele salvate în panou au prioritate față de `.env`.
+
+Varianta fără panou, din `.env`:
 
 1. File Manager → `public_html` → click dreapta pe `.env` → **Edit** și completezi:
 
@@ -220,7 +225,12 @@ din browser):
 
 ## 14. Actualizări ulterioare
 
-La o versiune nouă primești o arhivă cu aplicația. Fă backup la bază (phpMyAdmin → Export) și la `.env`. Înlocuiești
+**Actualizare din panou (fără Terminal):** dezarhivează arhiva de actualizare în `public_html` și suprascrie fișierele.
+Arhiva nu conține `.env`, `public/media/` sau `storage/`. Intră apoi în panou. Dacă actualizarea aduce modificări de
+bază de date, apare un banner. Apeși **Setări › Actualizare bază de date › Actualizează baza de date**. Prima
+actualizare cu pozele din showroom durează până la un minut, pentru că pregătește pozele în mai multe mărimi.
+
+La o versiune nouă completă primești o arhivă cu aplicația. Fă backup la bază (phpMyAdmin → Export) și la `.env`. Înlocuiești
 fișierele din `public_html`, **păstrând** `.env`, `public/media/` și `storage/`. Apoi, din Terminal:
 
 ```bash

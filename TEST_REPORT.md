@@ -2,6 +2,27 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-15 — Prospectare automată, Carieră, showroom, popup, cron și SMTP
+- `tests/Feature/ProspectOutreachTest.php` (6 teste): găsirea adresei pe site-ul firmei (inclusiv adrese ascunse și
+  refuzul adreselor personale), e-mailul cu sugestii (județul Alba, 2 propuneri, rotația județelor), aprobarea dintr-un
+  link semnat (403 fără semnătură, trimitere o singură dată), refuzul textelor cu [paranteze], dezabonarea și paginile
+  din panou. Apelurile către Google și către site-urile firmelor sunt simulate (`Http::fake`).
+- `tests/Feature/CanonicalHostTest.php` (3 teste): .eu și www trimit 301 spre ferestrepartner.ro, iar linkurile din
+  pagini nu mai conțin alt domeniu.
+- `tests/Feature/CareersTest.php` (4 teste): pagina, JobPosting fără salariu, aplicarea cu CV, e-mailul către birou,
+  validările, honeypot-ul, CV-ul accesibil doar echipei CRM și ștergerea după 12 luni.
+- `tests/Feature/ShowroomPromoTest.php` (3 teste): pozele showroom pe prima pagină și pe Contact, cu galeria; popup-ul
+  apare pe pagini obișnuite, nu apare pe Contact, pe pagina jaluzelelor sau când e oprit; editarea din panou.
+- `tests/Feature/ServerSettingsTest.php` (2 teste): comanda de cron și starea ei, accesul doar pentru administratori,
+  salvarea SMTP cu parola criptată în baza de date, folosirea serverului salvat, păstrarea parolei când câmpul e gol.
+- În browser (Chromium, 1440 px și 390 px): e-mailul cu sugestii și pagina de aprobare, secțiunea showroom, galeria
+  mărită, pagina Contact, pagina Carieră, popup-ul (apare după 4 s, se închide cu Escape, nu mai apare la reîncărcare),
+  plus paginile din panou Popup site și Cron și e-mail. Fără erori JavaScript.
+- Suita completă: **168 de teste trecute**.
+- Netestat: trimiterea reală prin SMTP-ul firmei (din container nu există acces la serverul de e-mail). Netestat nici
+  căutarea reală în Google Places, pentru că nu am cheia. Butonul „Actualizează baza de date” a fost testat local, nu pe
+  hostingul clientului.
+
 ## 2026-12-15 — Antet, gama de produse, aranjarea paginilor
 - Lighthouse 12 (profil mobil), pe serverul de dezvoltare, cu indexarea pornită ca în producție (`APP_NOINDEX=false`):
   pe prima pagină, Ferestre, Despre noi, Uși rezidențiale, Contact, Portofoliu și Zone deservite, **SEO 100**,

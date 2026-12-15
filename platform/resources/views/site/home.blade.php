@@ -168,8 +168,6 @@
       @include('site.partials.windows', ['projects' => $projects])
     </div>
   </section>
-  @include('site.partials.lightbox')
-  @push('scripts')@vite('resources/js/portfolio.js')@endpush
   @endif
 
   {{-- Process (a real sequence) --}}
@@ -200,6 +198,11 @@
     </div>
   </section>
 
-  {{-- Contact / showroom --}}
+  {{-- The showroom: photos from the media library (folder "showroom") --}}
+  @include('site.partials.showroom', ['mode' => 'teaser'])
+
+  {{-- Contact --}}
   @include('site.partials.contact-band')
+  @include('site.partials.lightbox')
+  @push('scripts')@vite('resources/js/portfolio.js')@endpush
 @endsection

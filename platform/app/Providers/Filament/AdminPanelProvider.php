@@ -50,6 +50,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups(['CRM', 'Prospectare B2B', 'Partner AI', 'Portofoliu', 'Conținut', 'SEO', 'Setări'])
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => Blade::render("@vite('resources/css/admin.css')"))
+            ->renderHook(PanelsRenderHook::CONTENT_START, fn () => view('filament.db-update-banner'))
             ->databaseNotifications()->databaseNotificationsPolling('60s')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

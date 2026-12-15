@@ -1,10 +1,12 @@
 // Portfolio: category filters + accessible lightbox gallery (keyboard, swipe, thumbnails, focus trap).
-const root = document.querySelector('[data-portfolio]');
-if (root) {
-  const t = JSON.parse(root.dataset.i18n || '{}');
-  const items = [...root.querySelectorAll('[data-project]')];
+// Several galleries can share the page (home: projects + showroom); one lightbox serves them all.
+const roots = [...document.querySelectorAll('[data-portfolio]')];
+if (roots.length && document.getElementById('lightbox')) {
+  let t = JSON.parse(roots[0].dataset.i18n || '{}');
 
-  // ---- filters
+  // ---- filters (portfolio page)
+  const root = roots[0];
+  const items = [...root.querySelectorAll('[data-project]')];
   root.querySelectorAll('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     root.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
@@ -42,6 +44,7 @@ if (root) {
 
   const open = (data, trigger, start = 0) => {
     project = data; opener = trigger;
+    t = JSON.parse(trigger.closest('[data-portfolio]')?.dataset.i18n || '{}');
     title.textContent = data.title; meta.textContent = data.category;
     link.href = data.url; link.hidden = !data.url;
     thumbs.innerHTML = '';
@@ -58,19 +61,21 @@ if (root) {
   };
   const close = () => { box.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); opener?.focus(); };
 
-  items.forEach((li) => {
-    const btn = li.querySelector('[data-open]');
-    const data = JSON.parse(li.querySelector('script[type="application/json"]').textContent);
-    btn.addEventListener('click', () => open(data, btn));
+  roots.forEach((r) => {
+    r.querySelectorAll('[data-project]').forEach((li) => {
+      const btn = li.querySelector('[data-open]');
+      const data = JSON.parse(li.querySelector('script[type="application/json"]').textContent);
+      btn.addEventListener('click', () => open(data, btn));
+    });
+    // project page / showroom: every photo link opens the same gallery at its position
+    const gallery = r.querySelector('script[data-gallery]');
+    if (gallery) {
+      const data = JSON.parse(gallery.textContent);
+      r.querySelectorAll('[data-index]').forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault(); open(data, a, Number(a.dataset.index));
+      }));
+    }
   });
-  // project page: every photo link opens the same gallery at its position
-  const gallery = root.querySelector('script[data-gallery]');
-  if (gallery) {
-    const data = JSON.parse(gallery.textContent);
-    root.querySelectorAll('[data-index]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault(); open(data, a, Number(a.dataset.index));
-    }));
-  }
   box.querySelector('[data-lb-close]').addEventListener('click', close);
   box.querySelector('[data-lb-prev]').addEventListener('click', () => show(index - 1));
   box.querySelector('[data-lb-next]').addEventListener('click', () => show(index + 1));

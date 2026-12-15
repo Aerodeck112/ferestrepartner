@@ -146,4 +146,9 @@ return [
     'coverage_on_request' => 'Projects assessed on request',
     'coverage_none' => 'Not currently served',
     'map_credit' => 'Map: svg-maps/romania (Victor Cazanave), CC BY 4.0 licence, simplified.',
+    'showroom_title' => 'Our showroom in :city',
+    'showroom_text' => 'Come and see the windows, doors, roller shutters, blinds and shutters for real: touch the profiles, compare the colours and talk the project through with the samples in front of you.',
+    'showroom_all' => 'See all :n photos',
+    'showroom_route' => 'How to find us',
+    'showroom_gallery' => 'Ferestre Partner showroom',
 ];

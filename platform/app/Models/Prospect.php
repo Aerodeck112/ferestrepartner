@@ -18,13 +18,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Prospect extends Model
 {
-    protected $fillable = ['name', 'category', 'country', 'county', 'city', 'address', 'website', 'phone', 'email', 'cui', 'activity', 'caen',
+    protected $fillable = ['name', 'category', 'country', 'county', 'city', 'address', 'website', 'phone', 'email', 'email_source_url', 'email_checked_at', 'cui', 'activity', 'caen',
         'size', 'project_types', 'source', 'source_ref', 'source_url', 'source_note', 'google_content', 'google_expires_at', 'business_status',
         'registry_status', 'verified_at', 'verified_by', 'verified_source', 'reason', 'status', 'rejected_reason', 'company_id',
         'assigned_to', 'created_by', 'notes'];
 
     protected $casts = ['project_types' => 'array', 'score_reasons' => 'array', 'google_content' => 'bool',
-        'google_expires_at' => 'datetime', 'verified_at' => 'datetime', 'score' => 'integer'];
+        'google_expires_at' => 'datetime', 'verified_at' => 'datetime', 'email_checked_at' => 'datetime', 'score' => 'integer'];
 
     protected $attributes = ['country' => 'RO', 'status' => 'new', 'source' => 'manual'];
 

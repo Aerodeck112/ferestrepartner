@@ -282,3 +282,18 @@
 .fp-draft h4:first-child { margin-top: 0; }
 .fp-draft p, .fp-draft dd { line-height: 1.6; }
 .fp-draft dt { font-weight: 500; margin-top: .5rem; }
+.fp-digests{margin-top:1rem;overflow-x:auto}
+.fp-db-banner{margin:0 0 1rem;padding:.75rem 1rem;background:#fff4e5;border-left:3px solid #c77700;color:#5a3b00;font-size:.875rem}
+.fp-db-banner a{font-weight:600;text-decoration:underline;margin-left:.5rem}
+.fp-migrations{margin-top:1rem;font-size:.8125rem;list-style:disc;padding-left:1.25rem}
+
+/* Setări › Cron și e-mail */
+.fp-server { display: grid; gap: 0.9rem; }
+.fp-server__h { font-weight: 600; font-size: 1rem; margin-top: 0.5rem; }
+.fp-server__steps { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.25rem; }
+.fp-server__cmd { display: flex; gap: 0.75rem; align-items: stretch; flex-wrap: wrap; }
+.fp-server__cmd code { flex: 1 1 28rem; padding: 0.75rem 1rem; background: #1c1f22; color: #f3f4f6; border-radius: 0.5rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+.fp-server__copy { padding: 0 1.1rem; border-radius: 0.5rem; background: #c4161c; color: #fff; font-weight: 600; min-height: 2.75rem; }
+.fp-server__note { color: rgb(107 114 128); font-size: 0.9rem; }
+.dark .fp-server__note { color: rgb(156 163 175); }
+.fp-server__tasks th { text-align: left; white-space: nowrap; padding-right: 1.5rem; font-weight: 600; }

@@ -26,7 +26,7 @@ class Dedupe
         $key = CrmLink::companyKey($a['name'] ?? '');
         $city = filled($a['city'] ?? null) ? Prospecting::key($a['city']) : null;
 
-        $excluded = $ref && ProspectExclusion::where('place_id', $ref)->exists();
+        $excluded = ProspectExclusion::covers($ref, $domain, $a['email'] ?? null); // turned down, already written to, or asked not to be contacted
 
         $sameName = function ($q) use ($key, $city) {
             if ($key === '') {

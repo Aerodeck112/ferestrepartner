@@ -2,6 +2,7 @@
 import "./motion.js";
 import "./consent.js";
 import "./slider.js";
+import "./promo.js";
 
 // Disclosure buttons (mega menu, language list): aria-expanded + aria-controls.
 const closeAll = (except) => {

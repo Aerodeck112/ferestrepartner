@@ -18,6 +18,7 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -31,8 +32,17 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        \App\Support\MailSettings::apply();   // SMTP saved in the panel (Setări › Cron și e-mail) wins over .env
+        // links, canonical addresses and the cached menu always use the site's own address (APP_URL), whichever domain
+        // the visitor typed: a domain parked on the same hosting (ferestrepartner.eu) must not leak into the pages
+        if ($this->app->environment('production') && filled(config('app.url'))) {
+            URL::forceRootUrl(rtrim((string) config('app.url'), '/'));
+            if (str_starts_with((string) config('app.url'), 'https://')) {
+                URL::forceScheme('https');
+            }
+        }
         Gate::before(fn ($user) => $user->hasRole('super-admin') ? true : null);
-        foreach ([Contact::class, Company::class, Opportunity::class, CrmProject::class, Communication::class] as $m) {
+        foreach ([Contact::class, Company::class, Opportunity::class, CrmProject::class, Communication::class, \App\Models\JobApplication::class] as $m) {
             Gate::policy($m, CrmRecordPolicy::class);
         }
         Event::listen(Login::class, function ($e) {
@@ -42,14 +52,14 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Shared data for the public page views (inherited by the layout and partials): nav tree, company facts, languages.
-        View::composer(['site.home', 'site.page', 'site.areas', 'site.area', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.configurator', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
+        View::composer(['site.home', 'site.page', 'site.areas', 'site.area', 'site.portfolio', 'site.project', 'site.contact', 'site.quote', 'site.configurator', 'site.outreach.*', 'site.careers', 'site.errors.*', 'errors::*', 'errors.*'], function ($view) {
             $locale = app()->getLocale();
             $view->with('nav', Cache::remember("fp.nav.$locale", 600, fn () => $this->navTree($locale)));
             $view->with('company', fn (string $k, $d = null) => Setting::get('company', $k, $d));
             $view->with('languages', Locales::active());
             // links to system pages: the version in this language when it is public, else the default-language page (never a 404 link)
             $view->with('sysPages', Cache::remember("fp.syspages.$locale", 600, fn () => Page::published()
-                ->where(fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'configurator', 'legal'])->orWhere('legacy_path', '/about-us'))
+                ->where(fn ($q) => $q->whereIn('template', ['portfolio', 'contact', 'quote', 'configurator', 'legal', 'careers'])->orWhere('legacy_path', '/about-us'))
                 ->with('translations')->get()
                 ->mapWithKeys(function ($p) use ($locale) {
                     $t = $p->translations->first(fn ($x) => $x->locale === $locale && $x->isPublic()) ?? $p->translations->firstWhere('locale', Locales::default());

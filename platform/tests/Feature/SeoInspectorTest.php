@@ -96,7 +96,7 @@ class SeoInspectorTest extends TestCase
         $this->page('orfana', 'Pagină fără linkuri', [['type' => 'paragraph', 'text' => $this->text(200, 'orfana')]]);
 
         $summary = app(SeoInspector::class)->run(external: false);
-        $this->assertSame(4 + count(Locales::activeCodes()), $summary['pages']); // + the service-area page in each language
+        $this->assertSame(5 + count(Locales::activeCodes()), $summary['pages']); // + the "Carieră" page (created by its migration) and the service-area page in each language
 
         $good = $this->audit('/ferestre/');
         $this->assertSame([], collect($good->issues)->whereIn('level', ['critical', 'warning'])->all(), json_encode($good->issues, JSON_UNESCAPED_UNICODE));

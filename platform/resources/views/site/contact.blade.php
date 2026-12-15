@@ -59,7 +59,9 @@
     </div>
   </section>
 
-  <section class="map-block" aria-labelledby="map-title">
+  @include('site.partials.showroom', ['mode' => 'gallery'])
+
+  <section class="map-block" id="harta" aria-labelledby="map-title">
     <h2 id="map-title" class="visually-hidden">{{ __('forms.map_title') }}</h2>
     <div class="map-block__frame" data-map="https://maps.google.com/maps?q={{ rawurlencode($mapQ) }}&t=m&z=16&output=embed&iwloc=near" data-map-title="{{ __('forms.map_title') }}">
       <div class="map-block__placeholder">
@@ -70,5 +72,6 @@
       </div>
     </div>
   </section>
-  @push('scripts')@vite('resources/js/forms.js')@endpush
+  @include('site.partials.lightbox')
+  @push('scripts')@vite('resources/js/forms.js')@vite('resources/js/portfolio.js')@endpush
 @endsection

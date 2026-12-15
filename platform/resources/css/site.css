@@ -1170,3 +1170,81 @@ a.geo-map__area:focus-visible path { stroke: var(--c-anthracite); stroke-width: 
   .featured__item, .featured__item:nth-child(even) { grid-template-columns: 1fr; }
   .featured__img, .featured__body, .featured__item:nth-child(even) .featured__img, .featured__item:nth-child(even) .featured__body { grid-column: 1 / -1; grid-row: auto; }
 }
+
+/* pages opened from the prospecting e-mails (signed links, not indexed) */
+.outreach { max-width: 48rem; }
+.outreach__meta { margin: 0 0 var(--s-2); font-size: var(--fs-sm); color: var(--c-text-2); }
+.outreach__facts { display: grid; gap: var(--s-3); margin: var(--s-6) 0; padding: var(--s-5); background: var(--c-pvc); border: 1px solid var(--c-line); }
+.outreach__facts div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-3); }
+.outreach__facts dt { font-size: var(--fs-sm); color: var(--c-text-2); }
+.outreach__facts dd { margin: 0; overflow-wrap: anywhere; }
+.outreach__form, .outreach__form .notice { margin-top: var(--s-5); }
+.outreach__form .btn-row { margin-top: var(--s-5); }
+.outreach__form textarea { min-height: 22rem; }
+.outreach__reject { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--c-line); }
+.outreach__reject h2 { font-size: var(--fs-lg); margin: 0; }
+.outreach__reject .btn-row { margin-top: var(--s-4); }
+.notice--ok { border-left-color: var(--c-ok, #2e7d4f); }
+.notice ul { margin: var(--s-2) 0 0; padding-left: 1.1em; }
+@media (max-width: 560px) { .outreach__facts div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* careers: the job text and the application form side by side */
+.careers-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+@media (max-width: 960px) { .careers-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+.careers-call { margin-top: var(--s-6); padding: var(--s-5); background: var(--c-anthracite); color: var(--c-alu-light); }
+.careers-call a { color: #fff; font-weight: 650; white-space: nowrap; }
+
+/* showroom: photos of the place (home teaser + full gallery on the contact page); each opens the lightbox */
+.showroom__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: var(--s-8); align-items: center; }
+@media (max-width: 960px) { .showroom__grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+.showroom__address { margin: var(--s-4) 0 var(--s-5); font-weight: 600; color: var(--c-anthracite); }
+.showroom__mosaic, .showroom__all { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.showroom__mosaic { grid-template-columns: 1.05fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 16 / 10; }
+.showroom__mosaic li:first-child { grid-row: span 2; }
+.showroom__all { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); }
+@media (max-width: 1100px) { .showroom__all { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .showroom__all { grid-template-columns: repeat(2, minmax(0, 1fr)); } .showroom__mosaic { aspect-ratio: 4 / 3; } }
+.showroom__all li { aspect-ratio: 4 / 3; }
+/* 14 photos fill the grid: two large ones lead (4 columns), one on tablets (3 columns) */
+@media (min-width: 1101px) { .showroom__all li:nth-child(-n+2) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+@media (min-width: 701px) and (max-width: 1100px) { .showroom__all li:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+.showroom__mosaic a, .showroom__all a { display: block; height: 100%; overflow: hidden; background: var(--c-line); outline-offset: 3px; }
+.showroom__mosaic picture, .showroom__all picture { display: block; height: 100%; }
+.showroom__mosaic img, .showroom__all img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2, .7, .2, 1), filter 300ms; }
+.showroom__mosaic a:hover img, .showroom__all a:hover img, .showroom__mosaic a:focus-visible img, .showroom__all a:focus-visible img { transform: scale(1.04); filter: brightness(1.05); }
+.showroom__lead { max-width: 62ch; }
+.showroom--gallery { padding-bottom: var(--s-8); }
+@media (prefers-reduced-motion: reduce) { .showroom__mosaic img, .showroom__all img { transition: none; } }
+
+/* entry popup (promo.js): a centred card on large screens, a small sheet at the bottom on phones (does not hide the page) */
+.promo { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: var(--s-5); pointer-events: none; }
+.promo[hidden] { display: none; }
+.promo__backdrop { position: absolute; inset: 0; background: rgb(28 31 34 / 0.55); opacity: 0; transition: opacity 250ms ease; pointer-events: auto; }
+.promo__card { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); width: min(760px, 100%); background: #fff;
+  border-top: 6px solid var(--c-partner); box-shadow: 0 24px 60px rgb(0 0 0 / 0.28); pointer-events: auto; opacity: 0; transform: translateY(16px);
+  transition: opacity 250ms ease, transform 350ms cubic-bezier(.2, .7, .2, 1); outline: none; }
+.promo.is-in .promo__backdrop { opacity: 1; }
+.promo.is-in .promo__card { opacity: 1; transform: none; }
+.promo__media { display: grid; min-height: 100%; background: var(--c-line); overflow: hidden; }
+.promo__media--two { grid-template-columns: 1fr 1fr; gap: 2px; }
+.promo__media picture { display: block; height: 100%; }
+.promo__media img { width: 100%; height: 100%; object-fit: cover; }
+.promo__body { padding: var(--s-7) var(--s-6) var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); }
+.promo__title { margin: 0; font-size: var(--fs-xl); line-height: 1.15; }
+.promo__text { margin: 0; color: var(--c-text-2); }
+.promo__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
+.promo__later { align-self: flex-start; background: none; border: 0; padding: var(--s-2) 0; color: var(--c-text-2); text-decoration: underline; cursor: pointer; font: inherit; font-size: var(--fs-sm); }
+.promo__close { position: absolute; top: var(--s-2); right: var(--s-2); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: #fff; border: 0; color: var(--c-anthracite); cursor: pointer; }
+.promo__close svg { width: 16px; height: 16px; }
+.promo__close:hover { color: var(--c-partner); }
+@media (max-width: 759px) {
+  .promo { place-items: end stretch; padding: 0; }
+  .promo__backdrop { display: none; }
+  .promo__card { grid-template-columns: 1fr; width: 100%; max-height: 62vh; overflow: auto; }
+  .promo__media { height: 110px; min-height: 0; overflow: hidden; }
+  .promo__media img { height: 110px; }
+  .promo__actions .btn { min-height: 2.75rem; padding-inline: var(--s-4); }
+  .promo__body { padding: var(--s-5) var(--s-5) var(--s-4); gap: var(--s-3); }
+  .promo__title { font-size: var(--fs-lg); padding-right: var(--s-6); }
+}
+@media (prefers-reduced-motion: reduce) { .promo__card, .promo__backdrop { transition: none; } }
