@@ -16,7 +16,7 @@ class SeoFilesController extends Controller
     {
         $lines = config('app.noindex')
             ? ['User-agent: *', 'Disallow: /']   // staging: never indexable
-            : ['User-agent: *', 'Disallow: /admin', 'Disallow: /install', 'Disallow: /livewire', '', 'Sitemap: '.url('/sitemap.xml')];
+            : ['User-agent: *', 'Disallow: /admin', 'Disallow: /install', 'Disallow: /tableta', 'Disallow: /livewire', '', 'Sitemap: '.url('/sitemap.xml')];
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }

@@ -2,6 +2,37 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Aplicație pentru tableta din showroom (/tableta/)
+- Added: aplicație pe tot ecranul pentru tableta de la masa clienților, la adresa `/tableta/`. Nu apare în Google
+  (noindex, `Disallow: /tableta` în robots.txt) și nu are legătură din site.
+- Added: cât timp nimeni nu atinge ecranul, rulează o prezentare. Pozele se mișcă încet, iar actele firmei și afișele
+  care nu au forma ecranului apar întregi, pe un fundal estompat, ca să se poată citi. Videoclipurile MP4 rulează fără
+  sunet, până la capăt. Jos sunt sigla și invitația „Atingeți ecranul”.
+- Added: la prima atingere, cele două canaturi ale unei ferestre se deschid și apar produsele. Sunt pe categorii, ca pe
+  site: Tâmplărie din PVC, Tâmplărie aluminiu, umbrire, accesorii etc., apoi familiile (Ferestre, Uși rezidențiale,
+  Uși culisante), apoi fiecare model cu textul, pozele, tabelele și întrebările de pe pagina lui. Mai sunt
+  „Lucrări realizate” (filtrate pe tip), „Showroom” (adresă, program, telefon, poze) și „Despre noi”. Orice poză se
+  deschide pe tot ecranul și se trece la următoarea cu degetul.
+- Added: după o perioadă fără atingere (90 de secunde, reglabil), apare un mesaj cu 10 secunde de numărătoare și
+  butonul „Continui să răsfoiesc”. Dacă nimeni nu apasă, canaturile se închid și prezentarea pornește din nou.
+- Added: conținutul vine din site: categoriile și paginile publicate și afișate în meniu, Portofoliul, pozele din
+  showroom. Nimic nu e scris separat pentru tabletă. Schimbările de pe site ajung pe tabletă în cel mult 10 minute.
+  Tableta păstrează o copie a aplicației și a pozelor, deci prezentarea merge și dacă pică Wi-Fi-ul.
+- Added: în panou, Conținut › Tabletă showroom:
+  - pornire și oprire;
+  - încărcare de poze, acte de firmă (JPG/PNG) și reclame (JPG/PNG/MP4);
+  - lista de prezentare, cu ordinea schimbată prin tragere;
+  - cât stă o poză și după cât timp revine prezentarea;
+  - categorii ascunse;
+  - „Lucrări realizate” și „Showroom” pornite sau oprite;
+  - pașii de pregătire a tabletei.
+  Panoul arată limita reală de upload a serverului. Lista goală = sliderul de pe prima pagină, afișul de angajare și
+  pozele din showroom.
+- Changed: încărcările din panou pot avea până la 200 MB (pentru video), în limita setărilor PHP ale hostingului.
+- Verificat: tabletă orizontală (1280×800) și verticală (800×1280) în Chromium, fără erori JavaScript: prezentare,
+  deschiderea canaturilor, toate ecranele, vizualizatorul, revenirea la prezentare. Teste: 176 trecute.
+  Neverificat: pe o tabletă reală, redarea unui video și limita de upload pe hostingul vostru.
+
 ### 2026-12-15 — Pozele se văd întregi, fără tăieturi
 - Fixed: scanare a tuturor celor 68 de pagini în română, pe calculator (1440 px) și pe telefon (390 px): 897 de imagini.
   Înainte, galeriile, cardurile de produse, showroom-ul și paginile de proiect puneau orice poză într-o casetă fixă 4:3

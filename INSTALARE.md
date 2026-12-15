@@ -236,3 +236,20 @@ fișierele din `public_html`, **păstrând** `.env`, `public/media/` și `storag
 ```bash
 cd ~/public_html && php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
+
+## 15. Tableta din showroom
+
+Aplicația pentru tableta de la masa clienților este la adresa `https://domeniul-vostru/tableta/`. Se reglează din panou,
+în **Conținut › Tabletă showroom**. Pașii de mai jos sunt și acolo.
+
+1. Tableta pe Wi-Fi-ul showroom-ului, la încărcat, pe suport.
+2. Chrome → `https://domeniul-vostru/tableta/` → meniul ⋮ → **Adaugă pe ecranul de pornire** / **Instalează aplicația**.
+   Din pictograma „Ferestre Partner” se deschide pe tot ecranul.
+3. Lasă aplicația deschisă un minut, cu internet: își copiază pozele și merge apoi și fără Wi-Fi.
+4. Setări Android → Afișaj: ecranul să nu se stingă. Aplicația cere și ea ecran aprins; asta merge doar pe HTTPS.
+5. Setări → Securitate → **Fixarea aplicației** (Screen pinning), ca un client să nu poată ieși din aplicație.
+
+Acte de firmă și reclame: se încarcă din panou ca JPG sau PNG (scanate sau fotografiate); PDF-urile nu se afișează în
+prezentare. Reclamele video: MP4, ideal sub 50 MB. Dacă panoul arată o limită mică (de ex. 2 MB), mărește
+`upload_max_filesize` și `post_max_size` din cPanel → Select PHP Version → Options.
+

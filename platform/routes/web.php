@@ -9,6 +9,12 @@ use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
+// showroom tablet
+Route::get('/tableta/', [\App\Http\Controllers\KioskController::class, 'show'])->name('kiosk');
+Route::get('/tableta/date.json', [\App\Http\Controllers\KioskController::class, 'data'])->name('kiosk.data');
+Route::get('/tableta/manifest.webmanifest', [\App\Http\Controllers\KioskController::class, 'manifest'])->name('kiosk.manifest');
+Route::get('/tableta/sw.js', [\App\Http\Controllers\KioskController::class, 'worker'])->name('kiosk.sw');
+
 Route::get('/robots.txt', [SeoFilesController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
 Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
