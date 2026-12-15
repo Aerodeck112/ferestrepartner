@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Installer din browser, instalare direct în public_html
+- Added: `install.php`, un installer din browser, ca la WordPress. Verifică serverul (PHP, extensii, fișiere, drepturi
+  de scriere, HTTPS) și cere într-o singură pagină baza de date, contul de administrator, adresele pentru cereri și
+  contul de e-mail. Apoi scrie `.env` cu o cheie nouă, importă baza, creează administratorul, construiește baza
+  asistentului și cache-urile și trimite un e-mail de test. La final se blochează și se șterge singur. Acceptă doar o
+  bază de pe același server (localhost) și nu rulează dacă există deja `.env`.
+- Added: aplicația se poate instala direct în `public_html`. Un `.htaccess` în folderul principal trimite totul în
+  `public/`, deci `.env`, codul și `storage/` nu sunt accesibile din internet. `.well-known` rămâne liber pentru
+  certificatul SSL, iar `/public/...` duce la adresa normală. Adresele fără „/” la final primesc o singură redirecționare.
+- Changed: fără `.env`, prima pagină trimite la installer.
+- Docs: `INSTALARE.md` rescris pentru instalarea în `public_html` cu installer.
+
 ### 2026-12-14 — Verificare de instalare pe Apache; robots.txt și adresa canonică
 - Fixed: fișierul static `public/robots.txt` (rămas de la instalarea Laravel) era servit direct de Apache în locul
   regulilor generate de aplicație. Pe staging nu bloca indexarea, iar în producție nu trimitea spre sitemap. Fișierul

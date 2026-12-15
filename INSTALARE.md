@@ -1,332 +1,224 @@
-# Instalare FERESTRE PARTNER 2.0 pe hosting cPanel
+# Instalare FERESTRE PARTNER 2.0 în public_html, cu installer
 
-Ghid pas cu pas pentru instalarea platformei noi pe un hosting cu cPanel (Apache, PHP, MySQL/MariaDB).
-Durează aproximativ o oră. Tot ce scrie aici a fost încercat pe o instalare de probă, cu aceleași fișiere și
-aceeași bază de date, pe Apache 2.4 cu PHP 8.3 și MariaDB 10.11. Ce nu s-a putut încerca este enumerat la final.
+Platforma se instalează direct în `public_html`, din browser, ca un WordPress: urci o arhivă, o dezarhivezi și
+completezi o pagină. Nu ai nevoie de Terminal. Durează cam 30 de minute, din care cele mai multe pentru încărcarea
+arhivei.
+
+Instalarea a fost încercată exact așa, pe Apache 2.4 + PHP 8.3 + MariaDB 10.11, cu un `public_html` gol. Ce nu s-a
+putut încerca este la final.
 
 ---
 
 ## 0. Ce primești
 
-| Fișier | Ce conține | Unde ajunge |
-|---|---|---|
-| `ferestrepartner-aplicatie.zip` | aplicația (cod, `vendor/`, fișierele compilate ale site-ului și ale panoului) | în `/home/UTILIZATOR/ferestrepartner/` |
-| `ferestrepartner-media.zip` | toate imaginile site-ului (aprox. 340 MB) | în `/home/UTILIZATOR/ferestrepartner/public/` |
-| `ferestrepartner-baza-de-date.sql.gz` | baza de date: paginile în 4 limbi, meniul, portofoliul, cele 468 de redirecționări de la adresele vechi și sliderul | se importă în phpMyAdmin |
-| `INSTALARE.md` | acest ghid | — |
+| Fișier | Ce conține |
+|---|---|
+| `ferestrepartner-instalare.zip` (390 MB) | aplicația, imaginile site-ului, baza de date (paginile în 4 limbi, meniul, portofoliul, cele 468 de redirecționări, sliderul) și installer-ul |
+| `INSTALARE.md` | acest ghid |
 
-`UTILIZATOR` este numele contului tău de cPanel. Îl vezi în cPanel, în dreapta sus, sau în calea din File Manager (`/home/UTILIZATOR`).
+Arhiva nu conține parole sau chei API. Le scrii tu în installer și ajung doar în fișierul `.env` de pe server.
 
-> Pachetul nu conține parole, chei API sau un fișier `.env`. Le completezi tu pe server, la pasul 5.
+`UTILIZATOR` = numele contului tău de cPanel (în dreapta sus în cPanel sau în calea `/home/UTILIZATOR`).
 
 ---
 
-## 1. ÎNAINTE DE ORICE: backup complet al site-ului WordPress
+## 1. Backup complet al WordPress-ului (obligatoriu, înainte de orice)
 
-Nu șterge nimic din site-ul vechi până când cel nou nu funcționează pe domeniu cel puțin câteva săptămâni.
-
-1. cPanel → **Backup** (sau **Backup Wizard**) → **Download a Full Account Backup** → „Home Directory” → Generate.
-   Când e gata, descarcă arhiva pe calculator.
-2. Separat, tot din **Backup**: descarcă baza de date WordPress (secțiunea „Download a MySQL Database Backup”).
-3. Păstrează ambele fișiere în cel puțin două locuri, de exemplu pe calculator și într-un cloud.
-
-Toate textele, imaginile și adresele publice ale site-ului vechi sunt deja în platforma nouă și în arhiva
-`migration/` din proiect. Backup-ul este plasa de siguranță dacă ai nevoie din nou de ceva din WordPress.
+1. cPanel → **Backup** → **Download a Full Account Backup** → „Home Directory” → Generate. Când e gata, descarcă arhiva.
+2. Tot în **Backup**, la „Download a MySQL Database Backup”, descarcă baza de date WordPress.
+3. Păstrează ambele fișiere în două locuri, de exemplu pe calculator și în cloud.
 
 ---
 
-## 2. Ce trebuie să ofere hostingul
+## 2. Ce trebuie să aibă hostingul
 
-- **PHP 8.3** (minimum 8.2). În cPanel: **MultiPHP Manager** → alege domeniul sau subdomeniul → PHP 8.3.
-- Extensii PHP, din cPanel → **Select PHP Version** → Extensions (cele mai multe sunt pornite implicit):
-  `ctype, curl, dom, fileinfo, filter, gd, iconv, intl, json, mbstring, openssl, pdo_mysql, session, tokenizer, xml, xmlreader, zip, exif`.
-  Recomandat: `imagick`, pentru imagini mai clare. Fără el se folosește `gd`.
-- Opțiuni PHP (Select PHP Version → Options):
-  `memory_limit = 256M`, `upload_max_filesize = 20M`, `post_max_size = 64M`, `max_execution_time = 120`.
-- **MySQL 8 sau MariaDB 10.6+**.
-- **Terminal** în cPanel sau acces SSH. E nevoie de el pentru câteva comenzi. Dacă nu apare în cPanel, cere-l de la firma de hosting.
-- **Cron Jobs** în cPanel (există la orice cPanel).
-- Certificat SSL: cPanel → **SSL/TLS Status** → AutoSSL (gratuit). Site-ul trebuie să ruleze pe `https://`.
+- **PHP 8.3** (minimum 8.2) pentru domeniu: cPanel → **MultiPHP Manager** → bifezi domeniul → PHP 8.3 → Apply.
+- **Extensii PHP** (cPanel → **Select PHP Version** → Extensions): `ctype, curl, dom, fileinfo, filter, gd, iconv,
+  intl, json, mbstring, openssl, pdo_mysql, session, tokenizer, xml, xmlreader, zip`; recomandat și `exif`.
+  Installer-ul le verifică și îți spune dacă lipsește ceva.
+- **Opțiuni PHP** (Select PHP Version → Options): `memory_limit = 256M`, `max_execution_time = 120`, `upload_max_filesize = 20M`, `post_max_size = 64M`.
+- **MySQL 8** sau **MariaDB 10.6+**.
+- **Certificat SSL** activ pe domeniu: cPanel → **SSL/TLS Status** → AutoSSL. Domeniul are deja certificat dacă
+  site-ul vechi se deschide cu `https://`.
 
 ---
 
-## 3. Recomandat: instalează întâi pe un subdomeniu de probă
+## 3. Golește public_html, fără să ștergi WordPress-ul
 
-Pornește pe un subdomeniu, de exemplu `nou.ferestrepartner.ro`. Site-ul vechi rămâne pe domeniu cât timp
-verifici totul. La final, la pasul 10, muți domeniul pe platforma nouă.
+Mută WordPress-ul alături, nu-l șterge: așa poți reveni oricând.
 
-1. cPanel → **Domains** (sau **Subdomains**) → Create → `nou.ferestrepartner.ro`.
-2. La **Document Root** scrie: `ferestrepartner/public`. Calea completă este `/home/UTILIZATOR/ferestrepartner/public`.
-3. Pornește AutoSSL pentru subdomeniu.
+1. cPanel → **File Manager** → Settings (dreapta sus) → bifează **Show Hidden Files** → Save.
+2. În `/home/UTILIZATOR/` creează folderul `wordpress-vechi` (+ Folder).
+3. Intră în `public_html` → **Select All** → **Move** → scrie `/wordpress-vechi` → Move Files.
+   Pot rămâne în `public_html` doar `cgi-bin` și `.well-known`, dacă există.
 
-> Important: aplicația stă în `/home/UTILIZATOR/ferestrepartner/`, **nu** în `public_html`. Doar folderul
-> `public/` e vizibil din internet. Restul (codul, setările, jurnalele) rămâne inaccesibil vizitatorilor.
+Din acest moment site-ul vechi nu mai apare pe domeniu. Continuă imediat cu pașii următori.
 
 ---
 
 ## 4. Baza de date
 
-1. cPanel → **MySQL® Databases**:
-   - Create New Database: de exemplu `UTILIZATOR_fp`.
-   - Add New User: de exemplu `UTILIZATOR_fpuser`, cu o parolă lungă generată de cPanel. **Noteaz-o.**
-   - Add User To Database: utilizatorul la baza de date, cu **ALL PRIVILEGES**.
-2. cPanel → **phpMyAdmin** → alege baza `UTILIZATOR_fp` în stânga → tab-ul **Import** → fișierul
-   `ferestrepartner-baza-de-date.sql.gz` → **Import**. Trebuie să apară aproximativ 59 de tabele.
-   - Dacă phpMyAdmin refuză fișierul ca prea mare (limită mică la import), dezarhivează-l pe calculator și
-     încarcă fișierul `.sql`. Sau importă din Terminal:
-     `gunzip < ferestrepartner-baza-de-date.sql.gz | mysql -u UTILIZATOR_fpuser -p UTILIZATOR_fp`
+cPanel → **MySQL® Databases**:
+1. **Create New Database**: de exemplu `fp` (cPanel o numește `UTILIZATOR_fp`).
+2. **Add New User**: de exemplu `fpuser` (devine `UTILIZATOR_fpuser`), cu parola generată de cPanel. **Noteaz-o.**
+3. **Add User To Database**: utilizatorul la bază → **ALL PRIVILEGES** → Make Changes.
+
+Baza trebuie să fie goală. Nu folosi baza WordPress.
 
 ---
 
-## 5. Fișierele
+## 5. Urcă și dezarhivează
 
-1. cPanel → **File Manager** → intră în `/home/UTILIZATOR/` (folderul de deasupra lui `public_html`).
-2. **Upload** → `ferestrepartner-aplicatie.zip`. După încărcare: click dreapta pe el → **Extract**. Rezultă
-   folderul `ferestrepartner/`, cu `app/`, `public/`, `vendor/` și celelalte.
-3. Intră în `ferestrepartner/public/` → **Upload** → `ferestrepartner-media.zip` → **Extract** acolo.
-   Rezultă `ferestrepartner/public/media/`, cu imaginile.
-4. Șterge cele două fișiere `.zip` după dezarhivare.
-5. În `ferestrepartner/` creează fișierul de setări: copiază `.env.example` și numește copia `.env`. În File Manager:
-   Settings → bifează „Show Hidden Files”, ca să vezi fișierele care încep cu punct.
-6. Editează `.env` (click dreapta → Edit) și completează:
-
-```dotenv
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://nou.ferestrepartner.ro    # adresa pe care o deschizi acum; la lansare devine https://ferestrepartner.ro
-APP_NOINDEX=1                             # 1 = Google NU indexează (probă); se trece pe 0 abia la lansare
-LOG_LEVEL=warning
-
-DB_CONNECTION=mysql
-DB_HOST=localhost
-DB_PORT=3306
-DB_DATABASE=UTILIZATOR_fp
-DB_USERNAME=UTILIZATOR_fpuser
-DB_PASSWORD=parola-de-la-pasul-4
-
-# E-mail: contul de e-mail de pe hosting (cPanel → Email Accounts → Connect Devices arată datele)
-MAIL_MAILER=smtp
-MAIL_SCHEME=smtps
-MAIL_HOST=mail.ferestrepartner.ro
-MAIL_PORT=465
-MAIL_USERNAME=office@ferestrepartner.ro
-MAIL_PASSWORD=parola-contului-de-email
-MAIL_FROM_ADDRESS="office@ferestrepartner.ro"
-MAIL_FROM_NAME="Ferestre Partner"
-
-FP_REQUIRE_2FA=true                       # autentificare în doi pași obligatorie în panou
-```
-
-Restul valorilor din `.env` rămân cum sunt (`QUEUE_CONNECTION=database`, `SESSION_DRIVER=database`,
-`CACHE_STORE=database`). Cheile API (AI, Google Places) sunt opționale; vezi pasul 8.
-
-> `.env` conține parole. Nu-l trimite pe e-mail și nu-l pune în alt loc. Fă-i o copie de siguranță, pentru că
-> `APP_KEY` (generat la pasul următor) criptează datele sensibile din bază și trebuie păstrat la fel.
+1. File Manager → intră în `public_html` → **Upload** → `ferestrepartner-instalare.zip`. Așteaptă până bara ajunge la 100%.
+2. Înapoi în `public_html`: click dreapta pe arhivă → **Extract** → lasă calea `/public_html` → Extract Files.
+3. Verifică: în `public_html` trebuie să vezi folderele `app`, `public`, `vendor`, `storage` și fișierul `.htaccess`.
+4. Șterge `ferestrepartner-instalare.zip`.
 
 ---
 
-## 6. Comenzile de pornire (Terminal)
+## 6. Installer-ul
 
-cPanel → **Terminal**. Rulează comenzile pe rând:
+1. Deschide în browser `https://ferestrepartner.ro`. Te duce singur la `https://ferestrepartner.ro/install.php`.
+2. **Verificarea serverului**: toate rândurile trebuie să fie cu ✓. Un ✕ spune exact ce lipsește și unde se rezolvă.
+3. Completezi:
+   - **Site**: adresa e completată singură (`https://ferestrepartner.ro`). Nu bifa „Site de probă”.
+   - **Baza de date**: numele bazei, utilizatorul și parola de la pasul 4. Server `localhost`, port `3306`.
+   - **Contul de administrator**: numele, e-mailul și parola ta, de minimum 12 caractere, cu litere mari, mici și cifre.
+     La „Cine primește cererile de ofertă” pui adresele, separate prin virgulă.
+   - **E-mail**: contul de e-mail de pe hosting prin care pleacă notificările și confirmările. Datele sunt în cPanel →
+     **Email Accounts** → la cont, **Connect Devices** („Outgoing Server”, de obicei `mail.ferestrepartner.ro`, port 465, SSL/TLS).
+     Lasă bifat „Trimite la sfârșit un e-mail de test”.
+4. **Instalează**. Durează în jur de un minut. Nu închide pagina.
+5. La final vezi lista pașilor făcuți. Installer-ul se șterge singur și nu mai poate fi rulat.
+   Dacă scrie că `install.php` nu s-a putut șterge, șterge-l tu din `public_html/public/`.
+6. Verifică dacă a sosit e-mailul de test, inclusiv în Spam.
 
-```bash
-cd ~/ferestrepartner
-```
-
-```bash
-php -v
-```
-Trebuie să arate 8.3 (sau minimum 8.2). Dacă arată altă versiune, folosește calea completă, de exemplu
-`/opt/cpanel/ea-php83/root/usr/bin/php`, în loc de `php`, în toate comenzile de mai jos și în cron.
-
-```bash
-php artisan key:generate --force
-```
-
-```bash
-php artisan storage:link
-```
-
-```bash
-chmod -R 775 storage bootstrap/cache
-```
-
-```bash
-php artisan migrate --force
-```
-Pe baza importată spune „Nothing to migrate”. Comanda e aici ca să nu lipsească nimic.
-
-```bash
-php artisan fp:ai-index
-```
-Construiește baza de cunoștințe a asistentului Partner AI din paginile site-ului, pentru adresa din `APP_URL`.
-
-```bash
-php artisan fp:seo-inspect
-```
-Analizează toate paginile (titluri, descrieri, linkuri) și pune rezultatul în panou, la SEO › SEO Inspector.
-
-```bash
-php artisan config:cache && php artisan route:cache && php artisan view:cache
-```
-
-Contul de administrator. Comanda îți cere parola de două ori: minimum 12 caractere, cu litere mari, mici și cifre.
-
-```bash
-php artisan fp:create-admin office@ferestrepartner.ro --name="Nume Prenume"
-```
+Dacă instalarea se oprește cu o eroare, mesajul spune cauza. Corectezi și apeși din nou **Instalează**. Dacă baza are
+deja tabele de la încercarea eșuată, bifează „Șterge toate tabelele…”, care apare sub datele bazei.
 
 ---
 
 ## 7. Cron (obligatoriu)
 
-cPanel → **Cron Jobs** → Add New Cron Job → „Once Per Minute (* * * * *)” → Command:
+Pagina de final îți arată comanda exactă. cPanel → **Cron Jobs** → Common Settings: **Once Per Minute (\* \* \* \* \*)** → la Command lipește:
 
 ```bash
-cd /home/UTILIZATOR/ferestrepartner && php artisan schedule:run >> /dev/null 2>&1
+cd /home/UTILIZATOR/public_html && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-Fără cron nu pleacă e-mailurile reîncercate după o eroare SMTP și nu vin remindere și alerte pentru cereri.
-Nu se refac nici analiza SEO și baza asistentului, iar datele vechi nu se mai șterg conform GDPR.
-În panou, pe prima pagină, „Starea integrărilor” arată când a rulat ultima oară programatorul.
+Dacă hostingul folosește altă versiune de PHP pentru comenzi, scrie `/usr/local/bin/ea-php83` în loc de `php`.
+
+Fără cron nu se retrimit e-mailurile eșuate și nu vin remindere pentru cereri. Nici analiza SEO și baza asistentului nu
+se mai refac în fiecare noapte. În panou, pe prima pagină, „Starea integrărilor” arată când a rulat ultima oară.
 
 ---
 
 ## 8. Prima intrare în panou
 
-1. Deschide `https://nou.ferestrepartner.ro/admin` și intră cu e-mailul și parola de la pasul 6.
-2. Panoul cere configurarea autentificării în doi pași. Instalează pe telefon Google Authenticator sau
-   Microsoft Authenticator, scanează codul QR, scrie codul de 6 cifre și parola, apoi **Pasul următor**.
-3. **Salvează codurile de recuperare** (butonul „descarcă”), apoi „Activează aplicația de autentificare”.
-   Fără telefon și fără coduri nu mai poți intra.
-4. **Setări › Date firmă**: verifică datele firmei și completează la „Notificări” adresele care primesc
-   cererile de ofertă. Gol = se trimit la e-mailul firmei.
-5. **Opțional**:
-   - Google Analytics 4 / Google Ads: tot în Date firmă.
-   - Partner AI (asistentul de pe site): Partner AI › Setări. Cheia API se pune acolo și se păstrează criptat.
-   Fără cheie, asistentul și sugestiile AI rămân oprite. Restul site-ului funcționează normal.
-6. Utilizatori pentru colegi: **Setări › Utilizatori**, cu rolul potrivit (editor, vânzări etc.).
+1. Deschide `https://ferestrepartner.ro/admin` și intră cu e-mailul și parola din installer.
+2. Panoul cere autentificarea în doi pași. Instalează pe telefon **Google Authenticator** sau **Microsoft Authenticator**,
+   scanează codul QR, scrie codul de 6 cifre și parola, apoi **Pasul următor**.
+3. **Descarcă codurile de recuperare**, apoi „Activează aplicația de autentificare”. Fără telefon și fără coduri nu mai poți intra.
+4. **Setări › Date firmă**: verifică datele firmei. Tot aici sunt Google Analytics 4 și Google Ads, opționale.
+5. Opțional: cheia pentru asistentul AI se pune în **Partner AI › Setări**. Fără ea, doar asistentul rămâne oprit.
+6. Conturile colegilor le faci din **Setări › Utilizatori**.
 
 ---
 
-## 9. Verificare pe subdomeniu, înainte de lansare
+## 9. Verificare după instalare
 
-Bifează pe rând:
+- [ ] Prima pagină se deschide, cu sliderul (cele două imagini, titlurile și butoanele).
+- [ ] Meniul, o pagină de produs, Portofoliu, Despre noi și Contact merg, pe calculator și pe telefon.
+- [ ] Limbile EN / FR / HU, din butonul de limbă.
+- [ ] Formularul de **Contact**, trimis cu e-mailul tău: primești confirmarea, iar notificarea ajunge la adresele din installer.
+- [ ] **Solicită ofertă** și **Configurator**: la fel.
+- [ ] Cererile apar în panou, la **Solicitări**. Pe cele de probă le ștergi.
+- [ ] O adresă veche, de exemplu `https://ferestrepartner.ro/services/concrete-works/`, duce la pagina nouă.
+- [ ] `https://www.ferestrepartner.ro/` duce la `https://ferestrepartner.ro/`.
+- [ ] `https://ferestrepartner.ro/robots.txt` are liniile `Disallow: /admin` și `Sitemap: https://ferestrepartner.ro/sitemap.xml`.
 
-- [ ] Prima pagină se deschide; sliderul arată cele două imagini vechi, cu titlurile și butoanele lor.
-- [ ] Meniul „Produse și Servicii” se deschide, pe calculator și pe telefon.
-- [ ] O pagină de produs, Portofoliu (fereastra se deschide, galeria merge), Despre noi, Contact.
-- [ ] Limbile EN / FR / HU: butonul de limbă din antet.
-- [ ] Formularul de **Contact**, trimis cu e-mailul tău: apare mesajul cu numărul cererii, primești confirmarea
-      pe e-mail, iar notificarea ajunge la adresele de la pasul 8.4.
-- [ ] **Solicită ofertă** (4 pași) și **Configurator**: la fel.
-- [ ] În panou, **Solicitări** (Leads): cererile de probă apar. Șterge-le după verificare.
-- [ ] O adresă veche, de exemplu `https://nou.ferestrepartner.ro/services/concrete-works/`, duce la pagina nouă
-      potrivită (redirecționare 301).
-- [ ] `https://nou.ferestrepartner.ro/robots.txt` arată `Disallow: /`. Corect: proba nu se indexează.
-- [ ] Panou → prima pagină → „Starea integrărilor”: programatorul a rulat în ultimele minute.
-
-Dacă e-mailurile nu ajung: Solicitări → deschide cererea → la „Activitate” apare eroarea SMTP. Verifică
-`MAIL_*` în `.env`, apoi rulează `php artisan config:cache`. Mesajele nereușite se retrimit automat.
+Apoi, în **Google Search Console** → proprietatea `ferestrepartner.ro` → Sitemaps → adaugă `sitemap.xml`.
 
 ---
 
-## 10. Lansarea pe ferestrepartner.ro
+## 10. Revenire la site-ul vechi (dacă e nevoie)
 
-Fă lansarea într-un moment liniștit. Durează aproximativ 15 minute.
+1. File Manager → creează `/home/UTILIZATOR/ferestrepartner-nou` → în `public_html` **Select All** → **Move** → `/ferestrepartner-nou`.
+2. Intră în `/home/UTILIZATOR/wordpress-vechi` → **Select All** → **Move** → `/public_html`.
 
-1. Fă încă un backup WordPress (pasul 1). În paralel a putut intra conținut nou, cum ar fi comentarii sau formulare.
-2. Mută domeniul principal pe platforma nouă, **fără să ștergi WordPress**. În Terminal:
-
-```bash
-cd ~ && mv public_html public_html_wordpress && ln -s ferestrepartner/public public_html
-```
-
-   WordPress rămâne neatins în `public_html_wordpress`. Revenirea la site-ul vechi este o singură comandă:
-
-```bash
-cd ~ && rm public_html && mv public_html_wordpress public_html
-```
-
-   Dacă firma de hosting permite schimbarea „Document Root” pentru domeniul principal, poți seta direct
-   `ferestrepartner/public`, în loc de comanda de mai sus.
-3. În `.env` schimbă:
-   ```dotenv
-   APP_URL=https://ferestrepartner.ro
-   APP_NOINDEX=0
-   ```
-4. Terminal:
-
-```bash
-cd ~/ferestrepartner && php artisan config:cache && php artisan route:cache && php artisan view:cache
-```
-
-```bash
-php artisan fp:ai-index && php artisan fp:seo-inspect
-```
-
-5. Verifică:
-   - `https://ferestrepartner.ro/robots.txt` arată liniile `Disallow: /admin` și `Sitemap: https://ferestrepartner.ro/sitemap.xml`.
-   - `https://www.ferestrepartner.ro/` duce la `https://ferestrepartner.ro/`.
-   - Formularul de contact funcționează (din nou, cu e-mailul tău).
-6. Google Search Console: proprietatea `ferestrepartner.ro` → Sitemaps → adaugă `sitemap.xml`. Adresele vechi
-   trec prin cele 468 de redirecționări 301, deci pozițiile din Google se transferă la paginile noi.
-7. Subdomeniul de probă îl poți șterge sau păstra pentru teste. Dacă îl păstrezi, folosește o copie separată
-   a aplicației și a bazei, cu `APP_NOINDEX=1`.
-
-**Când poți șterge WordPress?** Abia după 4–6 săptămâni de funcționare fără probleme. Și atunci: păstrează
-backup-urile de la pasul 1, apoi șterge `public_html_wordpress` și baza de date WordPress (cPanel → MySQL Databases).
+WordPress-ul revine exact cum era. **Șterge `wordpress-vechi`** și baza WordPress abia după 4–6 săptămâni de
+funcționare fără probleme. Păstrează backup-urile de la pasul 1.
 
 ---
 
 ## 11. Probleme frecvente
 
-| Ce vezi | Cauza probabilă | Ce faci |
-|---|---|---|
-| „500 Server Error” | `.env` greșit sau permisiuni | `chmod -R 775 storage bootstrap/cache`; verifică datele bazei în `.env`; ultimele rânduri din `storage/logs/laravel.log` |
-| Pagină fără stil (doar text) | Document Root greșit | trebuie să fie `.../ferestrepartner/public`, nu `.../ferestrepartner` |
-| Imagini lipsă | `ferestrepartner-media.zip` nu e dezarhivat în `public/` | trebuie să existe `public/media/legacy/...` |
-| „419 Page Expired” la trimitere sau la login | `APP_URL` nu se potrivește cu adresa din browser (http/https, www) | corectează `APP_URL`, apoi `php artisan config:cache` |
-| Schimbări în `.env` care nu se văd | setările sunt în cache | `php artisan config:cache` după orice schimbare în `.env` |
-| E-mailurile nu pleacă | `MAIL_*` greșite | Solicitări → cererea → Activitate arată eroarea; corectează și rulează `config:cache` |
+| Ce vezi | Ce faci |
+|---|---|
+| Lista de fișiere în loc de site, sau „Index of /” | Lipsește `.htaccess` din `public_html`: dezarhivează din nou, cu „Show Hidden Files” bifat. |
+| „500 Internal Server Error” chiar la `install.php` | Versiunea PHP e prea veche: MultiPHP Manager → PHP 8.3. |
+| ✕ la „Drepturi de scriere” | File Manager → click dreapta pe `storage` și `bootstrap/cache` → Change Permissions → 755. |
+| Installer-ul spune că nu se poate conecta la bază | Numele bazei și al utilizatorului au prefixul contului (`UTILIZATOR_fp`). Utilizatorul trebuie adăugat la bază cu ALL PRIVILEGES. |
+| E-mailul de test nu a putut fi trimis | Mesajul spune cauza. Corectezi datele `MAIL_` în `.env`, ca la pasul 12. |
+| „419 Page Expired” la login sau la formulare | Adresa din browser nu e aceeași cu `APP_URL` din `.env` (https, fără www). |
 
 ---
 
-## 12. Ce a fost verificat și ce nu
+## 12. Schimbarea datelor de e-mail mai târziu
 
-**Verificat** pe o instalare de probă identică (Apache 2.4 + PHP 8.3 + MariaDB, aceste fișiere și această bază importată):
-- importul bazei, cu toate paginile, imaginile, redirecționările și sliderul;
-- toate cele **713 adrese ale site-ului vechi**: niciuna fără răspuns corect; textul pe 260 de pagini; **2.080 de
-  imagini, 0 pierdute**. Diferă doar 357 din 44.847 de cuvinte, reformulări deja documentate în `MIGRATION_REPORT.md` §9;
-- crearea contului de admin, autentificarea în doi pași (configurare, coduri de recuperare, cod la a doua
-  intrare) și toate cele 46 de ecrane ale panoului;
-- formularul de contact și cererea de ofertă (cererile apar în panou, cu număr), generarea ambelor e-mailuri
-  (notificare și confirmare), protecția la trimitere dublă;
-- programatorul (`schedule:run`), redirecționarea fără „/” final, cache-ul pentru fișiere, pagina 404, `robots.txt`
-  (probă / producție), sitemap, sliderul pe calculator și pe telefon, în română și în engleză.
+Ai ales „Completez mai târziu” sau s-a schimbat parola contului de e-mail? Atunci:
 
-**Neverificat**, pentru că depinde de serverul și conturile tale:
-- trimiterea reală prin SMTP-ul hostingului. La probă, e-mailurile au fost scrise în jurnal, nu trimise;
-- hostingul real (versiunea PHP, limitele, Terminalul), HTTPS și certificatul;
-- integrările cu chei: Partner AI, Google Places (prospectare), GA4 / Google Ads. Rămân oprite până pui cheile și sunt
-  afișate ca neconfigurate în panou;
-- viteza pe serverul real. Măsoar-o după lansare cu PageSpeed Insights.
+1. File Manager → `public_html` → click dreapta pe `.env` → **Edit** și completezi:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtps
+MAIL_HOST=mail.ferestrepartner.ro
+MAIL_PORT=465
+MAIL_USERNAME=office@ferestrepartner.ro
+MAIL_PASSWORD='parola-contului-de-email'
+MAIL_FROM_ADDRESS=office@ferestrepartner.ro
+MAIL_FROM_NAME='Ferestre Partner'
+```
+
+2. Ca setările să se aplice: din Terminal rulezi `cd ~/public_html && php artisan config:cache`. Fără Terminal, șterge
+   fișierul `public_html/bootstrap/cache/config.php`. Site-ul citește atunci setările direct din `.env`, puțin mai lent,
+   până rulezi comanda.
+
+`.env` conține parole: nu-l trimite pe e-mail. Păstrează o copie, pentru că `APP_KEY` din el criptează date din bază.
 
 ---
 
-## 13. Actualizări ulterioare
+## 13. Ce a fost verificat și ce nu
 
-La o versiune nouă primești un zip cu aplicația. Pași:
-1. Fă backup la bază (phpMyAdmin → Export) și la `.env`.
-2. Înlocuiește fișierele din `ferestrepartner/`, **păstrând** `.env`, `public/media/` și `storage/`.
-3. Terminal, din `~/ferestrepartner`:
+**Verificat**, pe o instalare identică (Apache 2.4 + PHP 8.3 + MariaDB 10.11, `public_html` gol, această arhivă, doar
+din browser):
+- installer-ul: verificarea serverului; refuzul unei parole greșite a bazei și al unei baze care nu e goală, cu
+  ștergerea tabelelor la cerere; importul (59 de tabele, 66 de pagini); `.env` cu parole care conțin `$`, `#` și
+  spații; contul de admin; adresele pentru cereri; e-mailul de test prin SMTP cu autentificare. După instalare,
+  installer-ul se șterge singur și nu mai poate fi rulat;
+- securitatea: din internet nu se pot citi `.env`, codul, `storage/`, `vendor/` sau baza de import (toate dau 404 sau
+  403). Adresele `/public/...` duc la adresa normală;
+- site-ul: toate cele **713 adrese ale site-ului vechi** răspund corect; textul pe 260 de pagini (diferă doar 357 din
+  44.847 de cuvinte, reformulări deja documentate); **2.080 de imagini, 0 pierdute**; toate linkurile de pe prima
+  pagină; o singură redirecționare pentru adresele fără „/” la final; `www` → fără `www`;
+- panoul: autentificarea în doi pași (configurare, coduri de recuperare, cod la a doua intrare) și toate cele 46 de ecrane;
+- formularele de contact și de ofertă: cererile apar în panou. Cron-ul trimite prin SMTP notificarea către adresele
+  din installer și confirmarea către client.
+
+**Neverificat**, pentru că depinde de hostingul și conturile tale:
+- serverul de e-mail real al hostingului (testul a folosit un server SMTP de probă) și livrarea în Inbox, nu în Spam;
+- HTTPS-ul real și limitele hostingului (PHP, upload, timp de execuție);
+- MySQL 8: proba a fost pe MariaDB. Baza e compatibilă și cu MySQL 8, dar nu a fost importată acolo;
+- integrările cu chei (Partner AI, Google Places, GA4 / Google Ads): rămân oprite până pui cheile.
+
+---
+
+## 14. Actualizări ulterioare
+
+La o versiune nouă primești o arhivă cu aplicația. Fă backup la bază (phpMyAdmin → Export) și la `.env`. Înlocuiești
+fișierele din `public_html`, **păstrând** `.env`, `public/media/` și `storage/`. Apoi, din Terminal:
 
 ```bash
-php artisan migrate --force
+cd ~/public_html && php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
-
-```bash
-php artisan config:cache && php artisan route:cache && php artisan view:cache
-```
-
-4. Dacă notele versiunii o cer: `php artisan fp:ai-index`, `php artisan fp:seo-inspect`.

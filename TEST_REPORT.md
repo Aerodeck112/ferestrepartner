@@ -2,6 +2,35 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-15 — Installer din browser, instalare în public_html
+Ce a fost rulat efectiv, pe Apache 2.4 + PHP 8.3 + MariaDB 10.11, cu `DocumentRoot` = un `public_html` gol în care s-a
+dezarhivat `ferestrepartner-instalare.zip`, fără nicio comandă din Terminal:
+- Prima pagină trimite la `install.php`. Verificarea serverului arată totul cu ✓ (plus avertismentul „nu e https”, corect
+  pentru proba pe HTTP).
+- O parolă greșită a bazei e refuzată cu un mesaj clar. Instalarea propriu-zisă a durat 14 s: 59 de tabele, 66 de
+  pagini, 758 de pasaje pentru asistent. `.env` are parola bazei cu `$`, `#` și spațiu, iar aplicația o citește corect.
+- E-mailul de test a fost trimis printr-un server SMTP local de probă, cu autentificare (AUTH LOGIN).
+- După instalare: `install.php` s-a șters singur și răspunde 404; `storage/app/installed.lock` există.
+- Securitate: `.env`, `.env.example`, `composer.json`, `artisan`, `vendor/`, `app/`, `storage/logs/`, `bootstrap/cache/`
+  și baza de import dau 404 sau 403, fără conținut. `/public/...` face 301 la adresa fără `/public`.
+- Site: 70 de linkuri de pe prima pagină dau 200; redirecționările vechi merg; `www` face 301 la adresa fără `www`;
+  `robots.txt` și sitemap sunt corecte. O adresă fără „/” final primește o singură redirecționare (înainte de
+  reparație erau două, prin `/public/`).
+- Auditul de paritate pe această instalare: 713 adrese, 0 probleme de status; 357 din 44.847 de cuvinte diferă
+  (aceleași diferențe ca la auditul acceptat); 0 din 2.080 de imagini pierdute.
+- Panou: autentificare în doi pași (configurare, coduri de recuperare, cod la a doua intrare); toate cele 46 de ecrane
+  răspund 200.
+- Formulare: cererile de contact și de ofertă apar în panou. `schedule:run` a trimis prin SMTP notificările către cele
+  două adrese din installer și confirmările către clienți.
+- O bază care nu e goală e refuzată. Cu „șterge tabelele” bifat, reinstalarea merge. Cu „e-mail mai târziu” apare
+  avertismentul că nu pleacă e-mailuri.
+- Varianta cu subdomeniu (`DocumentRoot` = `public/`) merge în continuare, fără buclă de redirecționare.
+- `tests/Unit/InstallerHelpersTest.php` (4 teste: `.env` citit înapoi exact de phpdotenv, împărțirea dump-ului SQL,
+  regula de parolă). Suita completă: **141 de teste trecute (1341 aserțiuni)**.
+
+Netestat: serverul SMTP real al hostingului, HTTPS real, MySQL 8 (proba a fost pe MariaDB), limitele unui hosting
+partajat real.
+
 ## 2026-12-14 — Instalare de probă pe Apache, din pachetul de livrare
 Pachetul livrat a fost instalat pe un Apache 2.4 + PHP 8.3 + MariaDB local, cu `.env` de producție (`APP_ENV=production`,
 `APP_DEBUG=false`, 2FA obligatoriu). Baza de date a fost importată din `ferestrepartner-baza-de-date.sql.gz`, exact cum
