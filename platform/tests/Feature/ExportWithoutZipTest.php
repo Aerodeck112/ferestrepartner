@@ -61,4 +61,11 @@ class ExportWithoutZipTest extends TestCase
         Xlsx::$available = true;
         $this->assertTrue(Xlsx::guard());
     }
+
+    public function test_translator_workbook_explains_instead_of_failing(): void
+    {
+        Xlsx::$available = false;
+        $this->assertNull((new \App\Filament\Pages\Translations)->download('en'));
+        Notification::assertNotified('Fișierul Excel pentru traducător nu se poate genera pe acest server');
+    }
 }

@@ -27,16 +27,20 @@ final class Xlsx
             ->send();
     }
 
-    /** For multi-sheet reports that have no CSV form: say why nothing downloads. Returns true when the export can run. */
-    public static function guard(): bool
+    /**
+     * For files that have no CSV form (multi-sheet reports, the translator's workbook): say why nothing happens.
+     * Returns true when the .xlsx work can run.
+     */
+    public static function guard(string $title = 'Raportul Excel nu se poate genera pe acest server',
+        string $meanwhile = 'Exportul cererilor funcționează și acum, în format CSV.'): bool
     {
         if (self::available()) {
             return true;
         }
         Notification::make()->danger()->persistent()
-            ->title('Raportul Excel nu se poate genera pe acest server')
+            ->title($title)
             ->body('Lipsește extensia PHP „zip”, necesară pentru fișierele .xlsx. Se activează din cPanel → Select PHP Version → Extensions '
-                .'(sau o activează firma de hosting). Exportul cererilor funcționează și acum, în format CSV.')
+                .'(sau o activează firma de hosting). '.$meanwhile)
             ->send();
 
         return false;

@@ -61,6 +61,8 @@ class Translations extends Page implements HasTable
 
     protected string $view = 'filament.pages.translations';
 
+    public const WITHOUT_ZIP = 'Până atunci, traducerile se pot scrie direct în pagini, în tabul fiecărei limbi.';
+
     public const STATE_LABELS = ['missing' => 'Lipsă', 'draft' => 'Ciornă', 'review' => 'De revizuit', 'approved' => 'Aprobată', 'outdated' => 'De actualizat'];
 
     public const STATE_COLORS = ['missing' => 'gray', 'draft' => 'gray', 'review' => 'warning', 'approved' => 'success', 'outdated' => 'danger'];
@@ -300,6 +302,9 @@ class Translations extends Page implements HasTable
 
     public function download(string $locale, ?array $pageIds = null)
     {
+        if (! \App\Support\Xlsx::guard('Fișierul Excel pentru traducător nu se poate genera pe acest server', self::WITHOUT_ZIP)) {
+            return null;
+        }
         $file = tempnam(sys_get_temp_dir(), 'fptr').'.xlsx';
         app(TranslationTransfer::class)->writeTo($file, $locale, $pageIds);
 
@@ -322,6 +327,11 @@ class Translations extends Page implements HasTable
                 ])
                 ->action(function (array $data) {
                     $path = Storage::disk('local')->path($data['file']);
+                    if (! \App\Support\Xlsx::guard('Fișierul Excel nu se poate citi pe acest server', self::WITHOUT_ZIP)) {
+                        Storage::disk('local')->delete($data['file']);
+
+                        return;
+                    }
                     try {
                         $r = app(TranslationTransfer::class)->import($path, $data['locale']);
                     } catch (\Throwable $e) {

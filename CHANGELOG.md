@@ -8,6 +8,8 @@
 - Added: fără `zip`, exportul cererilor și al prospecților iese în CSV (se deschide în Excel), cu un mesaj care spune de
   ce și cum se activează extensia. Rapoartele Excel cu mai multe foi (Rapoarte CRM, tabloul de bord) afișează un mesaj
   clar în loc de eroare.
+- Fixed: exportul și importul Excel de la Conținut › Traduceri dădeau eroare fără `zip`. Acum afișează un mesaj care
+  spune de ce și că traducerile se pot scrie direct în pagini.
 
 ### 2026-12-15 — Installer din browser, instalare direct în public_html
 - Added: `install.php`, un installer din browser, ca la WordPress. Verifică serverul (PHP, extensii, fișiere, drepturi
