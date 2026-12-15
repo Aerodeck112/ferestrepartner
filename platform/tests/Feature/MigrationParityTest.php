@@ -44,6 +44,7 @@ class MigrationParityTest extends TestCase
     public function test_home_keeps_the_old_product_presentations_and_range_intro(): void
     {
         $doors = $this->page('Uși rezidențiale', 'usi-rezidentiale');
+        $this->page('Ferestre', 'ferestre');   // one page of the range, so the icon section shows
         Redirect::create(['source' => '/usi-de-intrare/', 'source_hash' => sha1(Redirect::normalize('/usi-de-intrare/')), 'target' => '/usi-rezidentiale/', 'code' => 301, 'is_active' => true]);
         $photo = Media::create(['disk' => 'media', 'path' => 't/usa.jpg', 'original_name' => 'usa.jpg', 'mime' => 'image/jpeg', 'size' => 1, 'width' => 1200, 'height' => 800]);
         $this->page('Acasă', '', ['template' => 'home'], [

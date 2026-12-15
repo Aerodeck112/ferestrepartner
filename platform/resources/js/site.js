@@ -49,6 +49,9 @@ document.querySelectorAll('[data-mega-tabs]').forEach((list) => {
 const menuBtn = document.querySelector('[data-menu-btn]');
 function toggleMenu(force) {
   const open = force ?? !document.body.classList.contains('menu-open');
+  // the menu opens right under the visible part of the header (the utility strip may have scrolled away)
+  const bar = document.querySelector('.site-header');
+  if (open && bar) document.documentElement.style.setProperty('--menu-top', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
   document.body.classList.toggle('menu-open', open);
   menuBtn?.setAttribute('aria-expanded', String(open));
 }

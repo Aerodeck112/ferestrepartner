@@ -1,55 +1,89 @@
-{{-- Renders ordered content blocks (imported pages / page builder). $blocks, $mediaMap --}}
-@php $pendingImages = []; $prevLvl = $headingBase ?? 1; $altContext = $altContext ?? ($t->title ?? null); @endphp
-@foreach ($blocks as $b)
-  @switch($b['type'])
-    @case('heading')
-      @php $lvl = min(max((int) ($b['level'] ?? 2), 2), 4, $prevLvl + 1); $prevLvl = $lvl; @endphp {{-- the page title is the only H1; no level is skipped --}}
-      <h{{ $lvl }}>{{ $b['text'] }}</h{{ $lvl }}>
-      @break
-    @case('paragraph')
-      <p>{{ $b['text'] }}</p>
-      @break
-    @case('list')
-      @php $tag = ! empty($b['ordered']) ? 'ol' : 'ul'; @endphp
-      <{{ $tag }}>@foreach ($b['items'] as $item)<li>{{ $item }}</li>@endforeach</{{ $tag }}>
-      @break
-    @case('faq')
-      <div class="faq">
-        @foreach ($b['items'] ?? [] as $f)
-          <details class="faq__item"><summary>{{ $f['q'] }}</summary><div class="faq__a">@foreach (preg_split('/\n\s*\n/', trim($f['a'])) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div></details>
-        @endforeach
+{{-- Renders a page's content blocks as layout segments (App\Support\BlockLayout): product cards, photo grids, text
+     beside its image, and plain text. $blocks, $mediaMap; optional $headingBase, $altContext --}}
+@php
+  $hl = new \App\Support\HeadingLevels($headingBase ?? 1);
+  $altContext = $altContext ?? ($t->title ?? null);
+  $segments = \App\Support\BlockLayout::segments($blocks ?? [], $mediaMap ?? []);
+  $firstImage = true; // the first picture of the page may be the largest paint: load it right away
+  $alt = fn (array $b, $m) => (\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])) ?: (string) $altContext;
+@endphp
+<div class="blocks">
+@foreach ($segments as $seg)
+  @switch($seg['kind'])
+    @case('prose')
+      <div class="blk-prose">
+        @foreach ($seg['blocks'] as $b)@include('site.partials.block', ['b' => $b])@endforeach
       </div>
       @break
-    @case('table')
-      <table>@foreach ($b['rows'] as $i => $row)<tr>@foreach ($row as $cell)@if ($i === 0)<th scope="col">{{ $cell }}</th>@else<td>{{ $cell }}</td>@endif @endforeach</tr>@endforeach</table>
-      @break
-    @case('image')
-      @php $m = $mediaMap[$b['media_id']] ?? null; @endphp
+    @case('row')
+      @php $m = $mediaMap[$seg['image']['media_id'] ?? 0] ?? null; @endphp
       @if ($m)
-        @php $cap = $m->captionText(); @endphp
-        <figure><x-picture :media="$m" sizes="(min-width: 1024px) 736px, 100vw" :alt="(\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])) ?: (string) $altContext" />@if ($cap)<figcaption>{{ $cap }}</figcaption>@endif</figure>
-      @endif
-      @break
-    @case('button')
-      @php $href = preg_replace('#^https?://(www\.)?ferestrepartner\.ro#', '', $b['href'] ?? '') ?: '#'; @endphp
-      @if ($href && $href !== '#')<p><a class="link-arrow" href="{{ $href }}">{{ $b['text'] }}</a></p>@endif
-      @break
-    @case('video')
-      @php preg_match('#(?:v=|youtu\.be/)([A-Za-z0-9_-]{11})#', $b['src'] ?? '', $yt); @endphp
-      @if (! empty($yt[1]))
-        <figure class="video-block">
-          <div class="map-block__frame video-block__frame" data-map="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}?autoplay=1&rel=0" data-map-title="{{ $b['title'] ?? __('site.video') }}">
-            <div class="map-block__placeholder">
-              <p>{{ $b['title'] ?? __('site.video') }}</p>
-              <button class="btn" type="button" data-map-load>{{ __('site.video_play') }}</button>
-              <p class="map-block__note">{{ __('site.video_note') }}</p>
-            </div>
+        @php $eager = $firstImage; $firstImage = false; @endphp
+        <div @class(['blk-row', 'blk-row--flip' => $seg['flip']])>
+          <div class="blk-row__text">
+            @foreach ($seg['text'] as $b)@include('site.partials.block', ['b' => $b])@endforeach
           </div>
-        </figure>
+          <figure class="blk-row__media"><x-picture :media="$m" sizes="(min-width: 1024px) 560px, 100vw" :eager="$eager" :alt="$alt($seg['image'], $m)" />@if ($cap = $m->captionText())<figcaption>{{ $cap }}</figcaption>@endif</figure>
+        </div>
+      @else
+        <div class="blk-prose">@foreach ($seg['text'] as $b)@include('site.partials.block', ['b' => $b])@endforeach</div>
       @endif
       @break
-    @case('embed')
+    @case('cards')
+      @php $lvl = $hl->next($seg['items'][0]['heading']['level'] ?? 2); @endphp
+      <ul class="blk-cards">
+        @foreach ($seg['items'] as $c)
+          @php $m = $c['image'] ? ($mediaMap[$c['image']['media_id'] ?? 0] ?? null) : null; $eager = $m && $firstImage; if ($m) $firstImage = false; @endphp
+          <li class="blk-card">
+            @if ($m)<div class="blk-card__img"><x-picture :media="$m" sizes="(min-width: 1280px) 420px, (min-width: 700px) 45vw, 100vw" :eager="$eager" :alt="$alt($c['image'], $m)" /></div>@endif
+            <div class="blk-card__body">
+              <h{{ $lvl }} class="blk-card__title">@if ($c['href'])<a href="{{ $c['href'] }}">{{ $c['heading']['text'] }}</a>@else{{ $c['heading']['text'] }}@endif</h{{ $lvl }}>
+              @if ($c['href'] && $c['text'])<span class="blk-card__more" aria-hidden="true">{{ $c['text'] }}</span>@endif
+            </div>
+          </li>
+        @endforeach
+      </ul>
+      @break
+    @case('features')
+      <ul class="blk-features">
+        @foreach ($seg['items'] as $f)
+          @php $m = $mediaMap[$f['image']['media_id'] ?? 0] ?? null; @endphp
+          <li>@if ($m)<span class="blk-features__icon"><x-picture :media="$m" sizes="56px" :max="240" :decorative="true" /></span>@endif<p>{{ $f['text'] }}</p></li>
+        @endforeach
+      </ul>
+      @break
+    @case('gallery')
+      @php
+        $ms = collect($seg['items'])->map(fn ($g) => $mediaMap[$g['image']['media_id'] ?? 0] ?? null);
+        $portrait = $ms->filter()->filter(fn ($m) => $m->width && $m->height && $m->height > $m->width * 1.15)->count() > $ms->filter()->count() / 2;
+        // a catalogue of door models packs many narrow columns; two or three portrait photos stay large
+        $tall = $portrait && $ms->filter()->count() >= 5;
+      @endphp
+      <ul @class(['blk-gallery', 'blk-gallery--tall' => $tall, 'blk-gallery--portrait' => $portrait && ! $tall])>
+        @foreach ($seg['items'] as $k => $g)
+          @php $m = $ms[$k]; @endphp
+          @continue(! $m)
+          @php
+            $eager = $firstImage; $firstImage = false;
+            $cap = $g['caption'] ?: $m->captionText();
+            $gAlt = $alt($g['image'], $m);
+            // the caption already names the picture: repeating it as alt text makes screen readers say it twice
+            if ($cap && mb_strtolower(trim($gAlt)) === mb_strtolower(trim($cap))) { $gAlt = ''; }
+          @endphp
+          <li><figure>
+            <div class="blk-gallery__img"><x-picture :media="$m" :sizes="$tall ? '(min-width: 1024px) 220px, 45vw' : ($portrait ? '(min-width: 1024px) 320px, 50vw' : '(min-width: 1024px) 420px, (min-width: 600px) 45vw, 100vw')" :eager="$eager" :alt="$gAlt" :decorative="$gAlt === ''" /></div>
+            @if ($cap)<figcaption>{{ $cap }}</figcaption>@endif
+          </figure></li>
+        @endforeach
+      </ul>
+      @break
+    @case('figure')
+      @php $eager = $firstImage; $firstImage = false; @endphp
+      @include('site.partials.block', ['b' => $seg['image'], 'sizes' => '(min-width: 1024px) 860px, 100vw'])
+      @php $eager = false; @endphp
       @break
     @default
+      @include('site.partials.block', ['b' => $seg['block']])
   @endswitch
 @endforeach
+</div>

@@ -205,21 +205,10 @@ class SiteController extends Controller
 
     protected function homeData(PageTranslation $tr): array
     {
-        $root = Category::whereIsRoot()->with('translations')->first();
-        $top = $root ? $root->children()->where('show_in_menu', true)->with(['translations', 'page.translations', 'descendants'])->defaultOrder()->get() : collect();
         $featured = Project::published()->with(['translations', 'category.translations', 'media', 'cover'])
             ->orderByDesc('is_featured')->orderBy('needs_review')->orderBy('sort')->limit(6)->get();
         $slides = HomeSlides::get();
 
-        // first content image of each category page -> card image
-        $cardImages = [];
-        foreach ($top as $c) {
-            $blocks = $c->page?->translation('ro')?->blocks ?? [];
-            $first = collect($blocks)->firstWhere('type', 'image');
-            if ($first) {
-                $cardImages[$c->id] = $first['media_id'];
-            }
-        }
         $systems = [];
         foreach (['salamander' => 'Salamander', 'aluprof' => 'Aluprof', 'reynaers' => 'Reynaers'] as $key => $brand) {
             $systems[$key] = PageTranslation::where('locale', app()->getLocale())
@@ -231,10 +220,8 @@ class SiteController extends Controller
             'hero' => $slides->first()['media'] ?? null,
             'slides' => $slides,
             'slideInterval' => HomeSlides::interval(),
-            'categories' => $top,
-            'cardMedia' => Media::whereIn('id', $cardImages)->get()->keyBy('id'),
-            'cardImages' => $cardImages,
             'projects' => $featured,
+            'rangeIcons' => $this->rangeIcons(),
             'systems' => $systems,
             'company' => fn ($k, $d = null) => Setting::get('company', $k, $d),
         ] + $this->homeFeatures($tr->blocks ?? []);
@@ -283,6 +270,36 @@ class SiteController extends Controller
             // the client's own introduction to the full range (a heading above the old category list)
             'rangeLead' => $range,
         ];
+    }
+
+    /**
+     * The product range as the old home page showed it: eight red icons in two rows, each linking to its page (old
+     * addresses resolved through the redirect map). Titles come from the pages, in the visitor's language when that
+     * version is public; an entry whose page is missing or unpublished is left out.
+     */
+    public const RANGE_ICONS = [
+        ['/ferestre/', 'window'], ['/tamplarie-din-pvc/usi-rezidentiale/', 'door'], ['/usi-culisante/', 'sliding'],
+        ['/produse-si-servicii/sisteme-umbrire/', 'shutter'], ['/tamplarie-din-pvc/', 'pvc'], ['/tamplarie-aluminiu/', 'alu'],
+        ['/produse-si-servicii/compartimentari-cu-sticla-securizata/', 'glass'], ['/produse-si-servicii/automatizari-si-solutii-antifoc/', 'automation'],
+    ];
+
+    protected function rangeIcons(): array
+    {
+        $locale = app()->getLocale();
+        $default = Locales::default();
+        $items = [];
+        foreach (self::RANGE_ICONS as [$old, $icon]) {
+            $path = trim((string) parse_url((string) $this->localHref($old), PHP_URL_PATH), '/');
+            $ro = PageTranslation::where('locale', $default)->where('path', $path)
+                ->whereHas('page', fn ($q) => $q->where('status', 'published'))->with('page.translations')->first();
+            if (! $ro) {
+                continue;
+            }
+            $t = $ro->page->translations->first(fn ($x) => $x->locale === $locale && $x->isPublic()) ?? $ro;
+            $items[] = ['icon' => $icon, 'title' => Str::ucfirst($t->title), 'url' => Locales::url($t->path, $t->locale)];
+        }
+
+        return $items;
     }
 
     /** An address of the old site → the current address (redirect map applied), relative to this site. */

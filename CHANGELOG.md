@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### 2026-12-15 — Antet nou, gama de produse cu iconițe, paginile aranjate
+- Changed: antetul site-ului are acum o bandă de sus, antracit, cu adresa (link spre hartă), programul, telefonul,
+  e-mailul, Facebook, Instagram și limba. Banda dispare la derulare. Sub ea sunt logo-ul, meniul și butonul „Solicită
+  ofertă”. Pe telefon, banda păstrează doar telefonul și limba, iar meniul se deschide de la butonul cu trei linii.
+- Added: logo-ul ca fișier vectorial (`public/images/logo-ferestre-partner.svg`), clar la orice mărime și fără placa gri.
+- Added: pe prima pagină, „Gama de produse și servicii” arată din nou cele 8 iconițe roșii de pe site-ul vechi, cu
+  aceleași linkuri, în două rânduri de câte patru. Iconițele sunt desenate ca SVG. Fiecare duce la pagina publicată.
+- Changed: conținutul paginilor (importat de pe site-ul vechi) se aranjează automat. Paginile cu subpagini primesc
+  carduri cu poză, iar pozele cu text alăturat apar pe două coloane, alternând stânga și dreapta. Avantajele cu
+  pictogramă apar într-o grilă, iar seriile de poze (modelele de uși, culorile) într-o galerie cu legendă. Lista
+  „În această secțiune” stă în dreapta. Pozele tehnice nu mai sunt mărite peste dimensiunea lor. Textul nu se pierde și
+  nu se modifică, se schimbă doar așezarea.
+- Changed: animațiile la derulare pornesc mai devreme și durează mai puțin (circa 0,5–0,6 s în loc de circa 1 s), deci
+  conținutul apare fără așteptare.
+- Changed: linkurile din conținut către adrese vechi duc direct la adresa nouă, fără să mai treacă prin redirecționare.
+- Fixed: butonul de meniu de pe telefon nu avea nume pentru cititoarele de ecran. În galerii, textul alternativ nu mai
+  repetă legenda.
+
 ### 2026-12-15 — Instalare și pe hosting fără extensia PHP zip
 - Changed: installer-ul nu mai blochează instalarea când lipsește extensia `zip`. O arată ca avertisment și explică
   ce înseamnă. Găsit la instalarea reală: hostingul clientului nu avea extensia activă.

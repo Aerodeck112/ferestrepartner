@@ -106,3 +106,24 @@ Conținutul vizibil la încărcare nu este ascuns/re-afișat (LCP neafectat); do
 - Click pe un canat din schiță schimbă deschiderea (aceeași acțiune ca lista de sub schiță — lista rămâne pentru tastatură).
 - Elementele terminate se strâng într-un rând cu mini-schiță + descriere; un singur element deschis la un moment dat.
 - Culorile sunt mostre (nu fotografii), cu numele scris lângă titlu; „Altă culoare RAL” și „Nu știu” sunt opțiuni egale.
+
+## Antet, gama de produse, conținut (v0.3)
+- **Antet**: o bandă antracit (2,375rem) cu locul, programul, telefonul, e-mailul, rețelele și limba. Dedesubt, bara
+  albă cu logo SVG (172px, 136px după derulare), meniul și „Solicită ofertă”. Antetul e `sticky` cu
+  `top: -var(--topbar-h)`: banda iese din ecran la derulare, bara rămâne. Sub 1100px meniul devine panou. Sub 560px
+  banda arată doar telefonul și limba.
+- **Gama de produse** (prima pagină): 8 plăci pe 4 coloane (2 pe tabletă și telefon), separate de linii de 1px.
+  Fiecare placă are o iconiță SVG desenată cu linie de 1,7, în roșu Partner, apoi titlul și „Vezi produsele”. La
+  trecerea mouse-ului apare o bară roșie de 3px jos.
+- **Conținut** (`App\Support\BlockLayout`): blocurile importate se grupează în:
+  - *carduri*: titlu + buton, cu poză;
+  - *rânduri*: text + o poză, pe două coloane, cu poza fixă la derulare;
+  - *avantaje*: pictogramă + text scurt;
+  - *galerii*: ≥2 poze, cu legendă. Seturile de ≥5 poze verticale folosesc coloane înguste pe fundal alb; 2–4 poze
+    verticale primesc coloane late, în format 3:4.
+  - *text*: restul.
+
+  Liniile de text sunt de cel mult 68–72 de caractere. Pozele nu se măresc peste dimensiunea lor.
+- **Mișcare la derulare**: 520–620ms (până acum circa 1s), decalaj de 60ms, pornire cu 6% înainte ca elementul să intre
+  în ecran.
+

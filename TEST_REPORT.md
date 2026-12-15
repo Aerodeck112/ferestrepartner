@@ -2,6 +2,18 @@
 
 Se raportează doar teste executate efectiv. Ce nu a fost testat apare explicit ca „netestat”.
 
+## 2026-12-15 — Antet, gama de produse, aranjarea paginilor
+- Lighthouse 12 (profil mobil), pe serverul de dezvoltare, cu indexarea pornită ca în producție (`APP_NOINDEX=false`):
+  pe prima pagină, Ferestre, Despre noi, Uși rezidențiale, Contact, Portofoliu și Zone deservite, **SEO 100**,
+  **Accesibilitate 100** și **Bune practici 100**. Performanța a fost 82–95. Serverul de dezvoltare
+  (`php artisan serve`) nu comprimă fișierele, deci cifra de performanță nu e cea din producție.
+- Capturi complete ale tuturor celor 63 de pagini în română, la 1440 px, verificate vizual după reorganizare. Antetul și
+  meniul au fost verificate și la 1100 px și 390 px, deschise și închise.
+- `tests/Unit/BlockLayoutTest.php` (7 teste): carduri, galerie de uși, rânduri alternante, avantaje cu pictogramă,
+  legende, niciun bloc pierdut.
+- Suita completă: **152 de teste trecute**.
+- Netestat: Lighthouse pe serverul de producție.
+
 ## 2026-12-15 — Hosting fără extensia PHP zip
 - Pe Apache, cu `zip` dezactivat pentru PHP 8.3: installer-ul arată „Extensia zip lipsește” ca avertisment, iar
   formularul rămâne activ. O instalare completă din browser a reușit (15 s: import, admin, e-mail de test, ștergerea

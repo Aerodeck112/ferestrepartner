@@ -7,8 +7,8 @@
     </div>
   </header>
   <div class="section">
-    <div class="container content-layout">
-      <article class="prose">
+    <div @class(['container', 'content-layout', 'content-layout--single' => ! $subpages->count()])>
+      <article class="content-main">
         @php
           // the legacy H1 is rendered in the page head; drop a duplicate first heading
           $blocks = $t->blocks ?? [];

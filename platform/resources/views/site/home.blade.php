@@ -109,28 +109,29 @@
   </section>
   @endif
 
-  {{-- Product range (from the category tree) --}}
+  {{-- Product range: the red icons of the old home page, two rows of four, each a link to its page --}}
+  @if (count($rangeIcons))
   <section class="section section--pvc" aria-labelledby="range-title">
     <div class="container">
       <div class="grid section-head">
         <h2 id="range-title" class="span-6">{{ __('site.range_title') }}</h2>
         <p class="lead span-6">{{ $rangeLead ?? __('site.range_lead') }}</p>
       </div>
-      <div class="range">
-        @foreach ($categories as $c)
-          @php $url = $c->url(); $img = isset($cardImages[$c->id]) ? ($cardMedia[$cardImages[$c->id]] ?? null) : null; $n = $c->children()->where('show_in_menu', true)->count(); @endphp
-          @continue(! $url)
-          <a class="range__item" href="{{ $url }}">
-            <div class="range__img">@if ($img)<x-picture :media="$img" sizes="(min-width: 900px) 50vw, 100vw" :decorative="true" />@endif</div>
-            <div class="range__body">
-              <h3>{{ $c->label() }}</h3>
-              @if ($n)<span class="range__count">{{ __('site.subcategories', ['n' => $n]) }}</span>@endif
-            </div>
-          </a>
+      <ul class="range-icons">
+        @foreach ($rangeIcons as $r)
+          <li>
+            <a class="range-icons__item" href="{{ $r['url'] }}">
+              <span class="range-icons__icon">@include('site.partials.range-icon', ['name' => $r['icon']])</span>
+              <h3 class="range-icons__title">{{ $r['title'] }}</h3>
+              <span class="range-icons__more">{{ __('site.see_range') }}</span>
+            </a>
+          </li>
         @endforeach
-      </div>
+      </ul>
+      @if (! empty($nav['url']))<p class="range-icons__all"><a class="link-arrow" href="{{ $nav['url'] }}">{{ __('site.all_products') }}</a></p>@endif
     </div>
   </section>
+  @endif
 
   {{-- Systems --}}
   <section class="section section--dark" aria-labelledby="sys-title">

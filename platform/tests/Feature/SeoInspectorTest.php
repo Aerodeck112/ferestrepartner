@@ -100,7 +100,7 @@ class SeoInspectorTest extends TestCase
 
         $good = $this->audit('/ferestre/');
         $this->assertSame([], collect($good->issues)->whereIn('level', ['critical', 'warning'])->all(), json_encode($good->issues, JSON_UNESCAPED_UNICODE));
-        $this->assertSame(1, $good->inbound);
+        $this->assertSame(2, $good->inbound);   // from /usi/ and from the product icons on the home page
 
         $usi = $this->audit('/usi/');
         $broken = collect($usi->issues)->firstWhere('code', 'links_broken');
@@ -114,7 +114,7 @@ class SeoInspectorTest extends TestCase
         $this->assertTrue(config('app.noindex'), 'staging setting restored after the run');
     }
 
-    public function test_redirected_links_are_reported_without_counting_as_visits(): void
+    public function test_old_links_are_rewritten_and_gone_pages_reported_without_counting_as_visits(): void
     {
         Redirect::create(['source' => '/vechi/', 'target' => '/ferestre/', 'code' => 301, 'is_active' => true]);
         Redirect::create(['source' => '/sters/', 'target' => null, 'code' => 410, 'is_active' => true]);
@@ -124,8 +124,10 @@ class SeoInspectorTest extends TestCase
         ]);
         app(SeoInspector::class)->run(external: false);
 
+        // a content link to an old address is written straight to its new address, so no visit goes through the redirect
+        $this->get('/ferestre/')->assertSee('href="/ferestre/"', false)->assertDontSee('/vechi/');
         $issues = collect($this->audit('/ferestre/')->issues)->keyBy('code');
-        $this->assertStringContainsString('/ferestre/', $issues['links_redirect']['detail'][0]);
+        $this->assertArrayNotHasKey('links_redirect', $issues->all());
         $this->assertStringContainsString('410', $issues['links_broken']['detail'][0]);
         $this->assertSame(0, (int) Redirect::sum('hits'));
     }

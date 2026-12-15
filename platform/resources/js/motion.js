@@ -25,8 +25,8 @@ if (header) {
 if (!reduce && 'IntersectionObserver' in window) {
   // ---- reveal targets (grouped so siblings stagger)
   const groups = [
-    '.section-head > *', '.intro-grid > *', '.facts > div', '.range__item', '.systems__col', '.windows > li',
-    '.process > li', '.audiences > *', '.contact-band > *', '.cta-band', '.page-head .lead', '.prose > *',
+    '.section-head > *', '.intro-grid > *', '.facts > div', '.range-icons > li', '.systems__col', '.windows > li',
+    '.process > li', '.audiences > *', '.contact-band > *', '.cta-band', '.page-head .lead', '.prose > *', '.blocks > .blk-prose', '.blk-row', '.blk-cards > li', '.blk-gallery > li', '.blk-features > li', '.blocks > .blk-figure',
     '.subnav > li', '.project-gallery > a', '.spec', '.filters > li', '.footer-grid > *', '.marquee',
   ];
   const fold = innerHeight * 0.92;
@@ -37,7 +37,7 @@ if (!reduce && 'IntersectionObserver' in window) {
       const sibs = [...el.parentElement.children];
       el.style.setProperty('--i', Math.min(sibs.indexOf(el) % 6, 5));
       el.classList.add('rv');
-      if (el.matches('.range__item, .project-gallery > a')) el.classList.add('rv--wipe');
+      if (el.matches('.project-gallery > a')) el.classList.add('rv--wipe');
       targets.push(el);
     });
   });
@@ -63,7 +63,7 @@ if (!reduce && 'IntersectionObserver' in window) {
       e.target.classList.add('in');
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px 6% 0px', threshold: 0 }); // starts just before the element enters, so scrolling never waits on it
   targets.forEach((t) => io.observe(t));
 
   // ---- light through glass: a soft glow follows the pointer on dark surfaces (desktop only)
