@@ -1,0 +1,22 @@
+# FERESTRE PARTNER: aplicația instalată direct în public_html.
+# Din internet se servește doar folderul public/. Codul, .env, storage/ și restul rămân inaccesibile:
+# orice adresă este trimisă în public/, unde nu există.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # certificatul SSL (AutoSSL / Let's Encrypt) verifică fișiere din public_html/.well-known
+    RewriteRule ^\.well-known/ - [L]
+
+    # /public/... nu e o adresă a site-ului: duce la aceeași pagină fără /public
+    RewriteCond %{THE_REQUEST} \s/+public(/|\s|\?) [NC]
+    RewriteRule ^public/?(.*)$ /$1 [R=301,L]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# fără mod_rewrite nu se poate proteja codul: nu servi nimic
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
