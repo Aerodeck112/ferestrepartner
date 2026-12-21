@@ -2,15 +2,20 @@
 
 namespace App\Filament\Resources\Leads\Actions;
 
+use App\Filament\Resources\CrmProjects\CrmProjectResource;
+use App\Models\CrmProject;
 use App\Models\Lead;
 use App\Models\LeadTask;
 use App\Models\User;
+use App\Support\CrmLink;
 use Filament\Actions\Action;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -48,19 +53,19 @@ class LeadActions
             ->schema([
                 TextInput::make('name')->label('Denumire')->required()->maxLength(190),
                 TextInput::make('value')->label('Valoare contract (lei)')->numeric()->minValue(0),
-                \Filament\Forms\Components\DatePicker::make('installation_on')->label('Montaj estimat')->native(false)->displayFormat('d.m.Y')->locale('ro')->firstDayOfWeek(1),
-                \Filament\Forms\Components\Toggle::make('mark_contract')->label('Mută solicitarea la „Contract semnat”')
+                DatePicker::make('installation_on')->label('Montaj estimat')->native(false)->displayFormat('d.m.Y')->locale('ro')->firstDayOfWeek(1),
+                Toggle::make('mark_contract')->label('Mută solicitarea la „Contract semnat”')
                     ->visible(fn (Lead $record) => ! in_array($record->status, Lead::WON, true)),
             ])
             ->action(function (Lead $record, array $data, $livewire) {
                 if (($data['mark_contract'] ?? false) && ! in_array($record->status, Lead::WON, true)) {
                     $record->setStatus('contract', auth()->user());
                 }
-                $p = \App\Models\CrmProject::fromLead($record, array_filter(['name' => $data['name'], 'value' => $data['value'] ?? null,
+                $p = CrmProject::fromLead($record, array_filter(['name' => $data['name'], 'value' => $data['value'] ?? null,
                     'installation_on' => $data['installation_on'] ?? null], fn ($v) => $v !== null && $v !== ''));
                 $record->activities()->create(['user_id' => auth()->id(), 'type' => 'system', 'body' => 'Proiect creat: '.$p->reference.' · '.$p->name]);
                 Notification::make()->title('Proiect creat: '.$p->reference)->success()
-                    ->actions([Action::make('open')->label('Deschide')->url(\App\Filament\Resources\CrmProjects\CrmProjectResource::getUrl('view', ['record' => $p]))])->send();
+                    ->actions([Action::make('open')->label('Deschide')->url(CrmProjectResource::getUrl('view', ['record' => $p]))])->send();
                 $record->load('activities');
             });
     }
@@ -81,6 +86,33 @@ class LeadActions
     }
 
     /** Priority, tags, owner and value in one dialog (the fields the team changes most). */
+    /** Spam: out of the pipeline and the reports, no reminders; the contact made from it is removed if nothing else uses it. */
+    public static function spam(): Action
+    {
+        return Action::make('spam')->label('E spam')->icon('heroicon-o-no-symbol')->color('gray')
+            ->authorize('update')->visible(fn (Lead $record) => $record->status !== 'spam' && ! $record->trashed())
+            ->requiresConfirmation()->modalHeading('Marchezi solicitarea ca spam?')
+            ->modalDescription('Dispare din lista de lucru, din Kanban și din rapoarte și ajunge în fila „Spam”, de unde o poți șterge. '
+                .'Contactul creat din ea se șterge dacă nu are alte solicitări.')
+            ->modalSubmitActionLabel('Da, e spam')
+            ->action(function (Lead $record) {
+                $record->setStatus('spam', auth()->user());
+                Notification::make()->title('Mutată la Spam')->success()->send();
+            });
+    }
+
+    /** A real request caught by mistake goes back to "Nouă". */
+    public static function notSpam(): Action
+    {
+        return Action::make('notSpam')->label('Nu e spam')->icon('heroicon-o-arrow-uturn-left')->color('gray')
+            ->authorize('update')->visible(fn (Lead $record) => $record->status === 'spam' && ! $record->trashed())
+            ->action(function (Lead $record) {
+                $record->setStatus('new', auth()->user(), 'Scoasă din spam.');
+                CrmLink::lead($record);   // its contact again
+                Notification::make()->title('Solicitarea e din nou în lucru')->success()->send();
+            });
+    }
+
     public static function triage(): Action
     {
         return Action::make('triage')->label('Prioritate și etichete')->icon('heroicon-o-flag')->color('gray')
@@ -124,7 +156,7 @@ class LeadActions
                 $record->activities()->create(['user_id' => auth()->id(), 'type' => 'system',
                     'body' => 'Sarcină: '.$task->title.' — '.$task->due_at->timezone('Europe/Bucharest')->format('d.m.Y H:i').($task->assignee ? ' ('.$task->assignee->name.')' : '')]);
                 if ($task->assigned_to && $task->assigned_to !== auth()->id()) {
-                    \Filament\Notifications\Notification::make()->title('Sarcină nouă: '.$task->title)
+                    Notification::make()->title('Sarcină nouă: '.$task->title)
                         ->body('Termen '.$task->due_at->timezone('Europe/Bucharest')->format('d.m.Y H:i').' · '.$record->name)
                         ->icon('heroicon-o-calendar-days')->sendToDatabase($task->assignee);
                 }
@@ -137,7 +169,7 @@ class LeadActions
     {
         return array_values(array_filter([
             $withLead ? Select::make('lead_id')->label('Solicitare (opțional)')->native(false)->searchable()
-                ->getSearchResultsUsing(fn (string $search) => Lead::where(fn ($w) => $w->where("name", "like", "%$search%")->orWhere("reference", "like", "%$search%")->orWhere("phone", "like", "%$search%"))
+                ->getSearchResultsUsing(fn (string $search) => Lead::where(fn ($w) => $w->where('name', 'like', "%$search%")->orWhere('reference', 'like', "%$search%")->orWhere('phone', 'like', "%$search%"))
                     ->limit(20)->get()->mapWithKeys(fn ($l) => [$l->id => $l->reference.' · '.$l->name])->all())
                 ->getOptionLabelUsing(fn ($value) => ($l = Lead::find($value)) ? $l->reference.' · '.$l->name : null) : null,
             Select::make('type')->label('Tip')->options(LeadTask::TYPES)->required()->native(false)->live()

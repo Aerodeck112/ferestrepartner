@@ -40,7 +40,7 @@ class CareersTest extends TestCase
     {
         return array_merge(['name' => 'Ion Popescu', 'phone' => '0740 123 456', 'email' => 'ion@example.ro', 'city' => 'Reghin',
             'experience' => '1-3', 'message' => 'Am lucrat la montaj ferestre.', 'privacy' => '1', 'locale' => 'ro',
-            'ts' => Crypt::encryptString((string) (time() - 30))], $over);
+            ...$this->human(), 'ts' => Crypt::encryptString((string) (time() - 30))], $over);
     }
 
     public function test_the_page_shows_the_job_the_form_and_a_job_posting_without_invented_terms(): void
@@ -96,7 +96,7 @@ class CareersTest extends TestCase
             ->assertRedirect('/cariera#aplica')->assertSessionHasErrors(['phone', 'privacy']);
         $this->from('/cariera/')->post(route('career.apply'), $this->form(['cv' => UploadedFile::fake()->create('x.exe', 10)]))
             ->assertSessionHasErrors('cv');
-        $this->from('/cariera/')->post(route('career.apply'), $this->form(['ts' => Crypt::encryptString((string) time())]))
+        $this->from('/cariera/')->post(route('career.apply'), $this->form([...$this->human(), 'ts' => Crypt::encryptString((string) time())]))
             ->assertSessionHasErrors('form');
         $this->from('/cariera/')->post(route('career.apply'), $this->form(['website' => 'http://spam']))->assertSessionHas('job_sent');
         $this->postJson(route('career.apply'), $this->form(['experience' => 'x']))->assertStatus(422)->assertJsonValidationErrors('experience');

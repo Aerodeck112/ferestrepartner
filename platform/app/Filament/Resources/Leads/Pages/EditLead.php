@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Leads\Pages;
 
+use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Filament\Resources\Leads\LeadResource;
 use Filament\Resources\Pages\EditRecord;
 
@@ -26,7 +27,7 @@ class EditLead extends EditRecord
     protected function afterSave(): void
     {
         if ($this->assigneeChanged) {
-            \App\Filament\Resources\Leads\Actions\LeadActions::notifyAssignee($this->record->refresh());
+            LeadActions::notifyAssignee($this->record->refresh());
         }
     }
 

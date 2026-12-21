@@ -33,7 +33,7 @@ return [
     'sash_n' => 'Sash :n',
     'panel_n' => 'Panel :n',
     'drawing_hint' => 'Tap a sash in the drawing to change how it opens.',
-    'drawing_note' => 'Indicative drawing, seen from inside.',
+    'drawing_note' => 'Indicative drawing, seen from inside. The lines meet on the handle side, where the sash opens.',
     'color_in' => 'Inside colour',
     'color_out' => 'Outside colour',
     'glazing' => 'Glazing',

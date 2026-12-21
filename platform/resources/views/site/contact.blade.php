@@ -48,6 +48,7 @@
             </div>
             @include('site.forms.field', ['name' => 'message', 'label' => __('forms.message'), 'type' => 'textarea', 'required' => true, 'ph' => __('forms.message_ph'), 'class' => 'span-2'])
           </div>
+          @include('site.forms.human-check')
           @include('site.forms.privacy', ['kind' => 'contact'])
           @include('site.forms.marketing')
           <div class="form-actions">

@@ -251,9 +251,10 @@ class Configurator
         $p = fn (array $pts, bool $dash = false) => '<polyline points="'.implode(' ', array_map(fn ($q) => round($q[0], 1).','.round($q[1], 1), $pts)).'" fill="none" stroke="'.$c.'" stroke-width="0.8"'.($dash ? ' stroke-dasharray="3 2"' : '').'/>';
         $handleY = $door ? $y + $h - min(max(1050 / max($H0, 1) * $h, 8), $h - 8) : $y + $h / 2;
         $handle = fn (float $hx) => sprintf('<rect x="%s" y="%s" width="2.4" height="10" rx="1" fill="%s"/>', round($hx - 1.2, 1), round($handleY - 5, 1), $c);
-        $turnL = [[$x + $w, $y], [$x, $y + $h / 2], [$x + $w, $y + $h]];
-        $turnR = [[$x, $y], [$x + $w, $y + $h / 2], [$x, $y + $h]];
-        $tilt = [[$x, $y], [$x + $w / 2, $y + $h], [$x + $w, $y]];
+        // the lines meet on the handle side (opening side): hinges left → apex on the right; tilt → apex at the top
+        $turnL = [[$x, $y], [$x + $w, $y + $h / 2], [$x, $y + $h]];
+        $turnR = [[$x + $w, $y], [$x, $y + $h / 2], [$x + $w, $y + $h]];
+        $tilt = [[$x, $y + $h], [$x + $w / 2, $y], [$x + $w, $y + $h]];
         $arrow = function (int $dir) use ($x, $y, $w, $h, $c) {
             $cy = $y + $h / 2;
             $a = $x + $w * 0.2;
@@ -275,7 +276,7 @@ class Configurator
             'slide_right' => $arrow(1),
             'fold' => $p($i % 2 ? $turnR : $turnL),
             'pivot' => sprintf('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="0.8" stroke-dasharray="4 2 1 2"/>', round($x + $w / 3, 1), $y, round($x + $w / 3, 1), $y + $h, $c)
-                .$p([[$x + $w, $y], [$x + $w / 3, $y + $h / 2], [$x + $w, $y + $h]]).$handle($x + $w - 4),
+                .$p([[$x + $w / 3, $y], [$x + $w, $y + $h / 2], [$x + $w / 3, $y + $h]]).$handle($x + $w - 4),
             default => sprintf('<text x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s">F</text>', round($x + $w / 2, 1), round($y + $h / 2 + 3, 1), 9, $c),
         };
     }

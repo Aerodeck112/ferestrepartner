@@ -6,6 +6,7 @@ use App\Mail\JobApplicationReceived;
 use App\Models\JobApplication;
 use App\Models\Page;
 use App\Models\Setting;
+use App\Support\HumanCheck;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -65,6 +66,10 @@ class CareerController extends Controller
             'experience.required' => 'Alege experiența ta.', 'cv.max' => 'CV-ul poate avea cel mult 5 MB.',
             'cv.mimes' => 'CV-ul poate fi PDF, Word sau o poză (JPG, PNG).', 'privacy.accepted' => 'Avem nevoie de acordul tău ca să folosim datele pentru recrutare.',
         ]);
+
+        if (! HumanCheck::passes($request)) {    // last, once the rest is right: one message per solved check
+            throw ValidationException::withMessages(['captcha' => __('forms.human.error')]);
+        }
 
         $page = Page::where('template', 'careers')->with('translations')->first();
         $position = Str::limit(collect($page?->translation('ro')?->blocks ?? [])->firstWhere('type', 'heading')['text'] ?? 'Candidatură', 190, '');

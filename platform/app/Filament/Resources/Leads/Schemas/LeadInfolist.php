@@ -2,8 +2,13 @@
 
 namespace App\Filament\Resources\Leads\Schemas;
 
+use App\Filament\Resources\Companies\CompanyResource;
+use App\Filament\Resources\Contacts\ContactResource;
 use App\Models\Lead;
 use App\Models\LeadActivity;
+use App\Models\LeadTask;
+use App\Support\Configurator;
+use App\Support\LeadScore;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
@@ -17,14 +22,16 @@ class LeadInfolist
         $opts = fn (string $g) => fn ($state) => collect((array) $state)->map(fn ($k) => trans("forms.options.$g.$k", [], 'ro'))->implode(', ');
 
         return $schema->columns(3)->components([
-            Section::make(fn (Lead $r) => match ($r->type) { 'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect din configurator', default => 'Mesaj din formularul de contact' })
+            Section::make(fn (Lead $r) => match ($r->type) {
+                'quote' => 'Cerere de ofertă', 'configurator' => 'Proiect din configurator', default => 'Mesaj din formularul de contact'
+            })
                 ->description(fn (Lead $r) => ($r->reference ? $r->reference.' · ' : '').'Primită '.$r->created_at->timezone('Europe/Bucharest')->format('d.m.Y, H:i').' · pagina în '.strtoupper($r->locale))
                 ->columnSpan(2)->columns(2)->schema([
                     TextEntry::make('name')->label('Nume')->weight('bold')->size('lg')
-                        ->url(fn (Lead $r) => $r->contact ? \App\Filament\Resources\Contacts\ContactResource::getUrl('view', ['record' => $r->contact]) : null)
+                        ->url(fn (Lead $r) => $r->contact ? ContactResource::getUrl('view', ['record' => $r->contact]) : null)
                         ->helperText(fn (Lead $r) => $r->contact && ($n = $r->contact->leads()->count()) > 1 ? "Fișa contactului: $n solicitări în total" : ($r->contact ? 'Deschide fișa contactului' : null)),
                     TextEntry::make('company')->label('Companie')->placeholder('—')
-                        ->url(fn (Lead $r) => $r->companyRecord ? \App\Filament\Resources\Companies\CompanyResource::getUrl('view', ['record' => $r->companyRecord]) : null),
+                        ->url(fn (Lead $r) => $r->companyRecord ? CompanyResource::getUrl('view', ['record' => $r->companyRecord]) : null),
                     TextEntry::make('phone')->label('Telefon')->placeholder('—')->copyable()
                         ->url(fn (Lead $r) => $r->phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $r->phone) : null),
                     TextEntry::make('email')->label('E-mail')->copyable()->url(fn (Lead $r) => 'mailto:'.$r->email),
@@ -44,14 +51,14 @@ class LeadInfolist
                     TextEntry::make('dimensions')->label('Dimensiuni aproximative')->placeholder('—')->visible(fn (Lead $r) => $r->type === 'quote')
                         ->formatStateUsing(fn ($state) => new HtmlString(nl2br(e($state)))),
                     TextEntry::make('location')->label('Localitate')->placeholder('—')
-                        ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : '').($r->country && $r->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($r->country, 'ro') : ''), ', ') ?: null),
+                        ->state(fn (Lead $r) => trim($r->city.($r->county ? ', jud. '.$r->county : '').($r->country && $r->country !== 'RO' ? ', '.Configurator::countryName($r->country, 'ro') : ''), ', ') ?: null),
                     TextEntry::make('services')->label('Servicii')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing($opts('services')),
                     TextEntry::make('timeline')->label('Termen dorit')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("configurator.options.timelines.$state", [], 'ro')),
                     TextEntry::make('budget')->label('Buget orientativ (declarat de client)')->placeholder('—')->visible(fn (Lead $r) => $r->type !== 'contact')
                         ->formatStateUsing(fn ($state) => trans("forms.options.budgets.$state", [], 'ro')),
-                    TextEntry::make('items')->label(fn (Lead $r) => 'Elemente: '.\App\Support\Configurator::count($r->items ?? [], 'ro'))
+                    TextEntry::make('items')->label(fn (Lead $r) => 'Elemente: '.Configurator::count($r->items ?? [], 'ro'))
                         ->columnSpanFull()->visible(fn (Lead $r) => $r->type === 'configurator' && $r->items)
                         ->state(fn (Lead $r) => self::itemsHtml($r)),
                     TextEntry::make('message')->label(fn (Lead $r) => $r->type === 'contact' ? 'Mesaj' : 'Descrierea proiectului')
@@ -74,7 +81,7 @@ class LeadInfolist
                     ])->filter()->implode(' · ') ?: null),
                 TextEntry::make('priority')->label('Prioritate')->badge()
                     ->formatStateUsing(fn ($state) => Lead::PRIORITIES[$state] ?? $state)->color(fn ($state) => self::priorityColor($state)),
-                TextEntry::make('score')->label('Scor orientativ')->badge()->color(fn ($state) => \App\Support\LeadScore::color($state))
+                TextEntry::make('score')->label('Scor orientativ')->badge()->color(fn ($state) => LeadScore::color($state))
                     ->suffix(' / 100')
                     ->helperText(fn (Lead $r) => collect($r->score_reasons ?? [])->map(fn ($x) => '+'.$x[0].' '.$x[1])->implode(' · ') ?: null),
                 TextEntry::make('tags')->label('Etichete')->badge()->placeholder('—'),
@@ -99,10 +106,10 @@ class LeadInfolist
             Section::make('Sarcini și programări')->columnSpanFull()->visible(fn (Lead $r) => $r->tasks()->exists())->schema([
                 RepeatableEntry::make('tasks')->hiddenLabel()->contained(false)->schema([
                     TextEntry::make('title')->hiddenLabel()
-                        ->icon(fn (\App\Models\LeadTask $t) => $t->done_at ? 'heroicon-o-check-circle' : ($t->isOverdue() ? 'heroicon-o-exclamation-triangle' : 'heroicon-o-clock'))
-                        ->iconColor(fn (\App\Models\LeadTask $t) => $t->done_at ? 'success' : ($t->isOverdue() ? 'danger' : 'gray'))
-                        ->helperText(fn (\App\Models\LeadTask $t) => collect([
-                            \App\Models\LeadTask::TYPES[$t->type] ?? $t->type,
+                        ->icon(fn (LeadTask $t) => $t->done_at ? 'heroicon-o-check-circle' : ($t->isOverdue() ? 'heroicon-o-exclamation-triangle' : 'heroicon-o-clock'))
+                        ->iconColor(fn (LeadTask $t) => $t->done_at ? 'success' : ($t->isOverdue() ? 'danger' : 'gray'))
+                        ->helperText(fn (LeadTask $t) => collect([
+                            LeadTask::TYPES[$t->type] ?? $t->type,
                             $t->due_at->timezone('Europe/Bucharest')->format('d.m.Y H:i'),
                             $t->location, $t->assignee?->name,
                             $t->done_at ? 'făcută '.$t->done_at->timezone('Europe/Bucharest')->format('d.m.Y') : ($t->isOverdue() ? 'întârziată' : null),
@@ -123,8 +130,8 @@ class LeadInfolist
     public static function itemsHtml(Lead $r): HtmlString
     {
         $rows = collect($r->items ?? [])->values()->map(fn ($it, $i) => '<li style="display:flex;gap:1rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid rgba(127,127,127,.2)">'
-            .'<div style="flex:none;width:150px;background:#eef2f1;padding:6px">'.\App\Support\Configurator::sketch($it, 138).'</div>'
-            .'<div><strong>Element '.($i + 1).'</strong><br>'.e(\App\Support\Configurator::describe($it, 'ro')).'</div></li>')->implode('');
+            .'<div style="flex:none;width:150px;background:#eef2f1;padding:6px">'.Configurator::sketch($it, 138).'</div>'
+            .'<div><strong>Element '.($i + 1).'</strong><br>'.e(Configurator::describe($it, 'ro')).'</div></li>')->implode('');
 
         return new HtmlString('<ol style="list-style:none;margin:0;padding:0">'.$rows.'</ol>');
     }
@@ -142,7 +149,9 @@ class LeadInfolist
 
     public static function priorityColor(?string $p): string
     {
-        return match ($p) { 'urgent' => 'danger', 'high' => 'warning', 'low' => 'gray', default => 'info' };
+        return match ($p) {
+            'urgent' => 'danger', 'high' => 'warning', 'low' => 'gray', default => 'info'
+        };
     }
 
     protected static function activityText(LeadActivity $a): string

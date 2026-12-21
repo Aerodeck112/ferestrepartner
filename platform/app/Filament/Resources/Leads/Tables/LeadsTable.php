@@ -2,18 +2,23 @@
 
 namespace App\Filament\Resources\Leads\Tables;
 
+use App\Filament\Crm\Crm;
 use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Filament\Resources\Leads\Schemas\LeadInfolist;
 use App\Models\Lead;
 use App\Models\User;
+use App\Support\LeadExport;
+use App\Support\LeadScore;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -36,14 +41,16 @@ class LeadsTable
                     ->description(fn (Lead $r) => $r->created_at->locale('ro')->diffForHumans()),
                 TextColumn::make('type')->label('Tip')->badge()
                     ->formatStateUsing(fn ($state) => Lead::TYPES[$state] ?? $state)
-                    ->color(fn ($state) => match ($state) { 'quote' => 'primary', 'configurator' => 'info', default => 'gray' }),
+                    ->color(fn ($state) => match ($state) {
+                        'quote' => 'primary', 'configurator' => 'info', default => 'gray'
+                    }),
                 TextColumn::make('reference')->label('Nr.')->searchable()->toggleable()->fontFamily('mono')->size('sm'),
                 TextColumn::make('name')->label('Client')->weight('medium')->searchable(['name', 'email', 'phone', 'company', 'city', 'reference'])
                     ->description(fn (Lead $r) => $r->phone ?: $r->email),
                 TextColumn::make('city')->label('Localitate')->placeholder('—')->toggleable(),
                 TextColumn::make('products')->label('Produse')->placeholder('—')->toggleable()->wrap()->limit(60)
                     ->state(fn (Lead $r) => $r->type === 'configurator' ? trans_choice(':n element|:n elemente', count($r->items ?? []), ['n' => count($r->items ?? [])], 'ro') : $r->products)
-                    ->formatStateUsing(fn ($state) => is_string($state) && ! in_array($state, \App\Models\Lead::PRODUCTS, true) ? $state : collect((array) $state)->map(fn ($k) => trans("forms.options.products.$k", [], 'ro'))->implode(', ')),
+                    ->formatStateUsing(fn ($state) => is_string($state) && ! in_array($state, Lead::PRODUCTS, true) ? $state : collect((array) $state)->map(fn ($k) => trans("forms.options.products.$k", [], 'ro'))->implode(', ')),
                 TextColumn::make('files_count')->label('Fișiere')->state(fn (Lead $r) => $r->files->count() ?: null)->placeholder('—')
                     ->icon(fn ($state) => $state ? 'heroicon-o-paper-clip' : null)->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label('Etapă')->badge()->sortable()
@@ -52,7 +59,7 @@ class LeadsTable
                 TextColumn::make('priority')->label('Prioritate')->badge()->sortable()->toggleable()
                     ->formatStateUsing(fn ($state) => Lead::PRIORITIES[$state] ?? $state)->color(fn ($state) => LeadInfolist::priorityColor($state)),
                 TextColumn::make('score')->label('Scor')->sortable()->badge()->toggleable()
-                    ->color(fn ($state) => \App\Support\LeadScore::color($state))
+                    ->color(fn ($state) => LeadScore::color($state))
                     ->tooltip(fn (Lead $r) => collect($r->score_reasons ?? [])->map(fn ($x) => '+'.$x[0].' '.$x[1])->implode("\n")),
                 TextColumn::make('tags')->label('Etichete')->badge()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('estimated_value')->label('Valoare')->money('RON', locale: 'ro')->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
@@ -79,14 +86,15 @@ class LeadsTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                ActionGroup::make([LeadActions::status(), \App\Filament\Crm\Crm::logAction(), LeadActions::note(), LeadActions::task(), LeadActions::triage(), LeadActions::call(), LeadActions::whatsapp(), LeadActions::email()]),
+                ActionGroup::make([LeadActions::status(), Crm::logAction(), LeadActions::note(), LeadActions::task(), LeadActions::triage(), LeadActions::call(), LeadActions::whatsapp(), LeadActions::email(),
+                    LeadActions::spam(), LeadActions::notSpam(), DeleteAction::make()->label('Șterge')]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('export')->label('Exportă selecția (Excel)')->icon('heroicon-o-arrow-down-tray')
-                        ->action(fn (Collection $records) => \App\Support\LeadExport::download(Lead::whereKey($records->modelKeys()))),
+                        ->action(fn (Collection $records) => LeadExport::download(Lead::whereKey($records->modelKeys()))),
                     BulkAction::make('assign')->label('Alocă')->icon('heroicon-o-user')->authorize('update')
-                        ->schema([\Filament\Forms\Components\Select::make('assigned_to')->label('Responsabil')->options(fn () => LeadActions::team())->required()->native(false)])
+                        ->schema([Select::make('assigned_to')->label('Responsabil')->options(fn () => LeadActions::team())->required()->native(false)])
                         ->action(function (Collection $records, array $data) {
                             foreach ($records as $r) {
                                 $r->update(['assigned_to' => $data['assigned_to']]);
@@ -95,8 +103,8 @@ class LeadsTable
                         })->deselectRecordsAfterCompletion(),
                     BulkAction::make('spam')->label('Marchează ca spam')->icon('heroicon-o-no-symbol')->color('gray')
                         ->requiresConfirmation()->authorize('update')
-                        ->action(fn (Collection $records) => $records->each->setStatus('spam', auth()->user())),
-                    DeleteBulkAction::make(),
+                        ->action(fn (Collection $records) => $records->each->setStatus('spam', auth()->user()))->deselectRecordsAfterCompletion(),
+                    DeleteBulkAction::make()->label('Șterge selecția'),
                     RestoreBulkAction::make(),
                     ForceDeleteBulkAction::make()->label('Șterge definitiv (GDPR)'),
                 ]),

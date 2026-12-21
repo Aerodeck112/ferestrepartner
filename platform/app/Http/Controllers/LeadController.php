@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Lead;
 use App\Support\Configurator;
+use App\Support\HumanCheck;
 use App\Support\LeadMail;
 use App\Support\Locales;
+use App\Support\SpamFilter;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
@@ -18,7 +20,8 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Receives the Contact and "Solicită ofertă" forms → CRM lead + e-mails.
- * Anti-spam without third-party captchas (GDPR-friendly): honeypot field, signed render time (min. 3 s), rate limit per IP hash.
+ * Anti-spam without third-party captchas (GDPR-friendly): honeypot field, signed render time (min. 3 s), rate limit per IP hash,
+ * "Nu sunt robot" (App\Support\HumanCheck), and obvious spam (links, SEO offers) set aside in CRM › Spam without e-mails.
  * Works without JavaScript (POST → redirect with flash); with JS the same endpoint answers JSON.
  */
 class LeadController extends Controller
@@ -74,8 +77,13 @@ class LeadController extends Controller
         if ($dupe = Lead::where('fingerprint', $fingerprint)->where('created_at', '>=', now()->subMinutes(30))->first()) {
             return $this->done($request, $type, $dupe);
         }
+        // checked last, once everything else is right: a solved check counts for one message only
+        if (! HumanCheck::passes($request)) {
+            throw ValidationException::withMessages(['captcha' => __('forms.human.error')]);
+        }
+        $spam = SpamFilter::reason($data);
 
-        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash, $items, $fingerprint) {
+        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash, $items, $fingerprint, $spam) {
             $lead = Lead::create([
                 'type' => $type, 'status' => 'new', 'locale' => $locale,
                 'fingerprint' => $fingerprint, 'items' => $items, 'client_type' => $data['client_type'] ?? null,
@@ -107,11 +115,16 @@ class LeadController extends Controller
             }
             $lead->activities()->create(['type' => 'system', 'body' => $type === 'configurator'
                 ? 'Proiect primit prin configuratorul de pe site ('.count($items).' elemente).' : 'Solicitare primită prin formularul de pe site.']);
+            if ($spam) {   // kept in CRM › Spam for a look, without the office notification or a reply to the sender
+                $lead->setStatus('spam', null, 'Marcată automat ca spam: '.$spam.'.');
+            }
 
             return $lead;
         });
 
-        LeadMail::afterResponse($lead);
+        if (! $spam) {
+            LeadMail::afterResponse($lead);
+        }
 
         return $this->done($request, $type, $lead);
     }

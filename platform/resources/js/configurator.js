@@ -70,9 +70,10 @@ if (form) {
     const p = (pts, dash) => `<polyline points="${pts.map((q) => `${r(q[0])},${r(q[1])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="0.8"${dash ? ' stroke-dasharray="3 2"' : ''}/>`;
     const hy = door ? y + h - Math.min(Math.max((1050 / Math.max(H0, 1)) * h, 8), h - 8) : y + h / 2;
     const handle = (hx) => `<rect x="${r(hx - 1.2)}" y="${r(hy - 5)}" width="2.4" height="10" rx="1" fill="${c}"/>`;
-    const turnL = [[x + w, y], [x, y + h / 2], [x + w, y + h]];
-    const turnR = [[x, y], [x + w, y + h / 2], [x, y + h]];
-    const tilt = [[x, y], [x + w / 2, y + h], [x + w, y]];
+    // the lines meet on the handle side (opening side): hinges left → apex on the right; tilt → apex at the top
+    const turnL = [[x, y], [x + w, y + h / 2], [x, y + h]];
+    const turnR = [[x + w, y], [x, y + h / 2], [x + w, y + h]];
+    const tilt = [[x, y + h], [x + w / 2, y], [x + w, y + h]];
     const arrow = (dir) => {
       const cy = y + h / 2, a = x + w * 0.2, b = x + w * 0.8, [from, to] = dir < 0 ? [b, a] : [a, b];
       return `<line x1="${r(from)}" y1="${r(cy)}" x2="${r(to)}" y2="${r(cy)}" stroke="${c}" stroke-width="1.2"/><polyline points="${r(to - 6 * dir)},${r(cy - 5)} ${r(to)},${r(cy)} ${r(to - 6 * dir)},${r(cy + 5)}" fill="none" stroke="${c}" stroke-width="1.2"/>`;
@@ -86,7 +87,7 @@ if (form) {
       case 'slide_left': return arrow(-1);
       case 'slide_right': return arrow(1);
       case 'fold': return p(i % 2 ? turnR : turnL);
-      case 'pivot': return `<line x1="${r(x + w / 3)}" y1="${r(y)}" x2="${r(x + w / 3)}" y2="${r(y + h)}" stroke="${c}" stroke-width="0.8" stroke-dasharray="4 2 1 2"/>` + p([[x + w, y], [x + w / 3, y + h / 2], [x + w, y + h]]) + handle(x + w - 4);
+      case 'pivot': return `<line x1="${r(x + w / 3)}" y1="${r(y)}" x2="${r(x + w / 3)}" y2="${r(y + h)}" stroke="${c}" stroke-width="0.8" stroke-dasharray="4 2 1 2"/>` + p([[x + w / 3, y], [x + w, y + h / 2], [x + w / 3, y + h]]) + handle(x + w - 4);
       default: return `<text x="${r(x + w / 2)}" y="${r(y + h / 2 + 3)}" font-size="9" text-anchor="middle" fill="${c}">F</text>`;
     }
   };

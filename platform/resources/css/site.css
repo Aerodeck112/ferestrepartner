@@ -739,6 +739,30 @@ html:not(.js) [data-next], html:not(.js) [data-prev] { display: none; }
 .field__error { margin: 0; min-height: 0; font-size: var(--fs-sm); color: var(--c-partner-dark); font-weight: 500; }
 .field__error:empty { display: none; }
 .field__hint { margin: 0; font-size: var(--fs-xs); color: var(--c-text-2); }
+/* "Nu sunt robot" (HumanCheck): a box ticked by a small puzzle in the browser; without JS a sum is asked instead */
+.hc { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-5); }
+.hc__widget { display: none; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap;
+  max-width: 26rem; padding: 0.55rem 0.85rem; background: #fff; border: 1px solid #b9c2c4; }
+.js .hc__widget { display: flex; }
+.js .hc:not(.hc--fallback) .hc__fallback { display: none; }
+.js .hc--fallback .hc__widget { display: none; }
+.hc__box { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 2.75rem; padding: 0; background: none; border: 0;
+  font: 600 var(--fs-sm)/1.2 var(--font); color: var(--c-anthracite); cursor: pointer; }
+.hc__tick { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 2px solid #8b9599; background: #fff; color: #fff;
+  transition: background-color 200ms ease, border-color 200ms ease; }
+.hc__tick svg { width: 1.05rem; height: 1.05rem; opacity: 0; }
+.hc__box:hover .hc__tick { border-color: var(--c-anthracite); }
+.hc__box:focus-visible { outline: 3px solid var(--c-glass-edge); outline-offset: 4px; }
+.hc__box[aria-busy="true"] .hc__tick { border-color: var(--c-anthracite); border-right-color: transparent; border-radius: 50%; animation: hc-spin 700ms linear infinite; }
+.hc__box[aria-checked="true"] .hc__tick { background: #2f7d4f; border-color: #2f7d4f; }
+.hc__box[aria-checked="true"] .hc__tick svg { opacity: 1; }
+.hc__by { font-size: var(--fs-xs); color: var(--c-text-2); }
+.hc__fallback { display: flex; flex-direction: column; gap: 6px; max-width: 20rem; }
+.hc__fallback label { font-size: var(--fs-sm); font-weight: 600; color: var(--c-anthracite); }
+.lead-form .hc__answer { max-width: 7rem; }
+.hc.field--error .hc__widget { border-color: var(--c-partner); }
+@keyframes hc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hc__box[aria-busy="true"] .hc__tick { animation: none; border-right-color: var(--c-anthracite); } }
 fieldset.group { border: 0; padding: 0; margin: var(--s-5) 0 0; }
 fieldset.group > legend { padding: 0; margin-bottom: var(--s-2); }
 
@@ -1249,6 +1273,7 @@ a.geo-map__area:focus-visible path { stroke: var(--c-anthracite); stroke-width: 
   .promo__card { grid-template-columns: 1fr; width: 100%; max-height: 62vh; overflow: auto; }
   .promo__media { height: 110px; min-height: 0; overflow: hidden; }
   .promo__media img { height: 110px; }
+  .promo__media:not(.promo__media--two) img { object-position: 50% 30%; }   /* one tall photo: the blind, not the floor */
   .promo__actions .btn { min-height: 2.75rem; padding-inline: var(--s-4); }
   .promo__body { padding: var(--s-5) var(--s-5) var(--s-4); gap: var(--s-3); }
   .promo__title { font-size: var(--fs-lg); padding-right: var(--s-6); }

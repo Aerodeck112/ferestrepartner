@@ -7,17 +7,24 @@ use App\Filament\Crm\RelationManagers;
 use App\Filament\Resources\Companies\CompanyResource;
 use App\Filament\Resources\Contacts\Pages\ManageContacts;
 use App\Filament\Resources\Contacts\Pages\ViewContact;
+use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Models\Contact;
 use App\Models\Lead;
 use BackedEnum;
+use Filament\Actions\BulkAction;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreAction;
+use Filament\Actions\RestoreBulkAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -28,7 +35,9 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\HtmlString;
 
 /** Contacte (brief §13): one record per person, with all their requests, communications, tasks and projects. */
 class ContactResource extends Resource
@@ -96,7 +105,7 @@ class ContactResource extends Resource
                 TextEntry::make('location')->label('Localitate')->placeholder('—')->state(fn (Contact $r) => Crm::location($r)),
                 TextEntry::make('preferred_contact')->label('Preferă')->placeholder('—')->formatStateUsing(fn ($state) => Lead::label('contact_methods', $state)),
                 TextEntry::make('notes')->label('Note interne')->placeholder('—')->columnSpanFull()
-                    ->formatStateUsing(fn ($state) => new \Illuminate\Support\HtmlString(nl2br(e($state)))),
+                    ->formatStateUsing(fn ($state) => new HtmlString(nl2br(e($state)))),
             ]),
             Section::make('Relație')->columnSpan(1)->schema([
                 TextEntry::make('assignee.name')->label('Responsabil')->placeholder('Nealocat'),
@@ -131,12 +140,30 @@ class ContactResource extends Resource
             ])))
             ->filters($compact ? [] : [
                 SelectFilter::make('client_type')->label('Tip client')->options(self::clientTypes())->multiple(),
-                SelectFilter::make('assigned_to')->label('Responsabil')->options(fn () => \App\Filament\Resources\Leads\Actions\LeadActions::team()),
+                SelectFilter::make('assigned_to')->label('Responsabil')->options(fn () => LeadActions::team()),
                 TernaryFilter::make('marketing')->label('Acord marketing')
                     ->queries(true: fn (Builder $query) => $query->whereNotNull('marketing_consent_at'), false: fn (Builder $query) => $query->whereNull('marketing_consent_at')),
                 TrashedFilter::make(),
             ])
             ->recordActions($compact ? [] : [EditAction::make(), DeleteAction::make(), RestoreAction::make()])
+            ->toolbarActions($compact ? [] : [
+                BulkActionGroup::make([
+                    BulkAction::make('spam')->label('Șterge ca spam (cu solicitările lor)')->icon('heroicon-o-no-symbol')->color('danger')
+                        ->authorize('deleteAny')->requiresConfirmation()->modalHeading('Ștergi contactele selectate ca spam?')
+                        ->modalDescription('Solicitările lor ajung în CRM › Solicitări › Spam (de acolo le ștergi de tot), iar contactele se șterg.')
+                        ->modalSubmitActionLabel('Șterge ca spam')
+                        ->action(function (Collection $records) {
+                            foreach ($records as $contact) {
+                                $contact->leads()->get()->each->setStatus('spam', auth()->user());
+                                Contact::whereKey($contact->id)->first()?->delete();   // still there only if something else uses it
+                            }
+                            Notification::make()->title($records->count().' contacte șterse ca spam')->success()->send();
+                        })->deselectRecordsAfterCompletion(),
+                    DeleteBulkAction::make()->label('Șterge selecția'),
+                    RestoreBulkAction::make(),
+                    ForceDeleteBulkAction::make()->label('Șterge definitiv (GDPR)'),
+                ]),
+            ])
             ->emptyStateHeading('Niciun contact')
             ->emptyStateDescription('Contactele se creează singure din formularele site-ului; poți adăuga și manual.');
     }

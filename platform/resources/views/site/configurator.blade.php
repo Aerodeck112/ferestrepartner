@@ -134,6 +134,7 @@
                 @endforeach
               </div>
             </fieldset>
+            @include('site.forms.human-check')
             @include('site.forms.privacy', ['kind' => 'quote'])
             @include('site.forms.marketing')
             <div class="step__nav">

@@ -33,7 +33,7 @@ return [
     'sash_n' => 'Canatul :n',
     'panel_n' => 'Panoul :n',
     'drawing_hint' => 'Apasă pe un canat din desen ca să îi schimbi deschiderea.',
-    'drawing_note' => 'Desen orientativ, văzut din interior.',
+    'drawing_note' => 'Desen orientativ, văzut din interior. Liniile se unesc în partea cu mânerul, unde se deschide canatul.',
     'color_in' => 'Culoare interior',
     'color_out' => 'Culoare exterior',
     'glazing' => 'Geam',

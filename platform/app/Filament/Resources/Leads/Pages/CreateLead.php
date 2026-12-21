@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Leads\Pages;
 
+use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Filament\Resources\Leads\LeadResource;
 use Filament\Resources\Pages\CreateRecord;
 
@@ -18,7 +19,7 @@ class CreateLead extends CreateRecord
     protected function afterCreate(): void
     {
         $this->record->activities()->create(['user_id' => auth()->id(), 'type' => 'system', 'body' => 'Solicitare înregistrată manual în CRM.']);
-        \App\Filament\Resources\Leads\Actions\LeadActions::notifyAssignee($this->record);
+        LeadActions::notifyAssignee($this->record);
     }
 
     protected function getRedirectUrl(): string

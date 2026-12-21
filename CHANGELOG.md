@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+### 2026-12-21 — „Nu sunt robot” pe formulare, spam ușor de șters, poză nouă în popup, sensul de deschidere în configurator
+- Added: caseta „Nu sunt robot” pe formularele Contact, Solicită ofertă, Configurator și Carieră. Browserul rezolvă un mic
+  calcul în mai puțin de o secundă: pornește singur cât clientul completează formularul sau la bifarea casetei. Robotii
+  care trimit formulare în masă nu rulează pagina, deci nu trec. Nu folosește Google, chei API sau cookie-uri. Fără
+  JavaScript se cere o adunare simplă („cât fac 4 + 7?”). Fiecare verificare e valabilă pentru un singur mesaj, timp de
+  2 ore. Rămân și protecțiile de dinainte: câmpul ascuns, timpul minim și limita pe IP.
+- Added: mesajele care sunt aproape sigur spam (linkuri în nume sau mai multe linkuri în mesaj, alfabet chirilic sau
+  asiatic, oferte SEO, crypto, casino) se salvează direct în fila „Spam”. Nu pleacă niciun e-mail, nici la birou, nici
+  la expeditor, și nu se creează contact. O solicitare reală prinsă din greșeală se scoate cu „Nu e spam”.
+- Added: CRM › Solicitări are două file:
+  - „Solicitări”, lista de lucru, fără spam;
+  - „Spam”, cu numărul mesajelor și butonul „Șterge tot spam-ul”: definitiv pentru administratori, în coș pentru restul
+    echipei.
+  Pe fiecare rând și în pagina solicitării sunt butoanele „E spam”, „Nu e spam” și „Șterge”.
+- Added: CRM › Contacte: selecție multiplă cu „Șterge ca spam (cu solicitările lor)”, „Șterge selecția”, restaurare și
+  ștergere definitivă (GDPR). Candidaturi: ștergere în bloc.
+- Changed: popup-ul de la intrare are poza trimisă de firmă cu jaluzeaua orizontală maro (Biblioteca media, folderul
+  „promo”). Proveniența e marcată „de verificat”, pentru că nu știm sursa pozei.
+- Fixed: în configurator, simbolul de deschidere era invers. Acum liniile se unesc în partea cu mânerul: la un canat cu
+  balamale în stânga, vârful e în dreapta, lângă mâner; la oscilobatant și basculant, vârful liniei punctate e sus.
+  Același desen apare în panou, la solicitare. Sub desen scrie cum se citește.
+- Verificat: 184 de teste (8 noi); în browser: caseta pe calculator și telefon (rezolvată în 0,4–0,6 s) și trimiterea
+  unui mesaj real, fila Spam și ștergerea, desenele din configurator, popup-ul pe calculator și telefon.
+
 ### 2026-12-15 — Aplicație pentru tableta din showroom (/tableta/)
 - Added: aplicație pe tot ecranul pentru tableta de la masa clienților, la adresa `/tableta/`. Nu apare în Google
   (noindex, `Disallow: /tableta` în robots.txt) și nu are legătură din site.

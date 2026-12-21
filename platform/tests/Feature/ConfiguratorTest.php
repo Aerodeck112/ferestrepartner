@@ -54,7 +54,7 @@ class ConfiguratorTest extends TestCase
             'client_type' => 'private', 'project_type' => 'new_build', 'city' => 'Târgu Mureș', 'county' => 'Mureș', 'country' => 'RO',
             'timeline' => 'm1_3', 'project_stage' => 'permit', 'services' => ['measurements', 'installation'],
             'name' => 'Ana Pop', 'email' => 'Ana@Example.com', 'phone' => '0744 000 111', 'preferred_contact' => 'phone',
-            'privacy' => '1', 'locale' => 'ro', 'ts' => Crypt::encryptString((string) (time() - 30)),
+            'privacy' => '1', 'locale' => 'ro', ...$this->human(), 'ts' => Crypt::encryptString((string) (time() - 30)),
             'items' => $items ?? [[
                 'kind' => 'window', 'material' => 'pvc', 'system' => 'salamander_be82', 'width' => '1200', 'height' => '1400', 'qty' => '2',
                 'sash_count' => '2', 'sashes' => ['turn_left', 'tilt_turn_right'], 'color_in' => 'white', 'color_out' => 'anthracite',

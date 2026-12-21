@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Leads\Schemas;
 
+use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Models\Lead;
-use App\Models\User;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -58,8 +59,8 @@ class LeadForm
                     ->visible(fn (Get $get) => $get('status') === 'lost')->required(fn (Get $get) => $get('status') === 'lost'),
                 Select::make('priority')->label('Prioritate')->options(Lead::PRIORITIES)->default('normal')->required()->native(false),
                 Select::make('assigned_to')->label('Responsabil')->native(false)->searchable()
-                    ->options(fn () => \App\Filament\Resources\Leads\Actions\LeadActions::team()),
-                \Filament\Forms\Components\TagsInput::make('tags')->label('Etichete')->suggestions(fn () => Lead::allTags()),
+                    ->options(fn () => LeadActions::team()),
+                TagsInput::make('tags')->label('Etichete')->suggestions(fn () => Lead::allTags()),
                 TextInput::make('estimated_value')->label('Valoare estimată (lei)')->numeric()->minValue(0)
                     ->helperText('Completată de echipă, pentru raportare. Nu este vizibilă clientului.'),
             ]),

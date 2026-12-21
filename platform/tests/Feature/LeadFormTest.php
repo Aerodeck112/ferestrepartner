@@ -54,7 +54,7 @@ class LeadFormTest extends TestCase
     private function contact(array $over = []): array
     {
         return array_merge(['name' => 'Ion Pop', 'email' => 'ion@example.com', 'phone' => '0744 000 000', 'subject' => 'showroom',
-            'message' => 'Programare showroom', 'privacy' => '1', 'locale' => 'ro', 'ts' => $this->token()], $over);
+            'message' => 'Programare showroom', 'privacy' => '1', 'locale' => 'ro', ...$this->human(), 'ts' => $this->token()], $over);
     }
 
     public function test_pages_render_the_forms(): void
@@ -80,7 +80,7 @@ class LeadFormTest extends TestCase
     public function test_quote_form_with_attachment_is_stored_privately(): void
     {
         $data = ['name' => 'Maria', 'email' => 'maria@example.com', 'phone' => '+40 744 111 222', 'privacy' => '1', 'locale' => 'en',
-            'ts' => $this->token(), 'products' => ['pvc_windows', 'sliding_doors'], 'project_type' => 'new_build', 'city' => 'Târgu Mureș',
+            ...$this->human(), 'ts' => $this->token(), 'products' => ['pvc_windows', 'sliding_doors'], 'project_type' => 'new_build', 'city' => 'Târgu Mureș',
             'services' => ['installation'], 'openings' => 8, 'preferred_contact' => 'whatsapp',
             'attachments' => [UploadedFile::fake()->image('plan.jpg', 800, 600)]];
         $this->post('/formular/quote', $data, ['Accept' => 'application/json'])->assertOk();
@@ -94,7 +94,7 @@ class LeadFormTest extends TestCase
     public function test_quote_form_keeps_project_details_and_optional_marketing_consent(): void
     {
         $base = ['name' => 'Dan', 'email' => 'dan@example.com', 'phone' => '0744 222 333', 'privacy' => '1', 'locale' => 'ro',
-            'ts' => $this->token(), 'products' => ['alu_windows'], 'project_type' => 'new_build', 'city' => 'Cluj-Napoca',
+            ...$this->human(), 'ts' => $this->token(), 'products' => ['alu_windows'], 'project_type' => 'new_build', 'city' => 'Cluj-Napoca',
             'client_type' => 'architect', 'country' => 'RO', 'project_stage' => 'construction', 'timeline' => 'm1_3',
             'budget' => '50_150k', 'dimensions' => "<b>parter</b> 3 × 2400×2600 mm\netaj 6 × 1200×1400 mm"];
         $this->postJson('/formular/quote', $base + ['marketing' => '1'])->assertOk();
@@ -122,7 +122,7 @@ class LeadFormTest extends TestCase
         $this->postJson('/formular/contact', $this->contact(['email' => 'not-an-email', 'privacy' => null, 'message' => '']))
             ->assertStatus(422)->assertJsonValidationErrors(['email', 'privacy', 'message'])
             ->assertJsonPath('errors.message.0', 'Completează câmpul „Mesaj”.');
-        $this->postJson('/formular/quote', ['locale' => 'en', 'ts' => $this->token(), 'name' => 'X', 'email' => 'x@example.com', 'privacy' => '1'])
+        $this->postJson('/formular/quote', ['locale' => 'en', ...$this->human(), 'ts' => $this->token(), 'name' => 'X', 'email' => 'x@example.com', 'privacy' => '1'])
             ->assertStatus(422)->assertJsonPath('errors.products.0', 'Choose at least one category.');
         $this->assertSame(0, Lead::count());
     }
@@ -139,9 +139,9 @@ class LeadFormTest extends TestCase
         // honeypot: pretend success, store nothing
         $this->postJson('/formular/contact', $this->contact(['website' => 'http://spam.example']))->assertOk();
         // submitted faster than a human can type
-        $this->postJson('/formular/contact', $this->contact(['ts' => $this->token(0)]))->assertStatus(422)->assertJsonValidationErrors(['form']);
+        $this->postJson('/formular/contact', $this->contact([...$this->human(), 'ts' => $this->token(0)]))->assertStatus(422)->assertJsonValidationErrors(['form']);
         // forged / missing token
-        $this->postJson('/formular/contact', $this->contact(['ts' => 'x']))->assertStatus(422);
+        $this->postJson('/formular/contact', $this->contact([...$this->human(), 'ts' => 'x']))->assertStatus(422);
         $this->assertSame(0, Lead::count());
         // rate limit: 5 per 10 minutes per visitor
         for ($i = 0; $i < 5; $i++) {

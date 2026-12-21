@@ -67,6 +67,7 @@
               <p class="field__error" id="f-cv-err" data-error-for="cv">{{ $cvErr }}</p>
             </div>
           </div>
+          @include('site.forms.human-check')
           @php $pErr = $errors->first('privacy'); @endphp
           <div @class(['check-line', 'field--error' => $pErr])>
             <input type="checkbox" id="f-privacy" name="privacy" value="1" required @checked(old('privacy')) aria-describedby="f-privacy-err">

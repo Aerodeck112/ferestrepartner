@@ -144,7 +144,7 @@ class CrmTest extends TestCase
         $this->withoutExceptionHandling();
 
         $this->postJson('http://localhost/formular/contact', ['name' => 'Ion', 'email' => 'ion@example.com', 'message' => 'Salut',
-            'privacy' => '1', 'locale' => 'ro', 'ts' => Crypt::encryptString((string) (time() - 30))])->assertOk();
+            'privacy' => '1', 'locale' => 'ro', ...$this->human(), 'ts' => Crypt::encryptString((string) (time() - 30))])->assertOk();
 
         $lead = Lead::sole();
         $this->assertStringContainsString('se reîncearcă automat', $lead->activities()->pluck('body')->implode(' '));

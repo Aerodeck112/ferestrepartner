@@ -38,6 +38,8 @@ return [
     'quote_ok_text' => 'L’équipe Ferestre Partner va étudier les informations envoyées et vous contactera rapidement pour les prochaines étapes.',
     'urgent' => 'Besoin d’une réponse immédiate ?',
     'error_summary' => 'Le formulaire n’a pas été envoyé. Vérifiez les champs ci-dessous.',
+    'human' => ['label' => 'Je ne suis pas un robot', 'checking' => 'Vérification…', 'done' => 'Vérifié', 'by' => 'Contrôle anti-spam, sans cookies',
+        'question' => 'Contrôle anti-spam : combien font :q ?', 'error' => 'Cochez « Je ne suis pas un robot » (ou écrivez le résultat de l’addition) et renvoyez.'],
     'too_fast' => 'Le formulaire a été envoyé trop rapidement. Veuillez réessayer.',
     'contact_kicker' => 'Contact direct', 'contact_title' => 'Envoyez-nous un message', 'contact_text' => 'Remplissez le formulaire, nous vous répondrons au plus vite.',
     'contact_page_title' => 'Parlons de votre projet.',

@@ -33,7 +33,7 @@ return [
     'sash_n' => ':n. szárny',
     'panel_n' => ':n. panel',
     'drawing_hint' => 'Koppintson egy szárnyra a rajzon a nyitásmód módosításához.',
-    'drawing_note' => 'Tájékoztató rajz, belülről nézve.',
+    'drawing_note' => 'Tájékoztató rajz, belülről nézve. A vonalak a kilincs oldalán találkoznak, ahol a szárny nyílik.',
     'color_in' => 'Belső szín',
     'color_out' => 'Külső szín',
     'glazing' => 'Üvegezés',

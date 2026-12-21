@@ -33,7 +33,7 @@ return [
     'sash_n' => 'Vantail :n',
     'panel_n' => 'Panneau :n',
     'drawing_hint' => 'Touchez un vantail sur le dessin pour changer son ouverture.',
-    'drawing_note' => 'Dessin indicatif, vu de l’intérieur.',
+    'drawing_note' => 'Dessin indicatif, vu de l’intérieur. Les lignes se rejoignent du côté de la poignée, là où l’ouvrant s’ouvre.',
     'color_in' => 'Couleur intérieure',
     'color_out' => 'Couleur extérieure',
     'glazing' => 'Vitrage',

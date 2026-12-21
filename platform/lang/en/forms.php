@@ -38,6 +38,8 @@ return [
     'quote_ok_text' => 'The Ferestre Partner team will review the information and contact you shortly about the next steps.',
     'urgent' => 'Need an answer right away?',
     'error_summary' => 'The form was not sent. Please check the fields below.',
+    'human' => ['label' => 'I am not a robot', 'checking' => 'Checking…', 'done' => 'Verified', 'by' => 'Anti-spam check, no cookies',
+        'question' => 'Anti-spam check: what is :q?', 'error' => 'Tick “I am not a robot” (or write the result of the sum) and send again.'],
     'too_fast' => 'The form was submitted too quickly. Please try again.',
     'contact_kicker' => 'Direct contact', 'contact_title' => 'Send us a message', 'contact_text' => 'Fill in the form and we will get back to you as soon as possible.',
     'contact_page_title' => 'Let’s talk about your project.',

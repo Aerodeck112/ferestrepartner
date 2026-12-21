@@ -38,6 +38,8 @@ return [
     'quote_ok_text' => 'Echipa Ferestre Partner va analiza informațiile trimise și te va contacta în cel mai scurt timp pentru următorii pași.',
     'urgent' => 'Ai nevoie de răspuns imediat?',
     'error_summary' => 'Formularul nu a fost trimis. Verifică câmpurile de mai jos.',
+    'human' => ['label' => 'Nu sunt robot', 'checking' => 'Se verifică…', 'done' => 'Verificat', 'by' => 'Verificare anti-spam, fără cookie-uri',
+        'question' => 'Verificare anti-spam: cât fac :q?', 'error' => 'Bifează „Nu sunt robot” (sau scrie rezultatul adunării) și trimite din nou.'],
     'too_fast' => 'Formularul a fost trimis prea repede. Te rugăm să încerci din nou.',
     'contact_kicker' => 'Contact direct', 'contact_title' => 'Trimite-ne un mesaj', 'contact_text' => 'Completează formularul, iar noi revenim către tine cât mai curând.',
     'contact_page_title' => 'Hai să discutăm despre proiectul tău.',

@@ -7,7 +7,9 @@ use App\Filament\Resources\JobApplications\Pages\ViewJobApplication;
 use App\Models\JobApplication;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
@@ -94,7 +96,9 @@ class JobApplicationResource extends Resource
                 TextColumn::make('experience')->label('Experiență')->formatStateUsing(fn ($state) => JobApplication::EXPERIENCE[$state] ?? $state),
                 TextColumn::make('cv_path')->label('CV')->formatStateUsing(fn ($state) => $state ? 'da' : '—')->placeholder('—'),
                 TextColumn::make('status')->label('Stare')->badge()->formatStateUsing(fn ($state) => JobApplication::STATUSES[$state] ?? $state)
-                    ->color(fn ($state) => match ($state) { 'new' => 'danger', 'hired' => 'success', 'rejected' => 'gray', default => 'warning' }),
+                    ->color(fn ($state) => match ($state) {
+                        'new' => 'danger', 'hired' => 'success', 'rejected' => 'gray', default => 'warning'
+                    }),
             ])
             ->filters([SelectFilter::make('status')->label('Stare')->options(JobApplication::STATUSES)])
             ->recordActions([
@@ -103,7 +107,8 @@ class JobApplicationResource extends Resource
                 Action::make('cv')->label('CV')->icon(Heroicon::OutlinedArrowDownTray)->visible(fn (JobApplication $r) => (bool) $r->cv_path)
                     ->url(fn (JobApplication $r) => route('career.cv', $r), shouldOpenInNewTab: true),
                 DeleteAction::make(),
-            ]);
+            ])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()->label('Șterge selecția')])]);
     }
 
     public static function getPages(): array

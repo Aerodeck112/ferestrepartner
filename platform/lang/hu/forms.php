@@ -38,6 +38,8 @@ return [
     'quote_ok_text' => 'A Ferestre Partner csapata átnézi a küldött adatokat, és hamarosan felveszi Önnel a kapcsolatot a következő lépések miatt.',
     'urgent' => 'Azonnali válaszra van szüksége?',
     'error_summary' => 'Az űrlap nem lett elküldve. Ellenőrizze az alábbi mezőket.',
+    'human' => ['label' => 'Nem vagyok robot', 'checking' => 'Ellenőrzés…', 'done' => 'Ellenőrizve', 'by' => 'Spamszűrés, sütik nélkül',
+        'question' => 'Spamszűrés: mennyi :q?', 'error' => 'Jelölje be a „Nem vagyok robot” mezőt (vagy írja be az összeadás eredményét), és küldje el újra.'],
     'too_fast' => 'Az űrlapot túl gyorsan küldte el. Kérjük, próbálja újra.',
     'contact_kicker' => 'Közvetlen kapcsolat', 'contact_title' => 'Írjon nekünk', 'contact_text' => 'Töltse ki az űrlapot, és hamarosan válaszolunk.',
     'contact_page_title' => 'Beszéljünk a projektjéről.',

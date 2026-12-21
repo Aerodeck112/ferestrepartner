@@ -44,7 +44,53 @@ const clientCheck = (form, scope) => {
   return !first;
 };
 
+// ---- "Nu sunt robot" (App\Support\HumanCheck): find n with sha256(salt + n) === challenge, in batches
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const solvePuzzle = async (salt, challenge, max) => {
+  const enc = new TextEncoder();
+  for (let start = 0; start <= max; start += 250) {
+    const end = Math.min(start + 250, max + 1);
+    const hashes = await Promise.all(Array.from({ length: end - start }, (_, j) => crypto.subtle.digest('SHA-256', enc.encode(salt + (start + j)))));
+    const k = hashes.findIndex((h) => hex(h) === challenge);
+    if (k >= 0) return start + k;
+  }
+  return null;
+};
+const humanCheck = (form) => {
+  const box = form.querySelector('[data-hc]');
+  if (!box) return () => Promise.resolve();
+  const btn = box.querySelector('[data-hc-box]');
+  const label = box.querySelector('[data-hc-label]');
+  const number = box.querySelector('[data-hc-number]');
+  const idle = label.textContent;
+  const fallback = () => { btn.removeAttribute('aria-busy'); label.textContent = idle; box.classList.add('hc--fallback'); };
+  if (!window.crypto?.subtle || !window.TextEncoder) { fallback(); return () => Promise.resolve(); } // no browser crypto (http): the sum
+  let job = null;
+  const run = () => {
+    job ||= (async () => {
+      btn.setAttribute('aria-busy', 'true');
+      label.textContent = box.dataset.labelChecking;
+      try {
+        const n = await solvePuzzle(box.dataset.salt, box.dataset.challenge, Number(box.dataset.max));
+        if (n === null) { fallback(); return; }
+        number.value = String(n);
+        btn.removeAttribute('aria-busy');
+        btn.setAttribute('aria-checked', 'true');
+        label.textContent = box.dataset.labelDone;
+        setError(form, 'captcha', '');
+        box.classList.remove('field--error');
+      } catch (_) { fallback(); }
+    })();
+    return job;
+  };
+  btn.addEventListener('click', run);
+  // it starts on its own while the visitor fills the form, so nobody waits at the end
+  form.addEventListener('focusin', (e) => { if (!e.target.closest('.hp, [data-hc]')) run(); }, { once: true });
+  return run;
+};
+
 document.querySelectorAll('[data-lead-form]').forEach((form) => {
+  const ensureHuman = humanCheck(form);
   const panel = form.closest('.form-panel');
   const success = panel.querySelector('[data-form-success]');
   const alertBox = form.querySelector('[data-form-alert]');
@@ -89,6 +135,7 @@ document.querySelectorAll('[data-lead-form]').forEach((form) => {
     e.preventDefault();
     if (!clientCheck(form, steps.length ? steps[current - 1] : form)) return;
     if (form.querySelector('[data-error-for="attachments"], [data-error-for="cv"]')?.textContent.trim()) return;
+    await ensureHuman();
     const data = new FormData(form);
     try { Object.entries(JSON.parse(sessionStorage.getItem('fp_utm') || '{}')).forEach(([k, v]) => data.append(k, v)); } catch (_) { /* ignore */ }
     if (sessionStorage.getItem('fp_ref')) data.append('ref', sessionStorage.getItem('fp_ref'));

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Leads\Pages;
 
+use App\Filament\Crm\Crm;
 use App\Filament\Resources\Leads\Actions\LeadActions;
 use App\Filament\Resources\Leads\LeadResource;
 use Filament\Actions\ActionGroup;
@@ -24,8 +25,9 @@ class ViewLead extends ViewRecord
     {
         return [
             LeadActions::call(), LeadActions::whatsapp(), LeadActions::email(),
-            LeadActions::status()->color('primary'), LeadActions::project(), \App\Filament\Crm\Crm::logAction(), LeadActions::task(),
-            ActionGroup::make([LeadActions::note(), LeadActions::triage(), EditAction::make(), DeleteAction::make(), RestoreAction::make(), ForceDeleteAction::make()->label('Șterge definitiv (GDPR)')]),
+            LeadActions::status()->color('primary'), LeadActions::project(), Crm::logAction(), LeadActions::task(),
+            LeadActions::spam(), LeadActions::notSpam(),
+            ActionGroup::make([LeadActions::note(), LeadActions::triage(), EditAction::make(), DeleteAction::make()->label('Șterge (în coș)'), RestoreAction::make(), ForceDeleteAction::make()->label('Șterge definitiv (GDPR)')]),
         ];
     }
 }
