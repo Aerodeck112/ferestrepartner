@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+ "lang": "ro",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Sistemul de profil bluEvolution92 reuneste o tehnologie de avangarda cu designul modern si functional, creand o noua generatie de ferestre de prima clasa.",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Sistemul de profil bluEvolution92 reuneste o tehnologie de avangarda cu designul modern si functional, creand o noua generatie de ferestre de prima clasa.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/blu92_componente.jpg",
+       "alt": "blu92 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. Adancime de constructie 92 mm, profil Salamander</strong><br>cu 6 camere de izolare, fabricat 100% in Germania. Profile 100% Clasa A, grosime pereti exteriori minim 3 mm;<br><strong>2. Rigidizare standard</strong><br>cu otel zincat inchis pe toc, de 2 mm – ferestre si 2 mm – usi.<br><strong>3. Geam termoizolant triplu</strong><br>52 – 60 mm cu 3 foi de sticla si distantier termic DuraTherm in standard;<br><strong>4. Garnituri</strong><br>gri pentru ferestrele albe si negre pentru ferestrele color;<br><strong>5. Design exclusivist</strong><br>cercevea arcuita cu rol de picurator;<br><strong>6. Sistem de profile cu 3 garnituri de izolare.</strong><br><strong>Feronerie Maco</strong><br>cu toate punctele de inchidere antiefractie, de inalta calitate, fabricata 100% in Austria, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Coeficient de transfer termic</strong><br>pana la Uw = 0,75 W/(m²K)*.<br>* Calcul realizat pentru fereastra standard de teste, 1230 x 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

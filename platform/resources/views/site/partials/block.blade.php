@@ -5,16 +5,16 @@
     <h{{ $lvl }}>{{ $b['text'] }}</h{{ $lvl }}>
     @break
   @case('paragraph')
-    <p>{{ $b['text'] }}</p>
+    <p @class(['t-'.($b['align'] ?? '') => in_array($b['align'] ?? null, ['center', 'right'], true)])>{!! \App\Support\RichText::html($b['text'] ?? '') !!}</p>
     @break
   @case('list')
     @php $tag = ! empty($b['ordered']) ? 'ol' : 'ul'; @endphp
-    <{{ $tag }}>@foreach ($b['items'] as $item)<li>{{ $item }}</li>@endforeach</{{ $tag }}>
+    <{{ $tag }}>@foreach ($b['items'] as $item)<li>{!! \App\Support\RichText::html(is_array($item) ? ($item['text'] ?? '') : $item) !!}</li>@endforeach</{{ $tag }}>
     @break
   @case('faq')
     <div class="faq">
       @foreach ($b['items'] ?? [] as $f)
-        <details class="faq__item"><summary>{{ $f['q'] }}</summary><div class="faq__a">@foreach (preg_split('/\n\s*\n/', trim($f['a'])) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div></details>
+        <details class="faq__item"><summary>{{ $f['q'] }}</summary><div class="faq__a">@if (! empty($f['media_id']) && ($fm = $mediaMap[$f['media_id']] ?? null))<figure class="faq__img"><x-picture :media="$fm" sizes="(min-width: 900px) 40vw, 90vw" :alt="$f['alt'] ?? $fm->publicAlt()" /></figure>@endif @if (\App\Support\RichText::isHtml($f['a']))<p>{!! \App\Support\RichText::html($f['a']) !!}</p>@else @foreach (preg_split('/\n\s*\n/', trim($f['a'])) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach @endif</div></details>
       @endforeach
     </div>
     @break

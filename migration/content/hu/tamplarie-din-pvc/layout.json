@@ -1,0 +1,128 @@
+{
+ "url": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/",
+ "lang": "hu",
+ "ro_path": "/tamplarie-din-pvc/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Untitled-design-2024-09-23T100833.608.png",
+           "alt": "Untitled design 2024 09 23T100833.608",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Ablakok",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Bővebben",
+           "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Bejárati ajtók",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Bővebben",
+           "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-rezidentiale/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/9c56f834-4f7a-45b2-8cb8-841258bd5439.jpg",
+           "alt": "9c56f834 4f7a 45b2 8cb8 841258bd5439",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/896e40b3-1e8d-4d33-bb0b-019c573ee3a7-r7rkwzw3kw5e23pyyrikm9z9fiq9st7xjo982ckm6g.jpg",
+           "alt": "896e40b3 1e8d 4d33 bb0b 019c573ee3a7",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Uși Culisante",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Bővebben",
+           "href": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/usi-culisante/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

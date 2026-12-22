@@ -13,6 +13,7 @@ use App\Models\Setting;
 use App\Support\Configurator;
 use App\Support\HomeSlides;
 use App\Support\Locales;
+use App\Support\RichText;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -109,7 +110,7 @@ class SiteController extends Controller
         $faq = collect($tr->blocks ?? [])->where('type', 'faq')->flatMap(fn ($b) => $b['items'] ?? [])->filter(fn ($f) => filled($f['q'] ?? null) && filled($f['a'] ?? null));
         if ($faq->isNotEmpty()) { // FAQPage only for questions visible on the page (brief §18)
             $seo->jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq->map(fn ($f) => [
-                '@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+                '@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => RichText::plain($f['a'])],
             ])->values()->all()];
         }
         if ($page->template === 'home') {
@@ -174,7 +175,11 @@ class SiteController extends Controller
     // ------------------------------------------------------------------ data per template
     protected function mediaForBlocks(array $blocks): Collection
     {
-        $ids = collect($blocks)->where('type', 'image')->pluck('media_id')->filter()->unique();
+        $ids = collect($blocks)->flatMap(fn ($b) => match ($b['type'] ?? '') {
+            'image', 'banner' => [$b['media_id'] ?? null],
+            'gallery', 'faq' => array_column((array) ($b['items'] ?? []), 'media_id'),
+            default => [],
+        })->filter()->unique();
 
         return $ids->isEmpty() ? collect() : Media::whereIn('id', $ids)->get()->keyBy('id');
     }

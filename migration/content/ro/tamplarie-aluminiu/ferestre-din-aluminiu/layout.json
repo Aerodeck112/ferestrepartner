@@ -1,0 +1,148 @@
+{
+ "url": "https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/",
+ "lang": "ro",
+ "ro_path": "/tamplarie-aluminiu/ferestre-din-aluminiu/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/beb91c07-28f2-4a20-beb7-9e2d6c6317e7.jpg",
+           "alt": "beb91c07 28f2 4a20 beb7 9e2d6c6317e7",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Sistem Aluprof",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Citește mai mult",
+           "href": "https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Sistem Reynaers",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Citește mai mult",
+           "href": "https://ferestrepartner.ro/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-reynaers/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/2613282f-f78f-4cb3-ae17-6447a5523142.jpg",
+           "alt": "2613282f f78f 4cb3 ae17 6447a5523142",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/09/7d51afe916950edc5daeb6b13aca69bb.jpg",
+           "alt": "7d51afe916950edc5daeb6b13aca69bb",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "ferestre tip ghilotină",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Citește mai mult",
+           "href": "https://ferestrepartner.ro/ferestre-tip-ghilotina/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

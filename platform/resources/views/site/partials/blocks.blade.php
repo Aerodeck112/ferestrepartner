@@ -2,11 +2,36 @@
      beside its image, and plain text. $blocks, $mediaMap; optional $headingBase, $altContext --}}
 @php
   $hl = new \App\Support\HeadingLevels($headingBase ?? 1);
+  $structured = \App\Support\BlockLayout::structured($blocks ?? []);
   $altContext = $altContext ?? ($t->title ?? null);
-  $segments = \App\Support\BlockLayout::segments($blocks ?? [], $mediaMap ?? []);
+  $segments = $structured ? [] : \App\Support\BlockLayout::segments($blocks ?? [], $mediaMap ?? []);
   $firstImage = true; // the first picture of the page may be the largest paint: load it right away
   $alt = fn (array $b, $m) => (\App\Models\Media::isWeakAlt($b['alt'] ?? null) ? $m->publicAlt() : trim($b['alt'])) ?: (string) $altContext;
 @endphp
+@if ($structured)
+  @php
+    // every photo of the page opens in the photo viewer, in page order (pictograms and logos stay as they are)
+    $lb = []; $photos = [];
+    $photo = fn ($m, array $b) => $m && $m->width >= 400 && $m->height >= 250 && (int) ($b['w'] ?? 100) >= 15 && blank($b['href'] ?? null);
+    foreach (array_values($blocks ?? []) as $i => $b) {
+      if (in_array($b['type'] ?? '', ['image', 'banner'], true) && $photo($m = $mediaMap[$b['media_id'] ?? 0] ?? null, $b)) { $lb[$i] = count($photos); $photos[] = [$m, $b]; }
+      foreach (($b['type'] ?? '') === 'gallery' ? ($b['items'] ?? []) : [] as $k => $g) {
+        if ($m = $mediaMap[$g['media_id'] ?? 0] ?? null) { $lb[$i.'.'.$k] = count($photos); $photos[] = [$m, $g]; }
+      }
+    }
+    $gallery = ['title' => (string) $altContext, 'category' => '', 'url' => null, 'images' => collect($photos)->map(fn ($p) => [
+      'src' => $p[0]->fallbackUrl(1600), 'srcset' => $p[0]->srcset('avif') ?: $p[0]->srcset('webp'), 'thumb' => $p[0]->fallbackUrl(480), 'alt' => $alt($p[1], $p[0]),
+    ])->values()];
+  @endphp
+  <div class="blocks lay" @if ($photos) data-portfolio data-i18n='@json(['photo' => __('site.photo')])' @endif>
+    @if ($photos)<script type="application/json" data-gallery nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">@json($gallery)</script>@endif
+    @include('site.partials.layout', ['nodes' => \App\Support\BlockLayout::tree($blocks ?? []), 'frac' => 1, 'state' => new \ArrayObject(['first' => true])])
+  </div>
+  @if ($photos)
+    @include('site.partials.lightbox')
+    @push('scripts')@vite('resources/js/portfolio.js')@endpush
+  @endif
+@else
 <div class="blocks">
 @foreach ($segments as $seg)
   @switch($seg['kind'])
@@ -90,3 +115,4 @@
   @endswitch
 @endforeach
 </div>
+@endif

@@ -1,0 +1,51 @@
+{
+ "url": "https://ferestrepartner.ro/hu/produse-si-servicii/accesorii/grile-ventilatie/",
+ "lang": "hu",
+ "ro_path": "/produse-si-servicii/accesorii/grile-ventilatie/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Grile ventilatie pentru introducere/evacuarea aerului confectionate din profil de aluminiu special extrudat, culoare natur, RAL9016 sau alte culori RAL (la cerere).",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "1. Grile de interior pentru aspiratia sau evacuarea aerului in incaperi.<br>2. Grile de exterior: se utilizeaza pe peretii exteriori ai cladirilor pentru introducerea sau evacuarea aerului.<br>3. Grile transfer pentru usa, utilizate pentru transferul aerului si egalizarea presiunii intre incaperi.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4-1.jpg",
+       "alt": "w4",
+       "w": 78,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

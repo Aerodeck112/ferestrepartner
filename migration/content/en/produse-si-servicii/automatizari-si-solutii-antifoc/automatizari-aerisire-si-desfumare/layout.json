@@ -1,0 +1,119 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Conceptul de automatizari de ferestre este unul foarte generos si aduce o serie de beneficii pe mai multe zone:",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "• automatizari ferestre ca solutie de ventilatie controlata<br>• automatizari ferestre ca solutie de ventilatie programata<br>• automatizari ferestre ca solutie de evacuare a fumului in caz de incendiu (desfumare)",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Gama de solutii este foarte extinsa si permite automatizarea oricarui tip de fereastra.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Gama de solutii acopera atat domeniul industrial cat si cel rezidential. Solutii de automatizare a ferestrelor pentru sectorul industrial au la baza motoare de 24V menite sa asigure pe langa ventilatie si desfumarea. De asemenea, solutiile noastre permit sincronizarea motoarelor pentru a deschide suprafete vitrate de mari dimensiuni sau un numar foarte mare de ferestre.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Solutiile de automatizare de ferestre pentru sectorul rezidential sunt moderne si ofera o serie de functii moderne: control din telefonul mobil, tableta sau calculatorul personal, integrarea in sisteme moderne de control al casei (domotica).",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/aerisire-001.jpg",
+       "alt": "aerisire 001",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Motor automatizari ferestre cu lant</strong>",
+       "align": "center"
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/aerisire-002.jpg",
+       "alt": "aerisire 002",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Motor automatizari ferestre cu tija si cremaliera</strong>",
+       "align": "center"
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/aerisire-003-r7teag8sb6pv8tuozvhs0bi1dpwmz684lpvn1tkary.jpg",
+       "alt": "aerisire 003",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Motor desfumare Comunello cu lant</strong>",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

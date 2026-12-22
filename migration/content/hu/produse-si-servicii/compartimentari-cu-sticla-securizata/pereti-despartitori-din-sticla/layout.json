@@ -1,0 +1,85 @@
+{
+ "url": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+ "lang": "hu",
+ "ro_path": "/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Alegeti pereti despartitori din sticla laminata",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "In cazul in care doriti ca locuinta dumneavoastra sa para mai mare, mai aerisita si mai luminata, peretii despartitori din sticla reprezinta cea mai eficienta solutie.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Pe langa impactul pozitiv asupra designului interior, peretii despartitori din sticla sunt practici si usor de instalat. Mai mult, partitiile interioare schimba utilitatea spatiului dorit si permit crearea unui joc intre lumini si umbre, dozand curajos nevoia de intimitate",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Oricare ar fi produsul utilizat pentru peretii despartitori din sticla din interiorul locuintei dumneavoastra, cel mai important aspect este siguranta. Sticla laminata reprezinta o solutie sigura pentru peretii despartitori, datorita faptului ca, in caz de spargere, particulele de sticla adera la stratul intermediar PVB, prevenind riscul accidentarilor casnice.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/pereti-003.jpg",
+       "alt": "pereti 003",
+       "w": 69,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/pereti-004-r7te16k0vrj6k3w3ulyfgsew5u44fcmenc56xia7im.jpg",
+       "alt": "pereti 004",
+       "w": 69,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

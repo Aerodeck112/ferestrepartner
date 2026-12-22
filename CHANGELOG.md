@@ -2,6 +2,43 @@
 
 ## [Unreleased]
 
+### 2026-12-22 — Paginile aranjate ca pe site-ul vechi: coloane, poze la mărimea lor, text îngroșat, butoane
+- Fixed: cele 228 de pagini de produse și servicii (57 în română, plus EN, FR, HU) au din nou aranjarea de pe site-ul
+  vechi. Am citit fiecare pagină din arhiva site-ului vechi, așa cum o afișa browserul, și am refăcut-o la fel:
+  - coloanele, cu lățimile lor (de exemplu poza în stânga pe 41% și textul în dreapta pe 59%);
+  - fiecare poză la mărimea pe care o avea în coloana ei: nu mai sunt poze uriașe sau prea mici;
+  - pozele de fundal ale secțiunilor, care lipseau (de exemplu bărbatul la ușa cu plasă, pe Plase împotriva insectelor,
+    și poza mare „evolutionDrive SF 76”, pe Uși culisante în plan). Se văd acum ca benzi late, cu textul lor pe poză;
+  - textul îngroșat exact unde era, rândurile noi, textul centrat;
+  - butoanele, cu textul și adresa lor;
+  - galeriile cu textul de sub fiecare poză;
+  - iconițele de lângă caracteristicile tehnice (Uși pivotante, Aluprof, Reynaers, Uși armonice);
+  - paginile care pe site-ul vechi erau într-o coloană îngustă rămân înguste (Ferestre tip ghilotină, Jaluzele
+    interioare, Pergole bioclimatice, Uși pivotante, Politicile);
+  - întrebările pliabile de pe Sticlă păstrează textul îngroșat și rândurile.
+- Fixed: un clic pe o poză o deschide mare, cu săgeți către celelalte poze ale paginii și închidere cu Esc. Pozele mici,
+  iconițele și pozele care duc la o altă pagină nu se deschid.
+- Fixed: pe paginile de politici textul îngroșat apărea ca text obișnuit.
+- Fixed: Aluprof MB77HS și Reynaers MasterPatio își schimbau adresa (fără „/usi-culisante-de-aluminiu/”) când erau
+  salvate în panou. Acum o păstrează pe cea de pe site-ul vechi.
+- Changed: butoanele „Descoperă modelele” de pe prima pagină sunt roșii, ca pe site-ul vechi.
+- Added: în editorul de pagini sunt blocurile noi: „Rând cu coloane” (lățimile în procente), „Coloana următoare”,
+  „Sfârșit rând”, „Galerie”, „Poză lată (bandă)”, „Spațiu”, „Linie despărțitoare”. Paragraful și răspunsul la întrebări
+  au butoane pentru îngroșat, cursiv, subliniat și link. La poză se alege lățimea (din coloană), alinierea și textul de
+  sub ea.
+- Added: în pagina de editare, butonul „Aranjarea de pe site-ul vechi” pune înapoi aranjarea originală a paginii
+  (după confirmare; conținutul de dinainte se păstrează într-o copie pe server).
+- Actualizarea pe server: la „Actualizează baza de date” se refac doar paginile care au încă textul de la instalare.
+  O pagină pe care ați modificat-o în panou rămâne cum ați lăsat-o; o puteți reface cu butonul de mai sus. Conținutul
+  înlocuit se salvează în `storage/app/backups/` și se poate pune înapoi cu
+  `php artisan fp:legacy-layout --restore=<fișier>`.
+- Nu am copiat: titlurile cu literele înalte Bebas din tema veche (rămâne fontul site-ului nou) și o poză din
+  întrebările de pe Sticlă care era luată de pe site-ul altei firme.
+- Verificat: 57 de pagini în română, comparate în browser cu arhiva site-ului vechi (numărul pozelor, mărimea lor,
+  textul îngroșat, butoanele, înălțimea paginii); clic pe poză și navigarea în galerie; telefonul (fără defilare
+  laterală); deschiderea și salvarea fără modificări în panou, pentru toate cele 57 de pagini, în toate limbile;
+  actualizarea rulată pe o copie a bazei de date de la instalare (228 de pagini refăcute). 191 de teste automate (7 noi).
+
 ### 2026-12-21 — „Nu sunt robot” pe formulare, spam ușor de șters, poză nouă în popup, sensul de deschidere în configurator
 - Added: caseta „Nu sunt robot” pe formularele Contact, Solicită ofertă, Configurator și Carieră. Browserul rezolvă un mic
   calcul în mai puțin de o secundă: pornește singur cât clientul completează formularul sau la bifarea casetei. Robotii

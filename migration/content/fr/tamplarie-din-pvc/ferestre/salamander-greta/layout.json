@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greta/",
+ "lang": "fr",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-greta/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Durabilité – innovation – design",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Le profil PVC Salamander Greta® utilise une formulation innovante et unique sur le marché, composée à 100 % de matériaux recyclés.<br>La texture du profil, inspirée de la maçonnerie, transforme la fenêtre en un élément de design qui valorise la façade et l’intérieur.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/greta-componente.png",
+       "alt": "greta componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. Profondeur du profilé 76 mm, Salamander Greta®</strong> Profilé Salamander Greta® 76 à six chambres d’isolation ; Profilé 100 % classe A – épaisseur des parois extérieures d’au moins 3 mm ; <strong>2. Renfort acier standard</strong> en acier galvanisé de 2 mm pour les fenêtres (2,5 mm en option dans les ouvrants) et de 2 mm pour les portes ; <strong>3. Vitrage isolant</strong> 48 mm cu 3 foi de sticla si distantier termic DuraTherm® in standard; 28 mm cu 2 foi de sticla si distantier termic DuraTherm® in standard; <strong>4. Coloris</strong> Aspect minéral, couleur gris béton ; <strong>5. Design soigné</strong> les principaux éléments du profilé présentent des lignes droites ; <strong>6.Sistem de profile</strong> cu 3 garnituri pentru izolare eficienta; <strong>Ferrures Maco</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Coefficient de transmission thermique</strong> jusqu’à Uw = 0,75 W/(m²K)*. * Calcul effectué sur une fenêtre d’essai standard de 1230 × 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

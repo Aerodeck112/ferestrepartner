@@ -1,0 +1,165 @@
+{
+ "url": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/",
+ "lang": "fr",
+ "ro_path": "/produse-si-servicii/accesorii/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/030e9aedbdf836f270af84414b89c80d-e1726068660475.jpg",
+           "alt": "030e9aedbdf836f270af84414b89c80d",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/fr/services/accesorii/glafuri-interioare/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Appuis de fenêtre intérieurs",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "En savoir plus",
+           "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/glafuri-interioare/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Appuis de fenêtre extérieurs",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "En savoir plus",
+           "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/pervaze-exterior/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Untitled-design-2024-09-23T130437.040.png",
+           "alt": "Untitled design 2024 09 23T130437.040",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/fr/services/accesorii/pervaze-exterior/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w3.jpg",
+           "alt": "w3",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/fr/services/accesorii/plase-impotriva-insectelor/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Moustiquaires",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "En savoir plus",
+           "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Grilles de ventilation",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "En savoir plus",
+           "href": "https://ferestrepartner.ro/fr/produse-si-servicii/accesorii/grile-ventilatie/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/w4.jpg",
+           "alt": "w4",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/fr/services/accesorii/grile-ventilatie/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

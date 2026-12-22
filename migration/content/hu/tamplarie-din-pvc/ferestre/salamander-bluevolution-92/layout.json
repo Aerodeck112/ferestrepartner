@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+ "lang": "hu",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-bluevolution-92/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "A bluEvolution92 profilrendszer a csúcstechnológiát a modern, funkcionális kialakítással egyesíti, így a prémium ablakok új generációját hozza létre.",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "A bluEvolution92 profilrendszer a csúcstechnológiát a modern, funkcionális kialakítással egyesíti, így a prémium ablakok új generációját hozza létre.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/blu92_componente.jpg",
+       "alt": "blu92 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. Adancime de constructie 92 mm, profil Salamander</strong> cu 6 camere de izolare, fabricat 100% in Germania. Profile 100% Clasa A, grosime pereti exteriori minim 3 mm; <strong>2. Szabványos acélmerevítés</strong> cu otel zincat inchis pe toc, de 2 mm – ferestre si 2 mm – usi. <strong>3. Háromrétegű hőszigetelő üvegezés</strong> 52 – 60 mm cu 3 foi de sticla si distantier termic DuraTherm in standard; <strong>4. Tömítések</strong> szürke a fehér, fekete a színes ablakokhoz; <strong>5. Design exclusivist</strong> cercevea arcuita cu rol de picurator; <strong>6. Sistem de profile cu 3 garnituri de izolare. Maco vasalat</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, fabricata 100% in Austria, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Hőátbocsátási tényező</strong> akár Uw = 0,75 W/(m²K)*. * A szabványos, 1230 × 1480 mm-es tesztablakra számítva.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

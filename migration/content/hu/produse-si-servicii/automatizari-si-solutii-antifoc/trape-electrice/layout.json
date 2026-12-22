@@ -1,0 +1,47 @@
+{
+ "url": "https://ferestrepartner.ro/hu/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+ "lang": "hu",
+ "ro_path": "/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Este conceput ca un sistem de protectie a oamenilor, bunurilor si a cladirilor in caz de incendiu, si permite o interventie facila si eficienta in stingerea incendiilor.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Acestea trebuie sa fie echipate cu comanda de deschidere de la distanta, care poate fi manuala, pneumatica sau automata, cu senzor de fum si caldura.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/trape-001.jpg",
+       "alt": "trape 001",
+       "w": 63,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

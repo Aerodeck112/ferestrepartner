@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/",
+ "lang": "en",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-bluevolution-82/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "The innovative design, with an 82 mm profile depth and advanced sealing technology, delivers optimal insulation and excellent energy efficiency.",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "The bluEvolution82 profile improves thermal and acoustic window performance while enhancing the building’s appearance, thanks to its curved main elements.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/blu82-componente.jpg",
+       "alt": "blu82 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. 82 mm profile depth, Salamander</strong> with six insulating chambers. 100% Class A profiles, outer wall thickness at least 3 mm; <strong>2. Standard steel reinforcement</strong> with 2 mm galvanized steel for windows and doors; <strong>3. Triple insulating glazing</strong> 48–52 mm, triple glazing with DuraTherm warm-edge spacer as standard; <strong>4. Seals</strong> grey for white windows and black for coloured windows; <strong>5. Innovative design</strong> all main structural elements have curved lines; <strong>6. Three-seal profile system</strong> for insulation.<strong> Maco hardware</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, fabricata 100% in Austria, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Thermal transmittance</strong> as low as Uw = 0.75 W/(m²K)*. * Calculated for the standard test window, 1230 × 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

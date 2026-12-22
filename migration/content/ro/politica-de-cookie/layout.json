@@ -1,0 +1,216 @@
+{
+ "url": "https://ferestrepartner.ro/politica-de-cookie/",
+ "lang": "ro",
+ "ro_path": "/politica-de-cookie/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "✅ POLITICA DE COOKIE-URI – www.ferestrepartner.ro",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Ultima actualizare: 05.11.2025</strong>",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Această Politică explică modul în care Site-ul <strong><a href=\"http://www.ferestrepartner.ro\">www.ferestrepartner.ro</a></strong> utilizează cookie-uri.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "1. CE SUNT COOKIE-URILE?",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Cookie-urile sunt fișiere text mici salvate în browser atunci când vizitezi Site-ul. Ele permit funcționarea corectă a Site-ului, măsurarea traficului și personalizarea experienței.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "2. COOKIE-URI UTILIZATE",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "2.1. Cookie-uri strict necesare",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Funcționare tehnică, securitate, consimțământ cookie.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Exemple:",
+       "align": null
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "cookie_consent",
+        "cookie_notice",
+        "sesiuni server"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "html": "Acestea NU necesită consimțământ.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "2.2. Cookie-uri funcționale",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Memorează setări și preferințe.<br>Necesar consimțământ.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "2.3. Cookie-uri statistice / analiză (Google Analytics – dacă este folosit)",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Măsoară traficul.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Exemple:",
+       "align": null
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "_ga – 13 luni",
+        "_gid – 24 ore",
+        "_ga_* – 13 luni"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "html": "Active doar cu consimțământ (IP anonim).",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "2.4. Cookie-uri de marketing (opțional)",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Ex: Facebook Pixel / Google Ads (dacă le folosești).<br>Necesită consimțământ explicit.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "3. CONSIMȚĂMÂNTUL UTILIZATORULUI",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "La prima accesare a Site-ului, utilizatorului i se afișează un banner de consimțământ unde poate:",
+       "align": null
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "accepta toate cookie-urile",
+        "respinge cookie-urile neesențiale",
+        "personaliza opțiunile"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "html": "Consimțământul poate fi modificat în orice moment.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "4. GESTIONAREA COOKIE-URILOR",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Poți controla cookie-urile din browser:",
+       "align": null
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Chrome: Settings → Privacy → Cookies",
+        "Firefox: Preferences → Privacy",
+        "Safari: Preferences → Privacy",
+        "Edge: Settings → Cookies &amp; site permissions"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "html": "Dezactivarea cookie-urilor necesare poate afecta funcționarea Site-ului.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "5. TRANSFERURI ȘI TERȚI",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Serviciile terțe pot procesa date în afara UE; se aplică măsuri conforme GDPR (Clauze Contractuale Standard).",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "6. ACTUALIZĂRI",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Politica poate fi actualizată în funcție de schimbările legislative sau tehnice.",
+       "align": null
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "7. CONTACT",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Pentru întrebări:<br>📩 <strong>office@ferestrepartner.ro</strong><br>Operator: <strong>PARTNER ALU PLAST SRL</strong>",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 870
+  }
+ ]
+}

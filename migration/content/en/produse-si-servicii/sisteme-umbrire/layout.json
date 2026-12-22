@@ -1,0 +1,202 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/sisteme-umbrire/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/2c1899db-f6e3-4a8d-9bf3-5f990dec24b2.jpg",
+           "alt": "2c1899db f6e3 4a8d 9bf3 5f990dec24b2",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Roller shutters",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/rulouri/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "External venetian blinds",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/raffstore/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/ferestrepartner.jpg",
+           "alt": "ferestrepartner",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/obloane-aluminiu-sisteme-de-actionare-spanioleta-24.jpg",
+           "alt": "obloane aluminiu sisteme de actionare spanioleta 24",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Aluminium shutters",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/obloane-aluminiu/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Interior blinds",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/jaluzele-interioare/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/09/2c9fb392fb3215f5c74353e065f90f51.jpg",
+           "alt": "2c9fb392fb3215f5c74353e065f90f51",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/pergola.jpg",
+           "alt": "pergola",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Bioclimatic pergolas",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/automatizari-si-solutii-antifoc/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/e1.jpg",
+           "alt": "e1",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/usi-metalice-antifoc/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Fire-rated metal doors",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/usi-metalice-antifoc/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Electric hatches",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/trape-electrice/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/e2.jpg",
+           "alt": "e2",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/trape-electrice/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/e3.jpg",
+           "alt": "e3",
+           "w": 100,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Ventilation and smoke extraction automation",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/automatizari-aerisire-si-desfumare/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

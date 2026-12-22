@@ -1,0 +1,104 @@
+{
+ "url": "https://ferestrepartner.ro/hu/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+ "lang": "hu",
+ "ro_path": "/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Sticla - inovatie pentru cabinele de dus",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Amenajarea sau redecorarea unei bai poate fi de cele mai multe ori o provocare.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "De cele mai multe ori, cabina de dus reprezinta solutia ideala, mai ales în cazul unei bai de mici dimensiuni, cand efectul de spatiu poate fi amplificat prin folosirea sticlei.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Toate sticlele pentru cabine de dus trebuie sa indeplineasca functia de siguranta si securitate.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/ww3.jpg",
+       "alt": "ww3",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/ww4.jpg",
+       "alt": "ww4",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/ww5.jpg",
+       "alt": "ww5",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": true,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Media;
 use App\Models\Redirect;
 
 /**
@@ -24,11 +25,11 @@ final class BlockLayout
     /** @var array<string, string|null> */
     private static array $hrefCache = [];
 
-    /** @var array<int, \App\Models\Media> */
+    /** @var array<int, Media> */
     private static $media = [];
 
     /**
-     * @param  iterable<int, \App\Models\Media>  $media  the page's images by id (their sizes tell icons from photos)
+     * @param  iterable<int, Media>  $media  the page's images by id (their sizes tell icons from photos)
      * @return list<array<string, mixed>>
      */
     public static function segments(array $blocks, iterable $media = []): array
@@ -112,6 +113,90 @@ final class BlockLayout
         }
 
         return $merged;
+    }
+
+    /** Blocks laid out as the old site had them (rows of columns, sized pictures, spacers): drawn as they are. */
+    public static function structured(array $blocks): bool
+    {
+        foreach ($blocks as $b) {
+            $t = $b['type'] ?? '';
+            if (in_array($t, ['row', 'spacer', 'divider', 'gallery', 'banner'], true) || ($t === 'image' && isset($b['w']))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Flat blocks with row markers → a tree: ['kind' => 'row', 'cols' => [['w' => 50, 'nodes' => [...]]], 'valign']
+     * or ['kind' => 'block', 'b' => block, 'i' => position in the flat list]. A row left open is closed at the end;
+     * column widths that do not add up are shared out in proportion.
+     */
+    public static function tree(array $blocks): array
+    {
+        $root = ['nodes' => []];
+        $stack = [&$root];
+        foreach (array_values($blocks) as $i => $b) {
+            $t = $b['type'] ?? '';
+            $top = &$stack[count($stack) - 1];
+            if ($t === 'row') {
+                $ws = array_values(array_filter(array_map('floatval', (array) ($b['cols'] ?? [])), fn ($w) => $w > 0)) ?: [50, 50];
+                $sum = array_sum($ws);
+                $row = ['kind' => 'row', 'valign' => $b['valign'] ?? null, 'max' => (int) ($b['max'] ?? 0), 'cols' => array_map(fn ($w) => ['w' => $sum > 101 || $sum < 95 ? round(100 * $w / $sum, 1) : $w, 'nodes' => []], $ws), 'at' => 0];
+                if (count($stack) > 1) { // a row inside a column
+                    $top['cols'][$top['at']]['nodes'][] = $row;
+                    $k = array_key_last($top['cols'][$top['at']]['nodes']);
+                    $stack[] = &$top['cols'][$top['at']]['nodes'][$k];
+                } else {
+                    $top['nodes'][] = $row;
+                    $k = array_key_last($top['nodes']);
+                    $stack[] = &$top['nodes'][$k];
+                }
+                unset($top);
+
+                continue;
+            }
+            if ($t === 'col') {
+                if (count($stack) > 1 && $top['at'] < count($top['cols']) - 1) {
+                    $top['at']++;
+                }
+                unset($top);
+
+                continue;
+            }
+            if ($t === 'row_end') {
+                if (count($stack) > 1) {
+                    array_pop($stack);
+                }
+                unset($top);
+
+                continue;
+            }
+            $node = ['kind' => 'block', 'b' => $b, 'i' => $i];
+            if (count($stack) > 1) {
+                $top['cols'][$top['at']]['nodes'][] = $node;
+            } else {
+                $top['nodes'][] = $node;
+            }
+            unset($top);
+        }
+
+        return $root['nodes'];
+    }
+
+    /** Column width → one of the width classes the stylesheet has (lay-w…). */
+    public static function widthClass(float $w): string
+    {
+        $steps = [10, 12, 15, 17, 20, 25, 30, 33, 35, 40, 41, 45, 50, 55, 59, 60, 65, 67, 70, 75, 80, 83, 85, 90, 100];
+        $best = 100;
+        foreach ($steps as $s) {
+            if (abs($s - $w) < abs($best - $w)) {
+                $best = $s;
+            }
+        }
+
+        return 'lay-w'.$best;
     }
 
     /** A short heading right after an image, labelling it ("INOX 180" under a door model). */

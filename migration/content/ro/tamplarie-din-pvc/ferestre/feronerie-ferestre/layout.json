@@ -1,0 +1,123 @@
+{
+ "url": "https://ferestrepartner.ro/tamplarie-din-pvc/ferestre/feronerie-ferestre/",
+ "lang": "ro",
+ "ro_path": "/tamplarie-din-pvc/ferestre/feronerie-ferestre/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Elementele de inchidere-deschidere au fost atent selectionate deoarece fiabilitatea ferestrelor este influentata in mare masura de acestea.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Fereastra Partner este echipata in standard cu feronerie Maco Multi-Matic Austria.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Feronerie_corect_page-0001_1-1.jpg",
+       "alt": "Feronerie corect page 0001 1 1",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "1. Balama inferioara toc si cercevea<br>2. Tija inchidere suplimentara<br>3. Coltar oscilatie orizontala<br>4. Cremon constant<br>5. Mecanism de actionare incorecta si rol de ridicator canat<br>6. Coltar egal<br>7. Foarfeca basculare<br>8. Ventilatie economica<br>9. Coltar inegal<br>10. Balama superioara<br>11. Tija stulp<br>12. Balama antiflambaj ascunsa<br>13. Piesa de inchidere antiefractie",
+       "align": null,
+       "size": 17
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/feronerie-02-1.jpg",
+       "alt": "feronerie 02 1",
+       "w": 98,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/feronerie-03.jpg",
+       "alt": "feronerie 03",
+       "w": 98,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/feronerie-04.jpg",
+       "alt": "feronerie 04",
+       "w": 98,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

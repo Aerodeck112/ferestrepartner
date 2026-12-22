@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/hu/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "lang": "hu",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Minimális befektetés, hosszú távú előnyök",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "A Salamander greenEvolution76 ideális megoldás, amely eleganciát, hőkomfortot, hangszigetelést, biztonságot és tartósságot kínál.<br>Tökéletes választás, amely a kedvező beruházási költséget egy teljes PVC nyílászárórendszer és hőszigetelő üvegezés előnyeivel ötvözi.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/gE76-componente.jpg",
+       "alt": "gE76 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. 76 mm-es beépítési mélység, Salamander profil</strong> Salamander greenEvolution 76 profil hat szigetelőkamrával; <strong>2. Szabványos acélmerevítés</strong> 2 mm-es horganyzott acél az ablakokban (opcionálisan 2,5 mm a szárnyban), az ajtókban 2 mm; <strong>3. Hőszigetelő üvegezés</strong> 48 mm, három üvegréteg és DuraTherm melegperemes távtartó alapfelszereltségként; 28–36 mm, kétrétegű üvegezés DuraTherm melegperemes távtartóval; <strong>4. Tömítések</strong> szürke a fehér, fekete a színes ablakokhoz; <strong>5. Vonzó formatervezés</strong> a fő szerkezeti elemek egyenes vonalvezetésűek; <strong>6. Háromtömítéses profilrendszer</strong> a hatékony szigetelés érdekében; <strong>Maco vasalat</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Hőátbocsátási tényező</strong> akár Uw = 0,75 W/(m²K)*. * A szabványos, 1230 × 1480 mm-es tesztablakra számítva.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

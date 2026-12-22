@@ -1,0 +1,90 @@
+{
+ "url": "https://ferestrepartner.ro/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+ "lang": "ro",
+ "ro_path": "/produse-si-servicii/accesorii/plase-impotriva-insectelor/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/1200x900-box-insektenschutz-rollo-alu-zanzara.jpg",
+       "alt": "1200×900 box insektenschutz rollo alu zanzara",
+       "w": 86,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Plasele ofera protectie sporita impotriva insectelor, avand in acelasi timp un grad ridicat de transparenta, pentru a nu bloca accesul luminii naturale.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Stabilitatea plaselor cu balamale este data de rama din aluminiu, imbinata cu coltare din PVC. Plasa din fibra de sticla este rezistenta la razele solare si la actiunea factorilor climatici externi.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Plasele cu balamale</strong> pot fi scoase cu usurinta, permițand protejarea acestora pe timpul sezonului rece;",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Plasele-rulou</strong> au o actionare facila si silentioasa, au o stabilitate crescuta, datorata cadrului din aluminiu fixat de tocul ferestrei.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Plase tip Plisse</strong> – defineste un nou sistem de protectie anti-insecte cu un design modern si o actionare simpla, prin culisare, cu posibilitatea de oprire in puncte intermediare, foarte usor de folosit.Poate fi solutia ideala atat pentru locuinte cat si pentru birouri, avantajul maxim fiind acela ca se poate realiza in dimensiuni foarte mari, astfel se preteaza usilor culisante.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Din punct de vedere al aspectului, rama poate fi vopsita in camp electrostatic, in orice nuanta RAL.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": []
+    }
+   ],
+   "bg": {
+    "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Insektenschutz-MHZ-Insektenschutztuer-3.webp",
+    "r": 2.4,
+    "h": 551
+   },
+   "max": 1320
+  }
+ ]
+}

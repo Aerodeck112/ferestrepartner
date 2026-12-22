@@ -1,0 +1,279 @@
+{
+ "url": "https://ferestrepartner.ro/",
+ "lang": "ro",
+ "ro_path": "/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 43
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Îmbinăm inovația tehnologică cu designul rafinat pentru a oferi soluții durabile și estetice care transformă fiecare casă într-un cămin primitor și sigur.",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1440
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Carte de vizită a casei",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Uși rezidențiale",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Ușa de la intrare este primul mesaj de bun‑venit pentru oaspeți. Clientul este implicat în alegere, în timp ce echipa oferă consultanță tehnică pentru personalizare completă (structură, feronerie, paneluri). Ușile vin cu paneluri decorative, armare solidă și opțiuni moderne – inclusiv închidere automată, cititor de amprentă sau finisaje din inox.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137087551blob.webp",
+       "alt": "1752137087551blob",
+       "w": 56,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "button",
+       "text": "Descoperă modelele",
+       "href": "https://ferestrepartner.ro/usi-rezidentiale/",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 100,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137055665blob-1.webp",
+           "alt": "1752137055665blob (1)",
+           "w": 100,
+           "align": "center",
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ],
+       "valign": "bottom"
+      },
+      {
+       "type": "button",
+       "text": "Descoperă modelele",
+       "href": "https://ferestrepartner.ro/ferestre/",
+       "align": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Ferestre – siguranță, confort și design personalizat",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Ferestre",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "La Ferestre Partner, alegi produse durabile și estetice, perfect adaptate casei tale. Oferim ferestre și uși din profile Salamander (76, 82, 92 mm), cu geam termopan sau tripan performant, feronerie Maco de înaltă siguranță și etanșare completă cu 3 garnituri. Beneficiezi de consultanță tehnică, măsurători precise și montaj profesionist pentru un rezultat impecabil.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Uși culisante – lumină, spațiu și eleganță",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Uși culisante",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Ușile culisante Ferestre Partner oferă acces generos spre terasă sau balcon, cu design modern și funcționalitate impecabilă. Disponibile în varianta PVC și aluminiu, acestea asigură izolare termică excelentă, manevrare ușoară și deschideri largi fără efort.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137105937blob.webp",
+       "alt": "1752137105937blob",
+       "w": 91,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": ""
+      },
+      {
+       "type": "button",
+       "text": "Descoperă modelele",
+       "href": "https://ferestrepartner.ro/usi-culisante/",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137120445blob.jpg",
+       "alt": "1752137120445blob",
+       "w": 91,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "button",
+       "text": "Descoperă modelele",
+       "href": "https://ferestrepartner.ro/produse-si-servicii/sisteme-umbrire/",
+       "align": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Soluții de umbrire – protecție și eleganță pentru exterior",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "soluții de umbrire",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Ferestre Partner oferă soluții de umbrire ideale pentru controlul luminii, reducerea căldurii și confort sporit în orice anotimp. Sistemele sunt rezistente, personalizabile, cu opțiuni automate și design integrat perfect în arhitectura casei. Beneficiezi de consultanță, măsurători și montaj profesionist.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 60
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Descoperă gama completă de produse și servicii Ferestre Partner – soluții moderne pentru confort, siguranță și design personalizat.",
+       "align": "center"
+      },
+      {
+       "type": "spacer",
+       "h": 45
+      },
+      {
+       "type": "spacer",
+       "h": 100
+      }
+     ]
+    }
+   ],
+   "bg": {
+    "src": "https://ferestrepartner.ro/wp-content/uploads/2023/08/h1b2_bg-nocopyright.png",
+    "r": 1.92,
+    "h": 766
+   },
+   "max": 1320
+  }
+ ]
+}

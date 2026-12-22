@@ -1,0 +1,279 @@
+{
+ "url": "https://ferestrepartner.ro/hu/",
+ "lang": "hu",
+ "ro_path": "/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 43
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "A technológiai innovációt kifinomult formatervezéssel ötvözzük, hogy tartós, esztétikus megoldásainkkal minden házból meghitt és biztonságos otthont teremtsünk.",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1440
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Otthona névjegye",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Bejárati ajtók",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "A bejárati ajtó az első üdvözlés, amelyet vendégei kapnak. Ön választja ki a stílust, csapatunk pedig minden részletben szakszerű tanácsot ad (szerkezet, vasalat és ajtópanelek). Bejárati ajtóink dekoratív panelekkel, erős merevítéssel és korszerű megoldásokkal készülnek, többek között automatikus zárással, ujjlenyomat-olvasóval és rozsdamentes felületekkel.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137087551blob.webp",
+       "alt": "1752137087551blob",
+       "w": 56,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "button",
+       "text": "Fedezze fel a modelleket",
+       "href": "https://ferestrepartner.ro/hu/usi-rezidentiale/",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 100,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137055665blob-1.webp",
+           "alt": "1752137055665blob (1)",
+           "w": 100,
+           "align": "center",
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ],
+       "valign": "bottom"
+      },
+      {
+       "type": "button",
+       "text": "Fedezze fel a modelleket",
+       "href": "https://ferestrepartner.ro/hu/ferestre/",
+       "align": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Ablakok – biztonság, kényelem és egyedi kialakítás",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Ablakok",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "A Ferestre Partner kínálatában tartós, esztétikus és otthonához illő termékeket talál. Salamander profilokból (76, 82 és 92 mm) készült ablakokat és ajtókat kínálunk, korszerű két- vagy háromrétegű üvegezéssel, biztonságos Maco vasalatokkal és háromtömítéses zárással. Szakértői tanácsadással, pontos felméréssel és szakszerű beépítéssel biztosítjuk a kiváló eredményt.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Tolóajtók – fény, tér és elegancia",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Tolóajtók",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "A Ferestre Partner tolóajtói tágas kijárást biztosítanak a teraszra vagy az erkélyre, modern megjelenéssel és kifogástalan működéssel. PVC és alumínium változatban is elérhetők, kiváló hőszigetelést, könnyű kezelhetőséget és nagy nyílásokat kínálnak.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137105937blob.webp",
+       "alt": "1752137105937blob",
+       "w": 91,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": ""
+      },
+      {
+       "type": "button",
+       "text": "Fedezze fel a modelleket",
+       "href": "https://ferestrepartner.ro/hu/usi-culisante/",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/07/1752137120445blob.jpg",
+       "alt": "1752137120445blob",
+       "w": 91,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "button",
+       "text": "Fedezze fel a modelleket",
+       "href": "https://ferestrepartner.ro/hu/produse-si-servicii/sisteme-umbrire/",
+       "align": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Árnyékolástechnika – védelem és elegancia kültéren",
+       "align": "center",
+       "kicker": true
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "árnyékolási megoldások",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "A Ferestre Partner árnyékolástechnikai megoldásai segítenek szabályozni a természetes fényt, csökkenteni a hőterhelést és egész évben növelni a komfortot. Tartós, személyre szabható rendszereink automatikus vezérléssel is elérhetők, és harmonikusan illeszkednek otthona építészetéhez. Szaktanácsadást, pontos felmérést és professzionális beépítést is biztosítunk.",
+       "align": "center"
+      },
+      {
+       "type": "divider"
+      }
+     ]
+    }
+   ],
+   "valign": "middle",
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 60
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Fedezze fel a Ferestre Partner teljes termék- és szolgáltatáskínálatát – modern megoldások a kényelemért, a biztonságért és az egyedi kialakításért.",
+       "align": "center"
+      },
+      {
+       "type": "spacer",
+       "h": 45
+      },
+      {
+       "type": "spacer",
+       "h": 100
+      }
+     ]
+    }
+   ],
+   "bg": {
+    "src": "https://ferestrepartner.ro/wp-content/uploads/2023/08/h1b2_bg-nocopyright.png",
+    "r": 1.92,
+    "h": 766
+   },
+   "max": 1320
+  }
+ ]
+}

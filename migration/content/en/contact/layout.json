@@ -1,0 +1,104 @@
+{
+ "url": "https://ferestrepartner.ro/en/contact/",
+ "lang": "en",
+ "ro_path": "/contact/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 120
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 50,
+         "blocks": [
+          {
+           "type": "paragraph",
+           "html": "Contact us",
+           "align": null,
+           "kicker": true
+          },
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Ferestre Partner",
+           "align": null
+          },
+          {
+           "type": "paragraph",
+           "html": "Opening hours<br>Monday – Friday, 08:00–16:00",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 50,
+         "blocks": [
+          {
+           "type": "spacer",
+           "h": 120
+          },
+          {
+           "type": "heading",
+           "level": 4,
+           "text": "Address",
+           "align": null
+          },
+          {
+           "type": "heading",
+           "level": 4,
+           "text": "Address",
+           "align": null
+          },
+          {
+           "type": "paragraph",
+           "html": "str. Livezeni, nr.4/A2, Targu-Mures, Romania",
+           "align": null
+          },
+          {
+           "type": "heading",
+           "level": 4,
+           "text": "Contact details",
+           "align": null
+          },
+          {
+           "type": "heading",
+           "level": 4,
+           "text": "Contact details",
+           "align": null
+          },
+          {
+           "type": "paragraph",
+           "html": "<a href=\"mailto:office@ferestrepartner.ro\">office@ferestrepartner.ro</a>",
+           "align": null
+          },
+          {
+           "type": "paragraph",
+           "html": "0744 201 848",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "spacer",
+       "h": 120
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

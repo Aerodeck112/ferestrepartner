@@ -1,0 +1,95 @@
+{
+ "url": "https://ferestrepartner.ro/produse-si-servicii/accesorii/pervaze-exterior/",
+ "lang": "ro",
+ "ro_path": "/produse-si-servicii/accesorii/pervaze-exterior/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "Sunt din aluminiu si au rol de proctectie a zidului impotriva intemperiilor, dar contribuie si la imbunatatirea aspectului fatadei.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 100,
+         "blocks": [
+          {
+           "type": "spacer",
+           "h": 50
+          },
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/glafuri-adf-2-2-1.jpg",
+           "alt": "glafuri adf 2 2 1",
+           "w": 100,
+           "align": "center",
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. Glaf interior</strong> din PVC.<br><strong>2. Pervaz exterior</strong> din aluminiu.<br><strong>3. Profil de inaltare</strong> ajuta la fixarea glafurilor interioare si exterioare sub tocul ferestrei.<br><strong>4. Cercevea design cu rol de picurator</strong> impiedica infiltrarea apei.<br><strong>5. Banda precomprimata</strong>",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/pervaz-ext-modele.jpg",
+       "alt": "pervaz ext modele",
+       "w": 52,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

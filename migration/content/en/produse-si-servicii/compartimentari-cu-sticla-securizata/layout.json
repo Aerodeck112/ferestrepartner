@@ -1,0 +1,128 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/r1-r7rn4h4t1o5wo4bsdc82q5d4z9c7hhqaaxp6p62v40.jpg",
+           "alt": "r1",
+           "w": 95,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Shower enclosures",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/cabinele-de-dus/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Glass partition walls",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2024-09-11-at-18.58.39-r7rn5km10pny7qqfytaemvehxfxmgs30gd3kusgbuo.jpeg",
+           "alt": "WhatsApp Image 2024 09 11 at 18.58.39",
+           "w": 95,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/pereti-despartitori-din-sticla/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/r3-r7rn691tyelellqy03upfp8hdgl60ws17q27bzg3cw.jpg",
+           "alt": "r3",
+           "w": 95,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/services/compartimentari-cu-sticla-securizata/balustrade-din-sticla/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Glass balustrades",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/balustrade-din-sticla/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

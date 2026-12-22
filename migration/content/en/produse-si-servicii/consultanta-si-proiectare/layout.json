@@ -1,0 +1,55 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/consultanta-si-proiectare/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/consultanta-si-proiectare/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Ferestre Partner</strong> inseamna atat produse de o calitate exceptionala, cat si grija fata de fiecare client in parte. De aceea, noi vom aloca mereu atat timp cat si resurse pentru ca intregul proces de masurare, consultanta in alegerea celor mai bune solutii tehnice si montare sa se desfasoare in cele mai bune conditii.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Measurements / Transport / Removal / Installation</strong>",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "• masurarea golurilor de catre specialisti, insoțite de sfaturi cu privire la solutii tehnice ideale pentru tamplarie di intocmirea proiectului de tamplarie de catre specialisti;<br>• delivery of windows and doors to the customer;<br>• installation of windows and doors at the customer’s site.",
+       "align": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/image010.jpg",
+       "alt": "Ferestre Partner",
+       "w": 95,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

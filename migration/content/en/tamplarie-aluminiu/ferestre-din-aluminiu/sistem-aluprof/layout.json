@@ -1,0 +1,101 @@
+{
+ "url": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+ "lang": "en",
+ "ro_path": "/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/08/sublimAL-MB79N-tamplarie-aluminiu-adf-01-01-1.jpg",
+           "alt": "sublimAL MB79N tamplarie aluminiu adf 01 01 (1)",
+           "w": 92,
+           "align": null,
+           "href": null,
+           "lightbox": true,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Aluprof MB79 si",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb79-si/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Aluprof MB86N si",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/ferestre-din-aluminiu/sistem-aluprof/aluprof-mb86n-si/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/08/sublimAL-MB86N-tamplarie-aluminiu-adf-01-01-01-1.jpg",
+           "alt": "sublimAL MB86N tamplarie aluminiu adf 01 01 01 (1)",
+           "w": 92,
+           "align": null,
+           "href": "https://ferestrepartner.ro/en/ferestre/salamander-bluevolution-82/",
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

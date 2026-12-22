@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greta/",
+ "lang": "en",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-greta/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Sustainability – innovation – design",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "The Salamander Greta® PVC profile features a new, market-leading formula made from 100% recycled material.<br>The profile’s masonry-inspired texture turns the window into a design feature that complements both the façade and the interior.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/greta-componente.png",
+       "alt": "greta componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. 76 mm profile depth, Salamander Greta®</strong> Salamander Greta® 76 profile with six insulating chambers; 100% Class A profile – outer wall thickness of at least 3 mm; <strong>2. Standard steel reinforcement</strong> with 2 mm galvanized steel for windows (optional 2.5 mm in sashes) and 2 mm for doors; <strong>3. Insulating glazing</strong> 48 mm cu 3 foi de sticla si distantier termic DuraTherm® in standard; 28 mm cu 2 foi de sticla si distantier termic DuraTherm® in standard; <strong>4. Colours</strong> Masonry texture, concrete-grey colour; <strong>5. Attractive design</strong> all main structural elements have straight lines; <strong>6.Sistem de profile</strong> cu 3 garnituri pentru izolare eficienta; <strong>Maco hardware</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Thermal transmittance</strong> as low as Uw = 0.75 W/(m²K)*. * Calculated for the standard test window, 1230 × 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

@@ -101,7 +101,7 @@
               @if ($f['tagline'])<p class="featured__tagline">{{ $f['tagline'] }}</p>@endif
               <h3>{{ $f['title'] }}</h3>
               <p>{{ $f['text'] }}</p>
-              @if ($f['href'] && $f['link'])<p><a class="link-arrow" href="{{ $f['href'] }}">{{ $f['link'] }}</a></p>@endif
+              @if ($f['href'] && $f['link'])<p class="featured__cta"><a class="btn btn--primary" href="{{ $f['href'] }}">{{ $f['link'] }}</a></p>@endif
             </div>
           </article>
         @endforeach

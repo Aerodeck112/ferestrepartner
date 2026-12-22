@@ -1,0 +1,226 @@
+{
+ "url": "https://ferestrepartner.ro/about-us/",
+ "lang": "ro",
+ "ro_path": "/about-us/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 120
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Ferestre Partner - peste 23 de ani de experiență și profesionalism",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Societatea <strong>PARTNER ALU PLAST</strong> a fost infiintata in anul 2003 ca societate cu <strong>capital integral privat romanesc</strong>, oferind si completand treptat, o gama de produse si servicii, sub <strong>brandul FERESTRE PARTNER</strong>, in domeniul constructiilor industriale si civile. Mai precis, activitatea de baza a companiei este producerea, comercializarea si montarea tamplariei din PVC, tâmplăriei din Aluminiu și a sistemelor de umbrire.",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>Ceea ce ne diferentiaza de concurenta, este faptul ca, la noi, calitatea este in standard, nu este optionala!</strong>",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Deoarece avem credinta ca a venit timpul calitatii si a seriozitatii in constructii, politica firmei este orientata catre promovarea celor mai bune produse si servicii, care ne permit satisfacerea cerintelor tale.",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/189.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 95,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/254.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 95,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 120
+      },
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "SHOWROOM",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/003-1-scaled.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 98,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 120
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 1,
+       "text": "Ce ne definește?",
+       "align": "center"
+      },
+      {
+       "type": "paragraph",
+       "html": "Calitatea, implicarea, transparenta si seriozitatea sunt emblematice pentru noi, aducand un nou concept pe piata de profil, si anume, solutii tehnice de ultima generatie si de o inalta calitate care, imbinate cu calitatea inalta a consilierii si asistentei tehnice, ar putea aduce un plus de valoare proiectelor tale.",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 120
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/026-1.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/019-1.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/014-1.jpg",
+       "alt": "FERESTRE PARTNER SHOWROOM",
+       "w": 93,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

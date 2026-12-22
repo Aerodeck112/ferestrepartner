@@ -1,0 +1,82 @@
+{
+ "url": "https://ferestrepartner.ro/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/",
+ "lang": "ro",
+ "ro_path": "/tamplarie-din-pvc/usi-culisante/usi-culisante-in-plan/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "paragraph",
+       "html": "evolutionDrive SF 76",
+       "align": "center"
+      }
+     ]
+    }
+   ],
+   "bg": {
+    "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/usi-culisante-in-plan-adf-1.jpg",
+    "r": 1.47,
+    "h": 900
+   },
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/usi-culisante-in-plan-adf-3-2.png",
+       "alt": "usi culisante in plan adf 3 2",
+       "w": 57,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Solutii cu perspectiva / Estetica si fiabilitate",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Posibilitatea de deschidere a ambelor canaturi face ca aceste culisante sa indeplineasca din punct de vedere vizual cele mai inalte cerinte.<br>Profilul suplu si suprafete vitrate mari confera locuintei o senzatie naturala de camin autentic.<br>Varietatea de culori asigura libertate creativa si adaptarea la fiecare stil individual de constructie. Sunt ideale pentru zonele climatice cu temperaturi blande.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/Picture2.jpg",
+       "alt": "Picture2",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

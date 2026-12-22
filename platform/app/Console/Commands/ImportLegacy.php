@@ -10,6 +10,8 @@ use App\Models\ProjectCategory;
 use App\Models\Redirect;
 use App\Models\Setting;
 use App\Services\MediaService;
+use App\Support\HomeSlides;
+use App\Support\LegacyLayout;
 use App\Support\Locales;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -154,7 +156,7 @@ class ImportLegacy extends Command
         }
         if ($rows) {
             Setting::put('home', 'slides', $rows);
-            Setting::put('home', 'slide_interval', \App\Support\HomeSlides::DEFAULT_INTERVAL);
+            Setting::put('home', 'slide_interval', HomeSlides::DEFAULT_INTERVAL);
         }
         $this->stats['slider'] = count($rows);
     }
@@ -196,6 +198,12 @@ class ImportLegacy extends Command
                     $b = ['type' => 'form', 'legacy_fields' => $b['fields'] ?? []];
                 }
                 $blocks[] = $b;
+            }
+            // the old layout (columns, picture sizes, bold text, buttons: migration/tools/09_layout.js) when it was read
+            $layout = $this->root.'/'.dirname(preg_replace('#^migration/#', '', $r['content_file'])).'/layout.json';
+            if (in_array($page->template, LegacyLayout::TEMPLATES, true) && is_file($layout)
+                && ($flat = LegacyLayout::flatten(json_decode(file_get_contents($layout), true)['sections'] ?? []))) {
+                $blocks = LegacyLayout::resolve($flat, fn (string $src) => $this->mediaFor($src, $svc)?->id);
             }
             $title = $data['h1'] ?: preg_replace('/\s+[–-]\s+Ferestre Partner.*$/u', '', html_entity_decode($data['title']));
             $title = self::TITLE_FIXES[$r['lang']][$title] ?? $title; // spelling only (missing diacritics), never new wording

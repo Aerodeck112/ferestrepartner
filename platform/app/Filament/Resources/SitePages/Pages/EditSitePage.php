@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SitePages\Pages;
 
+use App\Console\Commands\LegacyLayoutCommand;
 use App\Filament\Resources\AiSuggestions\AiSuggestionResource;
 use App\Filament\Resources\SitePages\PageResource;
 use App\Models\AiSuggestion;
@@ -15,6 +16,7 @@ use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Artisan;
 
 class EditSitePage extends EditRecord
 {
@@ -64,6 +66,17 @@ class EditSitePage extends EditRecord
                     ->action(fn (array $data) => $this->queueAi('meta', $data['locale'])),
             ])->label('Asistent AI')->icon('heroicon-o-sparkles')->button()->color('gray')
                 ->visible(fn () => ContentWriter::available() && ! $this->record->trashed()),
+            Action::make('legacy_layout')->label('Aranjarea de pe site-ul vechi')->icon('heroicon-o-arrow-uturn-left')->color('gray')
+                ->requiresConfirmation()->modalHeading('Refaci aranjarea de pe site-ul vechi?')
+                ->modalDescription('Conținutul paginii, în toate limbile, se înlocuiește cu cel de pe site-ul vechi, aranjat ca acolo: coloane, poze la mărimea lor, text îngroșat, butoane. Modificările făcute de atunci în această pagină se pierd; conținutul de acum se păstrează într-o copie de siguranță pe server.')
+                ->modalSubmitActionLabel('Da, refă aranjarea')
+                ->visible(fn () => ! $this->record->trashed() && LegacyLayoutCommand::hasPage((string) $this->record->translation($ro)?->path))
+                ->action(function () use ($ro) {
+                    Artisan::call('fp:legacy-layout', ['--only' => (string) $this->record->translation($ro)?->path, '--force' => true]);
+                    $this->record->load('translations');
+                    $this->fillForm();
+                    Notification::make()->title('Pagina are din nou aranjarea de pe site-ul vechi')->success()->send();
+                }),
             Action::make('view')->label('Vezi pe site')->icon('heroicon-o-arrow-top-right-on-square')->color('gray')
                 ->url(fn () => Locales::url($this->record->translation($ro)?->path ?? '', $ro), shouldOpenInNewTab: true)
                 ->visible(fn () => $this->record->status === 'published' && ! $this->record->trashed()),

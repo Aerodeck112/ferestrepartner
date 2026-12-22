@@ -12,7 +12,9 @@ use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -181,7 +183,15 @@ class PageForm
 
     public static function blocks(): Builder
     {
-        $preview = fn (?array $state, string $fallback, string $key = 'text') => filled($state[$key] ?? null) ? Str::limit(strip_tags((string) $state[$key]), 80) : $fallback;
+        // a formatted text is held by the editor as a document tree while the form is open: read its words
+        $words = function ($v) use (&$words): string {
+            if (! is_array($v)) {
+                return strip_tags((string) $v);
+            }
+
+            return trim(($v['text'] ?? '').' '.implode(' ', array_map($words, array_filter($v, 'is_array'))));
+        };
+        $preview = fn (?array $state, string $fallback, string $key = 'text') => filled($t = trim($words($state[$key] ?? ''))) ? Str::limit(preg_replace('/\s+/', ' ', $t), 80) : $fallback;
 
         return Builder::make('blocks')->label('Blocuri de conținut')
             ->addActionLabel('Adaugă bloc')->addBetweenActionLabel('Inserează bloc aici')
@@ -191,15 +201,22 @@ class PageForm
                 Block::make('heading')->label(fn (?array $state) => $state === null ? 'Titlu de secțiune' : '§ '.$preview($state, 'Titlu'))
                     ->icon('heroicon-o-hashtag')
                     ->schema([
-                        Grid::make(4)->schema([
+                        Grid::make(5)->schema([
                             Select::make('level')->label('Mărime')->native(false)->default('2')->selectablePlaceholder(false)
-                                ->options(['2' => 'Titlu secțiune', '3' => 'Subtitlu', '4' => 'Titlu mic']),
+                                ->options(['2' => 'Titlu secțiune', '3' => 'Subtitlu', '4' => 'Titlu mic', '5' => 'Etichetă', '6' => 'Etichetă mică']),
                             TextInput::make('text')->label('Text')->required()->maxLength(200)->columnSpan(3),
+                            Select::make('align')->label('Aliniere')->native(false)->placeholder('stânga')->options(['center' => 'centrat', 'right' => 'dreapta']),
                         ]),
                     ]),
                 Block::make('paragraph')->label(fn (?array $state) => $state === null ? 'Paragraf' : $preview($state, 'Paragraf'))
                     ->icon('heroicon-o-bars-3-bottom-left')
-                    ->schema([Textarea::make('text')->hiddenLabel()->required()->rows(4)->autosize()]),
+                    ->schema([
+                        RichEditor::make('text')->hiddenLabel()->required()
+                            ->toolbarButtons([['bold', 'italic', 'underline', 'link'], ['undo', 'redo']])
+                            ->helperText('Selectează cuvintele și apasă B pentru text îngroșat. Enter = rând nou în același paragraf.'),
+                        Select::make('align')->label('Aliniere')->native(false)->placeholder('stânga')->options(['center' => 'centrat', 'right' => 'dreapta'])->columnSpan(1),
+                        Hidden::make('format'),
+                    ]),
                 Block::make('list')->label(fn (?array $state) => $state === null ? 'Listă' : 'Listă: '.Str::limit(implode(' · ', array_slice(Arr::flatten((array) ($state['items'] ?? [])), 0, 3)), 70))
                     ->icon('heroicon-o-list-bullet')
                     ->schema([
@@ -225,6 +242,15 @@ class PageForm
                         ]),
                         TextInput::make('alt')->label('Text alternativ (ce se vede în imagine)')->maxLength(200)
                             ->helperText('Pentru cititoare de ecran și Google. Gol = textul alternativ din bibliotecă.'),
+                        Grid::make(4)->schema([
+                            Select::make('w')->label('Lățime (din coloană)')->native(false)->placeholder('toată lățimea')
+                                ->options(collect(range(10, 95, 5))->mapWithKeys(fn ($v) => [$v => $v.'%'])->all()),
+                            Select::make('align')->label('Aliniere')->native(false)->placeholder('stânga')->options(['center' => 'centrat', 'right' => 'dreapta']),
+                            TextInput::make('caption')->label('Text sub imagine')->maxLength(120),
+                            TextInput::make('href')->label('La click, deschide pagina')->maxLength(500)->placeholder('gol = mărește poza')
+                                ->rule('nullable')->rule('regex:#^(/|https?://)#')
+                                ->validationMessages(['regex' => 'Adresa trebuie să înceapă cu / sau https://.']),
+                        ]),
                     ]),
                 Block::make('button')->label(fn (?array $state) => $state === null ? 'Link / buton' : 'Link: '.$preview($state, 'Link'))
                     ->icon('heroicon-o-link')
@@ -235,6 +261,7 @@ class PageForm
                                 ->placeholder('/solicita-oferta/ sau https://…')
                                 ->rule('regex:#^(/|https?://|mailto:|tel:)#')
                                 ->validationMessages(['regex' => 'Adresa trebuie să înceapă cu /, https://, mailto: sau tel:.']),
+                            Select::make('align')->label('Aliniere')->native(false)->placeholder('stânga')->options(['center' => 'centrat', 'right' => 'dreapta']),
                         ]),
                     ]),
                 Block::make('faq')->label(fn (?array $state) => $state === null ? 'Întrebări frecvente' : 'Întrebări frecvente ('.count($state['items'] ?? []).')')
@@ -246,8 +273,12 @@ class PageForm
                             ->schema([
                                 TextInput::make('q')->label('Întrebarea')->required()->maxLength(200)
                                     ->helperText('Cum ar întreba un client, ex. „Ce profil PVC aleg pentru o casă pasivă?”'),
-                                Textarea::make('a')->label('Răspunsul')->required()->rows(3)->autosize()->maxLength(3000)
+                                RichEditor::make('a')->label('Răspunsul')->required()->toolbarButtons([['bold', 'italic', 'underline', 'link'], ['undo', 'redo']])
                                     ->helperText('Răspuns verificat, fără promisiuni comerciale. Apare pe pagină și în datele structurate FAQPage.'),
+                                Select::make('media_id')->label('Poză în răspuns (opțional)')->searchable()->allowHtml()->native(false)
+                                    ->getSearchResultsUsing(fn (string $search) => self::mediaSearch($search))
+                                    ->getOptionLabelUsing(fn ($value) => ($m = Media::find($value)) ? self::mediaOption($m) : null),
+                                Hidden::make('alt'),
                             ]),
                     ]),
                 Block::make('video')->label(fn (?array $state) => $state === null ? 'Video YouTube' : 'Video: '.$preview($state, 'YouTube', 'src'))
@@ -259,7 +290,57 @@ class PageForm
                             ->helperText('Video-ul se încarcă doar după ce vizitatorul apasă „Redă” (fără cookie-uri YouTube înainte).'),
                         TextInput::make('title')->label('Titlul video-ului')->maxLength(150),
                     ]),
+                Block::make('row')->label(fn (?array $state) => $state === null ? 'Început rând cu coloane' : '▥ Rând cu coloane: '.(is_array($state['cols'] ?? null) ? implode(' / ', $state['cols']) : ($state['cols'] ?? '')).' %')
+                    ->icon('heroicon-o-view-columns')
+                    ->schema([
+                        Grid::make(3)->schema([
+                            TextInput::make('cols')->label('Lățimea coloanelor (%)')->required()->default('50, 50')->columnSpan(2)
+                                ->formatStateUsing(fn ($state) => is_array($state) ? implode(', ', $state) : $state)
+                                ->rule('regex:/^\s*\d+(\.\d+)?(\s*[,;\/ ]\s*\d+(\.\d+)?)*\s*$/')
+                                ->validationMessages(['regex' => 'Scrie lățimile separate prin virgulă, ex. 50, 50 sau 33, 33, 33.'])
+                                ->helperText('Blocurile de după acest bloc intră în prima coloană; „Coloana următoare” trece la următoarea; „Sfârșit rând” închide rândul.'),
+                            Select::make('valign')->label('Aliniere verticală')->native(false)->placeholder('sus')->options(['middle' => 'la mijloc', 'bottom' => 'jos']),
+                        ]),
+                        Hidden::make('max'),
+                    ]),
+                Block::make('col')->label('↦ Coloana următoare')->icon('heroicon-o-arrow-right')->schema([]),
+                Block::make('row_end')->label('▭ Sfârșit rând cu coloane')->icon('heroicon-o-stop')->schema([]),
+                Block::make('gallery')->label(fn (?array $state) => $state === null ? 'Galerie foto' : 'Galerie foto ('.count($state['items'] ?? []).' poze)')
+                    ->icon('heroicon-o-squares-2x2')
+                    ->schema([
+                        Select::make('cols')->label('Poze pe rând')->native(false)->default('4')->selectablePlaceholder(false)->options(['2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6']),
+                        Repeater::make('items')->label('Poze')->addActionLabel('Adaugă poză')->reorderableWithButtons()->minItems(1)->collapsible()->grid(2)
+                            ->schema([
+                                Select::make('media_id')->label('Imagine din bibliotecă')->required()->searchable()->allowHtml()->native(false)
+                                    ->getSearchResultsUsing(fn (string $search) => self::mediaSearch($search))
+                                    ->getOptionLabelUsing(fn ($value) => ($m = Media::find($value)) ? self::mediaOption($m) : null),
+                                TextInput::make('caption')->label('Text sub poză')->maxLength(120),
+                                Hidden::make('alt'),
+                            ]),
+                    ]),
+                Block::make('banner')->label(fn (?array $state) => $state === null ? 'Poză lată (bandă)' : 'Poză lată'.(filled($state['text'] ?? null) ? ': '.Str::limit($state['text'], 50) : ''))
+                    ->icon('heroicon-o-rectangle-group')
+                    ->schema([
+                        Grid::make(3)->schema([
+                            Select::make('media_id')->label('Imagine din bibliotecă')->required()->searchable()->allowHtml()->native(false)
+                                ->getSearchResultsUsing(fn (string $search) => self::mediaSearch($search))
+                                ->getOptionLabelUsing(fn ($value) => ($m = Media::find($value)) ? self::mediaOption($m) : null)->columnSpan(2),
+                            Select::make('r')->label('Proporție')->native(false)->default('1.78')->selectablePlaceholder(false)
+                                ->options(['1' => 'pătrat', '1.33' => '4:3', '1.5' => '3:2', '1.78' => '16:9', '2' => '2:1', '2.4' => 'panoramic', '3' => '3:1', '4' => '4:1']),
+                        ]),
+                        Textarea::make('text')->label('Text scris pe poză (opțional)')->rows(2)->maxLength(220),
+                    ]),
+                Block::make('spacer')->label('Spațiu')->icon('heroicon-o-arrows-up-down')
+                    ->schema([Select::make('h')->label('Înălțime')->native(false)->default('50')->selectablePlaceholder(false)->options(['25' => 'mic', '50' => 'mediu', '75' => 'mare', '100' => 'foarte mare'])]),
+                Block::make('divider')->label('Linie despărțitoare')->icon('heroicon-o-minus')->schema([]),
             ]);
+    }
+
+    public static function mediaSearch(string $search): array
+    {
+        return Media::where('mime', 'like', 'image/%')
+            ->where(fn ($q) => $q->where('original_name', 'like', "%{$search}%")->orWhere('path', 'like', "%{$search}%")->orWhere('alt', 'like', "%{$search}%"))
+            ->latest('id')->limit(30)->get()->mapWithKeys(fn (Media $m) => [$m->id => self::mediaOption($m)])->all();
     }
 
     public static function mediaOption(Media $m): string

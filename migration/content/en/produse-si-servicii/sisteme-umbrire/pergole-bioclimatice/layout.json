@@ -1,0 +1,96 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/sisteme-umbrire/pergole-bioclimatice/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pergole bioclimatice – confort, eleganță și control asupra naturii",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Pergolele bioclimatice sunt soluția modernă pentru a transforma orice spațiu exterior într-o oază de relaxare, protecție și rafinament. Cu un design elegant și tehnologie inteligentă, ele creează echilibrul perfect între natură și confortul dorit.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "✔ <strong>Adaptabilitate în orice sezon</strong> – lamelele reglabile permit controlul luminii, al aerisirii și al protecției împotriva ploii sau soarelui, oferindu-vă mereu atmosfera ideală.<br>✔ <strong>Design premium</strong> – linii moderne, finisaje de calitate și posibilități variate de integrare, astfel încât pergola să devină un element central al terasei sau grădinii dumneavoastră.<br>✔ <strong>Confort inteligent</strong> – sistemele motorizate și opțiunile de personalizare (iluminat LED, senzori de ploaie sau vânt, închideri laterale) transformă spațiul exterior într-un loc de relaxare și socializare, pe tot parcursul anului.<br>✔ <strong>Durabilitate și rezistență</strong> – materiale premium, gândite să reziste în timp și să ofere protecție indiferent de condițiile meteo.",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "La <strong>Ferestre Partner</strong>, pergolele bioclimatice nu sunt doar un produs, ci o experiență: libertatea de a vă bucura de exterior, cu control deplin asupra mediului ambiant.",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      }
+     ]
+    }
+   ],
+   "max": 870
+  },
+  {
+   "cols": [
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/pergola.jpg",
+       "alt": "pergola",
+       "w": 90,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/download-17.jpg",
+       "alt": "download (17)",
+       "w": 90,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/10/2-20-Discount-Garden-Adjustable-Outdoor-Gazebo-Customized-Modern-Bioclimatic-Motorized-Aluminium-Louver-Glass-Pergola-Buy-Aluminium-Louver-PergolaModern-PergolaOutdoor-Gazebo-Product-on-Alibaba_com.jpg",
+       "alt": "2 20% Discount Garden Adjustable Outdoor Gazebo Customized Modern Bioclimatic Motorized Aluminium Louver Glass Pergola &",
+       "w": 90,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 870
+  }
+ ]
+}

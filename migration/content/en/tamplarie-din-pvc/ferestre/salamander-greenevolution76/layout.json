@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/en/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "lang": "en",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Minimal investment with long-term benefits",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Salamander greenEvolution76 is an ideal solution offering elegance, thermal comfort, sound insulation, security and lasting durability.<br>It is the perfect choice, combining a modest investment with the advantages of a complete PVC window and door system with insulating glazing.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/gE76-componente.jpg",
+       "alt": "gE76 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. 76 mm profile depth, Salamander</strong> Salamander greenEvolution 76 profile with six insulating chambers; <strong>2. Standard steel reinforcement</strong> with 2 mm galvanized steel in windows (optional 2.5 mm in sashes) and 2 mm in doors; <strong>3. Insulating glazing</strong> 48 mm, three panes of glass and a DuraTherm warm-edge spacer as standard; 28–36 mm, double glazing with DuraTherm warm-edge spacer as standard; <strong>4. Seals</strong> grey for white windows and black for coloured windows; <strong>5. Attractive design</strong> all main structural elements have straight lines; <strong>6. Three-seal profile system</strong> for effective insulation; <strong>Maco hardware</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Thermal transmittance</strong> as low as Uw = 0.75 W/(m²K)*. * Calculated for the standard test window, 1230 × 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

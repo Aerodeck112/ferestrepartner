@@ -188,7 +188,12 @@ class PageSaver
     {
         $parent = $page->parent_id ? Page::with('translations')->find($page->parent_id) : null;
         if (! $parent || $parent->template === 'home') {
-            return '';
+            // an address brought over from the old site can sit in a folder that is not a page of its own
+            // (/usi-culisante-de-aluminiu/aluprof-mb77hs/): keep that folder, so the indexed URL does not change
+            $current = $page->exists ? (string) $page->translations()->where('locale', $locale)->value('path') : '';
+            $folder = str_contains($current, '/') ? dirname($current) : '';
+
+            return $folder !== '' && ! PageTranslation::where('locale', $locale)->where('path', $folder)->exists() ? $folder : '';
         }
         $pt = $parent->translations->firstWhere('locale', $locale) ?? $parent->translations->firstWhere('locale', Locales::default());
 
@@ -253,7 +258,26 @@ class PageSaver
             $type = $b['type'] ?? 'paragraph';
             unset($b['type']);
             if ($type === 'heading') {
-                $b['level'] = (string) min(max((int) ($b['level'] ?? 2), 2), 4);
+                $b['level'] = (string) min(max((int) ($b['level'] ?? 2), 2), 6);
+            }
+            // the editor's lists offer set values: a value brought over from the old site is shown as the nearest one
+            $nearest = fn ($v, array $set) => collect($set)->sortBy(fn ($x) => abs($x - (float) $v))->first();
+            if ($type === 'image' && isset($b['w'])) {
+                $b['w'] = (int) $b['w'] >= 100 ? null : $nearest($b['w'], range(10, 95, 5));
+            }
+            if ($type === 'banner' && isset($b['r'])) {
+                $b['r'] = $nearest($b['r'], [1, 1.33, 1.5, 1.78, 2, 2.4, 3, 4]);
+            }
+            if ($type === 'spacer' && isset($b['h'])) {
+                $b['h'] = $nearest($b['h'], [25, 50, 75, 100]);
+            }
+            if ($type === 'gallery' && isset($b['cols'])) {
+                $b['cols'] = min(max((int) $b['cols'], 2), 6);
+            }
+            foreach (['w', 'r', 'h', 'cols'] as $k) { // selects hold strings
+                if (isset($b[$k]) && is_scalar($b[$k])) {
+                    $b[$k] = (string) $b[$k];
+                }
             }
 
             return ['type' => $type, 'data' => $b];
@@ -284,9 +308,30 @@ class PageSaver
             if ($type === 'heading') {
                 $d['level'] = (int) ($d['level'] ?? 2);
             }
+            if ($type === 'row') {
+                $raw = is_array($d['cols'] ?? null) ? implode(',', $d['cols']) : (string) ($d['cols'] ?? '');
+                $d['cols'] = array_values(array_filter(array_map('floatval', preg_split('/[\s,;\/]+/', $raw, -1, PREG_SPLIT_NO_EMPTY)), fn ($w) => $w > 0)) ?: [50, 50];
+                $d['max'] = (int) ($d['max'] ?? 0) ?: null;
+            }
+            if ($type === 'image' && isset($d['w'])) {
+                $d['w'] = (int) $d['w'] ?: null;
+            }
+            if (in_array($type, ['banner', 'spacer'], true)) {
+                if ($type === 'banner' && empty($d['media_id'])) {
+                    continue;
+                }
+                $d = array_map(fn ($v) => is_numeric($v) ? $v + 0 : $v, $d);
+            }
+            if ($type === 'gallery') {
+                $d['cols'] = (int) ($d['cols'] ?? 4);
+                $d['items'] = array_values(array_filter(array_map(fn ($g) => array_filter(['media_id' => (int) ($g['media_id'] ?? 0) ?: null, 'caption' => trim((string) ($g['caption'] ?? '')), 'alt' => $g['alt'] ?? null]), (array) ($d['items'] ?? [])), fn ($g) => ! empty($g['media_id'])));
+                if (! $d['items']) {
+                    continue;
+                }
+            }
             if ($type === 'faq') {
-                $d['items'] = array_values(array_filter(array_map(fn ($f) => ['q' => trim((string) ($f['q'] ?? '')), 'a' => trim((string) ($f['a'] ?? ''))], (array) ($d['items'] ?? [])),
-                    fn ($f) => $f['q'] !== '' && $f['a'] !== ''));
+                $d['items'] = array_values(array_filter(array_map(fn ($f) => array_filter(['q' => trim((string) ($f['q'] ?? '')), 'a' => trim((string) ($f['a'] ?? '')), 'media_id' => (int) ($f['media_id'] ?? 0) ?: null, 'alt' => $f['alt'] ?? null], fn ($v) => $v !== null), (array) ($d['items'] ?? [])),
+                    fn ($f) => ($f['q'] ?? '') !== '' && ($f['a'] ?? '') !== ''));
                 if (! $d['items']) {
                     continue;
                 }

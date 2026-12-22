@@ -1,0 +1,276 @@
+{
+ "url": "https://ferestrepartner.ro/en/produse-si-servicii/",
+ "lang": "en",
+ "ro_path": "/produse-si-servicii/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/fbd4ffe4-a964-4a37-a150-7f67a5886e4a-1-e1726065426741-r7qluyv14tqouyxwtyrcn697z7giwp1dj38yhh59fk.jpg",
+           "alt": "fbd4ffe4 a964 4a37 a150 7f67a5886e4a 1",
+           "w": 95,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "PVC windows and doors",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/tamplarie-din-pvc/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Aluminium windows and doors",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/tamplarie-aluminiu/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/e1e09d47-20b9-4544-853e-a7bb1f69fbf1-r7qm7izeg4xlzep6hw6wgi5xpjk2r3w9l91ibkiwao.jpg",
+           "alt": "e1e09d47 20b9 4544 853e a7bb1f69fbf1",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/11111-r7qm8vv0bisir4q6khbi25twlkv5vdab3yyr9yifb4.jpg",
+           "alt": "Ferestre Partner",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Shading systems",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/sisteme-umbrire/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Accessories",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/accesorii/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/94c4a4af-508f-4a49-899e-eaae16b5a2d5.jpg",
+           "alt": "94c4a4af 508f 4a49 899e eaae16b5a2d5",
+           "w": 100,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/1833ca5a-3610-46f4-9f03-6054697a9c9a-r7qmalwcul5g1e82i84vmq6bt0ddze4lci0sy7yfwg.jpg",
+           "alt": "1833ca5a 3610 46f4 9f03 6054697a9c9a",
+           "w": 96,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Toughened glass partitions",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/compartimentari-cu-sticla-securizata/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Automation & fire protection",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/automatizari-si-solutii-antifoc/",
+           "align": null
+          }
+         ]
+        },
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/MCA-usi-antifoc-univer-1-r7qmiliyxw36q2m9uogptpldkwzperugg1ndsw3z0g.jpg",
+           "alt": "MCA usi antifoc univer 1",
+           "w": 96,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "section",
+       "cols": [
+        {
+         "w": 41,
+         "blocks": [
+          {
+           "type": "image",
+           "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/Untitled-design-2024-08-20T130402.070-r7qmk25xkm38s8htbb7tpcb6uhs9dtnfba6kodxxc0.png",
+           "alt": "Untitled design 2024 08 20T130402.070",
+           "w": 96,
+           "align": null,
+           "href": null,
+           "lightbox": false,
+           "caption": null
+          }
+         ]
+        },
+        {
+         "w": 59,
+         "blocks": [
+          {
+           "type": "heading",
+           "level": 1,
+           "text": "Consultanță și Proiectare",
+           "align": null
+          },
+          {
+           "type": "button",
+           "text": "Read more",
+           "href": "https://ferestrepartner.ro/en/produse-si-servicii/consultanta-si-proiectare/",
+           "align": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

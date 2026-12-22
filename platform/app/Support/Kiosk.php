@@ -221,7 +221,7 @@ class Kiosk
     /** A page's blocks in the shapes the tablet draws (the same grouping as the site: BlockLayout). */
     protected function pageContent(PageTranslation $tr): array
     {
-        $blocks = array_values(array_filter($tr->blocks ?? [], 'is_array'));
+        $blocks = self::flatBlocks(array_values(array_filter($tr->blocks ?? [], 'is_array')));
         // the page title repeated as its first heading
         if (($blocks[0]['type'] ?? '') === 'heading' && mb_strtolower(trim($blocks[0]['text'] ?? '')) === mb_strtolower(trim($tr->title))) {
             array_shift($blocks);
@@ -308,6 +308,51 @@ class Kiosk
         return ['blocks' => $out, 'intro' => $intro, 'introTitle' => $introTitle, 'cover' => $cover];
     }
 
+    /**
+     * Pages laid out as on the old site (rows of columns, galleries, formatted text) → the plain sequence the tablet
+     * groups by itself: no row markers or spacers, a gallery as its pictures (each with its caption), words only.
+     */
+    public static function flatBlocks(array $blocks): array
+    {
+        $out = [];
+        foreach ($blocks as $b) {
+            switch ($b['type'] ?? '') {
+                case 'row': case 'col': case 'row_end': case 'spacer': case 'divider':
+                    break;
+                case 'gallery':
+                    foreach ($b['items'] ?? [] as $g) {
+                        $out[] = ['type' => 'image', 'media_id' => $g['media_id'] ?? null, 'alt' => $g['alt'] ?? ''];
+                        if (filled($g['caption'] ?? null)) {
+                            $out[] = ['type' => 'heading', 'level' => '5', 'text' => $g['caption']];
+                        }
+                    }
+                    break;
+                case 'banner':
+                    $out[] = ['type' => 'image', 'media_id' => $b['media_id'] ?? null, 'alt' => ''];
+                    if (filled($b['text'] ?? null)) {
+                        $out[] = ['type' => 'heading', 'level' => '3', 'text' => str_replace("\n", ' ', $b['text'])];
+                    }
+                    break;
+                case 'image':
+                    $out[] = $b;
+                    if (filled($b['caption'] ?? null)) {
+                        $out[] = ['type' => 'heading', 'level' => '5', 'text' => $b['caption']];
+                    }
+                    break;
+                case 'paragraph':
+                    $out[] = ['text' => RichText::plain($b['text'] ?? '')] + $b;
+                    break;
+                case 'list':
+                    $out[] = ['items' => array_map(fn ($i) => RichText::plain(is_array($i) ? ($i['text'] ?? '') : $i), (array) ($b['items'] ?? []))] + $b;
+                    break;
+                default:
+                    $out[] = $b;
+            }
+        }
+
+        return $out;
+    }
+
     protected function text(array $b): ?array
     {
         return match ($b['type'] ?? null) {
@@ -315,7 +360,7 @@ class Kiosk
             'paragraph' => filled($b['text'] ?? null) ? ['t' => 'p', 'text' => trim($b['text'])] : null,
             'list' => ! empty($b['items']) ? ['t' => 'ul', 'items' => array_values(array_filter(array_map('trim', $b['items'])))] : null,
             'table' => ! empty($b['rows']) ? ['t' => 'table', 'rows' => $b['rows']] : null,
-            'faq' => ! empty($b['items']) ? ['t' => 'faq', 'items' => array_map(fn ($f) => ['q' => $f['q'] ?? '', 'a' => $f['a'] ?? ''], $b['items'])] : null,
+            'faq' => ! empty($b['items']) ? ['t' => 'faq', 'items' => array_map(fn ($f) => ['q' => $f['q'] ?? '', 'a' => RichText::plain($f['a'] ?? '')], $b['items'])] : null,
             default => null,
         };
     }

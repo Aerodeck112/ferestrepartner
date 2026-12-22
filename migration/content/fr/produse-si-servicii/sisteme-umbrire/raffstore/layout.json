@@ -1,0 +1,86 @@
+{
+ "url": "https://ferestrepartner.ro/fr/produse-si-servicii/sisteme-umbrire/raffstore/",
+ "lang": "fr",
+ "ro_path": "/produse-si-servicii/sisteme-umbrire/raffstore/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "heading",
+       "level": 3,
+       "text": "Raffstore sau jaluzele venetiene",
+       "align": null
+      },
+      {
+       "type": "paragraph",
+       "html": "Raffstore exterioare combina protectia solara perfecta de la exterior cu designul modern.<br>Cu lamelele lor late, care pot fi reglate de la interior in aproape orice unghi dorit, ele asigura la orice ora din zi, luminozitatea adecvata a incaperii, protejand in acelasi timp impotriva privirilor indiscrete din exterior.<br>Calitatea excepţională a materialului, prelucrare excelentă şi o multitudine de variante: acestea sunt caracteristicile storurilor WAREMA.<br>25 de culori pentru lamele – printre care 19 nuanţe RAL – pot fi combinate cu culoarea faţadei sau pot plasa accente, accentuand fatada.",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/11.jpg",
+       "alt": "Ferestre Partner",
+       "w": 91,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/1111.jpg",
+       "alt": "Ferestre Partner",
+       "w": 91,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 33.3,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/elementor/thumbs/11111-r7qm8vv1ihzrcrpbqmumqhpowf2bb9exy2k01i884g.jpg",
+       "alt": "Ferestre Partner",
+       "w": 91,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}

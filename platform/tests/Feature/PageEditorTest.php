@@ -13,6 +13,7 @@ use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class PageEditorTest extends TestCase
@@ -129,17 +130,38 @@ class PageEditorTest extends TestCase
         $this->get('/umbrire/jaluzele/')->assertRedirect($this->prepareUrlForRequest('/umbrire/'));
 
         $contact = $this->page(['template' => 'contact'], ['title' => 'Contact', 'slug' => 'contact']);
-        $this->expectException(\Symfony\Component\HttpKernel\Exception\HttpException::class);
+        $this->expectException(HttpException::class);
         $this->saver()->delete($contact);
     }
 
     public function test_page_editor_requires_content_permission(): void
     {
         $page = $this->page([], ['title' => 'Test', 'slug' => 'test']);
-        $sales = User::factory()->create(); $sales->assignRole('sales');
+        $sales = User::factory()->create();
+        $sales->assignRole('sales');
         $this->actingAs($sales)->get('/admin/pagini')->assertForbidden();
-        $editor = User::factory()->create(); $editor->assignRole('editor');
+        $editor = User::factory()->create();
+        $editor->assignRole('editor');
         $this->actingAs($editor)->get('/admin/pagini')->assertOk()->assertSee('Test');
         $this->actingAs($editor)->get('/admin/pagini/'.$page->id.'/edit')->assertOk();
+    }
+
+    public function test_a_page_in_a_folder_from_the_old_site_keeps_its_address_when_saved(): void
+    {
+        $page = Page::create(['template' => 'default', 'status' => 'published', 'is_indexable' => true]);
+        $page->saveTranslation('ro', ['title' => 'Aluprof MB77HS', 'slug' => 'aluprof-mb77hs', 'path' => 'usi-culisante-de-aluminiu/aluprof-mb77hs', 'blocks' => []]);
+        $data = $this->saver()->fill($page->fresh('translations'));
+        $this->saver()->save($page->fresh(), $data);
+        $this->assertSame('usi-culisante-de-aluminiu/aluprof-mb77hs', $page->fresh('translations')->translation('ro')->path);
+        $this->assertSame(0, Redirect::count());
+
+        // under a real parent page that is then removed from it, the page moves to the top level, as before
+        $parent = $this->page([], ['title' => 'Uși', 'slug' => 'usi']);
+        $child = $this->page(['parent_id' => $parent->id], ['title' => 'Glisantă', 'slug' => 'glisanta']);
+        $this->assertSame('usi/glisanta', $child->translation('ro')->path);
+        $data = $this->saver()->fill($child->fresh('translations'));
+        $data['parent_id'] = null;
+        $this->saver()->save($child->fresh(), $data);
+        $this->assertSame('glisanta', $child->fresh('translations')->translation('ro')->path);
     }
 }

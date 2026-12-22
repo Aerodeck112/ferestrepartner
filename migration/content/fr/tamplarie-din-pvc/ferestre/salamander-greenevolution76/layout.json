@@ -1,0 +1,87 @@
+{
+ "url": "https://ferestrepartner.ro/fr/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "lang": "fr",
+ "ro_path": "/tamplarie-din-pvc/ferestre/salamander-greenevolution76/",
+ "sections": [
+  {
+   "cols": [
+    {
+     "w": 100,
+     "blocks": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Investissement minimal pour des avantages durables",
+       "align": null
+      },
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "Le système Salamander greenEvolution76 est une solution idéale alliant élégance, confort thermique, isolation acoustique, sécurité et durabilité.<br>C’est le choix idéal, associant un investissement maîtrisé aux avantages d’un système complet de menuiseries PVC et de vitrage isolant.",
+       "align": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  },
+  {
+   "cols": [
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/gE76-componente.jpg",
+       "alt": "gE76 componente",
+       "w": 94,
+       "align": null,
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/salamander-logo.jpg",
+       "alt": "salamander logo",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    },
+    {
+     "w": 50,
+     "blocks": [
+      {
+       "type": "spacer",
+       "h": 50
+      },
+      {
+       "type": "paragraph",
+       "html": "<strong>1. Profondeur du profilé 76 mm, Salamander</strong> Profilé Salamander greenEvolution 76 à six chambres d’isolation ; <strong>2. Renfort acier standard</strong> en acier galvanisé de 2 mm pour les fenêtres (2,5 mm en option dans les ouvrants) et de 2 mm pour les portes ; <strong>3. Vitrage isolant</strong> 48 mm, trois feuilles de verre et un intercalaire thermique DuraTherm de série ; 28 à 36 mm, double vitrage avec intercalaire thermique DuraTherm de série ; <strong>4. Joints</strong> gris pour les fenêtres blanches et noirs pour les fenêtres de couleur ; <strong>5. Design soigné</strong> les principaux éléments du profilé présentent des lignes droites ; <strong>6. Système de profilés à trois joints</strong> pour une isolation efficace ; <strong>Ferrures Maco</strong> cu toate punctele de inchidere antiefractie, de inalta calitate, echipata in standard cu ventilatie economica si mecanism impotriva actionarii incorecte; <strong>Coefficient de transmission thermique</strong> jusqu’à Uw = 0,75 W/(m²K)*. * Calcul effectué sur une fenêtre d’essai standard de 1230 × 1480 mm.",
+       "align": null,
+       "size": 17
+      },
+      {
+       "type": "image",
+       "src": "https://ferestrepartner.ro/wp-content/uploads/2025/06/emblema_case-pasive.png",
+       "alt": "emblema case pasive",
+       "w": 94,
+       "align": "center",
+       "href": null,
+       "lightbox": false,
+       "caption": null
+      }
+     ]
+    }
+   ],
+   "max": 1320
+  }
+ ]
+}
