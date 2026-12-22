@@ -431,8 +431,8 @@ small, .small { font-size: var(--fs-sm); }
 .lay-r100 { aspect-ratio: 1; } .lay-r133 { aspect-ratio: 4 / 3; } .lay-r150 { aspect-ratio: 3 / 2; } .lay-r178 { aspect-ratio: 16 / 9; }
 .lay-r200 { aspect-ratio: 2; } .lay-r240 { aspect-ratio: 2.4; } .lay-r300 { aspect-ratio: 3; } .lay-r400 { aspect-ratio: 4; }
 .lay-banner--text::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 22, 24, 0.15), rgba(20, 22, 24, 0.45)); pointer-events: none; }
-.lay-banner__text { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: var(--s-5); margin: 0 !important; color: #fff; text-align: center; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); pointer-events: none; }
-@media (max-width: 767px) { .lay-r240, .lay-r300, .lay-r400 { aspect-ratio: 16 / 9; } .lay-banner__text { font-size: var(--fs-md); } }
+.blocks .lay-banner__text, .lay-banner__text { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: var(--s-5); margin: 0 !important; color: #fff; text-align: center; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); pointer-events: none; }
+@media (max-width: 767px) { .lay-r240, .lay-r300, .lay-r400 { aspect-ratio: 16 / 9; } .blocks .lay-banner__text { font-size: var(--fs-md); } }
 /* the section's pages under the content when the content takes the whole width */
 .content-aside--below { position: static; margin-top: var(--s-8); }
 .content-aside--below .subnav { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); column-gap: var(--s-6); }
