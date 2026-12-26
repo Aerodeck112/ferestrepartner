@@ -10,6 +10,7 @@ use App\Http\Controllers\LeadFileController;
 use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\SiteUpdateUploadController;
 use App\Support\Vitim;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,9 @@ Route::middleware('signed')->group(function () {
 });
 
 Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware(['auth'])->name('lead.file');
+
+// Setări › Actualizări: the update archive arrives in pieces of 1 MB (super-admin only, checked in the controller)
+Route::post('/admin-files/actualizare', SiteUpdateUploadController::class)->middleware(['auth', 'throttle:600,1'])->name('updates.upload');
 
 // Catch-all public route (pages + localized prefixes). Reserved prefixes are excluded.
 Route::get('/{path?}', [SiteController::class, 'show'])
