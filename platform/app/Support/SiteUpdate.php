@@ -75,7 +75,7 @@ class SiteUpdate
                 return false;
             }
         }
-        if (str_starts_with($path, '.env')) {
+        if (str_starts_with($path, '.env') && $path !== '.env.example') {
             return false;
         }
 

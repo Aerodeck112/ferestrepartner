@@ -25,22 +25,24 @@ class SiteUpdateUploadController extends Controller
             'total' => ['required', 'integer', 'min:1', 'max:'.self::MAX_CHUNKS],
             'chunk' => ['required', 'file', 'max:'.(int) (self::CHUNK * 1.1 / 1024)],
         ]);
-        abort_if($data['index'] >= $data['total'], 422);
+        $index = (int) $data['index'];   // form fields arrive as text
+        $total = (int) $data['total'];
+        abort_if($index >= $total, 422);
         $dir = app(SiteUpdate::class)->store('incarcate');
         $part = $dir.'/'.$data['id'].'.part';
         $bytes = (string) file_get_contents($request->file('chunk')->getRealPath());
 
-        if ($data['index'] === 0) {
+        if ($index === 0) {
             file_put_contents($part, '');
         }
         // the pieces come in order and all but the last have exactly 1 MB: the size on disk says which one is due
         clearstatcache(true, $part);
-        if (! is_file($part) || filesize($part) !== $data['index'] * self::CHUNK
-            || ($data['index'] < $data['total'] - 1 && strlen($bytes) !== self::CHUNK)) {
+        if (! is_file($part) || filesize($part) !== $index * self::CHUNK
+            || ($index < $total - 1 && strlen($bytes) !== self::CHUNK)) {
             return response()->json(['ok' => false, 'message' => 'Bucățile au ajuns în altă ordine. Încărcați arhiva din nou.'], 409);
         }
         file_put_contents($part, $bytes, FILE_APPEND | LOCK_EX);
-        if ($data['index'] < $data['total'] - 1) {
+        if ($index < $total - 1) {
             return response()->json(['ok' => true, 'done' => false]);
         }
         rename($part, $dir.'/'.$data['id'].'.zip');

@@ -89,7 +89,7 @@ class SiteUpdateTest extends TestCase
         $this->assertStringContainsString('version 1', file_get_contents($this->root.'/app/Support/Old.php'));   // nothing written yet
 
         foreach (['.env' => 'APP_KEY=stolen', '../outside.php' => 'x', 'storage/app/x' => 'x', 'public/media/photo.jpg' => 'x',
-            'public/install.php' => 'x', 'bootstrap/cache/config.php' => 'x', 'public/storage/x' => 'x', 'notes.txt' => 'x'] as $name => $data) {
+            'public/install.php' => 'x', '.env.production' => 'x', 'bootstrap/cache/config.php' => 'x', 'public/storage/x' => 'x', 'notes.txt' => 'x'] as $name => $data) {
             $r = $u->inspect($this->zip([$name => $data]));
             $this->assertFalse($r['ok'], $name);
             $this->assertStringContainsString('nepermis', implode(' ', $r['errors']), $name);
@@ -155,7 +155,7 @@ class SiteUpdateTest extends TestCase
         $id = Str::lower(Str::random(24));
         $pieces = str_split($data, $size);   // a small archive: one piece; two pieces are tried below
         foreach ($pieces as $i => $p) {
-            $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id, 'index' => $i, 'total' => count($pieces),
+            $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id, 'index' => (string) $i, 'total' => (string) count($pieces),
                 'chunk' => UploadedFile::fake()->createWithContent('b', $p)])->assertOk();
         }
         $this->assertFileExists($this->store.'/incarcate/'.$id.'.zip');
@@ -164,7 +164,7 @@ class SiteUpdateTest extends TestCase
         $id2 = Str::lower(Str::random(24));
         $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id2, 'index' => 1, 'total' => 2,
             'chunk' => UploadedFile::fake()->createWithContent('b', 'x')])->assertStatus(409);
-        $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id2, 'index' => 0, 'total' => 2,
+        $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id2, 'index' => '0', 'total' => '2',
             'chunk' => UploadedFile::fake()->createWithContent('b', str_repeat('x', $size))])->assertOk();
         $this->actingAs($super)->post('/admin-files/actualizare', ['id' => $id2, 'index' => 1, 'total' => 2,
             'chunk' => UploadedFile::fake()->createWithContent('b', 'tail')])->assertOk()->assertJson(['done' => true]);
@@ -196,6 +196,7 @@ class SiteUpdateTest extends TestCase
         $m = json_decode($z->getFromName('actualizare.json'), true);
         $z->close();
         $this->assertSame(1, $m['format']);
+        $this->assertTrue(SiteUpdate::allowed('.env.example'));
         $this->assertArrayHasKey('public/build/manifest.json', $m['files']);
         $this->assertEmpty(array_filter(array_keys($m['files']), fn ($n) => str_starts_with($n, 'tests/') || $n === '.env'));
         $r = (new SiteUpdate(base_path(), dirname($this->root).'/s2'))->inspect($out);

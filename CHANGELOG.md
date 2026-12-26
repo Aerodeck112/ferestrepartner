@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+### 2026-12-26 — Actualizări instalate din panou
+- Added: Setări › **Actualizări** (doar super-admin): se încarcă arhiva actualizării, panoul arată ce se schimbă
+  (fișiere înlocuite, noi, șterse, modificări ale bazei de date, notele versiunii), apoi o instalează și aplică singur
+  modificările bazei de date. Versiunea instalată și istoricul (cine, când, ce) apar pe pagină.
+- Added: anularea ultimei actualizări: fișierele înlocuite se păstrează deoparte (ultimele 3 versiuni) și se pun la loc
+  cu un buton. Tabelele noi din baza de date rămân (nu deranjează versiunea veche).
+- Added: arhiva se trimite în bucăți de 1 MB, așa că limita de încărcare a serverului (2 MB) nu contează. Alternativ,
+  arhiva urcată prin File Manager în `storage/app/actualizari/` apare pe pagină.
+- Securitate: se instalează doar arhivele cu lista lor de fișiere și amprentele SHA-256 (`actualizare.json`); o arhivă
+  deteriorată, incompletă sau cu fișiere în plus e refuzată înainte să se scrie ceva. Nu se scriu niciodată `.env`,
+  `storage/`, `public/media/`, `bootstrap/cache/` sau installerul; căile din afara aplicației și legăturile simbolice
+  sunt refuzate.
+- Added: `php artisan fp:update-package --from=<commit>` pregătește o astfel de arhivă (pentru echipa de dezvoltare).
+- Tested: 4 teste automate noi; în browser, pe o copie a site-ului: încărcare în bucăți, verificare, instalare
+  (2 fișiere înlocuite, 18 noi), site-ul funcțional cu versiunea nouă, anulare cu revenire la fișierele vechi.
+
 ### 2026-12-26 — Conectarea cu panoul VITIM AI
 - Added: conectorul panoului VITIM AI (ai.vitim.ro) este legat de site, cu aprobarea administratorului: un semnal orar
   cu date tehnice (versiuni, spațiu liber) și remedieri SEO pornite din panou, care completează doar ce lipsește pe o

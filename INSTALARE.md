@@ -230,6 +230,14 @@ Arhiva nu conține `.env`, `public/media/` sau `storage/`. Intră apoi în panou
 bază de date, apare un banner. Apeși **Setări › Actualizare bază de date › Actualizează baza de date**. Prima
 actualizare cu pozele din showroom durează până la un minut, pentru că pregătește pozele în mai multe mărimi.
 
+**Din panou (de la versiunea 2026.12.27):** Setări › **Actualizări** (doar super-admin) → alegi arhiva primită →
+„Încarcă și verifică”. Panoul arată ce se schimbă (fișiere înlocuite, noi, modificări ale bazei de date) și abia apoi
+„Instalează actualizarea”. Se face singur și pasul cu baza de date. Fișierele înlocuite se păstrează deoparte: butonul
+„Anulează” din Istoric pune la loc versiunea de dinainte. Arhiva se trimite în bucăți de 1 MB, deci limita de încărcare a
+serverului nu contează. Panoul acceptă doar arhivele de actualizare cu lista lor de fișiere (`actualizare.json`) și refuză
+o arhivă deteriorată sau incompletă înainte să scrie ceva. Nu scrie niciodată `.env`, `public/media/` sau `storage/`.
+Recomandat înainte: backup la bază (phpMyAdmin → Export).
+
 La o versiune nouă completă primești o arhivă cu aplicația. Fă backup la bază (phpMyAdmin → Export) și la `.env`. Înlocuiești
 fișierele din `public_html`, **păstrând** `.env`, `public/media/` și `storage/`. Apoi, din Terminal:
 
