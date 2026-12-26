@@ -1,7 +1,16 @@
-# Conectarea cu panoul VITIM AI — de instalat la următoarea versiune
+# Conectarea cu panoul VITIM AI
 
-Stare: **fișierul conectorului este în depozit, dar nu este legat de aplicație**. Până nu se fac pașii de mai jos,
-nu face nimic și nu schimbă nimic în Ferestre Partner.
+Stare (26.12.2026): **conectorul este legat de aplicație** (pașii 1–5, 7 și 8 de mai jos sunt făcuți, cu aprobarea
+administratorului). Se activează doar când echipa VITIM pune `VITIM_CONNECTION_CODE` în `.env` pe server; până atunci
+nu face nimic. Panoul de administrare arată starea la **Tablou de bord › Starea integrărilor › Panoul VITIM AI**.
+
+Ce **nu** s-a făcut, intenționat (pasul 6): asistentul de chat al panoului (site-ul are deja asistentul lui, Partner AI)
+și trimiterea cererilor din formulare (`Vitim::lead()`): datele personale ale clienților ar pleca la un serviciu
+extern, ceea ce cere mențiune în politica de confidențialitate și acordul administratorului pentru acest lucru anume.
+
+Căile excluse în acest proiect (`config/services.php` › `vitim.except`): `tableta/*`, `prospectare/*`,
+`dezabonare`, `admin-files/*`, `cariera/*`, `formular/*`, `asistent/*`. Semnalul orar trimite doar date tehnice
+(adresa site-ului, versiuni PHP/Laravel/conector, spațiu liber pe disc).
 
 Conectorul `platform/app/Support/Vitim.php` (versiunea 2.0.1) leagă platforma, în două sensuri, de panoul VITIM AI
 (ai.vitim.ro):

@@ -2,7 +2,7 @@
 
 ## Sarcină deschisă: conectarea cu panoul VITIM AI
 
-La următoarea versiune a proiectului, leagă conectorul `platform/app/Support/Vitim.php` de aplicație, după pașii din
-`docs/INTEGRARE-VITIM-AI.md`: configurare, rută, middleware, semnal orar, un test, apoi pachetul de actualizare.
-Fișierul este deja în depozit și nu face nimic până atunci. Respectă regulile despre datele personale din acel
-document. După lansare, șterge această secțiune.
+Legat de aplicație pe 26.12.2026 (configurare, rută, middleware, semnal orar, test, pachet de actualizare); vezi
+`docs/INTEGRARE-VITIM-AI.md`. Rămâne: după ce actualizarea e urcată pe server și echipa VITIM pune
+`VITIM_CONNECTION_CODE` în `.env`, șterge această secțiune. `Vitim::lead()` și asistentul de chat nu sunt legate:
+nu le lega fără acordul explicit al administratorului (date personale către un serviciu extern).

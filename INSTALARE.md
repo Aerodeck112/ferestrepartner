@@ -264,3 +264,11 @@ mărește `upload_max_filesize` și `post_max_size` din cPanel → Select PHP Ve
 Fișierul aplicației vine cu actualizarea site-ului (`resources/tableta/`). O versiune nouă a aplicației se instalează
 singură pe tabletă. Cheia cu care e semnată aplicația **nu** este în arhivă: se păstrează separat, pentru versiunile
 viitoare (fără ea, tableta trebuie resetată ca să primească o aplicație semnată altfel).
+
+## 16. Panoul VITIM AI
+
+Site-ul se poate lega de panoul VITIM AI (ai.vitim.ro): un semnal pe oră cu date tehnice și remedieri SEO pornite din
+panou, care completează doar ce lipsește pe o pagină publică. Echipa VITIM adaugă în `.env` rândul
+`VITIM_CONNECTION_CODE=...` (codul conține secretul site-ului: nu se trimite pe e-mail și nu intră în arhive). Fără el,
+legătura nu face nimic. `VITIM_REMOTE_FIXES=false` oprește comenzile venite de la panou. Starea se vede în
+**Tablou de bord › Starea integrărilor › Panoul VITIM AI**. Detalii: `docs/INTEGRARE-VITIM-AI.md`.

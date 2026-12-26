@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\Vitim;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
@@ -24,6 +25,13 @@ Schedule::command('fp:prospects-prune')->dailyAt('03:35')->withoutOverlapping();
 Schedule::command('fp:prune-job-applications')->dailyAt('03:45')->withoutOverlapping();
 // automatic prospecting: checked every morning (09:20 Romania, winter), runs every N days (default 3)
 Schedule::command('fp:prospects-digest')->dailyAt('07:20')->withoutOverlapping(60);
+
+// VITIM AI panel: hourly signal (versions, free disk space). Does nothing without VITIM_CONNECTION_CODE.
+Schedule::call(function () {
+    if (Vitim::connected()) {
+        Cache::forever('fp.vitim.heartbeat', ['at' => now()->toIso8601String(), 'ok' => Vitim::heartbeat()]);
+    }
+})->hourly()->name('vitim-semnal')->withoutOverlapping(5);
 
 // heartbeat: the dashboard (brief §31 "Starea integrărilor") shows when the scheduler last ran
 Schedule::call(fn () => Cache::forever('fp.scheduler.heartbeat', now()->toIso8601String()))

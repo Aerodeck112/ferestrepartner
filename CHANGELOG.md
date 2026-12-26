@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### 2026-12-26 — Conectarea cu panoul VITIM AI
+- Added: conectorul panoului VITIM AI (ai.vitim.ro) este legat de site, cu aprobarea administratorului: un semnal orar
+  cu date tehnice (versiuni, spațiu liber) și remedieri SEO pornite din panou, care completează doar ce lipsește pe o
+  pagină publică (nu înlocuiesc nimic din ce scrie site-ul; nu ating panoul, tableta, linkurile personale sau paginile
+  văzute de un utilizator autentificat). Comenzile sunt semnate, valabile 5 minute, acceptate o singură dată.
+- Se activează doar cu `VITIM_CONNECTION_CODE` în `.env` (îl pune echipa VITIM); fără el nu face nimic.
+  `VITIM_REMOTE_FIXES=false` oprește comenzile. Starea apare în Tablou de bord › Starea integrărilor.
+- Nu sunt legate: trimiterea cererilor clienților către panou și asistentul de chat al panoului.
+- Tested: 4 teste automate noi (semnătură, repetare, comandă necunoscută, pagini neatinse, semnalul orar).
+
 ### 2026-12-26 — Tableta de prezentare: aplicație Android blocată, gestionată din panou
 - Added: aplicația Android **Ferestre Partner** pentru tableta din showroom (`android/`). Tableta rulează doar
   catalogul: fără bara de sus, fără butoanele Acasă și Recente, fără notificări, fără alte aplicații; pornește singură

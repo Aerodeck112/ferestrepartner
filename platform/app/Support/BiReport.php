@@ -195,8 +195,26 @@ class BiReport
             $row('Google Analytics 4 / Tag Manager', isset($tracking['ga4']) || isset($tracking['gtm']) ? 'set' : 'off',
                 isset($tracking['ga4']) || isset($tracking['gtm']) ? 'ID salvat; datele se văd în contul Google.' : 'Neconfigurat.'),
             $row('Google Ads (conversii)', isset($tracking['ads']) ? 'set' : 'off', isset($tracking['ads']) ? 'ID de conversie salvat.' : 'Neconfigurat.'),
+            $this->vitimRow($row),
             $row('Meta Pixel', isset($tracking['meta']) ? 'set' : 'off', isset($tracking['meta']) ? 'ID salvat.' : 'Neconfigurat.'),
         ];
+    }
+
+    /** The VITIM AI panel: off without the connection code; with it, what the last hourly signal got back. */
+    protected function vitimRow(\Closure $row): array
+    {
+        if (! Vitim::connected()) {
+            return $row('Panoul VITIM AI', 'off', 'Neconectat: lipsește codul de conectare (VITIM_CONNECTION_CODE în .env).');
+        }
+        $beat = Cache::get('fp.vitim.heartbeat');
+        if (! is_array($beat)) {
+            return $row('Panoul VITIM AI', 'set', 'Cod de conectare salvat; semnalul orar nu a plecat încă.');
+        }
+        $at = CarbonImmutable::parse($beat['at'])->timezone('Europe/Bucharest')->format('d.m.Y H:i');
+
+        return $beat['ok']
+            ? $row('Panoul VITIM AI', 'ok', 'Ultimul semnal primit de panou: '.$at.'.')
+            : $row('Panoul VITIM AI', 'bad', 'Panoul nu a răspuns la semnalul din '.$at.'.');
     }
 
     public function backups(): array

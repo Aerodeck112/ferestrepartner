@@ -10,6 +10,7 @@ use App\Http\Controllers\LeadFileController;
 use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
+use App\Support\Vitim;
 use Illuminate\Support\Facades\Route;
 
 // showroom tablet
@@ -25,6 +26,9 @@ Route::post('/tableta/api/stare', [KioskDeviceController::class, 'report'])->mid
 Route::get('/robots.txt', [SeoFilesController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
 Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
+
+// VITIM AI panel: signed commands at POST /vitim/command; the site keeps its own /llms.txt
+Vitim::routes(llms: false);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
 Route::post('/cariera/aplica', [CareerController::class, 'apply'])->middleware('throttle:10,1')->name('career.apply');
