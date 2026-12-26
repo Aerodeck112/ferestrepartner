@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 
 /**
  * The showroom tablet (/tableta/): a presentation that runs by itself while nobody touches the screen (the company's
- * documents, adverts and photos chosen in Admin › Conținut › Tabletă showroom) and, at a touch, the whole product
+ * documents, adverts and photos chosen in Admin › Tabletă de prezentare) and, at a touch, the whole product
  * range as it is on the site — the categories, their pages, photos and texts, the finished projects and the showroom.
  *
  * Everything shown comes from the site's own content: the tablet adds no text of its own beyond its buttons.
@@ -31,7 +31,11 @@ class Kiosk
         'hidden' => [],           // ids of top-level categories left out of the tablet
         'portfolio' => true,
         'showroom' => true,
+        'featured' => [],         // catalogue nodes on "Profile și culori" ('c12'); empty = the profile systems and colours
     ];
+
+    /** The profile systems Ferestre Partner works with, as named in the catalogue (the automatic "Profile și culori"). */
+    public const PROFILE_TITLES = '/^(salamander|aluprof|reynaers)\b|^culori\b/iu';
 
     public static function settings(): array
     {
@@ -87,6 +91,7 @@ class Kiosk
             'top' => $catalogue['top'],
             'projects' => $s['portfolio'] ? $this->projects() : [],
             'showroom' => $s['showroom'] ? $this->showroom() : [],
+            'featured' => self::featuredGroups((array) $s['featured'], $catalogue['nodes']),
             'about' => $this->about(),
         ];
     }
@@ -125,12 +130,47 @@ class Kiosk
 
     protected function slide(Media $m, ?string $caption): ?array
     {
+        if ($m->mime === 'application/pdf') {   // each page becomes a picture on the tablet (at most 20 pages)
+            return ['type' => 'pdf', 'src' => $this->rel($m->url()), 'caption' => $caption];
+        }
         if (str_starts_with((string) $m->mime, 'video/')) {
             return ['type' => 'video', 'src' => $this->rel($m->url()), 'caption' => $caption];
         }
         $img = $this->image($m);
 
         return $img ? ['type' => 'image', 'caption' => $caption] + $img : null;
+    }
+
+    // ------------------------------------------------------------------ profiles and colours
+
+    /**
+     * "Profile și culori": the chosen catalogue nodes (or, with none chosen, the profile systems and the colours page),
+     * grouped under their top category, in the catalogue's order.
+     *
+     * @return list<array{title: string, items: list<string>}>
+     */
+    public static function featuredGroups(array $chosen, array $nodes): array
+    {
+        $chosen = array_values(array_filter($chosen, fn ($id) => isset($nodes[$id])));
+        $ids = $chosen ?: array_keys(array_filter($nodes, fn ($n) => preg_match(self::PROFILE_TITLES, $n['title'])
+            && ! (isset($nodes[$n['parent'] ?? '']) && preg_match(self::PROFILE_TITLES, $nodes[$n['parent']]['title']))));
+        $top = function (string $id) use ($nodes) {
+            while ($nodes[$id]['parent'] && isset($nodes[$nodes[$id]['parent']])) {
+                $id = $nodes[$id]['parent'];
+            }
+
+            return $id;
+        };
+        $order = array_flip(array_keys($nodes));
+        usort($ids, fn ($a, $b) => $order[$a] <=> $order[$b]);
+        $groups = [];
+        foreach ($ids as $id) {
+            $t = $top($id);
+            $groups[$t] ??= ['title' => $nodes[$t]['title'], 'items' => []];
+            $groups[$t]['items'][] = $id;
+        }
+
+        return array_values($groups);
     }
 
     // ------------------------------------------------------------------ catalogue

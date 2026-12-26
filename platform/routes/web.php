@@ -2,18 +2,25 @@
 
 use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\CareerController;
+use App\Http\Controllers\JobApplicationFileController;
+use App\Http\Controllers\KioskController;
+use App\Http\Controllers\KioskDeviceController;
 use App\Http\Controllers\LeadController;
-use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\LeadFileController;
+use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
 // showroom tablet
-Route::get('/tableta/', [\App\Http\Controllers\KioskController::class, 'show'])->name('kiosk');
-Route::get('/tableta/date.json', [\App\Http\Controllers\KioskController::class, 'data'])->name('kiosk.data');
-Route::get('/tableta/manifest.webmanifest', [\App\Http\Controllers\KioskController::class, 'manifest'])->name('kiosk.manifest');
-Route::get('/tableta/sw.js', [\App\Http\Controllers\KioskController::class, 'worker'])->name('kiosk.sw');
+Route::get('/tableta/', [KioskController::class, 'show'])->name('kiosk');
+Route::get('/tableta/date.json', [KioskController::class, 'data'])->name('kiosk.data');
+Route::get('/tableta/manifest.webmanifest', [KioskController::class, 'manifest'])->name('kiosk.manifest');
+Route::get('/tableta/sw.js', [KioskController::class, 'worker'])->name('kiosk.sw');
+// the Android app of the showroom tablet: its install file, pairing, and the report it sends every minute
+Route::get('/tableta/aplicatie.apk', [KioskDeviceController::class, 'apk'])->name('kiosk.apk');
+Route::post('/tableta/api/asociere', [KioskDeviceController::class, 'pair'])->middleware('throttle:10,1')->name('kiosk.pair');
+Route::post('/tableta/api/stare', [KioskDeviceController::class, 'report'])->middleware('throttle:20,1')->name('kiosk.report');
 
 Route::get('/robots.txt', [SeoFilesController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoFilesController::class, 'sitemap']);
@@ -21,7 +28,7 @@ Route::get('/llms.txt', [SeoFilesController::class, 'llms']);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
 Route::post('/cariera/aplica', [CareerController::class, 'apply'])->middleware('throttle:10,1')->name('career.apply');
-Route::get('/admin-files/cv/{application}', \App\Http\Controllers\JobApplicationFileController::class)->middleware(['auth'])->name('career.cv');
+Route::get('/admin-files/cv/{application}', JobApplicationFileController::class)->middleware(['auth'])->name('career.cv');
 Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');
 
 // Partner AI (brief §14): answers + turning the conversation into a CRM request. Limits are applied in the controller.

@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(CanonicalHost::class);   // http → https, www → bare host (production)
         $middleware->web(prepend: [LegacyRedirects::class]);
         $middleware->redirectGuestsTo('/admin/login');
+        $middleware->validateCsrfTokens(except: ['tableta/api/*']); // the tablet app signs its calls with its own key
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

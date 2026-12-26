@@ -237,19 +237,30 @@ fișierele din `public_html`, **păstrând** `.env`, `public/media/` și `storag
 cd ~/public_html && php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 
-## 15. Tableta din showroom
+## 15. Tableta de prezentare (showroom)
 
-Aplicația pentru tableta de la masa clienților este la adresa `https://domeniul-vostru/tableta/`. Se reglează din panou,
-în **Conținut › Tabletă showroom**. Pașii de mai jos sunt și acolo.
+Tableta de pe masa clienților rulează aplicația Android **Ferestre Partner** și doar pe ea: fără bara de sus, fără
+butoanele Android, fără alte aplicații. Se gestionează din panou, din tabul **Tabletă de prezentare** (sus, în meniu).
 
-1. Tableta pe Wi-Fi-ul showroom-ului, la încărcat, pe suport.
-2. Chrome → `https://domeniul-vostru/tableta/` → meniul ⋮ → **Adaugă pe ecranul de pornire** / **Instalează aplicația**.
-   Din pictograma „Ferestre Partner” se deschide pe tot ecranul.
-3. Lasă aplicația deschisă un minut, cu internet: își copiază pozele și merge apoi și fără Wi-Fi.
-4. Setări Android → Afișaj: ecranul să nu se stingă. Aplicația cere și ea ecran aprins; asta merge doar pe HTTPS.
-5. Setări → Securitate → **Fixarea aplicației** (Screen pinning), ca un client să nu poată ieși din aplicație.
+Pregătirea unei tablete (o singură dată):
 
-Acte de firmă și reclame: se încarcă din panou ca JPG sau PNG (scanate sau fotografiate); PDF-urile nu se afișează în
-prezentare. Reclamele video: MP4, ideal sub 50 MB. Dacă panoul arată o limită mică (de ex. 2 MB), mărește
-`upload_max_filesize` și `post_max_size` din cPanel → Select PHP Version → Options.
+1. Tableta trebuie să fie resetată la setările din fabrică (o tabletă nouă este). Nu adăuga cont Google înainte.
+2. În panou: **Tabletă de prezentare › Pregătește o tabletă nouă**, scrii numele și parola Wi-Fi-ului din showroom și
+   apeși **Generează codul QR** (codul e bun 24 de ore, pentru o tabletă; parola Wi-Fi nu se salvează).
+3. Pe tabletă, la primul ecran („Bun venit”), atingi de 6 ori același loc: se deschide cititorul QR. Scanezi codul.
+   Tableta descarcă aplicația de pe site, verifică semnătura ei și termină singură configurarea.
+4. Tableta apare în panou la **Tabletele din showroom**, cu starea ei (funcționează / nu răspunde, baterie, ce arată).
+5. Tot acolo setezi **PIN-ul de administrare**. Pe tabletă: 7 atingeri rapide în colțul din stânga sus + PIN deschid
+   ecranul de administrare (Wi-Fi, reîncărcare, scoaterea din modul de prezentare).
 
+Dacă tableta nu deschide cititorul QR după cele 6 atingeri, se configurează cu un calculator și cablu USB (`adb`);
+comenzile sunt scrise în panou, la același loc.
+
+Din panou se mai pot: trimite comenzi tabletei (reîncarcă, golește memoria, repornește aplicația), încărca poze,
+documente PDF (fiecare pagină rulează ca o imagine), afișe și reclame video MP4 pentru prezentare, alege ordinea lor,
+ascunde categorii, alege ce apare la „Profile și culori”. Dacă panoul arată o limită mică la încărcare (de ex. 2 MB),
+mărește `upload_max_filesize` și `post_max_size` din cPanel → Select PHP Version → Options.
+
+Fișierul aplicației vine cu actualizarea site-ului (`resources/tableta/`). O versiune nouă a aplicației se instalează
+singură pe tabletă. Cheia cu care e semnată aplicația **nu** este în arhivă: se păstrează separat, pentru versiunile
+viitoare (fără ea, tableta trebuie resetată ca să primească o aplicație semnată altfel).

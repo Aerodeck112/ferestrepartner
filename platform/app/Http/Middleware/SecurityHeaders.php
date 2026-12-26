@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Tracking;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
@@ -28,13 +29,13 @@ class SecurityHeaders
         }
         if ($public && ! $h->has('Content-Security-Policy')) {
             $nonce = Vite::cspNonce();
-            $extra = \App\Support\Tracking::cspSources(); // empty unless a measurement tool is configured
+            $extra = Tracking::cspSources(); // empty unless a measurement tool is configured
             $src = fn (string $d, string $base) => trim($base.' '.implode(' ', $extra[$d] ?? []));
             $h->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
                 $src('script-src', "script-src 'self' 'nonce-{$nonce}'"),
                 "style-src 'self' 'nonce-{$nonce}'",
-                $src('img-src', "img-src 'self' data:"),
+                $src('img-src', "img-src 'self' data:".($request->is('tableta', 'tableta/*') ? ' blob:' : '')), // the tablet draws PDF pages itself
                 "font-src 'self'",
                 $src('connect-src', "connect-src 'self'"),
                 $src('frame-src', 'frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com'), // map + videos, only after a click

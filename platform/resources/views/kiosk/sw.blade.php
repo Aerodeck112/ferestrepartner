@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
   })());
 });
 
-const isMedia = (u) => u.pathname.startsWith('/media/') || u.pathname.startsWith('/images/') || u.pathname.startsWith('/fonts/');
+const isMedia = (u) => ['/media/', '/images/', '/fonts/', '/vendor/pdfjs/'].some((p) => u.pathname.startsWith(p));
 const isShell = (u) => u.pathname.startsWith('/build/');
 
 self.addEventListener('fetch', (e) => {

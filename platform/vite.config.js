@@ -10,6 +10,13 @@ export default defineConfig({
             refresh: true,
         }),
     ],
-    build: { cssMinify: true, sourcemap: false },
+    build: {
+        cssMinify: true,
+        sourcemap: false,
+        // also older Android tablets whose web engine (WebView) has not been updated: Chrome 80 and later
+        target: ['es2020', 'chrome80', 'edge88', 'firefox78', 'safari14'],
+        // the PDF reader's worker ships as .mjs; .js is served with the right type by every web server
+        rollupOptions: { output: { assetFileNames: (a) => (a.names?.[0] ?? a.name ?? '').endsWith('.mjs') ? 'assets/[name]-[hash].js' : 'assets/[name]-[hash][extname]' } },
+    },
     server: { watch: { ignored: ['**/storage/framework/views/**'] } },
 });

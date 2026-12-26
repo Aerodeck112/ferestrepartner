@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// The signing key is never kept in the repository: its path and passwords come from the environment
+// (FP_KEYSTORE, FP_KEYSTORE_PASSWORD, FP_KEY_ALIAS, FP_KEY_PASSWORD). Without them only the debug build is made.
+def ks = System.getenv('FP_KEYSTORE')
+
+android {
+    namespace 'ro.ferestrepartner.tableta'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ro.ferestrepartner.tableta'
+        minSdk 26
+        targetSdk 35
+        versionCode((project.findProperty('fpVersionCode') ?: '1') as int)   // raise for every published version
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv('FP_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('FP_KEY_ALIAS') ?: 'ferestrepartner'
+                keyPassword System.getenv('FP_KEY_PASSWORD') ?: System.getenv('FP_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint { abortOnError false }
+}

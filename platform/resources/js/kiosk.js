@@ -10,7 +10,12 @@
  * Every element is built with textContent (never innerHTML): the texts come from the site's pages.
  */
 
+import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
 const root = document.getElementById('kiosk');
+// inside the Android app of the showroom tablet: it is told what the screen shows (for the panel's status)
+const app = window.FPTablet || null;
+const tell = (state) => { try { if (app) app.state(state); } catch (e) { /* older app */ } };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let D = null;            // content (date.json)
@@ -92,6 +97,7 @@ function skeleton() {
         h('img', { src: D.company.logo, alt: D.company.name, width: 290, height: 101 })),
       h('nav', { class: 'k-tabs', 'aria-label': 'Secțiuni' },
         tab('Produse', 'home'),
+        D.featured && D.featured.length ? tab('Profile și culori', 'profiles') : null,
         D.projects.length ? tab('Lucrări realizate', 'projects') : null,
         D.showroom.length ? tab('Showroom', 'showroom') : null,
         D.about ? tab('Despre noi', 'about') : null,
@@ -157,10 +163,12 @@ function nextSlide() {
   const ratio = (s.w && s.h) ? s.w / s.h : 1.6;
   const screen = window.innerWidth / window.innerHeight;
   if (s.type === 'image' && Math.abs(Math.log(ratio / screen)) > 0.35) {
-    el.classList.add('k-slide--whole');
+    el.classList.replace('k-slide', 'k-slide--whole');   // the frame fades in, the document inside it stays opaque
     const blur = h('img', { class: 'k-slide__blur', src: s.thumb || s.src, alt: '', 'aria-hidden': 'true' });
     el = h('div', { class: 'k-slide k-slide--framed', vars: { '--d': `${secs + 2}s` } }, blur, el);
   }
+  // a document shown whole lies on a dark copy of itself: no shading over its lower half
+  ui.standby.classList.toggle('is-doc', el.classList.contains('k-slide--framed'));
   const old = ui.stage.querySelectorAll('.k-slide');
   ui.stage.append(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')));
@@ -198,6 +206,7 @@ function sashImage(src) {
 async function toApp() {
   if (mode === 'app') return;
   mode = 'app';
+  tell('app');
   clearTimeout(slideTimer);
   ui.standby.querySelectorAll('video').forEach((v) => v.pause());
   stack = [];
@@ -220,6 +229,7 @@ async function toApp() {
 
 async function toStandby() {
   if (mode === 'standby') return;
+  tell('standby');
   stopIdle();
   closeViewer();
   if (pending) { D = pending; pending = null; skeleton(); ui.app.hidden = true; mode = 'standby'; startSlides(); return; }
@@ -288,7 +298,7 @@ function render(dir) {
   ui.view.scrollTop = dir < 0 ? cur.scroll : 0;
   requestAnimationFrame(() => screen.classList.add('is-in'));
   ui.back.hidden = stack.length < 2;
-  const tab = cur.name === 'node' ? 'home' : cur.name;
+  const tab = stack[0].name === 'node' ? 'home' : stack[0].name;   // the section the customer started from
   ui.app.querySelectorAll('.k-tab').forEach((t) => t.setAttribute('aria-current', t.dataset.tab === tab ? 'page' : 'false'));
 }
 
@@ -315,6 +325,10 @@ const SCREENS = {
       h('h1', { class: 'k-h1', text: 'Ce vă interesează?' }),
       h('div', { class: 'k-grid k-grid--home' },
         top.map((n, i) => tile(n, i < 2 ? 'k-tile--lg' : '')),
+        D.featured && D.featured.length ? h('button', { class: 'k-tile k-tile--alt', type: 'button', on: { click: () => go('profiles', null, true) } },
+          h('span', { class: 'k-tile__img' }, img(featuredCover())),
+          h('span', { class: 'k-tile__body' }, h('span', { class: 'k-tile__title', text: 'Profile și culori' }),
+            h('span', { class: 'k-tile__sub', text: D.featured.map((g) => g.title).join(', ') }))) : null,
         D.projects.length ? h('button', { class: 'k-tile k-tile--alt', type: 'button', on: { click: () => go('projects') } },
           h('span', { class: 'k-tile__img' }, img(D.projects[0].cover)),
           h('span', { class: 'k-tile__body' }, h('span', { class: 'k-tile__title', text: 'Lucrări realizate' }),
@@ -349,6 +363,17 @@ const SCREENS = {
         h('div', { class: `k-grid k-grid--kids k-grid--n${Math.min(n.children.length, 4)}` }, n.children.map((c) => D.nodes[c] && tile(D.nodes[c]))),
       ) : null,
       n.blocks.length ? h('section', { class: 'k-section k-blocks' }, blocks(n.blocks, pics, n.title, heroShown(n) ? n.cover : null)) : null,
+    );
+  },
+
+  profiles() {
+    // the profile systems the company works with and the colours, under their families (PVC, aluminium)
+    return h('div', { class: 'k-profiles' },
+      h('h1', { class: 'k-h1', text: 'Profile și culori' }),
+      D.featured.map((g) => h('section', { class: 'k-section' },
+        h('h2', { class: 'k-h2', text: g.title }),
+        h('div', { class: `k-grid k-grid--kids k-grid--n${Math.min(g.items.length, 4)}` }, g.items.map((id) => D.nodes[id] && tile(D.nodes[id]))),
+      )),
     );
   },
 
@@ -389,6 +414,11 @@ const SCREENS = {
     );
   },
 };
+
+function featuredCover() {
+  for (const g of D.featured) for (const id of g.items) if (D.nodes[id]?.cover) return D.nodes[id].cover;
+  return null;
+}
 
 // a family with no text of its own opens straight onto its products (its picture is the first product's)
 function heroShown(n) { return !!(n.intro || !n.children.length); }
@@ -525,12 +555,67 @@ let worker = null;   // the offline copy's service worker, once active
 function precache() {
   if (!worker) return;
   const urls = new Set([D.company.logo]);
-  D.slides.forEach((s) => { urls.add(s.src); if (s.thumb) urls.add(s.thumb); });
+  D.slides.forEach((s) => { if (!s.src.startsWith('blob:')) urls.add(s.src); if (s.thumb && !s.thumb.startsWith('blob:')) urls.add(s.thumb); });
   Object.values(D.nodes).forEach((n) => n.cover && urls.add(n.cover.thumb));
   D.projects.forEach((p) => urls.add(p.cover.thumb));
   D.showroom.forEach((p) => urls.add(p.thumb));
   D.slides.forEach((s) => s.type === 'video' && urls.add(s.src));
+  pdfSources.forEach((u) => urls.add(u));
   worker.postMessage({ type: 'precache', urls: [...urls].filter(Boolean) });
+}
+
+// ------------------------------------------------------------------ PDF documents in the presentation
+// Each page of a PDF chosen in the panel becomes a picture of the screen's size, made here on the tablet.
+let pdfSources = [];
+let pdfBlobs = [];
+async function renderPdf(slide) {
+  const pdfjs = await import('pdfjs-dist');
+  pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
+  // the whole file in one request (the offline copy keeps it), no fonts loaded into the page, no eval
+  const task = pdfjs.getDocument({ url: slide.src, disableRange: true, disableStream: true, disableFontFace: true, isEvalSupported: false,
+    standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' });   // the 14 standard PDF fonts (Helvetica, Times…), served by the site
+  const doc = await task.promise;
+  const out = [];
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  for (let i = 1; i <= Math.min(doc.numPages, 20); i++) {
+    const page = await doc.getPage(i);
+    const v1 = page.getViewport({ scale: 1 });
+    const scale = Math.min((window.innerWidth * dpr) / v1.width, (window.innerHeight * dpr) / v1.height);
+    const vp = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, canvas, viewport: vp }).promise;
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.9));
+    if (!blob) continue;
+    const url = URL.createObjectURL(blob);
+    pdfBlobs.push(url);
+    out.push({ type: 'image', src: url, w: canvas.width, h: canvas.height, alt: '', caption: i === 1 ? slide.caption : null });
+    page.cleanup();
+  }
+  await task.destroy();
+  return out;
+}
+
+/** The presentation starts at once without the PDFs; their pages join it as soon as they are ready. */
+function withPdfs(data) {
+  const raw = data.slides;
+  pdfSources = raw.filter((s) => s.type === 'pdf').map((s) => s.src);
+  data.slides = raw.filter((s) => s.type !== 'pdf');
+  if (!pdfSources.length) return;
+  const old = pdfBlobs; pdfBlobs = [];
+  (async () => {
+    const list = [];
+    for (const s of raw) {
+      if (s.type !== 'pdf') { list.push(s); continue; }
+      try { list.push(...await renderPdf(s)); } catch (e) { console.warn('PDF', s.src, e); /* a damaged or unsupported file is left out */ }
+    }
+    if (D !== data && pending !== data) return;            // newer content arrived meanwhile
+    old.forEach((u) => URL.revokeObjectURL(u));
+    data.slides = list;
+    if (D === data && mode === 'standby') startSlides();
+  })();
 }
 
 async function load() {
@@ -543,7 +628,7 @@ async function refresh() {
   try {
     const fresh = await load();
     if (fresh.version !== D.version) {
-      if (mode === 'standby') { D = fresh; skeleton(); ui.app.hidden = true; startSlides(); precache(); } else pending = fresh;
+      if (mode === 'standby') { D = fresh; withPdfs(D); skeleton(); ui.app.hidden = true; startSlides(); precache(); } else { pending = fresh; withPdfs(pending); }
     }
   } catch (e) { /* offline: keep showing what we have */ }
 }
@@ -551,6 +636,7 @@ async function refresh() {
 async function boot() {
   try {
     D = await load();
+    withPdfs(D);
   } catch (e) {
     root.querySelector('.k-boot')?.append(h('p', { text: 'Se așteaptă conexiunea la internet…' }));
     setTimeout(boot, 20000);
@@ -558,6 +644,7 @@ async function boot() {
   }
   skeleton();
   mode = 'standby';
+  tell('standby');
   ui.app.hidden = true;
   startSlides();
 

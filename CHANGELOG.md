@@ -2,6 +2,36 @@
 
 ## [Unreleased]
 
+### 2026-12-26 — Tableta de prezentare: aplicație Android blocată, gestionată din panou
+- Added: aplicația Android **Ferestre Partner** pentru tableta din showroom (`android/`). Tableta rulează doar
+  catalogul: fără bara de sus, fără butoanele Acasă și Recente, fără notificări, fără alte aplicații; pornește singură
+  după o repornire; ecranul rămâne aprins cât timp tableta e la încărcat; actualizările Android se instalează noaptea.
+  Aplicațiile instalate de cineva pe tabletă sunt oprite. Dacă pică internetul, prezentarea merge mai departe din
+  memoria tabletei.
+- Added: configurarea „din activare”: tableta resetată citește un cod QR din panou la primul ecran și se configurează
+  singură (Wi-Fi, aplicația descărcată de pe site cu verificarea semnăturii, asocierea cu site-ul). Alternativ, cu `adb`.
+- Added: în panou, tabul **Tabletă de prezentare** (sus în meniu, în locul „Conținut › Tabletă showroom”): tabletele
+  și starea lor (ultimul raport, baterie, ce arată acum, versiunea aplicației, ultima eroare), comenzi (reîncarcă,
+  golește memoria, repornește aplicația), redenumire, scoatere din listă, codul QR pentru o tabletă nouă, PIN-ul de
+  administrare.
+- Added: pe tabletă, 7 atingeri în colțul din stânga sus + PIN deschid ecranul de administrare: asociere cu site-ul,
+  Wi-Fi (5 minute, apoi tableta se blochează singură la loc), reîncărcare, eliberarea tabletei.
+- Added: o versiune nouă a aplicației, publicată odată cu site-ul, se instalează singură pe tabletă (verificată cu SHA-256).
+- Added: documente PDF în prezentare: fiecare pagină (cel mult 20) rulează ca o imagine, întreagă pe ecran.
+- Added: pe tabletă, secțiunea **Profile și culori**: sistemele de profile (Salamander, Aluprof, Reynaers) și pagina
+  Culori, grupate pe PVC și aluminiu; din panou se poate alege altă selecție.
+- Fixed: actele și afișele care nu au forma ecranului (de exemplu un certificat A4) nu apăreau deloc în prezentare,
+  doar fundalul lor estompat. Acum se văd întregi, fără umbra de jos peste ele.
+- Fixed: scripturile site-ului merg și pe tablete și telefoane cu motorul web (WebView/Chrome) mai vechi, de la Chrome 80.
+- Securitate: tableta are o cheie proprie pentru site (pe server se păstrează doar amprenta ei); codul de asociere e de
+  unică folosință, valabil 24 de ore și se anulează după 10 încercări greșite; PIN-ul se păstrează doar ca amprentă;
+  parola Wi-Fi scrisă pentru codul QR nu se salvează. Cheia de semnare a aplicației nu este în cod.
+- Tested: aplicația pe un emulator Android 11 (tabletă 2560×1800): configurare ca administrator al dispozitivului,
+  asociere automată, blocare (Acasă și Recente nu ies din aplicație), comenzi din panou, PIN greșit / corect, Wi-Fi cu
+  revenire după 5 minute, actualizare automată a aplicației, eliberarea tabletei. Configurarea cu cod QR la primul
+  ecran **nu** a putut fi încercată aici (emulatorul nu are asistentul Google de configurare) și nici pe tableta Honor:
+  se verifică la prima tabletă reală. PDF-urile, profilele și panoul: verificate în browser; 8 teste automate noi.
+
 ### 2026-12-22 — Paginile aranjate ca pe site-ul vechi: coloane, poze la mărimea lor, text îngroșat, butoane
 - Fixed: cele 228 de pagini de produse și servicii (57 în română, plus EN, FR, HU) au din nou aranjarea de pe site-ul
   vechi. Am citit fiecare pagină din arhiva site-ului vechi, așa cum o afișa browserul, și am refăcut-o la fel:

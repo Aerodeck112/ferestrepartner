@@ -105,7 +105,7 @@ class KioskTest extends TestCase
         Storage::fake('media');
         $u = User::factory()->create(['is_active' => true]);
         $u->assignRole('editor');
-        $this->actingAs($u)->get(KioskSettings::getUrl(panel: 'admin'))->assertOk()->assertSee('Tableta din showroom')->assertSee('/tableta/');
+        $this->actingAs($u)->get(KioskSettings::getUrl(panel: 'admin'))->assertOk()->assertSee('Tableta de prezentare')->assertSee('/tableta/')->assertSee('Pregătește o tabletă nouă');
 
         Livewire::actingAs($u)->test(KioskSettings::class)
             ->set('data.upload', [UploadedFile::fake()->image('certificat-iso.jpg', 900, 1270)])
