@@ -236,6 +236,9 @@ actualizare cu pozele din showroom durează până la un minut, pentru că preg�
 „Anulează” din Istoric pune la loc versiunea de dinainte. Arhiva se trimite în bucăți de 1 MB, deci limita de încărcare a
 serverului nu contează. Panoul acceptă doar arhivele de actualizare cu lista lor de fișiere (`actualizare.json`) și refuză
 o arhivă deteriorată sau incompletă înainte să scrie ceva. Nu scrie niciodată `.env`, `public/media/` sau `storage/`.
+Când se schimbă bibliotecile PHP, arhiva le conține și pe ele (folderul `vendor`, ~14 MB). Cât se scriu fișierele, site-ul
+public afișează „revenim imediat” (câteva secunde); panoul rămâne deschis. Dacă instalarea se oprește la jumătate, pagina
+Actualizări arată „Repornește site-ul public” și „Actualizează baza de date”.
 Recomandat înainte: backup la bază (phpMyAdmin → Export).
 
 La o versiune nouă completă primești o arhivă cu aplicația. Fă backup la bază (phpMyAdmin → Export) și la `.env`. Înlocuiești

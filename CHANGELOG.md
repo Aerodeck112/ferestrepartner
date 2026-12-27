@@ -34,6 +34,9 @@
   iar panoul rămâne accesibil; dacă o instalare se oprește la jumătate, Setări › Actualizări arată butoanele
   „Repornește site-ul public” și „Actualizează baza de date”.
 - Changed: arhivele de actualizare includ bibliotecile PHP modificate când se schimbă `composer.lock`.
+- Tested: arhiva 2026.12.28 instalată din panou pe o copie a site-ului (Apache, versiunea 2026.12.27 cu bibliotecile
+  vechi): 4.810 fișiere înlocuite, Laravel 12.76 → 12.78, site-ul și panoul funcționale, apoi „Anulează” a pus la loc
+  versiunea veche; instalată și prin extragere (ca din File Manager).
 - Tested: 213 teste automate (1963 verificări), dintre care 6 noi pentru reparațiile de mai sus; local: antete de
   securitate, XSS și SQL injectat în adrese și formulare, accesul fără autentificare la panou și fișiere, conectorul
   VITIM fără cheie, API-ul tabletei, limitele de încercări, modul de mentenanță; pe Apache: fișierele sensibile
