@@ -70,9 +70,6 @@ class SiteUpdate
             || preg_match('#(^|/)\.\.?(/|$)#', $path) === 1 || str_contains($path, '//')) {
             return false;
         }
-        if ($path === 'public/media/.htaccess') {
-            return true;   // the web server's rules for the media folder ship with the code; the pictures themselves never do
-        }
         foreach (self::NEVER as $n) {
             if ($path === rtrim($n, '/') || (str_ends_with($n, '/') && str_starts_with($path, $n))) {
                 return false;

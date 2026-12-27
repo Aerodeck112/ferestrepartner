@@ -197,7 +197,7 @@ class SiteUpdateTest extends TestCase
         $z->close();
         $this->assertSame(1, $m['format']);
         $this->assertTrue(SiteUpdate::allowed('.env.example'));
-        $this->assertTrue(SiteUpdate::allowed('public/media/.htaccess'));   // the folder's rules, never its pictures
+        $this->assertFalse(SiteUpdate::allowed('public/media/.htaccess'));   // its rules are repeated in public/.htaccess
         $this->assertFalse(SiteUpdate::allowed('public/media/poza.jpg'));
         $this->assertFalse(SiteUpdate::allowed('public/media/pagini/.htaccess'));
         $this->assertArrayHasKey('public/build/manifest.json', $m['files']);

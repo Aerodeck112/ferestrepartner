@@ -50,3 +50,16 @@
         Header set Cache-Control "public, max-age=604800"
     </ElseIf>
 </IfModule>
+
+# Media library (also when public/media/.htaccess is older): only pictures, PDF and MP4 are served from /media;
+# an .html, .js or any other file put there answers 403, and an SVG opened on its own cannot run scripts.
+<IfModule mod_authz_core.c>
+    <If "%{REQUEST_URI} =~ m#^/(public/)?media/# && ! %{REQUEST_URI} =~ m#\.(jpe?g|png|webp|avif|gif|svg|pdf|mp4)$#i">
+        Require all denied
+    </If>
+</IfModule>
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/(public/)?media/.*\.svg$#i">
+        Header set Content-Security-Policy "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox"
+    </If>
+</IfModule>

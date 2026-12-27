@@ -38,7 +38,8 @@
   securitate, XSS și SQL injectat în adrese și formulare, accesul fără autentificare la panou și fișiere, conectorul
   VITIM fără cheie, API-ul tabletei, limitele de încercări, modul de mentenanță; pe Apache: fișierele sensibile
   (`.env`, `vendor/`, `storage/`, `composer.lock`, arhivele de actualizare) răspund 404, `/media` servește doar
-  tipurile permise. Site-ul public live nu a fost atacat/scanat.
+  tipurile permise (regula e și în `public/.htaccess`, deci se aplică și unde `public/media/.htaccess` e vechi).
+  Site-ul public live nu a fost atacat/scanat.
 
 ### 2026-12-26 — Actualizări instalate din panou
 - Added: Setări › **Actualizări** (doar super-admin): se încarcă arhiva actualizării, panoul arată ce se schimbă
