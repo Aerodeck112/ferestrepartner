@@ -82,6 +82,7 @@ class MakeUpdatePackage extends Command
             $zip->addFile($notes, SiteUpdate::NOTES);
         }
         $zip->close();
+        app('files')->deleteDirectory(storage_path('framework/update-vendor'));   // the two library builds are only needed while zipping
 
         $this->info(count($files).' files, '.count($manifest['remove']).' to remove → '.$out);
         if ($skipped) {

@@ -190,13 +190,16 @@ class SiteUpdateTest extends TestCase
     {
         $out = dirname($this->root).'/pkg.zip';
         $head = trim((string) shell_exec('git -C '.escapeshellarg(base_path()).' rev-parse HEAD~1'));
-        $this->artisan('fp:update-package', ['--from' => $head, '--title' => 'Test', '--out' => $out])->assertSuccessful();
+        $this->artisan('fp:update-package', ['--from' => $head, '--title' => 'Test', '--out' => $out, '--no-vendor' => true])->assertSuccessful();
         $z = new ZipArchive;
         $z->open($out);
         $m = json_decode($z->getFromName('actualizare.json'), true);
         $z->close();
         $this->assertSame(1, $m['format']);
         $this->assertTrue(SiteUpdate::allowed('.env.example'));
+        $this->assertTrue(SiteUpdate::allowed('public/media/.htaccess'));   // the folder's rules, never its pictures
+        $this->assertFalse(SiteUpdate::allowed('public/media/poza.jpg'));
+        $this->assertFalse(SiteUpdate::allowed('public/media/pagini/.htaccess'));
         $this->assertArrayHasKey('public/build/manifest.json', $m['files']);
         $this->assertEmpty(array_filter(array_keys($m['files']), fn ($n) => str_starts_with($n, 'tests/') || $n === '.env'));
         $r = (new SiteUpdate(base_path(), dirname($this->root).'/s2'))->inspect($out);
