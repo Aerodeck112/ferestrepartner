@@ -44,7 +44,7 @@ class LegacyRedirects
             return response()->view('site.errors.gone', [], 410);
         }
 
-        $target = str_starts_with($rule->target, '/') ? $request->getSchemeAndHttpHost().$rule->target : $rule->target;
+        $target = str_starts_with($rule->target, '/') ? rtrim(url('/'), '/').$rule->target : $rule->target;   // url(): the site's own address, never the Host header
 
         return redirect()->away($target, $rule->code); // away(): keeps the target's trailing slash
     }

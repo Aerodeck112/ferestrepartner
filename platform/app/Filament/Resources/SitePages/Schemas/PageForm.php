@@ -5,6 +5,7 @@ namespace App\Filament\Resources\SitePages\Schemas;
 use App\Models\Language;
 use App\Models\Media;
 use App\Models\Page;
+use App\Services\MediaService;
 use App\Services\PageSaver;
 use App\Support\Locales;
 use App\Support\Translations;
@@ -237,8 +238,7 @@ class PageForm
                             FileUpload::make('upload')->label('sau încarcă o imagine nouă')
                                 ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
                                 ->disk('media')->directory('pagini/'.date('Y'))->visibility('public')->maxSize(20 * 1024)
-                                ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'imagine', 60, '')
-                                    .'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension())),
+                                ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => MediaService::storedName($file, 60)),
                         ]),
                         TextInput::make('alt')->label('Text alternativ (ce se vede în imagine)')->maxLength(200)
                             ->helperText('Pentru cititoare de ecran și Google. Gol = textul alternativ din bibliotecă.'),

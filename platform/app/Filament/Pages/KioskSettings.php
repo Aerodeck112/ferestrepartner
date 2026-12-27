@@ -142,8 +142,7 @@ class KioskSettings extends Page
                     FileUpload::make('upload')->label('Încarcă poze, documente sau reclame')->multiple()->maxFiles(20)->columnSpanFull()
                         ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'application/pdf'])
                         ->disk('media')->directory(Kiosk::FOLDER.'/'.date('Y'))->visibility('public')->maxSize(200 * 1024)
-                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'tableta', 60, '')
-                            .'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension()))
+                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => MediaService::storedName($file, 60))
                         ->helperText(fn () => self::uploadHelp()),
                     Repeater::make('slides')->label('Ce rulează, în ordine')->columnSpanFull()
                         ->simple(Select::make('id')->hiddenLabel()->native(false)->searchable()->required()

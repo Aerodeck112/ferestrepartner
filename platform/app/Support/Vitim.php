@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Support;
 
 use Closure;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -124,7 +126,7 @@ final class Vitim
     public static function routes(bool $llms = true): void
     {
         Route::post('/vitim/command', fn (Request $request) => self::command($request))
-            ->withoutMiddleware(['web', \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
+            ->withoutMiddleware(['web', ValidateCsrfToken::class, VerifyCsrfToken::class])
             ->middleware('throttle:30,1')->name('vitim.command');
         if (! $llms) {
             self::$ownLlms = true;
@@ -229,7 +231,7 @@ final class Vitim
                 || preg_match('/<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex/i', $html) === 1) {
                 return $response;
             }
-            $fixed = self::apply($html, $fixes, $request->url(), $request->path() === '/', self::state()['company'] ?? []);
+            $fixed = self::apply($html, $fixes, url($request->getPathInfo()), $request->path() === '/', self::state()['company'] ?? []);
             if ($fixed !== $html) {
                 $response->setContent($fixed);
             }
@@ -442,7 +444,7 @@ final class Vitim
             $ts = (string) time();
             $nonce = bin2hex(random_bytes(16));
 
-            return Http::timeout(8)->connectTimeout(4)->acceptJson()->withHeaders([
+            return Http::timeout(8)->connectTimeout(4)->withoutRedirecting()->acceptJson()->withHeaders([   // the key never follows a redirect
                 'X-Vitim-Key' => $config['k'],
                 'X-Vitim-Timestamp' => $ts,
                 'X-Vitim-Nonce' => $nonce,

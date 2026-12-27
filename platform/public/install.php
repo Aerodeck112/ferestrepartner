@@ -13,6 +13,10 @@
  */
 
 declare(strict_types=1);
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\Mail;
 
 const FP_MIN_PHP = '8.2.0';
 const FP_EXTENSIONS = ['ctype', 'curl', 'dom', 'fileinfo', 'filter', 'gd', 'iconv', 'intl', 'json', 'mbstring', 'openssl',
@@ -236,6 +240,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
     if (! ctype_digit($in['db_port'])) {
         $errors[] = 'Portul bazei de date trebuie să fie un număr (de obicei 3306).';
     }
+    // names exactly as cPanel makes them (letters, digits, _): anything else could steer the connection elsewhere
+    if (($in['db_name'] !== '' && ! preg_match('/^[A-Za-z0-9_]{1,64}$/', $in['db_name'])) || ($in['db_user'] !== '' && ! preg_match('/^[A-Za-z0-9_]{1,80}$/', $in['db_user']))) {
+        $errors[] = 'Numele bazei de date și al utilizatorului pot conține doar litere, cifre și _ (exact cum apar în cPanel).';
+    }
+    foreach ($in as $k => $v) {
+        if (is_string($v) && preg_match('/[\r\n\x00]/', $v)) {
+            $errors[] = 'Câmpurile nu pot conține rânduri noi.';
+            break;
+        }
+    }
     if ($in['db_name'] === '' || $in['db_user'] === '') {
         $errors[] = 'Completează numele bazei de date și utilizatorul ei.';
     }
@@ -310,7 +324,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
                 $pdo->exec($sql);
                 $n++;
             }
-            $count = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()")->fetchColumn();
+            $count = (int) $pdo->query('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchColumn();
             $pages = (int) $pdo->query('SELECT COUNT(*) FROM pages')->fetchColumn();
             $log[] = ['ok', "Baza de date importată: {$count} tabele, {$pages} pagini."];
             $pdo = null;
@@ -322,6 +336,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
                 'APP_URL' => $in['app_url'], 'APP_NOINDEX' => $in['noindex'] === '1' ? '1' : '0', 'LOG_LEVEL' => 'warning',
                 'DB_CONNECTION' => 'mysql', 'DB_HOST' => $in['db_host'], 'DB_PORT' => $in['db_port'], 'DB_DATABASE' => $in['db_name'],
                 'DB_USERNAME' => $in['db_user'], 'DB_PASSWORD' => $in['db_pass'], 'FP_REQUIRE_2FA' => 'true', 'FP_CANONICAL_REDIRECT' => 'true',
+                'SESSION_SECURE_COOKIE' => str_starts_with($in['app_url'], 'https://') ? 'true' : 'false',
             ];
             if ($in['mail_mode'] === 'smtp') {
                 $values += ['MAIL_MAILER' => 'smtp', 'MAIL_SCHEME' => $in['mail_secure'], 'MAIL_HOST' => $in['mail_host'], 'MAIL_PORT' => $in['mail_port'],
@@ -342,7 +357,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
             // 3. boot the application with the new .env
             require $base.'/vendor/autoload.php';
             $app = require $base.'/bootstrap/app.php';
-            $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+            $kernel = $app->make(Kernel::class);
             $kernel->bootstrap();
             $artisan = function (string $cmd, array $args = []) use ($kernel): string {
                 $code = $kernel->call($cmd, $args);
@@ -357,13 +372,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
             $artisan('migrate', ['--force' => true]);
             $log[] = ['ok', 'Structura bazei de date este la zi.'];
 
-            $user = App\Models\User::firstOrNew(['email' => $in['admin_email']]);
+            $user = User::firstOrNew(['email' => $in['admin_email']]);
             $user->forceFill(['name' => $in['admin_name'], 'password' => $in['admin_pass'], 'is_active' => true, 'email_verified_at' => now()])->save();
             $user->syncRoles(['super-admin']);
             $log[] = ['ok', 'Contul de administrator '.$in['admin_email'].' a fost creat.'];
 
             if ($notify) {
-                App\Models\Setting::put('leads', 'notify_emails', implode(', ', $notify));
+                Setting::put('leads', 'notify_emails', implode(', ', $notify));
                 $log[] = ['ok', 'Cererile de ofertă vor fi trimise la: '.implode(', ', $notify).'.'];
             }
 
@@ -387,7 +402,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ! $blocking) {
 
             if ($in['mail_mode'] === 'smtp' && $in['mail_test'] === '1') {
                 try {
-                    Illuminate\Support\Facades\Mail::raw("Acesta este un e-mail de test trimis la instalarea platformei Ferestre Partner.\n\n"
+                    Mail::raw("Acesta este un e-mail de test trimis la instalarea platformei Ferestre Partner.\n\n"
                         ."Dacă îl primești, formularele site-ului pot trimite notificări și confirmări.\n\n".$in['app_url'],
                         fn ($m) => $m->to($in['admin_email'])->subject('Test e-mail: instalare Ferestre Partner'));
                     $log[] = ['ok', 'E-mailul de test a fost predat serverului de e-mail, către '.$in['admin_email'].'. Verifică și folderul Spam.'];

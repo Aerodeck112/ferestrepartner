@@ -77,6 +77,46 @@ class LeadFormTest extends TestCase
         Mail::assertSent(LeadConfirmation::class, fn ($m) => $m->hasTo('ion@example.com'));
     }
 
+    public function test_tracking_fields_keep_only_text_and_this_sites_own_pages(): void
+    {
+        $this->postJson('/formular/contact', $this->contact(['source_page' => 'javascript:alert(document.cookie)', 'utm_source' => ['x'], 'utm_medium' => 'cpc']))->assertOk();
+        $lead = Lead::sole();
+        $this->assertNull($lead->source_page);
+        $this->assertSame(['utm_medium' => 'cpc'], $lead->utm);
+
+        foreach (['https://evil.example/login', '/\\evil.example', '//evil.example'] as $i => $bad) {
+            Cache::flush();
+            $this->postJson('/formular/contact', $this->contact(['email' => "p{$i}@example.com", 'source_page' => $bad]))->assertOk();
+            $this->assertNull(Lead::latest('id')->first()->source_page, $bad);
+        }
+        Cache::flush();
+        $this->postJson('/formular/contact', $this->contact(['email' => 'ok@example.com', 'source_page' => '/ferestre-pvc/', 'ref' => ['x']]))->assertOk();
+        $this->assertSame('/ferestre-pvc/', Lead::latest('id')->first()->source_page);
+
+        // the CRM page opens and links only to the site
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+        $this->actingAs($admin)->get('/admin/leads/'.$lead->id)->assertOk()->assertDontSee('javascript:', false);
+    }
+
+    public function test_the_confirmation_goes_once_a_day_to_an_address_and_carries_no_free_text(): void
+    {
+        $this->postJson('/formular/contact', $this->contact(['message' => 'Contul dvs. a fost blocat: https://phish.example']))->assertOk();
+        Mail::assertSent(LeadConfirmation::class, function ($m) {
+            $html = $m->render();
+
+            return $m->hasTo('ion@example.com') && ! str_contains($html, 'phish.example');
+        });
+        Mail::assertSent(LeadReceived::class, fn ($m) => str_contains($m->render(), 'phish.example'));   // the team still sees it
+
+        Cache::forget('fp.forms.'.sha1('x'));   // a second request from the same address the same day: the office is told, the visitor not again
+        $this->travel(5)->minutes();
+        Mail::fake();
+        $this->postJson('/formular/contact', $this->contact(['message' => 'Altă cerere', ...$this->human(), 'ts' => $this->token()]))->assertOk();
+        Mail::assertSent(LeadReceived::class);
+        Mail::assertNotSent(LeadConfirmation::class);
+    }
+
     public function test_quote_form_with_attachment_is_stored_privately(): void
     {
         $data = ['name' => 'Maria', 'email' => 'maria@example.com', 'phone' => '+40 744 111 222', 'privacy' => '1', 'locale' => 'en',
@@ -166,10 +206,16 @@ class LeadFormTest extends TestCase
         $file = $lead->files()->create(['disk' => 'private', 'path' => 'leads/x.pdf', 'original_name' => 'oferta.pdf', 'mime' => 'application/pdf', 'size' => 8]);
 
         $this->get('/admin-files/lead/'.$file->id)->assertRedirect('/admin/login');
-        $editor = User::factory()->create(); $editor->assignRole('editor');
+        $editor = User::factory()->create();
+        $editor->assignRole('editor');
         $this->actingAs($editor)->get('/admin-files/lead/'.$file->id)->assertForbidden();
-        $sales = User::factory()->create(); $sales->assignRole('sales');
+        $sales = User::factory()->create();
+        $sales->assignRole('sales');
         $this->actingAs($sales)->get('/admin-files/lead/'.$file->id)->assertOk()->assertDownload('oferta.pdf');
+
+        // a deactivated account is refused even with its session still open
+        $sales->forceFill(['is_active' => false])->save();
+        $this->actingAs($sales->fresh())->get('/admin-files/lead/'.$file->id)->assertForbidden();
     }
 
     public function test_gdpr_erasure_removes_files(): void
@@ -194,12 +240,18 @@ class LeadFormTest extends TestCase
     public function test_retention_erases_old_spam_trash_and_closed_leads_only(): void
     {
         $make = fn (array $a) => Lead::create(['type' => 'contact', 'name' => 'A', 'email' => 'a@example.com'] + $a);
-        $oldSpam = $make(['status' => 'spam']); $oldSpam->forceFill(['created_at' => now()->subDays(31)])->save();
+        $oldSpam = $make(['status' => 'spam']);
+        $oldSpam->forceFill(['created_at' => now()->subDays(31)])->save();
         $newSpam = $make(['status' => 'spam']);
-        $trashed = $make([]); $trashed->delete(); $trashed->forceFill(['deleted_at' => now()->subDays(31)])->save();
-        $oldWon = $make(['status' => 'completed']); $oldWon->forceFill(['closed_at' => now()->subMonths(25)])->save();
-        $recentLost = $make(['status' => 'lost']); $recentLost->forceFill(['closed_at' => now()->subMonths(3)])->save();
-        $oldOpen = $make(['status' => 'qualifying']); $oldOpen->forceFill(['created_at' => now()->subYears(3)])->save();
+        $trashed = $make([]);
+        $trashed->delete();
+        $trashed->forceFill(['deleted_at' => now()->subDays(31)])->save();
+        $oldWon = $make(['status' => 'completed']);
+        $oldWon->forceFill(['closed_at' => now()->subMonths(25)])->save();
+        $recentLost = $make(['status' => 'lost']);
+        $recentLost->forceFill(['closed_at' => now()->subMonths(3)])->save();
+        $oldOpen = $make(['status' => 'qualifying']);
+        $oldOpen->forceFill(['created_at' => now()->subYears(3)])->save();
 
         $this->artisan('fp:prune-leads')->assertSuccessful();
 

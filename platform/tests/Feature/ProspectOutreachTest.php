@@ -199,6 +199,21 @@ class ProspectOutreachTest extends TestCase
         $this->get(DatabaseUpdate::getUrl())->assertOk()->assertSee('Baza de date este la zi');
     }
 
+    public function test_the_link_from_the_email_sends_only_to_the_firm(): void
+    {
+        Mail::fake();
+        [$proposal, $url] = $this->pendingProposal();
+        $body = ['decision' => 'send', 'subject' => 'Colaborare', 'body' => "Bună ziua,\n\nText."];
+        $this->post($url, $body + ['to_email' => 'victima@gmail.com'])->assertSessionHasErrors('to_email');
+        $this->post($url, $body + ['to_email' => 'altcineva@evil.example'])->assertSessionHasErrors('to_email');
+        $this->assertSame('pending', $proposal->fresh()->status);
+        Mail::assertNothingSent();
+
+        // another address on the firm's own domain is fine
+        $this->post($url, $body + ['to_email' => 'vanzari@albaconstruct.ro'])->assertSessionHasNoErrors();
+        $this->assertSame(['sent', 'vanzari@albaconstruct.ro'], [$proposal->fresh()->status, $proposal->fresh()->to_email]);
+    }
+
     /** @return array{0: ProspectProposal, 1: string} */
     protected function pendingProposal(): array
     {

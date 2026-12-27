@@ -31,7 +31,7 @@ class BiExport
                 $w->getCurrentSheet()->setName(mb_substr($title, 0, 31));
                 $w->addRow(Row::fromValues($head, $bold));
                 foreach ($rows as $row) {
-                    $w->addRow(Row::fromValues($row));
+                    $w->addRow(Row::fromValues(SpreadsheetSafe::row($row)));
                 }
             };
             $metrics = fn (string $group, array $m) => array_map(fn ($x) => [$group, $x[0], is_float($x[1]) || is_int($x[1]) ? $x[1] : (string) ($x[1] ?? ''),

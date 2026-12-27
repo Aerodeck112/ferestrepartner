@@ -101,7 +101,7 @@ class EmailFinder
                 if (! ($pin = WebsiteCheck::resolvePublic($url))) {
                     return [null, $url];
                 }
-                $res = Http::timeout(12)->withoutRedirecting()->withOptions(['curl' => [CURLOPT_RESOLVE => [$pin]]])
+                $res = Http::timeout(12)->withoutRedirecting()->withOptions(['curl' => [CURLOPT_RESOLVE => [$pin]] + WebsiteCheck::SIZE_CAP])
                     ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; FerestrePartner-verificare/1.0)', 'Accept' => 'text/html'])
                     ->get($url);
                 if (! $res->redirect() || $hop >= 5) {

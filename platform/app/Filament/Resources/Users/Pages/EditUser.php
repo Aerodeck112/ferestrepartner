@@ -7,6 +7,8 @@ use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class EditUser extends EditRecord
@@ -39,7 +41,16 @@ class EditUser extends EditRecord
                 throw ValidationException::withMessages(['data.role' => 'Nu îți poți retrage singur rolul de super-admin.']);
             }
         }
-        $record->fill(collect($data)->only(['name', 'email', 'password', 'is_active'])->all())->save();
+        // a new password or a deactivated account ends that person's other sessions and "remember me" logins
+        $endSessions = ! $record->is($me) && (filled($data['password'] ?? null) || (array_key_exists('is_active', $data) && ! $data['is_active']));
+        $record->fill(collect($data)->only(['name', 'email', 'password', 'is_active'])->all());
+        if ($endSessions) {
+            $record->setRememberToken(Str::random(60));
+            if (config('session.driver') === 'database') {
+                DB::table(config('session.table', 'sessions'))->where('user_id', $record->getKey())->delete();
+            }
+        }
+        $record->save();
         $record->syncRoles([$role]);
 
         return $record;

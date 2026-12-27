@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Support\Configurator;
+use App\Support\CrmLink;
+use App\Support\LeadScore;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Lead extends Model
 {
@@ -75,14 +79,14 @@ class Lead extends Model
         });
         // the score follows the data (the team's estimated value counts too)
         static::saving(function (Lead $lead) {
-            [$lead->score, $lead->score_reasons] = \App\Support\LeadScore::compute($lead);
+            [$lead->score, $lead->score_reasons] = LeadScore::compute($lead);
         });
         static::created(function (Lead $lead) {
             if (! $lead->reference) {
                 $lead->forceFill(['reference' => sprintf('FP-%s-%05d', $lead->created_at?->format('Y') ?? date('Y'), $lead->id)])->saveQuietly();
             }
             // same e-mail / phone → same contact; company by name (brief §13 Contacte / Companii)
-            \App\Support\CrmLink::lead($lead);
+            CrmLink::lead($lead);
         });
     }
 
@@ -133,29 +137,30 @@ class Lead extends Model
     }
 
     /** Label/value rows of what the visitor sent, translated into $locale (e-mails, admin). */
-    public function summary(string $locale): array
+    /** @param bool $forVisitor the confirmation sent to the visitor: without the free text they typed (it could be anyone's address) */
+    public function summary(string $locale, bool $forVisitor = false): array
     {
         $t = fn (string $k, array $r = []) => trans('forms.'.$k, $r, $locale);
         $opt = fn (string $g, $keys) => collect((array) $keys)->map(fn ($k) => $t("options.$g.$k"))->implode(', ');
         $rows = [
-            [$t('name'), $this->name], [$t('email'), $this->email], [$t('phone'), $this->phone], [$t('company'), $this->company],
+            [$t('name'), $forVisitor ? Str::limit((string) $this->name, 60) : $this->name], [$t('email'), $this->email], [$t('phone'), $this->phone], [$t('company'), $this->company],
         ];
         $c = fn (string $k) => trans('configurator.'.$k, [], $locale);
         if ($this->type === 'contact') {
             $rows[] = [$t('subject'), $this->subject ? $t("options.subjects.{$this->subject}") : null];
-            $rows[] = [$t('message'), $this->message];
+            $rows[] = [$t('message'), $forVisitor ? null : $this->message];
         } elseif ($this->type === 'configurator') {
             $rows[] = [$c('client_type'), $this->client_type ? $c("options.client_types.{$this->client_type}") : null];
             $rows[] = [$t('project_type'), $this->project_type ? $t("options.project_types.{$this->project_type}") : null];
             foreach (array_values($this->items ?? []) as $i => $item) {
-                $rows[] = [trans('configurator.item_n', ['n' => $i + 1], $locale), \App\Support\Configurator::describe($item, $locale)];
+                $rows[] = [trans('configurator.item_n', ['n' => $i + 1], $locale), Configurator::describe($item, $locale)];
             }
-            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($this->country, $locale) : ''), ', ')];
+            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.Configurator::countryName($this->country, $locale) : ''), ', ')];
             $rows[] = [$c('services'), $opt('services', $this->services)];
             $rows[] = [$t('project_stage'), $this->project_stage ? $t("options.project_stages.{$this->project_stage}") : null];
             $rows[] = [$c('timeline'), $this->timeline ? $c("options.timelines.{$this->timeline}") : null];
             $rows[] = [$t('budget'), $this->budget && $this->budget !== 'na' ? $t("options.budgets.{$this->budget}") : null];
-            $rows[] = [$t('details'), $this->message];
+            $rows[] = [$t('details'), $forVisitor ? null : $this->message];
             $rows[] = [$t('preferred_contact'), $this->preferred_contact ? $t("options.contact_methods.{$this->preferred_contact}") : null];
             $rows[] = [$t('files'), $this->files()->count() ?: null];
         } else {
@@ -165,11 +170,11 @@ class Lead extends Model
             $rows[] = [$t('project_stage'), $this->project_stage ? $t("options.project_stages.{$this->project_stage}") : null];
             $rows[] = [$t('openings'), $this->openings];
             $rows[] = [$t('dimensions'), $this->dimensions];
-            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.\App\Support\Configurator::countryName($this->country, $locale) : ''), ', ')];
+            $rows[] = [$t('city'), trim($this->city.($this->county ? ', '.$this->county : '').($this->country && $this->country !== 'RO' ? ', '.Configurator::countryName($this->country, $locale) : ''), ', ')];
             $rows[] = [$t('services'), $opt('services', $this->services)];
             $rows[] = [$c('timeline'), $this->timeline ? $c("options.timelines.{$this->timeline}") : null];
             $rows[] = [$t('budget'), $this->budget && $this->budget !== 'na' ? $t("options.budgets.{$this->budget}") : null];
-            $rows[] = [$t('details'), $this->message];
+            $rows[] = [$t('details'), $forVisitor ? null : $this->message];
             $rows[] = [$t('preferred_contact'), $this->preferred_contact ? $t("options.contact_methods.{$this->preferred_contact}") : null];
             $rows[] = [$t('files'), $this->files()->count() ?: null];
         }
@@ -196,7 +201,7 @@ class Lead extends Model
         $this->activities()->create(['user_id' => $by?->id, 'type' => 'status', 'body' => $note,
             'meta' => array_filter(['from' => $old, 'to' => $status, 'reason' => $this->lost_reason])]);
         if ($status === 'spam') {
-            \App\Support\CrmLink::detachSpam($this);
+            CrmLink::detachSpam($this);
         }
     }
 

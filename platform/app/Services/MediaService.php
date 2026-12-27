@@ -21,6 +21,25 @@ class MediaService
     public const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'image/svg+xml',
         'application/pdf', 'video/mp4'];
 
+    /** The extension a stored upload gets, from its detected content type: never the one the browser sent. */
+    public const EXTENSIONS = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/avif' => 'avif', 'image/gif' => 'gif',
+        'image/svg+xml' => 'svg', 'application/pdf' => 'pdf', 'video/mp4' => 'mp4'];
+
+    /**
+     * The file name for an upload to public/media: a slug of the original name, a random suffix and the extension of the
+     * detected type. A file named "x.html" that looks like a picture is stored as ".jpg", so the web server never serves
+     * it as a page (public/media/.htaccess also refuses every other extension).
+     */
+    public static function storedName(UploadedFile $file, int $slugLength = 80): string
+    {
+        $real = $file->getRealPath();
+        $mime = $real && is_file($real) ? (new \finfo(FILEINFO_MIME_TYPE))->file($real) : $file->getMimeType();   // what the bytes are
+        $ext = self::EXTENSIONS[strtolower((string) $mime)] ?? 'bin';
+
+        return Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'fisier', $slugLength, '')
+            .'-'.Str::lower(Str::random(6)).'.'.$ext;
+    }
+
     protected ?ImageManager $images = null;
 
     public function images(): ImageManager

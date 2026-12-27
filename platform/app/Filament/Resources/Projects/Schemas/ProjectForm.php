@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projects\Schemas;
 
 use App\Models\Language;
 use App\Models\ProjectCategory;
+use App\Services\MediaService;
 use App\Support\Locales;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -35,8 +36,7 @@ class ProjectForm
                             ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
                             ->disk('media')->directory('proiecte/'.date('Y'))->visibility('public')
                             ->maxSize(20 * 1024)->maxFiles(80)->minFiles(1)->required()
-                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'foto', 60, '')
-                                .'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension()))
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => MediaService::storedName($file, 60))
                             ->helperText('JPG, PNG, WebP sau AVIF, maximum 20 MB pe fotografie. Site-ul generează automat variantele optimizate.'),
                     ]),
                 Section::make('Denumire și descriere')

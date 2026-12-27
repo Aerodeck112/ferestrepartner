@@ -9,6 +9,7 @@ use App\Models\LeadActivity;
 use App\Models\LeadTask;
 use App\Support\Configurator;
 use App\Support\LeadScore;
+use App\Support\SafeMarkdown;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
@@ -90,13 +91,13 @@ class LeadInfolist
                 TextEntry::make('first_contacted_at')->label('Primul contact')->placeholder('—')->dateTime('d.m.Y H:i', 'Europe/Bucharest'),
                 TextEntry::make('source')->label('Sursă')
                     ->state(fn (Lead $r) => collect([
-                        $r->utm['utm_source'] ?? null ? 'utm: '.$r->utm['utm_source'].(isset($r->utm['utm_medium']) ? ' / '.$r->utm['utm_medium'] : '').(isset($r->utm['utm_campaign']) ? ' / '.$r->utm['utm_campaign'] : '') : null,
+                        is_string($r->utm['utm_source'] ?? null) ? 'utm: '.$r->utm['utm_source'].(isset($r->utm['utm_medium']) ? ' / '.$r->utm['utm_medium'] : '').(isset($r->utm['utm_campaign']) ? ' / '.$r->utm['utm_campaign'] : '') : null,
                         isset($r->utm['gclid']) ? 'Google Ads (gclid)' : null,
                         isset($r->utm['fbclid']) ? 'Facebook (fbclid)' : null,
                         $r->referrer ? 'venit de pe: '.parse_url($r->referrer, PHP_URL_HOST) : null,
                     ])->filter()->implode("\n") ?: 'Direct / necunoscut'),
                 TextEntry::make('source_page')->label('Pagina formularului')->placeholder('—')->limit(60)
-                    ->url(fn (Lead $r) => $r->source_page, shouldOpenInNewTab: true),
+                    ->url(fn (Lead $r) => $r->source_page && ($path = SafeMarkdown::internal($r->source_page)) ? url($path) : null, shouldOpenInNewTab: true),
                 TextEntry::make('consent_at')->label('Acord GDPR')->dateTime('d.m.Y H:i', 'Europe/Bucharest')
                     ->helperText(fn (Lead $r) => $r->consent_text),
                 TextEntry::make('marketing_consent_at')->label('Acord marketing (opțional)')->placeholder('Nu')

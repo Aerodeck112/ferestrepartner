@@ -235,6 +235,7 @@ class SiteUpdate
         }
         @set_time_limit(600);
         @ignore_user_abort(true);
+        $down = false;
         try {
             $check = $this->inspect($zipPath);
             if (! $check['ok']) {
@@ -262,8 +263,10 @@ class SiteUpdate
                 'replaced' => array_values(array_merge($check['changed'], $check['remove'])), 'added' => $check['new'],
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
-            // no maintenance mode: writing a few hundred files takes about a second, while a site left "down" by a crash
-            // in the middle would lock out the panel too (it is the panel that would have to bring it back)
+            // the public site waits ("back in a minute") while the files are written; the panel stays reachable, so a
+            // site left down by a crash in the middle is brought back from Setări › Actualizări
+            $this->maintenance(true);
+            $down = true;
             $zip = new ZipArchive;
             $zip->open($zipPath, ZipArchive::RDONLY);
             $written = 0;
@@ -300,6 +303,9 @@ class SiteUpdate
             return ['ok' => false, 'message' => 'Actualizarea s-a oprit: '.Str::limit($e->getMessage(), 300).(isset($written) && $written > 0 ? ' Fișierele de dinainte au fost puse la loc.' : ''),
                 'written' => 0, 'backup' => null];
         } finally {
+            if ($down) {
+                $this->maintenance(false);
+            }
             $lock->release();
         }
     }
@@ -404,10 +410,24 @@ class SiteUpdate
         return $ran;
     }
 
+    /** Public site on hold while files are written (only on the real site, not on a copy in the tests). */
+    public function maintenance(bool $on): void
+    {
+        if ($this->root !== base_path()) {
+            return;
+        }
+        try {
+            Artisan::call($on ? 'down' : 'up', $on ? ['--retry' => 30, '--refresh' => 30] : []);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
     /** Cached config, routes and views of the old version are dropped; PHP's code cache is emptied. */
     protected function forgetCompiled(): void
     {
-        foreach (glob($this->root.'/bootstrap/cache/{config,routes-v7,events}.php', GLOB_BRACE) ?: [] as $f) {
+        // packages.php and services.php are rebuilt from vendor/composer/installed.json when missing (new libraries)
+        foreach (glob($this->root.'/bootstrap/cache/{config,routes-v7,events,packages,services}.php', GLOB_BRACE) ?: [] as $f) {
             @unlink($f);
         }
         if ($this->root === base_path()) {

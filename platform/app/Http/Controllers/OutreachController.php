@@ -9,6 +9,7 @@ use App\Models\ProspectProposal;
 use App\Services\Prospecting\Outreach;
 use App\Services\Prospecting\ProposalWriter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
@@ -31,6 +32,20 @@ class OutreachController extends Controller
     {
         $proposal->load('prospect', 'digest');
         abort_unless($proposal->prospect, 404);
+        // one decision at a time: two clicks (or two tabs) never send the same proposal twice
+        $lock = Cache::lock('fp.proposal.decide.'.$proposal->id, 60);
+        if (! $lock->get()) {
+            return redirect()->to($request->fullUrl());
+        }
+        try {
+            return $this->decideLocked($request, $proposal->fresh(['prospect', 'digest']));
+        } finally {
+            $lock->release();
+        }
+    }
+
+    protected function decideLocked(Request $request, ProspectProposal $proposal)
+    {
         if ($proposal->status !== 'pending') {
             return redirect()->to($request->fullUrl());   // decided already: the page says how
         }
@@ -55,6 +70,11 @@ class OutreachController extends Controller
         if ($left = Outreach::placeholders($data['subject']."\n".$data['body'])) {
             return back()->withInput()->withErrors(['body' => 'Mai sunt de completat: '.implode(', ', $left).'.']);
         }
+        // the link from the e-mail may fix the text, but sends only to the firm itself: its address found on its own site,
+        // or another address on the same domain. Any other recipient is set from the panel, signed in.
+        if (! $this->firmAddress(mb_strtolower(trim($data['to_email'])), $proposal)) {
+            return back()->withInput()->withErrors(['to_email' => 'Din acest link se poate trimite doar la adresa firmei (sau la o adresă de pe domeniul ei). Altă adresă se pune din panou.']);
+        }
         if (ProspectExclusion::where('email', mb_strtolower($data['to_email']))->where('reason', 'like', 'A cerut%')->exists()) {
             return back()->withInput()->withErrors(['to_email' => 'Această adresă a cerut să nu mai fie contactată.']);
         }
@@ -75,6 +95,22 @@ class OutreachController extends Controller
         }
 
         return redirect()->to($request->fullUrl())->with('done', 'approved');
+    }
+
+    protected function firmAddress(string $email, ProspectProposal $proposal): bool
+    {
+        $known = array_filter(array_map(fn ($e) => mb_strtolower(trim((string) $e)), [$proposal->getOriginal('to_email'), $proposal->prospect->email]));
+        if (in_array($email, $known, true)) {
+            return true;
+        }
+        $domain = Str::after($email, '@');
+        $firmDomains = array_filter(array_map(fn ($v) => mb_strtolower(preg_replace('/^www\./', '', (string) $v)), [
+            $proposal->prospect->domain ?? null, parse_url((string) $proposal->prospect->website, PHP_URL_HOST),
+            $proposal->prospect->email ? Str::after(mb_strtolower($proposal->prospect->email), '@') : null,
+        ]));
+        $free = ['gmail.com', 'yahoo.com', 'yahoo.ro', 'outlook.com', 'hotmail.com', 'icloud.com', 'live.com', 'mail.com', 'proton.me', 'protonmail.com'];
+
+        return $domain !== '' && ! in_array($domain, $free, true) && in_array($domain, $firmDomains, true);
     }
 
     public function optOutForm(Request $request)

@@ -9,6 +9,7 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 
 /**
  * Setări › Actualizări: the super-admin uploads the update archive and installs it from the panel (see SiteUpdate).
@@ -33,9 +34,11 @@ class SiteUpdates extends Page
     /** The archive being looked at: "u:<id>" (uploaded here) or "m:<file>" (put in storage/app/actualizari by hand). */
     public ?string $archive = null;
 
+    #[Locked]
     public ?array $check = null;
 
     /** checked → installed (files written, database next) → done */
+    #[Locked]
     public ?string $step = null;
 
     public ?string $message = null;
@@ -141,6 +144,21 @@ class SiteUpdates extends Page
             ->{$r['ok'] ? 'success' : 'danger'}()->persistent()->send();
     }
 
+    /** Brings the public site back if an update stopped while it was on hold, and finishes the database step. */
+    public function siteUp(): void
+    {
+        abort_unless(static::canAccess(), 403);
+        $this->updater()->maintenance(false);
+        Notification::make()->title('Site-ul public funcționează din nou')->success()->send();
+    }
+
+    public function resumeFinish(): void
+    {
+        abort_unless(static::canAccess(), 403);
+        $this->step = 'installed';
+        $this->finish();
+    }
+
     protected function getViewData(): array
     {
         $u = $this->updater();
@@ -148,6 +166,8 @@ class SiteUpdates extends Page
 
         return [
             'version' => $u->version(),
+            'down' => app()->isDownForMaintenance(),
+            'unfinished' => ($h = $u->history()[0] ?? null) && $h['state'] === 'installed' && $this->step === null,
             'problems' => $u->problems(),
             'history' => $u->history(),
             'undoable' => $u->undoable(),

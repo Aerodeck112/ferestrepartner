@@ -331,8 +331,8 @@ final class BlockLayout
         if ($path === '' || $path === '#') {
             return self::$hrefCache[$href] = null;
         }
-        if (preg_match('#^[a-z]+:#i', $path)) {
-            return self::$hrefCache[$href] = $path;
+        if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $path)) {   // other sites, e-mail and phone only (never javascript: or data:)
+            return self::$hrefCache[$href] = preg_match('#^(https?:|mailto:|tel:)#i', $path) ? $path : null;
         }
         $target = Redirect::where('source_hash', sha1(Redirect::normalize(parse_url($path, PHP_URL_PATH) ?: '/')))->where('is_active', true)->value('target');
 

@@ -54,13 +54,22 @@ class KioskDeviceTest extends TestCase
         $this->assertSame(1, KioskDevice::count());
     }
 
-    public function test_ten_wrong_codes_cancel_the_code(): void
+    public function test_wrong_codes_block_the_guesser_without_cancelling_the_code_for_the_tablet(): void
     {
         $code = KioskApp::newPairCode();
+        $wrong = $code === '111111' ? '222222' : '111111';
         for ($i = 0; $i < 10; $i++) {
-            KioskApp::usePairCode($code === '111111' ? '222222' : '111111');
+            KioskApp::usePairCode($wrong, '203.0.113.9');
         }
-        $this->assertFalse(KioskApp::usePairCode($code));
+        $this->assertFalse(KioskApp::usePairCode($code, '203.0.113.9'));   // that address is blocked, even with the right code
+        $this->assertTrue(KioskApp::usePairCode($code, '192.168.1.20'));   // the tablet in the showroom still pairs
+
+        $code = KioskApp::newPairCode();
+        $wrong = $code === '111111' ? '222222' : '111111';
+        for ($i = 0; $i < 50; $i++) {
+            KioskApp::usePairCode($wrong, '198.51.100.'.$i);
+        }
+        $this->assertFalse(KioskApp::usePairCode($code, '192.168.1.20'));  // many addresses together: the code is cancelled
     }
 
     public function test_the_tablet_reports_and_runs_the_commands_from_the_panel(): void

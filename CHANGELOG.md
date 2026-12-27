@@ -2,6 +2,44 @@
 
 ## [Unreleased]
 
+### 2026-12-27 — Audit de securitate (scanare, verificare, reparații)
+- Security: bibliotecile PHP actualizate (Laravel 12.78, Symfony, Guzzle, Filament, Livewire, Carbon, CommonMark,
+  OpenSpout și altele, 44 de pachete). `composer audit`: 0 vulnerabilități cunoscute (înainte: mai multe, între care
+  injecție SQL în eloquent-power-joins, încărcări de fișiere în symfony/http-foundation, Guzzle). `npm audit`: 0.
+- Security: fișierele încărcate în biblioteca media (imagini, proiecte, pagini, tabletă) primesc extensia după
+  conținutul real, nu după numele trimis de browser; `public/media/.htaccess` servește doar imagini, PDF și MP4
+  (un fișier .html/.js pus acolo primește 403), iar un SVG deschis direct nu poate rula scripturi.
+- Security: fișierele din panou (`/admin-files/...`: atașamentele clienților, CV-urile, încărcarea actualizărilor)
+  refuză un cont dezactivat, chiar cu sesiunea încă deschisă; schimbarea parolei sau dezactivarea unui cont închide
+  celelalte sesiuni ale lui și „ține-mă minte”.
+- Security: câmpurile de urmărire din formulare (pagina formularului, utm) se păstrează doar ca text și doar ca
+  pagini ale site-ului: un link `javascript:` sau spre alt site nu mai ajunge ca link în fișa clientului din CRM.
+- Security: e-mailul de confirmare către vizitator nu mai copiază mesajul scris în formular și pleacă o singură
+  dată pe zi către aceeași adresă (formularul nu poate fi folosit pentru a trimite mesaje în numele firmei); echipa
+  primește în continuare cererea completă.
+- Security: exporturile Excel/CSV (solicitări, firme, rapoarte) scriu ca text valorile care încep cu `=`, `+`, `-`, `@`
+  (un nume de forma `=HYPERLINK(...)` nu mai devine formulă la deschiderea fișierului).
+- Security: linkul de aprobare din e-mailul cu sugestii de prospectare trimite doar la adresa firmei sau pe domeniul
+  ei; altă adresă se pune din panou. Două clicuri simultane nu mai trimit mesajul de două ori.
+- Security: verificarea site-urilor firmelor (prospectare, căutarea adreselor de e-mail) refuză și adresele interne
+  scrise sub formă IPv6 sau din rețele rezervate, și citește cel mult 2 MB dintr-o pagină.
+- Security: installerul acceptă pentru baza de date doar nume ca în cPanel (litere, cifre, _) și refuză rândurile noi
+  în câmpuri; cookie-ul de sesiune circulă doar prin https când site-ul este pe https.
+- Security: codul de asociere al tabletei nu mai poate fi anulat de oricine: încercările greșite blochează adresa
+  care le face, nu codul.
+- Security: linkurile puse în paginile editate acceptă doar http(s), e-mail și telefon; redirecționările folosesc
+  adresa site-ului, nu antetul Host trimis de vizitator; linkurile asistentului nu mai pot duce în afara site-ului
+  prin `/\`.
+- Changed: în timpul instalării unei actualizări, site-ul public afișează „revenim imediat” (cel mult câteva secunde),
+  iar panoul rămâne accesibil; dacă o instalare se oprește la jumătate, Setări › Actualizări arată butoanele
+  „Repornește site-ul public” și „Actualizează baza de date”.
+- Changed: arhivele de actualizare includ bibliotecile PHP modificate când se schimbă `composer.lock`.
+- Tested: 213 teste automate (1963 verificări), dintre care 6 noi pentru reparațiile de mai sus; local: antete de
+  securitate, XSS și SQL injectat în adrese și formulare, accesul fără autentificare la panou și fișiere, conectorul
+  VITIM fără cheie, API-ul tabletei, limitele de încercări, modul de mentenanță; pe Apache: fișierele sensibile
+  (`.env`, `vendor/`, `storage/`, `composer.lock`, arhivele de actualizare) răspund 404, `/media` servește doar
+  tipurile permise. Site-ul public live nu a fost atacat/scanat.
+
 ### 2026-12-26 — Actualizări instalate din panou
 - Added: Setări › **Actualizări** (doar super-admin): se încarcă arhiva actualizării, panoul arată ce se schimbă
   (fișiere înlocuite, noi, șterse, modificări ale bazei de date, notele versiunii), apoi o instalează și aplică singur

@@ -58,7 +58,7 @@ class ProspectExport
                 $query->chunk(200, function ($rows) use ($out, &$google) {
                     foreach ($rows as $p) {
                         $google += $p->google_content ? 1 : 0;
-                        fputcsv($out, self::row($p), ';');
+                        fputcsv($out, SpreadsheetSafe::row(self::row($p)), ';');
                     }
                 });
                 if ($google) {
@@ -80,7 +80,7 @@ class ProspectExport
             $query->chunk(200, function ($rows) use ($w, &$google) {
                 foreach ($rows as $p) {
                     $google += $p->google_content ? 1 : 0;
-                    $w->addRow(Row::fromValues(self::row($p)));
+                    $w->addRow(Row::fromValues(SpreadsheetSafe::row(self::row($p))));
                 }
             });
             if ($google) {

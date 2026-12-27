@@ -32,7 +32,7 @@ class SiteController extends Controller
         if ($pi !== '/' && ! str_ends_with($pi, '/')) {
             $qs = $request->getQueryString();
 
-            return redirect()->away($request->getSchemeAndHttpHost().$pi.'/'.($qs ? '?'.$qs : ''), 301);
+            return redirect()->away(rtrim(url('/'), '/').$pi.'/'.($qs ? '?'.$qs : ''), 301);   // url(): the site's own address, not the Host header
         }
         [$locale, $path] = $this->resolveLocale(trim($path, '/'));
         app()->setLocale($locale);
@@ -315,8 +315,8 @@ class SiteController extends Controller
     protected function localHref(string $href): ?string
     {
         $path = preg_replace('#^https?://(www\.)?ferestrepartner\.ro#', '', $href);
-        if ($path === '' || $path === '#' || preg_match('#^[a-z]+:#i', $path)) {
-            return $path !== '' && $path !== '#' ? $path : null;
+        if ($path === '' || $path === '#' || preg_match('#^[a-z][a-z0-9+.-]*:#i', $path)) {   // never javascript: or data:
+            return $path !== '' && $path !== '#' && preg_match('#^(https?:|mailto:|tel:)#i', $path) ? $path : null;
         }
         $target = Redirect::where('source_hash', sha1(Redirect::normalize(parse_url($path, PHP_URL_PATH) ?: '/')))->where('is_active', true)->value('target');
 

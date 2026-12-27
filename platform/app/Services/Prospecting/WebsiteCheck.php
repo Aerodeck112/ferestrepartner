@@ -7,6 +7,7 @@ use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\IpUtils;
 
 /**
  * Opens the firm's site once (home page only) to see that it answers and what it calls itself. Nothing is copied.
@@ -14,6 +15,15 @@ use Illuminate\Support\Str;
  */
 class WebsiteCheck
 {
+    /** A firm's page is read up to 2 MB: a site that streams endlessly is cut off instead of filling the memory. */
+    public const SIZE_CAP = [CURLOPT_MAXFILESIZE => 2_000_000, CURLOPT_NOPROGRESS => false,
+        CURLOPT_XFERINFOFUNCTION => [self::class, 'tooBig']];
+
+    public static function tooBig($curl, int $total, int $done): int
+    {
+        return $done > 2_000_000 ? 1 : 0;
+    }
+
     public function check(Prospect $p): array
     {
         if (blank($p->website)) {
@@ -27,7 +37,7 @@ class WebsiteCheck
 
                     return ['ok' => false, 'error' => 'Adresa site-ului nu este una publică.'];
                 }
-                $res = Http::timeout(15)->withoutRedirecting()->withOptions(['curl' => [CURLOPT_RESOLVE => [$pin]]]) // no second DNS answer
+                $res = Http::timeout(15)->withoutRedirecting()->withOptions(['curl' => [CURLOPT_RESOLVE => [$pin]] + WebsiteCheck::SIZE_CAP]) // no second DNS answer
                     ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; FerestrePartner-verificare/1.0)', 'Accept' => 'text/html'])
                     ->get($url);
                 if (! $res->redirect() || $hop >= 5) {
@@ -72,12 +82,27 @@ class WebsiteCheck
             return null;
         }
         foreach ($ips as $ip) {
-            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            if (! self::publicIp($ip)) {
                 return null;
             }
         }
         $ip = str_contains($ips[0], ':') ? '['.$ips[0].']' : $ips[0];
 
         return $host.':'.($u['port'] ?? ($scheme === 'https' ? 443 : 80)).':'.$ip;
+    }
+
+    /** Only addresses on the open internet: no local, private, shared (CGNAT), test or IPv6 forms that point back at IPv4. */
+    public static function publicIp(string $ip): bool
+    {
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false;
+        }
+        $blocked = ['0.0.0.0/8', '100.64.0.0/10', '192.0.0.0/24', '192.0.2.0/24', '198.18.0.0/15', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/3',
+            '::/96', '::ffff:0:0/96', '64:ff9b::/96', '64:ff9b:1::/48', '2002::/16', '2001::/32', '2001:db8::/32', 'fc00::/7', 'fe80::/10', 'ff00::/8'];
+        if (IpUtils::checkIp($ip, $blocked)) {
+            return false;
+        }
+
+        return ! str_contains($ip, ':') || preg_match('/^[23]/', strtolower($ip)) === 1;   // IPv6: global unicast (2000::/3) only
     }
 }

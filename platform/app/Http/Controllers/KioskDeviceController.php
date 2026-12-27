@@ -30,7 +30,7 @@ class KioskDeviceController extends Controller
             'code' => ['required', 'string', 'max:12'],
             'device' => ['required', 'string', 'max:64'],
         ]);
-        if (! KioskApp::usePairCode($data['code'])) {
+        if (! KioskApp::usePairCode($data['code'], $request->ip())) {
             return response()->json(['message' => 'Codul nu este bun sau a expirat. Generați unul nou din panou → Tabletă de prezentare.'], 422);
         }
         [$device, $token] = KioskApp::register($request->all());

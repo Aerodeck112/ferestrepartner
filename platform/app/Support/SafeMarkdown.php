@@ -65,7 +65,11 @@ class SafeMarkdown
     /** A same-site path for an internal URL, null for anything else. */
     public static function internal(string $url): ?string
     {
-        if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
+        // no backslashes or control characters: browsers read "/\\evil.com" as "//evil.com"
+        if ($url === '' || str_contains($url, '\\') || preg_match('/[\x00-\x1F\x7F]/', $url) === 1) {
+            return null;
+        }
+        if (preg_match('#^/(?![/\\\\])#', $url) === 1 || $url === '/') {
             return $url;
         }
         $p = parse_url($url);

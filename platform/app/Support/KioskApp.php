@@ -56,14 +56,24 @@ class KioskApp
     }
 
     /** Checks the code; ten wrong tries cancel it, so it cannot be guessed. */
-    public static function usePairCode(string $code): bool
+    /**
+     * @param  string|null  $client  who is trying (the IP): ten wrong codes block that address for an hour; after 50 wrong
+     *                               codes from everywhere together the code itself is cancelled (1 in 20,000 odds of guessing it)
+     */
+    public static function usePairCode(string $code, ?string $client = null): bool
     {
         $p = Setting::get('kiosk', 'pair');
         if (! is_array($p) || ($p['expires'] ?? 0) < time()) {
             return false;
         }
+        $key = 'fp.kiosk.pair.fails.'.hash('sha256', (string) $client);
+        if ((int) Cache::get($key, 0) >= 10) {
+            return false;
+        }
         if (! hash_equals((string) $p['hash'], hash('sha256', trim($code)))) {
-            if (Cache::increment('fp.kiosk.pair.fails') >= 10) {
+            Cache::add($key, 0, now()->addHour());
+            Cache::increment($key);
+            if (Cache::increment('fp.kiosk.pair.fails') >= 50) {
                 Setting::put('kiosk', 'pair', null);
             }
 

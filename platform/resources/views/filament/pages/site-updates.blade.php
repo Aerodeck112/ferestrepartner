@@ -8,6 +8,14 @@
     <x-slot name="description">Actualizările se instalează de aici: încărcați arhiva primită, verificați ce se schimbă și apăsați „Instalează”.
       Fișierele înlocuite se păstrează deoparte, așa că ultima actualizare se poate anula. Datele site-ului (.env, pozele din public/media, storage) nu sunt atinse.</x-slot>
 
+    @if ($down)
+      <p class="fp-upd__warn">⚠ Site-ul public este în mentenanță (o actualizare s-a oprit la jumătate?).
+        <x-filament::button size="sm" color="danger" wire:click="siteUp">Repornește site-ul public</x-filament::button></p>
+    @endif
+    @if ($unfinished)
+      <p class="fp-upd__warn">⚠ Ultima actualizare are fișierele instalate, dar baza de date nu a fost actualizată.
+        <x-filament::button size="sm" wire:click="resumeFinish">Actualizează baza de date</x-filament::button></p>
+    @endif
     @foreach ($problems as $p)
       <p class="fp-upd__warn">⚠ {{ $p }}</p>
     @endforeach

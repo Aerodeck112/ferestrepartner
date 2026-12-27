@@ -1,14 +1,24 @@
-# Media library: static files only. Never execute scripts uploaded here.
+# Media library: static files only. Never execute or render anything uploaded here as a page.
 Options -Indexes -ExecCGI
 RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi .sh
 RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
-<FilesMatch "\.(?i:php[0-9]?|phtml|phar|pl|py|cgi|sh|htaccess)$">
-    Require all denied
-</FilesMatch>
 <IfModule mod_php.c>
     php_flag engine off
 </IfModule>
+
+# only the file types the media library stores; everything else (html, js, xml, php…) is refused
+<FilesMatch ".">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(?i:jpe?g|png|webp|avif|gif|svg|pdf|mp4)$">
+    Require all granted
+</FilesMatch>
+
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
     Header set Cache-Control "public, max-age=31536000, immutable"
+    # an SVG opened on its own cannot run scripts on the site's domain (shown in <img> it is unaffected)
+    <FilesMatch "\.(?i:svg)$">
+        Header set Content-Security-Policy "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox"
+    </FilesMatch>
 </IfModule>

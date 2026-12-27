@@ -33,6 +33,15 @@ class SiteUpdateUploadController extends Controller
         $bytes = (string) file_get_contents($request->file('chunk')->getRealPath());
 
         if ($index === 0) {
+            // a new upload clears what earlier ones left behind (stopped half-way, or uploaded and never installed)
+            foreach (glob($dir.'/*.{part,zip}', GLOB_BRACE) ?: [] as $old) {
+                if (filemtime($old) < time() - 86400) {
+                    @unlink($old);
+                }
+            }
+            if (count(glob($dir.'/*.part') ?: []) >= 3) {
+                return response()->json(['ok' => false, 'message' => 'Sunt deja alte încărcări în curs. Încercați din nou peste câteva minute.'], 429);
+            }
             file_put_contents($part, '');
         }
         // the pieces come in order and all but the last have exactly 1 MB: the size on disk says which one is due

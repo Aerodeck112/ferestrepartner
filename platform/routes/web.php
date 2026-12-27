@@ -11,7 +11,9 @@ use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\SeoFilesController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SiteUpdateUploadController;
+use App\Http\Middleware\ActivePanelUser;
 use App\Support\Vitim;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
 
 // showroom tablet
@@ -33,7 +35,9 @@ Vitim::routes(llms: false);
 
 // Contact / quote forms → CRM. Body size is bounded by the validation (5 files × 8 MB).
 Route::post('/cariera/aplica', [CareerController::class, 'apply'])->middleware('throttle:10,1')->name('career.apply');
-Route::get('/admin-files/cv/{application}', JobApplicationFileController::class)->middleware(['auth'])->name('career.cv');
+// files reached from the panel: signed-in, still active, panel role, session ended by a password change like in the panel
+$panelFiles = ['auth', AuthenticateSession::class, ActivePanelUser::class];
+Route::get('/admin-files/cv/{application}', JobApplicationFileController::class)->middleware($panelFiles)->name('career.cv');
 Route::post('/formular/{type}', [LeadController::class, 'store'])->whereIn('type', ['contact', 'quote', 'configurator'])->name('lead.store');
 
 // Partner AI (brief §14): answers + turning the conversation into a CRM request. Limits are applied in the controller.
@@ -49,10 +53,10 @@ Route::middleware('signed')->group(function () {
     Route::post('/dezabonare', [OutreachController::class, 'optOut'])->middleware('throttle:20,1')->name('outreach.optout.confirm');
 });
 
-Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware(['auth'])->name('lead.file');
+Route::get('/admin-files/lead/{file}', LeadFileController::class)->middleware($panelFiles)->name('lead.file');
 
 // Setări › Actualizări: the update archive arrives in pieces of 1 MB (super-admin only, checked in the controller)
-Route::post('/admin-files/actualizare', SiteUpdateUploadController::class)->middleware(['auth', 'throttle:600,1'])->name('updates.upload');
+Route::post('/admin-files/actualizare', SiteUpdateUploadController::class)->middleware([...$panelFiles, 'throttle:600,1'])->name('updates.upload');
 
 // Catch-all public route (pages + localized prefixes). Reserved prefixes are excluded.
 Route::get('/{path?}', [SiteController::class, 'show'])

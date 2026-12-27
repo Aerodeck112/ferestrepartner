@@ -7,6 +7,7 @@ use App\Support\Configurator;
 use App\Support\HumanCheck;
 use App\Support\LeadMail;
 use App\Support\Locales;
+use App\Support\SafeMarkdown;
 use App\Support\SpamFilter;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -83,7 +84,8 @@ class LeadController extends Controller
         }
         $spam = SpamFilter::reason($data);
 
-        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash, $items, $fingerprint, $spam) {
+        $text = fn ($v): ?string => is_string($v) && $v !== '' ? $v : null;   // tracking fields: text only (an array would break the CRM view)
+        $lead = DB::transaction(function () use ($request, $type, $data, $locale, $ipHash, $items, $fingerprint, $spam, $text) {
             $lead = Lead::create([
                 'type' => $type, 'status' => 'new', 'locale' => $locale,
                 'fingerprint' => $fingerprint, 'items' => $items, 'client_type' => $data['client_type'] ?? null,
@@ -97,9 +99,11 @@ class LeadController extends Controller
                 'city' => $data['city'] ?? null, 'county' => $data['county'] ?? null,
                 'project_stage' => $data['project_stage'] ?? null, 'budget' => $data['budget'] ?? null,
                 'dimensions' => isset($data['dimensions']) ? trim(strip_tags($data['dimensions'])) ?: null : null,
-                'source_page' => Str::limit((string) $request->input('source_page', $request->headers->get('referer')), 490, ''),
-                'referrer' => Str::limit((string) $request->input('ref'), 490, '') ?: null,
-                'utm' => array_filter($request->only(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'])) ?: null,
+                // only this site's own pages are kept as a link for the team (never javascript: or another host)
+                'source_page' => SafeMarkdown::internal(Str::limit($text($request->input('source_page')) ?? $text($request->headers->get('referer')) ?? '', 490, '')),
+                'referrer' => Str::limit($text($request->input('ref')) ?? '', 490, '') ?: null,
+                'utm' => array_filter(array_map(fn ($v) => Str::limit($text($v) ?? '', 190, ''),
+                    $request->only(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid']))) ?: null,
                 'ip_hash' => $ipHash, 'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
                 'consent_at' => now(),
                 'consent_text' => strip_tags(__('forms.privacy_'.($type === 'contact' ? 'contact' : 'quote'), ['link' => __('forms.privacy_link')])),

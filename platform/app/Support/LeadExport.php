@@ -65,7 +65,7 @@ class LeadExport
                 $out = fopen('php://output', 'w');
                 fwrite($out, "\xEF\xBB\xBF"); // Excel: UTF-8 BOM
                 fputcsv($out, self::headings(), ';');
-                $query->chunk(200, fn ($leads) => $leads->each(fn ($l) => fputcsv($out, self::row($l), ';')));
+                $query->chunk(200, fn ($leads) => $leads->each(fn ($l) => fputcsv($out, SpreadsheetSafe::row(self::row($l)), ';')));
                 fclose($out);
             }, $name, ['Content-Type' => 'text/csv; charset=UTF-8']);
         }
@@ -84,7 +84,7 @@ class LeadExport
             $wrap = (new Style)->setShouldWrapText(true);
             $query->chunk(200, function ($leads) use ($w, $wrap) {
                 foreach ($leads as $l) {
-                    $w->addRow(Row::fromValues(self::row($l), $wrap));
+                    $w->addRow(Row::fromValues(SpreadsheetSafe::row(self::row($l)), $wrap));
                 }
             });
             $w->close();
